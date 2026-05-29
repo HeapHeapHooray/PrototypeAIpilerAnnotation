@@ -1,0 +1,6 @@
+### ~_Lockit | 0x140007c0c - Size: 50
+### TAGS: [CRT, LOCALE, LOCKS, CRITICAL_SECTION, DESTRUCTOR, Documented-1]
+### Overview: "std::_Lockit destructor. Releases the lock acquired by the _Lockit constructor. If lock id == 0, calls _unlock_locales() (global locale lock). If 1 <= id < 8, calls LeaveCriticalSection on the corresponding critical section at DAT_140073bb0 + id * 0x28."
+### (this: _Lockit*) - "Lockit object storing the lock identifier to release"
+### Return: void
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Twin of the _Lockit constructor (FUN_140007b94). Critical sections at DAT_140073bb0 with 0x28-byte stride. Used by FUN_14000ecfc (global locale cleanup) and other locale functions.

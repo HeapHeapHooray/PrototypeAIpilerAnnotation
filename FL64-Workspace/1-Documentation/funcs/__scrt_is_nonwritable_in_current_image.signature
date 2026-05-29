@@ -1,0 +1,6 @@
+### __scrt_is_nonwritable_in_current_image | 0x140030ab0 - Size: 150 lines
+### TAGS: [CRT, PE, HEADER, MEMORY, PROTECTION, LIBRARY, Documented-1]
+### Overview: "Checks whether a given address falls within a non-writable PE section. Validates DOS/PE headers (MZ, PE signature, PE32+ optional header at 0x20b). Iterates section headers to find which section contains the given address. Returns 0 if in a writable section, non-zero (bit 8 set) if in a non-writable section."
+### (param_1) - "longlong - Virtual address (RVA) to check for writability"
+### Return: ulonglong - 0x00 if writable (or PE not valid), 0x100 if non-writable and section is writable, 0x1XX if non-writable and section is not writable
+### Special Notes: Library function matched to Visual Studio 2019 Release. Used by /GS cookie check and control flow guard (CFG). PE header validation ensures image is PE32+ (64-bit).

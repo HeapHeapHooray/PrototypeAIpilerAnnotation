@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <__scrt_get_show_window_mode | 1400312cc> - Size: 58
+### TAGS: [CRT, STARTUP, WINDOW, WINMAIN, Documented-1]
+### Overview: "Retrieves the window show mode (SW_SHOWDEFAULT, SW_SHOWNORMAL, etc.) from the process startup info. Called by CRT to determine how to show the application window."
+### Return: WORD - "wShowWindow value from STARTUPINFOW, defaulting to 10 (SW_SHOWDEFAULT) if not specified"
+### Special Notes: Library-matched VS 2019 Release. Calls GetStartupInfoW. Called from __scrt_common_main_seh during CRT startup before the application entry.
+### -- Signature Body Specification End --

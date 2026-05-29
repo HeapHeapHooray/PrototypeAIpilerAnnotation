@@ -1,0 +1,10 @@
+### FUN_14004ae14 | 0x14004ae14 - Size: 432
+### TAGS: [CRT, ENCODING, WIDE_TO_MULTIBYTE, GB18030]
+### Overview: "WideCharToMultiByte single-character conversion wrapper. Converts a single WCHAR to multi-byte output. Handles GB18030 (0xfde9) code page via FUN_14005516c, standard code pages via __acrt_WideCharToMultiByte. Manages error codes (0x16=EINVAL, 0x22=ERANGE, 0x2a=ENOMEM) and sets errno."
+### (param_1) - "Output bytes written count (int*), optional"
+### (param_2) - "Output multi-byte buffer (char[16])"
+### (param_3) - "Output buffer size in bytes (ulonglong)"
+### (param_4) - "Input WCHAR to convert"
+### (param_5) - "Per-thread locale/encoding state structure (longlong*)"
+### Return: undefined4 - "0 on success, errno code (0x16, 0x22, 0x2a) on failure"
+### Special Notes: GB18030 codepage 0xfde9 uses FUN_14005516c. Standard codepages use __acrt_WideCharToMultiByte with GetLastError handling for ERROR_INSUFFICIENT_BUFFER (0x7a). Part of the CRT's WC->MB single-character conversion pipeline.

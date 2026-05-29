@@ -1,0 +1,7 @@
+### __std_exception_copy | 0x1400321e8 - Size: 141
+### TAGS: [CRT, EXCEPTION, COPY, STRING, VS2019, Documented-1]
+### Overview: "MSVC __std_exception_copy. Copies an exception message string between exception objects. If the source has a heap-allocated message (flag at param_1[1] non-zero and pointer at param_1[0] non-NULL), allocates new memory via _malloc_base and copies via strcpy_s. Otherwise does a shallow pointer copy."
+### (param_1) - "longlong*: Source exception object ([0]=message pointer, [1]=heap flag)"
+### (param_2) - "longlong*: Destination exception object ([0]=message pointer, [1]=heap flag)"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2015, 2017, and 2019 Release. Uses _malloc_base for allocation, strcpy_s for safe copy, FUN_140039c30 (free) on the zero-pointer path. Called from std::exception copy constructors.

@@ -1,0 +1,11 @@
+### do_put | 0x14002760c - Size: 162
+### TAGS: [LOCALE, NUM_PUT, FORMATTING, WIDE, Documented-1]
+### Overview: "std::num_put<unsigned short>::do_put — Wide char num_put dispatch wrapper. Calls FUN_140001110 to format into a 64-byte local buffer, then delegates to FUN_14001dda4 for the actual output. Template instantiation variant 1."
+### (param_1) - "undefined8 unused"
+### (param_2) - "undefined8* output buffer pointer"
+### (param_3) - "undefined8* stream state/iterator"
+### (param_4) - "longlong formatting state (locale at +0x40)"
+### (param_5) - "short format/padding character"
+### (param_6) - "undefined8 format data"
+### Return: undefined8* - output buffer pointer
+### Special Notes: GS cookie protected. Calls FUN_140001110 with 0x14005b5b8 format string table. Twin of do_put@0x140028168.

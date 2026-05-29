@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_1400590bb | 0x1400590bb> - Size: 24
+### TAGS: [CRT, CLEANUP, ATEXIT, LOCK, UNLOCK]
+### Overview: "Atexit cleanup handler that releases CRT lock #8 by calling __acrt_unlock(8). Registered during CRT initialization to ensure proper lock cleanup during process shutdown."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Part of the atexit lock-release family (locks 4, 5, 6, 7, 8, 11). Uses hardcoded constant instead of extracting from a structure.

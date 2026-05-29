@@ -1,0 +1,9 @@
+### operator()<> | 0x14003ddc0 - Size: 121
+### TAGS: [CRT, SEH, GUARDED_CALL, LOCK, DOCUMENTED_1]
+### Overview: "__crt_seh_guarded_call<char*>::operator()<> template instantiation. SEH-guarded call wrapper: acquires lock via __acrt_lock(*param_2), calls FUN_14003de00 (the guarded operation), releases lock via __acrt_unlock(*param_4). Provides exception-safe lock/unlock for CRT operations."
+### (param_1: undefined8) - "Unused/this placeholder"
+### (param_2: int*) - "Lock identifier to acquire before call"
+### (param_3: undefined8*) - "Arguments for the guarded call (FUN_14003de00)"
+### (param_4: int*) - "Lock identifier to release after call"
+### Return: LPWSTR - "Result of the guarded call (wchar_t* string)"
+### Special Notes: Library-matched to VS 2017/2019 Release. Multiple template instantiations with the same base name.

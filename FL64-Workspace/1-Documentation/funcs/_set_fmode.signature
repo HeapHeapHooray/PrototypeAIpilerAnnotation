@@ -1,0 +1,8 @@
+### -- Signature Body Specification Start --
+### <_set_fmode | 0x140045038> - Size: 20
+### TAGS: [CRT, FMODE, FILE_IO, Documented-1]
+### Overview: "Sets the global file translation mode for the process. Validates _Mode parameter (must be 0x4000 (_O_TEXT), 0x8000 (_O_BINARY), or 0xC000 (_O_WTEXT = _O_TEXT|_O_BINARY)), acquires lock, and stores the valid mode to global DAT_1400752c8. Returns 0 on success, EINVAL (0x16) on invalid mode with __doserrno and invoke_watson."
+### (_Mode: int) - "File mode to set: _O_TEXT (0x4000), _O_BINARY (0x8000), or _O_WTEXT (0xC000). Other values rejected."
+### Return: errno_t - "0 on success, 0x16 (EINVAL) on invalid mode parameter"
+### Special Notes: Library-matched to Visual Studio 2012 Release CRT. Uses LOCK()/UNLOCK() synchronization. Sets DAT_1400752c8 global used by fopen/fwrite families. Calls FUN_140039b98 (invoke_watson) on error.
+### -- Signature Body Specification End --

@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md Entry
+## FUN_14002ea08 | 0x14002ea08 - Size: 89
+### TAGS: [LOCALE, TIME_GET, FIELD_EXTRACT, NARROW, ISTREAMBUF]
+### Overview: "time_get::do_get narrow-char field extractor (likely month/day, narrow counterpart to FUN_140025e50). Calls FUN_140007c40 (narrow pattern matching) to match input stream against pattern from param_1+0x10. Uses istreambuf_iterator<char>. Stores result>>1 at param_7+0x18. Sets error flag on mismatch. Twin of FUN_14002e704 with different field offset."
+### (param_1: longlong) - "time_get facet pointer (pattern at +0x10)"
+### (param_2: undefined8*) - "Output iterator (filled with updated stream position)"
+### (param_3: istreambuf_iterator<char>*) - "Input stream iterator (advanced during parsing)"
+### (param_4: istreambuf_iterator<char>*) - "End-of-stream sentinel"
+### (param_5: undefined8) - "Formatting state / locale reference"
+### (param_6: uint*) - "Status flags: bit 1 set on match failure"
+### (param_7: longlong) - "Output time struct field at offset +0x18 (month/day)"
+### Return: undefined8* - "Pointer to updated output iterator (param_2)"
+### Special Notes: Narrow counterpart to FUN_140025e50. Uses FUN_140007c40 and istreambuf_iterator<char>. Twin of FUN_14002e704.

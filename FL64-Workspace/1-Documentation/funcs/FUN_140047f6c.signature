@@ -1,0 +1,9 @@
+### FUN_140047f6c | 0x140047f6c - Size: 447
+### TAGS: [CRT, DELAY_LOAD, GET_PROC_ADDRESS, OBFUSCATED]
+### Overview: "Obfuscated GetProcAddress/delay-load helper. Resolves function addresses by index (param_1) from DLLs indexed by param_3 array. Uses XOR obfuscation with DAT_140072020 cookie for cached function pointers. Loads DLLs via LoadLibraryExW (LOAD_LIBRARY_SEARCH_SYSTEM32), resolves via GetProcAddress, caches obfuscated result."
+### (param_1) - "Function index in the obfuscated cache table (DAT_140074c20)"
+### (param_2) - "Function name string (LPCSTR) to resolve"
+### (param_3) - "DLL index array; each value indexes into DAT_140074b80 (HMODULE cache)"
+### (param_4) - "End pointer of DLL index array"
+### Return: FARPROC - "Function pointer, or NULL if not found/resolved"
+### Special Notes: XOR obfuscation: cached_ptr = (actual_ptr >> bVar3 | actual_ptr << (0x40-bVar3)) ^ DAT_140072020. Failed lookups store 0xFFFFFFFF obfuscated sentinel. Uses LOCK/UNLOCK for thread-safe cache updates. Likely __acrt_GetProcAddress or __delayLoadHelper2 from MSVC CRT.

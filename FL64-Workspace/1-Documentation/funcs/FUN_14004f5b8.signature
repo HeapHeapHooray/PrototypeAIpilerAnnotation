@@ -1,0 +1,6 @@
+### FUN_14004f5b8 | 0x14004f5b8 - Size: 28
+### TAGS: [CRT, LOCALE, THREAD, MULTIBYTE, UPDATE]
+### Overview: "Per-thread multibyte locale data update. Retrieves the per-thread data (PTD) via FUN_140047b5c, then calls update_thread_multibyte_data_internal to synchronize the PTD's multibyte data pointer with the global locale multibyte cache at DAT_140075280. Ensures each thread has correct code-page information for MB↔WC conversion."
+### () - void
+### Return: void
+### Special Notes: Lazy locale update — called when a thread performs multibyte operations for the first time or when locale data may have changed. Size in binary: 43 bytes.

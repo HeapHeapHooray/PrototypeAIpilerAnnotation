@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <_lock_locales | 0x140039df8> - Size: 27
+### TAGS: [CRT, LOCALE, LOCK, CRITICAL_SECTION]
+### Overview: "MSVC CRT locale locking function. Calls __acrt_eagerly_load_locale_apis() to ensure locale API function pointers are loaded, then enters the global locale critical section (DAT_140074840). Used by locale-aware functions to serialize access to shared locale data."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017 and 2019 Release. The paired unlock function would call LeaveCriticalSection on the same DAT_140074840. Part of the __acrt_lock/__acrt_unlock locale infrastructure. Using EnterCriticalSection directly (instead of the abstracted __acrt_lock) suggests this is a low-level locale lock.

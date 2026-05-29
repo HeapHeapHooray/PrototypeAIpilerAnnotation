@@ -1,0 +1,13 @@
+# FindHandlerForForeignException<class___FrameHandler3> | 0x140034698 - Size: 532
+### TAGS: [CRT, EXCEPTION, FH3, FOREIGN_HANDLER, SEH]
+### Overview: "MSVC __FrameHandler3 foreign exception handler. Called when a non-C++ exception (not 0xE06D7363) propagates through FH3 try/catch blocks. First attempts translation via _CallSETranslator (_set_se_translator callback). If no translator set or translation fails: iterates FH3 TryBlockMap entries via FUN_14003192c, for each try block containing the faulting offset, decompresses _s_HandlerType entries, dispatches matching handlers via CatchIt. Handles nested exception unwinding and bad_exception rethrow."
+### (param_1) - "EHExceptionRecord* - Exception record (checked for non-C++ exception code)"
+### (param_2) - "__uint64* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_xDISPATCHER_CONTEXT* - Dynamic handler context (image base, function entry)"
+### (param_5) - "_s_FuncInfo* - FH3 function info (try block map, _s_TryBlockMapEntry)"
+### (param_6) - "int - Faulting offset or handler index"
+### (param_7) - "int - Additional handler parameter/cookie"
+### (param_8) - "__uint64* - Handler frame pointer"
+### Return: void - No return; dispatches to handler via CatchIt or calls FUN_1400437f4 (noreturn)
+### Special Notes: FH3 counterpart to FindHandlerForForeignException<FH4> at 0x1400348b0. Uses FH3 data structures (_s_TryBlockMapEntry, _s_HandlerType instead of TryBlockMap4/HandlerType4). Uses _s_FuncInfo at param_5. Calls FUN_140033260 for per-thread exception state. _CallSETranslator is FH3-specific (different from FH4's _CallSETranslator). Checks exception code != -0x7FFFFFFD (0xE06D7363 C++ EH), != -0x1FBCB0B3, != -0x1FBCBCAE. On try block count == 0 or no matching entry: calls FUN_1400437f4 (noreturn fatal unwind).

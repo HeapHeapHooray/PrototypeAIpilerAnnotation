@@ -1,0 +1,12 @@
+## FUN_140055914 | 0x140055914 - Size: 101 lines
+### TAGS: [CRT, MATH, ERROR, HANDLER, MATHEERR]
+### Overview: "Math error handler dispatch (matherr wrapper). Restores FP control word via _ctrlfp(param_7, 0xffc0). Calls FUN_140044edc(local_38) with the error context (param_1 error code, param_3/param_4 for input values). If the handler returns 0 (unhandled), calls _set_errno_from_matherr(param_1). Returns the result value from local_18 (param_6)."
+### (param_1: int) - "Math error code/type"
+### (param_2: undefined8) - "Unused context parameter"
+### (param_3: undefined8) - "First input value (x)"
+### (param_4: undefined8) - "Second input value (y)"
+### (param_5: undefined8) - "Context/control parameter"
+### (param_6: undefined8) - "Result value (returned as local_18)"
+### (param_7: uint) - "FP control word to restore"
+### Return: undefined8 - "The result value from param_6"
+### Special Notes: Called from FP exception handling chain (FUN_140055b60). Part of CRT _matherr pipeline. Saves/restores FP state.

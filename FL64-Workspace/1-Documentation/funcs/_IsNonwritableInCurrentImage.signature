@@ -1,0 +1,6 @@
+### _IsNonwritableInCurrentImage | 0x140057bf0 - Size: 75
+### TAGS: [CRT, SECURITY, PE, SECTION, CFG, Documented-1]
+### Overview: "Checks if a target address resides in a non-writable PE section of the current executable image. Validates the image base via _ValidateImageBase, calls _FindPESection to locate the section containing the target offset (pTarget - IMAGE_DOS_HEADER_140000000), then checks if IMAGE_SCN_MEM_WRITE (Characteristics bit 31) is clear. Returns 1 if the section is non-writable (write-protected), 0 if writable, image invalid, or section not found."
+### (pTarget: PBYTE) - "Target virtual address to check within the current image"
+### Return: BOOL - "1 if target is in a non-writable (read-only/execute) section, 0 if writable or address not found"
+### Special Notes: Library-matched VS 2017/2019 Release CRT. Used by Control Flow Guard (CFG) to validate that indirect call targets are in non-writable memory, preventing code corruption attacks.

@@ -1,0 +1,6 @@
+### _CallSettingFrame_LookupContinuationIndex | 0x140036820 - Size: 42
+### TAGS: [CRT, EXCEPTION, NLG, CONTINUATION, Documented-1]
+### Overview: "Calls _NLG_Notify() to get a callback pointer, invokes it, then calls FUN_1400364a0 for continuation index resolution."
+### (None) - "No explicit parameters; operates as part of exception handling continuation"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2019 Release. NLG = Non-Local GoTo. Part of the _CallSettingFrame family that manages C++ exception handling continuation points after non-local gotos (setjmp/longjmp or exception rethrow).

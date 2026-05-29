@@ -1,0 +1,6 @@
+### TestDefaultCountry | 0x140051bac - Size: 99
+### TAGS: [CRT, LOCALE, COUNTRY, Documented-1]
+### Overview: "Tests whether a locale name string matches the system default country. Calls FUN_140048434 with LCTYPE 0x59 (LOCALE_ICOUNTRY) to retrieve the numeric country code as a wide string, then compares it against the input locale name via wcsncmp(9). Returns 1 (TRUE) if the input matches the default country."
+### (param_1: wchar_t*) - "Locale name string to test (e.g. country code portion of qualified locale name)"
+### Return: undefined8 - "1 if default country matched, 0 otherwise"
+### Special Notes: Library function VS 2017/2019 Release. GS cookie protected. Uses FUN_140048434 for locale info retrieval.

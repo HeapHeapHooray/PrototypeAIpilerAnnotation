@@ -1,0 +1,6 @@
+### FUN_140039b98 | 0x140039b98 - Size: 30
+### TAGS: [CRT, ERROR, WATSON, INVALID_PARAM, Documented-1]
+### Overview: "Invoke_watson wrapper that passes null wide-string parameters and zero flags to FUN_140039a2c. Called when an invalid parameter is detected and no context is available, triggering Windows Error Reporting (WER) via _invoke_watson."
+### Parameters: None (void)
+### Return: void (noreturn)
+### Special Notes: Wrapper around FUN_140039a2c which accepts wide string parameters. Passing all nulls causes a generic WER fault without custom error context. This is the MSVC CRT invalid parameter handler path.

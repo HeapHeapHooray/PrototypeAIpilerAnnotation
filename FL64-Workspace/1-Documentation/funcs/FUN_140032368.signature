@@ -1,0 +1,6 @@
+## FUN_140032368 | 0x140032368 - Size: 101 lines
+### TAGS: [CRT, EXCEPTION, EH, PER_THREAD, STATE]
+### Overview: "Per-thread exception state manager. Checks exception codes from param_1[0]: C++ (0xE06D7363), CLR-managed (0xE0434352, 0xE04D4F4D). For C++ exceptions, decrements per-thread nesting counter at +0x30. For CLR exceptions, stores context at +0x20/+0x28 and calls FUN_1400469b0 (noreturn). Returns 0."
+### (param_1: undefined8*) - "Exception record with code at [0] and exception info at [1]"
+### Return: undefined8 - "Always 0"
+### Special Notes: Part of per-thread exception infrastructure shared by FH3/FH4. Handles CLR/COM interop exception codes. Calls FUN_140033260 for per-thread data access.

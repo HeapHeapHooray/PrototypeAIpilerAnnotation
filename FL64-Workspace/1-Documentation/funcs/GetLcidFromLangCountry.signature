@@ -1,0 +1,6 @@
+## GetLcidFromLangCountry | 0x140051ff8 - Size: 205 lines
+### TAGS: [CRT, LOCALE, LCID, RESOLUTION, Documented-1]
+### Overview: "VS 2017/2019 library function that resolves an LCID (Locale Identifier) from language and country strings. Mirrors GetLocaleNameFromLangCountry but produces an LCID instead of a locale name. Gets per-thread data via FUN_140047b5c, counts lengths of language and sort name strings from the PTD locale data (+0x98 and +0xa0), checks for 3-letter codes, counts consecutive alpha chars in language name. Calls EnumSystemLocalesW with callback FUN_140052160 to enumerate and match system locales. Clears result flags on failure."
+### (param_1) - "uint* Output LCID and flags: [0]=LCID result (bits 8-9 validated), [1]=reserved/unused"
+### Return: void
+### Special Notes: Library-matched VS 2017/2019 Release. Uses per-thread data from FUN_140047b5c (+0x98 for language, +0xa0 for sort name, +0xb0/+0xb4 for 3-letter flags, +0xac for alpha char count). EnumSystemLocalesW with LCID_SUPPORTED (1) flag. The callback FUN_140052160 (586 lines) performs locale name matching and caching. Clears LCID if resolution flags (bits 8-9) or category flags (bits 0-2) not properly set.

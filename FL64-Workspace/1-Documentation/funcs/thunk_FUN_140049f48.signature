@@ -1,0 +1,9 @@
+### thunk_FUN_140049f48 | 0x140049ff4 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, CRT, FILE, SEEK, LOWIO, LSEEK, Documented-1]
+### Overview: "Thunk to FUN_140049f48 — file seek operation in CRT lowio layer (_lseeki64). Retrieves the OS file handle for a CRT file descriptor via FUN_140048e10, then calls SetFilePointerEx to seek to the specified position. On success, clears bit 1 (mask 0xfd) of the per-handle state byte at DAT_140074d20[index]+0x38 and returns the new file pointer position. On failure, retrieves GetLastError and stores it via FUN_140039cdc. Returns -1 if handle is invalid or seek fails."
+### (param_1: uint) - "CRT file descriptor (index into the lowio handle table DAT_140074d20)"
+### (param_2: LARGE_INTEGER) - "Distance to move (signed 64-bit value)"
+### (param_3: DWORD) - "Move method: FILE_BEGIN (0), FILE_CURRENT (1), FILE_END (2)"
+### (param_4: longlong) - "Output buffer for new file pointer position"
+### Return: longlong - New file pointer position on success, -1 on error
+### Special Notes: Thunk at 0x140049ff4 jumps to FUN_140049f48. Target is a 169-line function. The per-handle state byte at offset +0x38 has bit 1 cleared on successful seek (indicating EOF state reset). On invalid handle (0xffffffffffffffff), sets state byte at param_4+0x30 to 1 and param_4+0x2c to 9 (EBADF).

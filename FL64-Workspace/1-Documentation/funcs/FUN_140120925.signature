@@ -1,0 +1,7 @@
+# FUN_140120925 | 0x140120925
+## Size: 169 lines
+## Tags: [APPLICATION, DISPATCH, HIGH_ADDRESS, LOCK, Documented-1]
+## Overview: "Application-level dispatch function in the high-address region (0x1401xxxxx). Stores four register values (RSI, RDI, param_3, param_4) into arbitrary offsets of a structure pointed to by unaff_R15 (+0x33, +0xf, +0x7d, +99 decimal). Ends with a single LOCK()/UNLOCK() pair. Shares the same decompilation artifact pattern as FUN_140120809 and FUN_1401209ce — register saves and LOCK/UNLOCK likely represent optimized, obfuscated, or VM-protected code that Ghidra cannot properly analyze."
+## Parameters: None (void) — four undefined8 parameters received but only two stored; param_1 and param_2 are not used
+## Return: void
+## Special Notes: Decompilation artifact — register saves and LOCK/UNLOCK likely represent optimized/obfuscated code. Same pattern as FUN_140120809 and FUN_1401209ce in the 0x1401xxxxx high-address region. The structure offsets (0x33, 0xf, 0x7d, 99) appear non-standard and may be decompiler misinterpretation of packed/unusual code.

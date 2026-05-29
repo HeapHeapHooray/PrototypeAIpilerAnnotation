@@ -1,0 +1,8 @@
+### _mbsdec_l | 0x140056790 - Size: 22
+### TAGS: [CRT, STRING, MBS, DBCS, VS2019, Documented-1]
+### Overview: "_mbsdec_l — Multi-byte string decrement. Given a start pointer and current position in a multi-byte string, returns a pointer to the previous character boundary, properly handling DBCS lead byte sequences."
+### (_Start) - "Pointer to start of the multi-byte string"
+### (_Pos) - "Current position in the multi-byte string"
+### (_Locale) - "Per-thread locale structure pointer"
+### Return: uchar* - "Pointer to previous character boundary, or NULL on error"
+### Special Notes: Libraries: Visual Studio 2017 Release, Visual Studio 2019 Release. Validates NULL pointers; sets errno=0x16 and calls _invoke_watson on null input. Scans backward skipping DBCS trail bytes identified via ctype table lead byte flags. Uses _LocaleUpdate for RAII locale context.

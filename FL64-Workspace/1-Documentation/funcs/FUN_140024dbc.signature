@@ -1,0 +1,12 @@
+### FUN_140024dbc | 0x140024dbc - Size: 2650
+### TAGS: [LOCALE, NUM_GET, PARSE_WIDE]
+### Overview: "num_get::do_get (wide char, variant 2) - Parses numeric input from a wide-character (ushort) input stream. Structurally identical to FUN_140024360 with same multi-stage state machine, ctype classification, digit group extraction, and overflow handling."
+### (param_1) - "longlong*: Input stream state (istreambuf_iterator-like)"
+### (param_2) - "longlong*: Output buffer for extracted value"
+### (param_3) - "longlong*: Input iterator (current position)"
+### (param_4) - "longlong*: End iterator"
+### (param_5) - "longlong: Formatting state with locale at +0x40"
+### (param_6) - "uint*: Status flags output (bit 0=EOF, bit 1=invalid)"
+### (param_7) - "longlong: Facet/category parameters"
+### Return: void (output in param_2)
+### Special Notes: Twin of FUN_140024360 with same pattern. Uses wide ctype facet for char classification. Uses FUN_14001a6a0 for overflow handling. Multiple equal()/while loops for character-by-character extraction.

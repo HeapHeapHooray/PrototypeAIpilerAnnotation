@@ -1,0 +1,9 @@
+### FUN_140053970 | 0x140053970 - Size: 293
+### TAGS: [CRT, FILE_IO, ENCODING, CONSOLE, OUTPUT, DOCUMENTED_1]
+### Overview: "File/text encoding state management for per-handle I/O. Handles file handle encoding operations. For special handle 0xFFFFFFFE: sets default state (multibyte=1, errno=0, encoding=1, code_page=9). For valid handles: locks handle via FUN_140048d04, checks bit 0 of per-handle state flags at DAT_140074d20[index]+0x38. If handle is open (bit 0 set): calls FUN_140053a98 for actual processing, then unlocks via FUN_140048d2c. If handle is closed: sets default state and calls error handler FUN_140039ac8. Returns bytes written or -1 on error."
+### (param_1) - "uint file handle index into global state array DAT_140074d20"
+### (param_2) - "wchar_t* input wide character buffer to write"
+### (param_3) - "uint byte count to write"
+### (param_4) - "longlong* error/state context structure (encoding mode at +6, code_page at +0x2c)"
+### Return: "int - bytes written (non-negative) or -1 on error"
+### Special Notes: Handle index validation against DAT_140075120 (max handle count). Per-handle state at DAT_140074d20 with 0x48-byte stride per entry. Lock/unlock via FUN_140048d04/FUN_140048d2c.

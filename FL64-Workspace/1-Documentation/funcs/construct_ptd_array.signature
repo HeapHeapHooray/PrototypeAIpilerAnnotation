@@ -1,0 +1,6 @@
+## construct_ptd_array | 0x14004790c - Size: 205 lines
+### TAGS: [CRT, THREAD, PTD, PER_THREAD, DATA, Documented-1]
+### Overview: "VS 2015/2017/2019 library function that constructs and initializes the per-thread data (__acrt_ptd) array. Sets initial values for the PTD structure: refcount at +0x28=1, vtable pointer at +0x0 to DAT_140060cb0, locale data pointers at +0x88 to DAT_1400726a0, locale flags at +0xbc and +0x1c2 to 0x43 ('C' locale), nesting counter at +0x3a8=1, handler data at +0x3a0=0. Calls operator()<> for vector/array construction on sub-structures."
+### (param_1) - "__acrt_ptd* Pointer to the per-thread data structure to initialize"
+### Return: void
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Initializes the CRT's per-thread data structure that manages per-thread locale, errno, floating-point state, and exception handling state. The 0x43 values at +0xbc and +0x1c2 represent the 'C' locale's category flags. Companion to destroy_ptd_array (cleanup counterpart).

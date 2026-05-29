@@ -1,0 +1,6 @@
+### GetLocaleNameFromLanguage | 0x140051670 - Size: 152 lines
+### TAGS: [CRT, LOCALE, LANGUAGE, NAME, SEARCH, LIBRARY, Documented-1]
+### Overview: "MSVC CRT function that converts a language identifier to its locale name. Checks if the input name has length 3 (short ISO code), counts alphabetic characters, sets flags at param_1+0x0c (3-char flag) and param_1+0x14 (character count). Calls FUN_1400482b4 with callback FUN_1400519f4 to perform locale enumeration."
+### (param_1) - "Pointer to locale data structure: +0x00=wide string input, +0x0c=is_3char_flag, +0x14=alpha_char_count"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. Part of CRT locale name resolution API.

@@ -1,0 +1,6 @@
+### FUN_140052d9c | 0x140052d9c - Size: 177
+### TAGS: [CRT, CLEANUP, SHUTDOWN, LOCALE, Documented-1]
+### Overview: "CRT locale/per-thread data cleanup — iterates over a global array (DAT_140075130, size from DAT_140075128), starting from index 3. For each non-null entry with bit 13 (0x2000) set at +0x14, increments cleanup counter. Calls DeleteCriticalSection at entry+0x30, frees memory via FUN_1400473d4, and zeroes the array entry. Protected by __acrt_lock(8)/__acrt_unlock(8)."
+### Parameters: None (void)
+### Return: int - Number of entries cleaned up (those with bit 13 set)
+### Special Notes: Cleanup for CRT shutdown. Index starts at 3, iterating up to DAT_140075128 entries. Bit 13 (>> 0xd & 1) at +0x14 indicates whether the entry was initialized and needs cleanup. Uses FUN_1400376b8 for pre-cleanup validation.

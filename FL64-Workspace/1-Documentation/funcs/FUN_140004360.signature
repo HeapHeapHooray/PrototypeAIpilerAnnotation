@@ -1,0 +1,9 @@
+# FUN_140004360 | 0x140004360 - Size: 355
+### TAGS: [CRT, STRING, NARROW, GROW, APPEND]
+### Overview: "Narrow string grow-and-append helper. Appends a single char to a narrow SSO string. Computes new size (growth: max(needed|0xF, cap+cap/2)), allocates via FUN_14003092c (small) or aligned path (large), copies old data, writes new char, null-terminates, frees old heap buffer. SSO threshold: 15 chars."
+### (param_1) - "Narrow string buffer struct (first qword: data pointer or inline buffer)"
+### (param_2) - "undefined8 unused (reserved)"
+### (param_3) - "undefined8 unused (reserved)"
+### (param_4) - "undefined1 char to append"
+### Return: undefined8* - pointer to updated destination buffer
+### Special Notes: Calls FUN_140001310 (xbadalloc) on overflow, FUN_140001270 (bad_array_new_length) on size overflow, FUN_14003092c (malloc), thunk_FUN_140039c30 (free). Narrow counterpart to FUN_140003fe0.

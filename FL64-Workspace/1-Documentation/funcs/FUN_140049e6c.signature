@@ -1,0 +1,6 @@
+## FUN_140049e6c | 0x140049e6c - Size: 209 lines
+### TAGS: [CRT, FILE_IO, FLUSH, COMMIT, Documented-1]
+### Overview: "CRT file flush and commit function. Flushes all stdio streams (common_flush_all) when param_1 is NULL. Otherwise, resolves the file handle via FUN_140049de0, checks bit 0xB of param_1[5] flags for commit-needed flag, calls _commit on the resolved file descriptor if needed. Manages per-thread data through FUN_140037650 for state save/restore."
+### (param_1) - "int* File descriptor/stream pointer. NULL=flush all streams, non-NULL=flush specific stream"
+### Return: int - 0 on success, -1 on error
+### Special Notes: VS 2019 Release. Checks DAT_140074b6c global flag for initial state. Calls common_flush_all, FUN_140049de0 (resolve fd from stream), FUN_140049990 (fd lookup), _commit (fsync/FlushFileBuffers). DAT_140074b6c / PTR_PTR_1400722a8 / PTR_DAT_1400722b0 for per-thread locale data references.

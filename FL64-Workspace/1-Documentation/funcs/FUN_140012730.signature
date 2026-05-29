@@ -1,0 +1,7 @@
+## FUN_140012730 | 0x140012730 - Size: 103 lines
+### TAGS: [CRT, LOCALE, DESTRUCTOR, CLEANUP, Documented-1]
+### Overview: "Locale-related multi-field cleanup destructor (twin of FUN_1400126c8). Sets vtable to PTR_FUN_14005bde0, frees four heap-allocated pointers at param_1[2], [4], [5], [6] via FUN_140039c30, resets vtable to PTR_FUN_14005b3b8. If param_2 bit 0 is set, frees param_1 via thunk_FUN_140039c30. Identical to FUN_1400126c8 except for the initial vtable pointer (PTR_FUN_14005bde0 vs PTR_FUN_14005c160)."
+### (param_1: undefined8*) - "Structure with vtable at offset 0 and 4 heap pointers at +0x10, +0x20, +0x28, +0x30"
+### (param_2: uint) - "Flags: bit 0 set = also free param_1"
+### Return: undefined8* - "pointer to cleaned-up structure"
+### Special Notes: Template instantiation twin of FUN_1400126c8 from a different MSVC translation unit. The different vtable suggests a different locale facet class.

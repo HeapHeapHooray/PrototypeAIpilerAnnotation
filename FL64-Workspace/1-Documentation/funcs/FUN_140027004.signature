@@ -1,0 +1,11 @@
+### <FUN_140027004 | 0x140027004> - Size: 276
+### TAGS: [LOCALE, NUM_PUT, INTEGER, FORMAT, LONG]
+### Overview: "num_put<char>::do_put for long integer formatting (signed/unsigned %ld/%lo/%lX). Builds a printf-style format string specifier with 'l' (long) prefix, sign handling, hex-flags (#), and base detection from formatting state flags +0x18. The base byte is 0x6f ('o') for octal, 0x58/'X' for hex, or 0x64 ('d') for decimal. Delegates to FUN_14001dda4 for ostreambuf_iterator output."
+### (param_1) - "undefined8 num_put<char>* this pointer"
+### (param_2) - "undefined8* output buffer/iterator pointer"
+### (param_3) - "undefined8* input stream iterator state"
+### (param_4) - "longlong formatting state (flags at +0x18 control sign/hex/base)"
+### (param_5) - "short unused parameter (padding)"
+### (param_6) - "uint the long integer value to format"
+### Return: undefined8* - param_2 (output buffer pointer)
+### Special Notes: Twin of FUN_140027118 (unsigned long variant with format char 'u'=0x75). Calls FUN_14001dda4 for final output.

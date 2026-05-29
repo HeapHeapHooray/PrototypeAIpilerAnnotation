@@ -1,0 +1,9 @@
+### FUN_14004d93c | 0x14004d93c - Size: 224 lines
+### TAGS: [CRT, LOCALE, CONVERT, WCTOMBS, WIDE, Documented-1]
+### Overview: "Wide-character to multibyte string conversion with locale awareness (wcstombs_s equivalent). Copies wide string from param_2 to a 0x40-char (64 wchar_t) temporary buffer via FUN_14004b154. Creates a _LocaleUpdate context for thread locale. Checks locale code page from the update data (at +0x0c): if GB18030 (0xfde9), sets locale flags accordingly (clears bit 1 at offset +0x3a8). For non-GB18030, calls FUN_140048184 to check locale validity. Calls __acrt_WideCharToMultiByte to perform the actual conversion to a 0x3f-byte output buffer. Calls _invoke_watson on wcsncpy_s failure."
+### (param_1) - "longlong — source pointer for wcsncpy_s (inverted calling convention)"
+### (param_2) - "LPCWSTR — source wide string to convert"
+### (param_3) - "LPSTR — destination multibyte output buffer"
+### (param_4) - "longlong — number of wide chars to convert"
+### Return: void (output via param_3)
+### Special Notes: Uses FUN_14004b154 (secure wcsncpy variant) for initial copy. _LocaleUpdate at local_28/local_20 retrieves per-thread locale. GB18030 special path handles Chinese encoding. Output buffer limited to 0x3f bytes. Part of MSVC UCRT locale string conversion pipeline.

@@ -1,0 +1,6 @@
+### fesetenv | 0x140056c10 - Size: 76
+### TAGS: [CRT, MATH, FP_ENVIRONMENT, IEEE754, Documented-1]
+### Overview: "IEEE 754 fesetenv — restores floating-point environment from a saved state. Writes two control uint values from param_1[0] via FUN_140055610 and param_1[1] via FUN_14005574c. Verifies by calling fegetenv and comparing the result against the expected state. Returns 0 on successful restore, 1 if verification mismatch."
+### (param_1: uint*) - "Saved FP environment state (array of 2 uints: control word and status word)"
+### Return: undefined8 - "0 on successful environment restore, 1 if fegetenv verification failed"
+### Special Notes: Library-matched VS 2019 Release CRT. The verification step (fegetenv + compare) ensures the environment was written correctly. Counterpart to feholdexcept (save).

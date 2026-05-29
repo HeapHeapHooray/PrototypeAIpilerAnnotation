@@ -1,0 +1,6 @@
+### FUN_14004b2d8 | 0x14004b2d8 - Size: 21
+### TAGS: [CRT, MATH, FLOAT, IEEE754, SIGN]
+### Overview: "Extracts the sign bit (bit 63 / bit 15 of upper word) from a double value packed in param_1."
+### (param_1: undefined8) - "Raw IEEE 754 double bits (treated as ulonglong for bit manipulation)"
+### Return: ushort - "0x8000 if negative, 0x0000 if non-negative (sign bit only)"
+### Special Notes: Performs (param_1 >> 0x30) & 0x8000. This extracts bit 63 (sign bit) of an IEEE 754 double. Used by floating-point formatting functions (_ecvt_s, _fcvt_s) to determine sign output.

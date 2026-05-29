@@ -1,0 +1,14 @@
+# FUN_14002cb58 | 0x14002cb58 - Size: 2299
+### TAGS: [LOCALE, MONEY_PUT, NARROW]
+### Overview: "money_put::do_put (narrow char, international moneypunct<char,1> variant). Formats monetary value to byte string using moneypunct<char,1> facet. Handles pattern characters from pos_format(): $ (currency), + (sign), v (digits), x (space). Uses SSO string buffers, _Rep for padding, _Put for facet character output. CFG dispatch for all facet method calls."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "undefined8 output buffer reference"
+### (param_3) - "undefined8* packed output string buffer (4 ints)"
+### (param_4) - "char: international flag (0=moneypunct<0>, non-0=moneypunct<1>)"
+### (param_5) - "longlong formatting state (locale at +0x40)"
+### (param_6) - "undefined1 padding character"
+### (param_7) - "char additional flags"
+### (param_8) - "longlong* digit groups with count"
+### (param_9) - "byte fill character"
+### Return: undefined8 - output buffer reference
+### Special Notes: Uses std::money_put<char,...>::_Rep and ::_Put explicitly named in decompilation. Moneypunct facet type selected by param_4.

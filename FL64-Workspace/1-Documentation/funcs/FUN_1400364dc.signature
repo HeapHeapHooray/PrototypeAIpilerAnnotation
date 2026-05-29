@@ -1,0 +1,9 @@
+### FUN_1400364dc | 0x1400364dc - Size: 334
+### TAGS: [CRT, DELAYLOAD, LOADER, FALLBACK]
+### Overview: "CRT delay-load import resolution helper for api-ms-win-* fallback DLLs. Resolves function pointers by loading DLLs via LoadLibraryExW, caches module handles (DAT_140074750) and resolved function pointers (DAT_140074768) in global arrays indexed by DLL ordinal. Uses LOCK/UNLOCK for thread safety across cache updates."
+### (param_1) - "uint DLL ordinal index into the cached module handle (DAT_140074750) and function pointer (DAT_140074768) tables"
+### (param_2) - "LPCSTR function name to resolve via GetProcAddress on the loaded module"
+### (param_3) - "uint* begin iterator over candidate DLL module indices to try loading"
+### (param_4) - "uint* end iterator over candidate DLL module indices"
+### Return: FARPROC - "Resolved function pointer, or NULL if all DLL candidates failed or function not found"
+### Special Notes: Trys LoadLibraryExW with LOAD_LIBRARY_SEARCH_SYSTEM32 (0x800) first for known-safe system DLLs. Falls back to default LoadLibraryExW(0) on ERROR_INVALID_PARAMETER (0x57) for api-ms-win-* DLLs when the LOAD_LIBRARY_SEARCH_SYSTEM32 flag is unsupported. Sets failed entries to 0xFFFFFFFF to avoid repeated failed loads. This is part of the VS 2019 CRT delay-load helper infrastructure (similar to __delayLoadHelper2 or _tailMerge_* helpers).

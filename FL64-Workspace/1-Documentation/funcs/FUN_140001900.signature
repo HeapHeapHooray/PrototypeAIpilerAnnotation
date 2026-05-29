@@ -1,0 +1,8 @@
+### FUN_140001900 | 0x140001900 - Size: 403
+### TAGS: [UTILITY, STRING, ASSIGN_WIDE, SSO, CORE]
+### Overview: "Core wide string SSO assignment function. Copies param_3 wide characters from param_2 into param_1's buffer, growing the heap-allocated buffer if current capacity is insufficient. Uses 7-char SSO threshold: stores inline for ≤7 chars, heap-allocated with 0x20 alignment overhead for longer strings."
+### (param_1) - "longlong* - Destination wide string SSO buffer (4 qwords: [0]=data ptr, [1]=size, [2]=capacity)"
+### (param_2) - "undefined8* - Source wide character array to copy from"
+### (param_3) - "ulonglong - Number of wide characters to copy (each 2 bytes)"
+### Return: longlong* - "Pointer to the updated destination buffer"
+### Special Notes: Growth algorithm: new_cap = max(param_3 | 7, old_cap + old_cap/2). If capacity <= 7 (SSO): copies inline from param_1 struct. If > 7: copies from *param_1 (heap). Small allocations (<0x1000 bytes): FUN_14003092c (malloc wrapper). Large allocations: aligned allocation with +0x27 overhead and 0x20 alignment. Calls FUN_1400326b0 (memcpy) for data copy. Frees old heap buffer via thunk_FUN_140039c30. Throws FUN_140001310 (xbadalloc) on size overflow, FUN_140001270 (bad_array_new_length) on capacity overflow, FUN_140039bb8 (invoke_watson) on allocation failure with unaligned pointer.

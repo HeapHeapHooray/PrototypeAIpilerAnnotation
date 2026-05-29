@@ -1,0 +1,8 @@
+# FUNCTION_SIGNATURE: FUN_140058a89 | 0x140058a89
+## Size: 41 bytes
+## TAGS: [LOCALE, FACET, DESTRUCTOR, CLEANUP, STRING, SSO, Documented-1]
+## Overview: "Locale facet destructor helper — frees a narrow string sub-object at offset +0xb0 via FUN_1400017a0 (string dtor) when ownership flag bit 4 (0x10) at +0x38 is set."
+### (param_1: undefined8) - "Unused context parameter (facet vtable or this pointer)"
+### (param_2: longlong) - "Pointer to locale facet struct with ownership flags at +0x38 and narrow string SSO buffer at +0xb0"
+### Return: void
+### Special Notes: Shares offset +0xb0 with FUN_140058a37 (bit 2) and FUN_140058ab2 (bit 5). The reuse of offsets across flag bits strongly indicates these are template instantiations for different locale facet types, each with its own struct layout that maps different sub-objects to the same offset relative to the base pointer.

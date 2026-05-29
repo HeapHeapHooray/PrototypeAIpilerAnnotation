@@ -1,0 +1,12 @@
+### FUN_140026aec | 0x140026aec - Size: 653
+### TAGS: [LOCALE, NUM_PUT, DO_PUT, INTEGER, WIDE]
+### Overview: "num_put::do_put for wide (unsigned short) integer formatting (variant 2 via FUN_140020b08 path). Structurally identical to FUN_1400265d4 but calls FUN_140001aa0 (string builder) and FUN_140020b08 (wide output v2) instead of FUN_140012b00/FUN_1400201b0. Separate MSVC template instantiation from a different translation unit."
+### (param_1) - "undefined8 - Stream state/context"
+### (param_2) - "undefined8* - Output iterator (updated with formatted result)"
+### (param_3) - "ulonglong* - Format state info (flags/width from ios)"
+### (param_4) - "char - Character width/padding char"
+### (param_5) - "longlong - Locale facet data at +0x40"
+### (param_6) - "short - Format flags or specifier"
+### (param_7) - "short* - Input integer as wide digit string buffer"
+### Return: undefined8* - Updated output iterator (same as param_2)
+### Special Notes: Twin of FUN_1400265d4. Uses FUN_140001aa0 + FUN_140020b08 output path. SSO threshold: 7 wide chars. CFG dispatch via PTR__guard_dispatch_icall.

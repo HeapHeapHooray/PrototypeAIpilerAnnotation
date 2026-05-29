@@ -1,0 +1,6 @@
+### __acrt_locale_free_monetary | 0x140050100 - Size: 266
+### TAGS: [CRT, LOCALE, CLEANUP, MONETARY, Documented-1]
+### Overview: "Frees monetary locale data structure. Iterates 13 fields at offsets +0x18 to +0x90, comparing each against a default PTR_DAT and calling FUN_1400473d4 (locale heap free) for non-default pointers."
+### (param_1) - "Pointer to monetary locale data structure (__crt_locale_data_monetary or similar)"
+### Return: void
+### Special Notes: Library function matched to VS 2015/2017/2019 Release CRT. Called by __acrt_free_locale during locale destruction. Default pointers at PTR_DAT_140072088..PTR_DAT_140072100 correspond to static C locale monetary data.

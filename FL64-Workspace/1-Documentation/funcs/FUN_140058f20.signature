@@ -1,0 +1,6 @@
+### FUN_140058f20 | 0x140058f20 - Size: 21
+### TAGS: [CRT, CLEANUP, UNLOCK, ATEXIT, LOCK]
+### Overview: "Atexit cleanup handler that releases CRT lock 0 via __acrt_unlock(0)."
+### () - No parameters
+### Return: void
+### Special Notes: Releases CRT lock 0, which is the first of 12 CRT locks (__acrt_lock[0]). This is likely the global locale lock or the startup lock. Called during CRT teardown to release resources acquired during initialization.

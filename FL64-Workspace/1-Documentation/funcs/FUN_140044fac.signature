@@ -1,0 +1,7 @@
+### FUN_140044fac | 0x140044fac - Size: 65
+### TAGS: [CRT, INIT, DYNAMIC_INIT, DOCUMENTED-1, Documented-1]
+### Overview: "_initterm for dynamic initializers. Iterates over a table and calls each non-null function pointer via CFG dispatch."
+### (param_1) - "Pointer to start of dynamic initializer table"
+### (param_2) - "Pointer to end of dynamic initializer table"
+### Return: void
+### Special Notes: Calls dynamic initializers via __guard_dispatch_icall. This is the second phase of C++ initialization (for initializers with dependent initialization order).

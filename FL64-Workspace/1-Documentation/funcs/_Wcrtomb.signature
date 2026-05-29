@@ -1,0 +1,9 @@
+### _Wcrtomb | 0x14000edc8 - Size: 124
+### TAGS: [CRT, STRING, CONVERT, WIDE_TO_MULTI, Documented-1]
+### Overview: "_Wcrtomb — Converts a single wide character to its multi-byte representation. For non-C locale, calls WideCharToMultiByte with the locale's code page. For C locale, directly casts chars < 0x100. On failure, sets errno to 0x2a (ERANGE) and returns -1."
+### (param_1) - "char* Output multi-byte buffer"
+### (param_2) - "wchar_t Input wide character"
+### (param_3) - "mbstate_t* Conversion state (unused in this implementation)"
+### (param_4) - "_Cvtvec* Conversion vector with code page (_Page) and locale flag (_Isclocale)"
+### Return: int - Number of bytes written, or -1 on error
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Part of CRT wide-to-multi-byte conversion family.

@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <thunk_FUN_140010016 | 14000fffc> - Size: 2 (thunk to 140010016)
+### TAGS: [CRT, STRING, COMPARE, WIDE, UTILITY, Documented-1]
+### Overview: "Thunk to FUN_140010016 — wide character range comparison (wcscmp-like with explicit end pointers). Compares two ushort arrays bounded by explicit end pointers and returns -1/0/1 semantics."
+### (param_1: ushort*) - "Start of first wide string"
+### (param_2: ushort*) - "End (exclusive) of first wide string"
+### (param_3: ushort*) - "Start of second wide string"
+### (param_4: ushort*) - "End (exclusive) of second wide string"
+### Return: ulonglong - "0 if equal, 1 if param_1 > param_3, 0xFFFFFFFF if param_1 < param_3"
+### Special Notes: 2-byte thunk (jmp instruction) to FUN_140010016. Bounded comparison unlike standard wcscmp. Returns early if either range is exhausted. Used by locale facet or string utility code.
+### -- Signature Body Specification Start --

@@ -1,0 +1,7 @@
+# FUN_140052c6c | 0x140052c6c
+## Size: 168 lines
+## Tags: [CRT, LOCALE, CODEPAGE, BINARY_SEARCH, Documented-1]
+## Overview: "Binary search through a locale/code page name table to find a matching entry. Searches an array of locale/code page string names (at PTR_DAT_140066ab0, 0xe4 entries indexed by iVar2*2) using __ascii_wcsnicmp for case-insensitive comparison (max 0x55 wide chars). On match, retrieves a uint entry from a parallel value table (DAT_140066ab8 + iVar2*0x10), validates the index is within range [0, 0xe3], then returns the mapped value from DAT_140065060 + index*0x10. Returns 0 on null input or no match."
+## (param_1) - "ushort* — Locale/code page name string to search for (null-terminated wide string)"
+## Return: undefined4 - Mapped value from the table, or 0 if not found/error
+## Special Notes: Binary search bounds are iVar4=0 to iVar5=0xe3 (228 entries). Uses PTLS (per-thread locale) comparison. The value table DAT_140065060 contains 228 entries at 0x10 bytes each. If table entry at DAT_140066ab8 is negative (bit 31 set), returns 0 for that match.

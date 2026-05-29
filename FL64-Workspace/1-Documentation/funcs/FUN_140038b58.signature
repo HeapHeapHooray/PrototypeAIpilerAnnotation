@@ -1,0 +1,6 @@
+### FUN_140038b58 | 0x140038b58 - Size: 388
+### TAGS: [CRT, PRINTF, FORMAT_PARSER, SIZE_PREFIX]
+### Overview: "printf format specifier size/length prefix parser. Reads the character at param_1+0x39 to determine the size prefix (F=far, N=near, I=int, L=long, T=ptrdiff_t, h=short, j=intmax, l=long/wint_t, t=ptrdiff_t, w=wchar_t, z=size_t) and sets the size field in param_1+0x34 accordingly. Called from the printf state machine (FUN_1400387c8) during state 6 (size prefix)."
+### (param_1) - "ulonglong*: Format state structure. Char at +0x39 is the size prefix character. Width field at +0x34 is set with the size flag value."
+### Return: ulonglong - Size flag value (1-0xd depending on prefix). Returns 1 for unrecognized prefixes.
+### Special Notes: Part of __stdio_common_vfprintf. Handles: 'F'(7), 'N'(8), 'I'(3/10/0xb), 'L'(8), 'T'(0xd), 'h'(1/2), 'j'(5), 'l'(3/4), 't'(7), 'w'(0xc), 'z'(6).

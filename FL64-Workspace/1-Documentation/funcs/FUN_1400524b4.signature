@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### FUN_1400524b4 | 0x1400524b4 - Size: 79
+### TAGS: [UTILITY, PARSE, HEX, DIGIT, WIDE, Documented-1]
+### Overview: "Parses a hexadecimal number from a wide character (ushort) string. Case-insensitive hex digit recognition: lowercase 'a'-'f' uses offset -0x27, uppercase 'A'-'F' uses offset -7. Accumulates result via repeated multiply-by-16. Returns parsed integer."
+### (param_1: ushort*) - "Wide character hex string to parse"
+### Return: int - Parsed integer value (overflows silently on 32-bit overflow)
+### Special Notes: Simple parsing loop with no base prefix detection (assumes hex). Zero-terminated input.
+### -- Signature Body Specification End --

@@ -1,0 +1,8 @@
+### ExFilterRethrow | 0x140035a64 - Size: 135 lines
+### TAGS: [CRT, SEH, EXCEPTION, FILTER, Documented-1]
+### Overview: "SEH filter function that detects rethrown C++ exceptions (0xe06d7363). Validates the exception has exactly 4 parameters and checks ExceptionInformation[0] magic value +0xe66cfae0 is < 3 (within range), ExceptionInformation[1] matches param_2+0x28, and ExceptionInformation[2]==0. Sets *param_3=1 if rethrow detected. Returns 1 (EXCEPTION_EXECUTE_HANDLER) on rethrow, 0 (EXCEPTION_CONTINUE_SEARCH) otherwise."
+### (param_1) - "_EXCEPTION_POINTERS* - Pointer to exception record and context frame"
+### (param_2) - "EHExceptionRecord* - C++ exception record structure for magic comparison"
+### (param_3) - "int* - Output flag: 0=not rethrow, 1=rethrown C++ exception"
+### Return: int - 0=EXCEPTION_CONTINUE_SEARCH, 1=EXCEPTION_EXECUTE_HANDLER
+### Special Notes: Library-matched VS 2019 Release. Part of __FrameHandler3/__FrameHandler4 infrastructure. Checks exception code 0xe06d7363 ('msc'|0xe0000000 = C++ exception magic). Calls FUN_140033260() for per-thread exception state and sets +0x40 flag.

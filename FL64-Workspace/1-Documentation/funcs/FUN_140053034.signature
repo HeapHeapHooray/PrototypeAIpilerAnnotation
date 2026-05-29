@@ -1,0 +1,9 @@
+### FUN_140053034 | 0x140053034 - Size: 139 lines
+### TAGS: [CRT, FILE_IO, FLUSH, LOWIO]
+### Overview: "CRT file flush function for lowio file descriptors. Acquires the file handle via FUN_140048d04, then checks if the per-handle state flag (bit 0 at DAT_140074d20[slot] + 0x38) is set. If the flag is set, retrieves the OS file handle via FUN_140048e10 and calls FlushFileBuffers. Returns 0 on success or -1 on failure, setting doserrno via GetLastError or to 9 (EBADF)."
+### (param_1) - "undefined8 Unused parameter (passed through)"
+### (param_2) - "uint* File descriptor index (used to compute DAT_140074d20 slot: index >> 6 × 0x48 + (index & 0x3f))"
+### (param_3) - "undefined8* Output parameter passed through to FUN_140048d04/FUN_140048d2c"
+### (param_4) - "uint* Lock context parameter passed to FUN_140048d2c"
+### Return: undefined8 - 0 on success, 0xffffffff on error
+### Special Notes: Part of CRT lowio flush mechanism (likely _commit or _flush). Calls FUN_140048d04 (lock acquire) and FUN_140048d2c (lock release). The per-handle state at DAT_140074d20 uses a packed slot format: slot = (index >> 6) * 0x48 + (index & 0x3f). Sets doserrno=9 (EBADF) when flush flag is not set.

@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be read as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_14003de00 | 0x14003de00> - Size: 664
+### TAGS: [CRT, LOCALE, SETLOCALE, WSETLOCALE]
+### Overview: "_wsetlocale internal implementation. Sets the C runtime locale by category and name. Converts ANSI locale name to wide char, calls _wsetlocale, manages per-thread locale data with refcounted per-category locale objects."
+### (param_1) - "undefined8* - Locale category/name structure: [0]=category enum, [1]=locale name buffer pointer"
+### Return: LPWSTR - Pointer to category's locale name string, NULL on failure
+### Special Notes: Handles locale categories LC_ALL(0) through LC_MAX via indexed per-category locale objects (0x20 byte stride). Thread-safe refcount management via LOCK/UNLOCK. Calls _invoke_watson on encoding errors. Uses per-thread locale data via FUN_140047b5c. _calloc_base for wide string conversion buffer.
+### -- Signature Body Specification End --

@@ -1,0 +1,7 @@
+### FUN_1400375ac | 0x1400375ac - Size: 164
+### TAGS: [CRT, FILE_IO, FLUSH, CLOSE, Documented-1]
+### Overview: "CRT file stream flush and close helper. Checks if the stream (param_1) is writable by testing bit 0xd (0x2000) of the flags field. If writable, flushes the output buffer via FUN_140049de0, frees the stdio buffer via __acrt_stdio_free_buffer_nolock, then closes the underlying handle via FUN_140049990/FUN_140049a30. On null input param_1, sets error code 0x16 (EINVAL) and calls FUN_140039ac8 (error handler)."
+### (param_1) - "int* File stream descriptor (NULL causes EINVAL error path)"
+### (param_2) - "longlong* Output state/error code structure"
+### Return: ulonglong - 0 on success, 0xFFFFFFFF on error
+### Special Notes: Called during file/stream cleanup. Checks flag bit 0x2000 (FWRITE or similar writable flag). Calls FUN_140049974 on completion. Handles cleanup of heap-allocated buffer at param_1[10].

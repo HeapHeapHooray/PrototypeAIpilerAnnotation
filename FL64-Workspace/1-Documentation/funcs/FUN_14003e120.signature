@@ -1,0 +1,6 @@
+### FUN_14003e120 | 0x14003e120 - Size: 5351
+### TAGS: [MATH, POW, FP_TRANSCENDENTAL]
+### Overview: "pow(x, y) implementation - Computes x raised to power y using IEEE 754 double arithmetic. Handles special cases (NaN, Inf, denormals, zero, one), uses AVX2 FMA instructions for polynomial approximation, table lookup for mantissa processing, and range reduction."
+### (param_1) - "double y (exponent)"
+### Return: void - "Result written to implicit x87/SSE register (in_ZMM0)"
+### Special Notes: Uses AVX2/FMA3 instructions extensively. References global lookup tables at 0x14005dc50-0x1400633e0 range. Splits into integer/fractional parts via bit manipulation. Handles edge cases: 0^0, 0^negative, (-1)^inf, 1^any, etc. Calls FUN_14004cb40 as final result writer. DAT_14007515c guards initialization gate.

@@ -1,0 +1,6 @@
+### thunk_FUN_140042f88 | 0x140041434 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, LOCALE, LOCINFO, STRING_TABLES, Documented-1]
+### Overview: "Thunk to FUN_140042f88 — _Locinfo locale string table initializer. Builds packed string data structure containing locale-specific strings (weekday names, month names, AM/PM, locale identifiers, country/region strings). Two-pass execution: pass 0 calculates total size; pass 1 allocates via _malloc_base and copies via strcpy_s/wcscpy_s."
+### Parameters: None (operates on _LocaleUpdate context)
+### Return: undefined1(*)[16] - Pointer to allocated and filled locale string buffer
+### Special Notes: Thunk at 0x140041434 jumps to FUN_140042f88. Target is a 1727-line function. Called from _Makexloc during locale facet construction (time_get/time_put). See ARCHITECTURE.md section 19e for full documentation.

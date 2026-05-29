@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md entry for FUN_14004e75c
+## Derived from decompilation analysis
+
+### FUN_14004e75c | 0x14004e75c - Size: 390 lines
+### TAGS: [CRT, STRING, VECTOR, CONCATENATION]
+### Overview: "CRT string concatenation with vector-like buffer management. Concatenates param_2 (with length param_3) and param_1 (null-terminated string) into a newly allocated buffer. Stores the result pointer into a growable array structure (param_4 with *param_4=base, [1]=next, [2]=end). Grows the array by 2x via _recalloc_base when full. Handles empty param_3 case. Returns 0 on success, 0xc (ENOMEM) on allocation failure."
+### (param_1) - "longlong null-terminated source string #2 to concatenate"
+### (param_2) - "longlong source data #1 (may be empty if param_3=0)"
+### (param_3) - "ulonglong length of param_2 data in bytes"
+### (param_4) - "longlong* growable array structure: [0]=base ptr, [1]=next free slot, [2]=capacity end"
+### Return: undefined8 - 0 on success, 0xc (ENOMEM) on failure
+### Special Notes: Calls _calloc_base for string buffer, _calloc_base or _recalloc_base for array growth, FUN_140037750 (memmove), FUN_1400473d4 (free). _invoke_watson on copy failure. Array growth doubles capacity (or starts with 4 slots).

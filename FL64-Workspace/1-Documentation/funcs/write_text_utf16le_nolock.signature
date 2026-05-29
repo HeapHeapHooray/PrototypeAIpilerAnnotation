@@ -1,0 +1,8 @@
+### <write_text_utf16le_nolock | 0x1400536e4> - Size: 281
+### TAGS: [CRT, FILE, TEXT, UTF16, WRITE]
+### Overview: "Writes text as UTF-16LE to a file handle. Converts LF (0x0a) to CR+LF (0x0d, 0x0a) on the fly, buffers up to 0x9ff short ints (5118 bytes), and flushes via WriteFile. Returns error codes via GetLastError in output struct. No locking is performed (caller must ensure thread safety). Library function matched to VS 2017/2019 Release CRT."
+### (param_1) - "int file descriptor index for per-handle state lookup in DAT_140074d20[]"
+### (param_2) - "char* byte offset into DAT_140074d20 handle table (low 6 bits = index)"
+### (param_3) - "uint count of characters to write (as short* via in_R9/in_register_00000084)"
+### Return: DWORD* - pointer to 3-element result struct [0]=GetLastError code, [1]=bytes written, [2]=total LF expansions
+### Special Notes: Uses __chkstk (alloca_probe) for 5KB stack buffer. File handle extracted from DAT_140074d20[index]+0x28.

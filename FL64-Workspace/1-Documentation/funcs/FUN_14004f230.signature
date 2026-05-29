@@ -1,0 +1,9 @@
+### FUN_14004f230 | 0x14004f230 - Size: 623
+### TAGS: [CRT, LOCALE, CODEPAGE, THREAD]
+### Overview: "update_thread_multibyte_data_internal wrapper - Updates per-thread multibyte/locale code page data. Calls update_thread_multibyte_data_internal, getSystemCP to get system code page. If code page changed: allocates 0x228-byte structure via _malloc_base, copies existing data, initializes via FUN_14004f5d4. Manages per-thread locale data pointer at ptd+0x88 with LOCK/UNLOCK refcount. Handles GB18030/UTF-8 locale detection."
+### (param_1) - "int: Code page identifier"
+### (param_2) - "char: Flag (0=no update, non-0=update PTR_DAT_1400722b0)"
+### (param_3) - "__acrt_ptd*: Per-thread data structure"
+### (param_4) - "__crt_multibyte_data**: Output for multibyte data pointer"
+### Return: ulonglong - "0=unchanged, 0xffffffff=error, code page ID on update"
+### Special Notes: Uses getSystemCP, _malloc_base, FUN_14004f5d4 (code page init). LOCK()/UNLOCK() for thread safety. __doserrno for error reporting (0x16=bad code page).

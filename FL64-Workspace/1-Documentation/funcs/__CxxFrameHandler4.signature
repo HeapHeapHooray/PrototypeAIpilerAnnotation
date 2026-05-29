@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### __CxxFrameHandler4 | 0x140032128 - Size: 191
+### TAGS: [CRT, EXCEPTION, FH4, FRAME_HANDLER, Documented-1]
+### Overview: "C++ exception frame handler for x64 (FH4 model). Library function - Visual Studio 2019 Release. Sets up per-thread exception context (via FUN_140033260), stores exception record data (param_1+0x38) and dispatch context data (param_4+0x08) into the per-thread state. Calls FH4::DecompFuncInfo to decompress function info from the compressed EH tables, then delegates to __InternalCxxFrameHandler<___FrameHandler4> for full dispatch."
+### (param_1: EHExceptionRecord*) - "Exception record containing exception code and metadata"
+### (param_2: __uint64) - "Establisher frame pointer"
+### (param_3: _CONTEXT*) - "CPU context at the point of the exception"
+### (param_4: _xDISPATCHER_CONTEXT*) - "Dispatcher context with image base, function entry, and handler data"
+### Return: void
+### Special Notes: Library function matched to VS 2019 Release. Initializes local FuncInfo4 struct. Part of the FH4 exception handling chain (triage → dispatcher → unwind manager).
+### -- Signature Body Specification End --

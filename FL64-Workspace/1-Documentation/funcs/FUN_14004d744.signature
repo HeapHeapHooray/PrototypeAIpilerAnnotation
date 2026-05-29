@@ -1,0 +1,16 @@
+# FUN_14004d744 | 0x14004d744 - Size: 500
+### TAGS: [CRT, TIME, DST, TRANSITION, CACHE]
+### Overview: "Daylight Saving Time transition date computation helper. Called twice from FUN_14004d450 (DST validation) to compute the DST start and end transition dates for a given year using OS time zone rules. Handles day-of-week based transitions (e.g., 'first Sunday in March') and fixed-date transitions. Updates the global DST transition cache (DAT_140072680-DAT_140072698) with computed day-of-year and milliseconds-since-midnight values. Also handles the time-of-day rollover correction (wrap negative ms to previous day, wrap >86399999 ms to next day)."
+### (param_1) - "int - Mode: 0=read-only (no global store), non-0=write global cache + update DAT_140072690"
+### (param_2) - "int - Month (1-12)"
+### (param_3) - "int - Year (full year, e.g., 2024)"
+### (param_4) - "int - Day or weekday occurrence index (for DOW-based transitions)"
+### (param_5) - "int - Week index (1-5) or month offset for DOW-based transitions"
+### (param_6) - "int - Day of week (0=Sunday..6=Saturday), used when param_2==1 (DOW-based)"
+### (param_7) - "int - Fixed day of month for date-based transitions (when param_2!=1)"
+### (param_8) - "int - Hour of transition (0-23)"
+### (param_9) - "int - Minute of transition (0-59)"
+### (param_10) - "int - Second of transition (0-59)"
+### (param_11) - "int - Millisecond of transition (0-999)"
+### Return: void - Updates global cache variables: DAT_140072684 (start day-of-year), DAT_140072688 (start ms), DAT_140072680 (year cache), DAT_140072690 (latest year set), DAT_140072694 (transition day-of-year), DAT_140072698 (ms-since-midnight)
+### Special Notes: Day-of-week based transition (param_2==1): computes the Nth occurrence of a given weekday in a month using modular arithmetic: day_of_week_of_1st = ((year_offset + cumulative_year_days) % 7 + leap_adjust) % 7, then transition_day = (week_occurrence * 7 - day_of_week_of_1st) + cumulative_month_days + day_offset. Fixed-date transition (param_2!=1): uses cumulative month days + param_7 as direct day-of-year. Calls __crt_time_is_leap_year<int> for February/leap year month tables. Uses DAT_140068344/DAT_140068348 for non-leap year month offsets, DAT_14006837c/DAT_140068380 for leap year month offsets. Special handling for 5th week (param_5==5): if computed day exceeds month length, rolls back 7 days.

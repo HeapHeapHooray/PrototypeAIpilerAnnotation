@@ -1,0 +1,9 @@
+### memcpy_s | 0x14003d8b4 - Size: 135 lines
+### TAGS: [CRT, SECURE, MEMORY, COPY, Documented-1]
+### Overview: "Secure memcpy with bounds checking. Validates parameters: _Dst must not be NULL, _Src must not be NULL, _MaxCount must be <= _DstSize. On NULL pointer sets errno=0x16 (EINVAL). On buffer overflow zeroes destination and sets errno=0x22 (ERANGE). On success calls FUN_1400326b0 (memcpy) and returns 0."
+### (_Dst) - "void* - Destination buffer for the copy"
+### (_DstSize) - "rsize_t - Size of destination buffer in bytes"
+### (_Src) - "void* - Source buffer to copy from"
+### (_MaxCount) - "rsize_t - Maximum number of bytes to copy"
+### Return: errno_t - 0 on success, 0x16 (EINVAL) on NULL pointer, 0x22 (ERANGE) on overflow
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Calls FUN_140032d60 (memset) to zero dest on error. Calls FUN_140039b98 (invoke_watson) on parameter validation failure. Calls __doserrno to set errno.

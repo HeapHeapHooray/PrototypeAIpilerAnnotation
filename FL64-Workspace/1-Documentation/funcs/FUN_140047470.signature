@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/FUN_140047470.signature
+### -- Signature Body Specification Start --
+### <FUN_140047470 | 0x140047470> - Size: 113
+### TAGS: [CRT, FILE, PATH, RESOLVE, WIDE, Documented-1]
+### Overview: "CRT _wfullpath implementation — resolves a relative wide-character path to an absolute path via GetFullPathNameW. If the resolved path length exceeds buffer capacity (param_1+0x18): sets errno=0x22 (ERANGE), clears buffer, returns 0x22. If GetFullPathNameW fails (returns 0): retrieves GetLastError, calls FUN_140039c94 to set errno, returns error. On success: stores actual path length at param_1+0x20, returns 0."
+### (param_1: longlong) - "Path resolution state structure: +0x10=output buffer pointer (LPWSTR), +0x18=buffer capacity (DWORD), +0x20=actual length out, +0x28=owns_flag (byte, cleared on overflow)."
+### (param_2: undefined8*) - "Pointer to wide string pointer: *param_2 is the LPCWSTR input path to resolve."
+### Return: ulong - "0=success, 0x16=EINVAL (bad params?), 0x22=ERANGE (buffer too small), or other system error codes via __doserrno."
+### Special Notes: Uses CFG dispatch for GetFullPathNameW. Part of CRT file path infrastructure. errno propagation via __doserrno()/FUN_140039c94. Called by CRT fopen/_wfopen or CRT path normalization during locale initialization.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

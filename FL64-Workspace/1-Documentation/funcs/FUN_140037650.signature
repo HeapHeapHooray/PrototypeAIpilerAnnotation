@@ -1,0 +1,6 @@
+## FUN_140037650 | 0x140037650 - Size: 102 lines
+### TAGS: [CRT, THREAD, PTD, LAZY_INIT, Documented-1]
+### Overview: "Per-thread data (PTD) lazy initializer/retriever. If *param_1 is NULL (not yet initialized), saves GetLastError() value, calls FUN_140047d9c to create per-thread data, stores result in *param_1, then restores the saved last error value. On failure (FUN_140047d9c returns NULL), falls through to FUN_1400437f4 which does not return (fatal error). Uses param_1[2] byte flag to distinguish first-time init (0) from retry (1), where retry means param_1[1] holds an error context value for FUN_140047d9c."
+### (param_1: longlong*) - "Output pointer for PTD: [0]=ptd_ptr, [1]=error_context, [2]=init_attempted_flag (byte)"
+### Return: longlong - "Per-thread data pointer (non-NULL on success)"
+### Special Notes: Saves and restores GetLastError() to preserve error state across PTD creation. On OOM, calls FUN_1400437f4 (noreturn fatal error). Part of CRT per-thread locale/error data management.

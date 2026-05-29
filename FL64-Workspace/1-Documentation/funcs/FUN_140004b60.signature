@@ -1,0 +1,7 @@
+### FUN_140004b60 | 0x140004b60 - Size: 1178
+### TAGS: [APPLICATION, DLL_LOADER, PATH_RESOLUTION, MODULE]
+### Overview: "Module path resolver and DLL loader. Loads a DLL by constructing a '_Copy' suffixed path from the input module path. Strips file extension via reverse-find of '.', appends '_Copy', then calls GetFileAttributesW and LoadLibraryW. Uses SSO wide string buffers for path construction."
+### (param_1) - "LPCWSTR*** - Input/output SSO wide string with the original module path (mutated to resolved copy path)"
+### (param_2) - "undefined8* - Output: HMODULE handle from LoadLibraryW (0 on failure)"
+### Return: void - Result (HMODULE) stored in param_2
+### Special Notes: Application-specific (non-CRT) function. Uses GetModuleHandleW to check if module already loaded before path resolution. Strips extension by scanning backward for '.' and truncates. If '_Copy' suffixed file doesn't exist or is a directory, falls back to original path.

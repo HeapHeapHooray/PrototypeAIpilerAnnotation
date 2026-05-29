@@ -1,0 +1,10 @@
+# FUN_140049f48 | 0x140049f48
+## Size: 169 lines
+## Tags: [CRT, FILE, SEEK, LOWIO, Documented-1]
+## Overview: "File seek operation in the CRT lowio layer. Retrieves the OS file handle for a CRT file descriptor via FUN_140048e10, then calls SetFilePointerEx to seek to the specified position. On success, clears bit 1 (0xfd mask) of the per-handle state byte and returns the new file pointer position. On failure, retrieves GetLastError and stores it via FUN_140039cdc. Returns -1 if handle is invalid or seek fails."
+## (param_1) - "uint — CRT file descriptor (index into the lowio handle table DAT_140074d20)"
+## (param_2) - "LARGE_INTEGER — Distance to move the file pointer (signed 64-bit)"
+## (param_3) - "DWORD — Move method: FILE_BEGIN (0), FILE_CURRENT (1), or FILE_END (2)"
+## (param_4) - "longlong — Error state structure pointer (offset +0x2c stores error code, +0x30 stores error flag byte)"
+## Return: longlong - New file pointer position (s.LowPart of LARGE_INTEGER) on success, -1 on error
+## Special Notes: Part of CRT _lseeki64 implementation. Handle retrieved via FUN_140048e10 (handle lookup). Errors stored via FUN_140039cdc (errno mapping). Per-handle state at DAT_140074d20 + index*0x48 + 0x38 tracks flags.

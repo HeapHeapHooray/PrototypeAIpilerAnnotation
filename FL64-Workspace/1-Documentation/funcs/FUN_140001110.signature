@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md Entry (UPDATED)
+## FUN_140001110 | 0x140001110 - Size: 87 (UPDATED from 24)
+### TAGS: [UTILITY, STRING, PRINTF, FORMATTING, VFPRINTF]
+### Overview: "UPDATED (87 lines). printf-style formatting wrapper. Retrieves a global FILE* or output handle from FUN_140001100() (which returns a pointer to DAT_1400752e0). Calls FUN_14003969c (vfprintf/__stdio_common_vfprintf) with the global handle as first argument and the remaining parameters forwarded. Returns 0xFFFFFFFF on error (when return value < 0). Thin wrapper that avoids passing the output handle explicitly."
+### (param_1: undefined1*) - "Format string (printf-style format)"
+### (param_2: ulonglong) - "Size or formatting parameter"
+### (param_3: longlong) - "Output or data parameter"
+### (param_4: undefined8) - "Additional parameter forwarded to inner function"
+### Return: ulonglong - "0xFFFFFFFF on error, otherwise formatted character count"
+### Special Notes: UPDATED size from 24 to 87 lines. Calls FUN_140001100() to get global handle from DAT_1400752e0. Calls FUN_14003969c (likely _vfprintf_l or __stdio_common_vfprintf). Already had a placeholder entry in FUNCTION_SIGNATURES.md — now fully documented with correct size and detail.

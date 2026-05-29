@@ -1,0 +1,12 @@
+### FUN_140026864 | 0x140026864 - Size: 644
+### TAGS: [LOCALE, NUM_PUT, DO_PUT, FLOAT, DOUBLE, NARROW]
+### Overview: "num_put::do_put for double (narrow char) via printf pre-conversion path. Scales double down by 10^10 increments until below threshold (DAT_14005c530), converts integer part via FUN_140001110 (printf wrapper) with format \"%.0Lf\", builds char buffer with locale decimal point via ctype facet, pads via FUN_1400216a0, then formats via FUN_140012b00 and FUN_1400201b0."
+### (param_1) - "undefined8 - Stream state/context"
+### (param_2) - "ulonglong* - Output iterator (updated with formatted result)"
+### (param_3) - "ulonglong* - Format state info (flags/width from ios)"
+### (param_4) - "char - Character width/padding char"
+### (param_5) - "longlong - Locale facet data at +0x40"
+### (param_6) - "short - Format flags or specifier"
+### (param_7) - "double - Input double value to format"
+### Return: ulonglong* - Updated output iterator (same as param_2)
+### Special Notes: Uses FUN_1400201b0 output path (same as FUN_1400265d4 integer variant). Scale-down threshold at DAT_14005c530 with 5000-iteration limit. NaN handling via XOR with constants at _DAT_14005c550/_UNK_14005c554.

@@ -1,0 +1,8 @@
+### common_strtod_l<double> | 0x14003a144 - Size: 165
+### TAGS: [CRT, STRTOD, DOUBLE, PARSE, LOCALE, Documented-1]
+### Overview: "Double (64-bit) specialization of common_strtod_l. Converts a character string to a double value with locale support. Structurally identical to the float variant (0x14003a09c) but uses double instead of float for the result. Validates input, sets doserrno on null/overflow, performs _LocaleUpdate, delegates to parse_floating_point<double> template, and restores locale flags."
+### (param_1) - "Input character string (char* or wchar_t*) to parse"
+### (param_2) - "Output pointer-to-end-of-parse"
+### (param_3) - "__crt_locale_pointers* locale context"
+### Return: double - Parsed floating-point value (0.0 on error)
+### Special Notes: Library-matched VS 2017/2019 Release. The double variant of the strtod family. Template parameterization differs from float variant (0x14003a09c) in the result type and parse_floating_point<double> template call.

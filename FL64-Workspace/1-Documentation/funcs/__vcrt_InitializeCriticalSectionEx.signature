@@ -1,0 +1,8 @@
+### __vcrt_InitializeCriticalSectionEx | 0x140036758 - Size: 97
+### TAGS: [CRT, SYNCHRONIZATION, CRITICAL_SECTION, VCSTARTUP, Documented-1]
+### Overview: "Wrapper for InitializeCriticalSectionEx. Dynamically resolves the API via FUN_1400364dc (GetProcAddress helper). If available (Windows Vista+), calls InitializeCriticalSectionEx with flags. Otherwise falls back to InitializeCriticalSectionAndSpinCount for older Windows. Used by __vcrt_initialize during CRT startup to create synchronization primitives."
+### (param_1: LPCRITICAL_SECTION) - "Critical section object to initialize"
+### (param_2: DWORD) - "Spin count for the critical section"
+### (param_3: undefined4) - "Flags (e.g. CRITICAL_SECTION_NO_DEBUG_INFO = 0x01000000)"
+### Return: void
+### Special Notes: Library function VS 2019 Release. Part of VC startup CRT initialization. Uses CFG dispatch for the dynamically resolved API call.

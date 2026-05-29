@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_14002f8cc | 14002f8cc> - Size: 58
+### TAGS: [CRT, ATEXIT, CLEANUP, Documented-1]
+### Overview: "Atexit handler registration function. Encodes and stores a function pointer in a global table for later execution during exit cleanup."
+### (param_1: PVOID) - "Function pointer to register as an atexit handler"
+### Return: void
+### Special Notes: Uses EncodePointer for security. Calls FUN_1400437f4 (noreturn fatal error) if table is full. Counter at DAT_140072008, table base at DAT_140073ff0.
+### -- Signature Body Specification End --

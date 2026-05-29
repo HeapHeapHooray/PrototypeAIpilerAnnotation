@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### __vcrt_initialize | 0x140032fc8 - Size: 40
+### TAGS: [CRT, INIT, VCRT, Documented-1]
+### Overview: "CRT VCRT initialization entry point. Calls __vcrt_initialize_locks() to initialize VCRT locks, then __vcrt_initialize_ptd() to initialize per-thread data. On failure of lock init, calls __vcrt_uninitialize_locks() for cleanup. Returns success/failure status."
+### (void) - "No parameters"
+### Return: ulonglong - non-zero on success (1 with proper init), zero-extended failure on error
+### Special Notes: Called from __scrt_initialize_crt as part of the VCRT layer within the VS 2019 CRT initialization chain. The return value is constructed via CONCAT71/CONCAT44 macros indicating bit-field assembly.

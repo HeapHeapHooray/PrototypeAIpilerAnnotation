@@ -1,0 +1,7 @@
+FUN_14004bf40 | 0x14004bf40 - Size: 52
+TAGS: [UTILITY, MATH, SIGN, NORMALIZE, Documented-1]
+Overview: "Sign normalization utility. If param_1 and param_2 have opposite signs (MSB differs), flips the sign bit of param_1 by XOR-ing with 0x8000000000000000. Returns the potentially sign-adjusted value."
+(param_1: ulonglong) - "Primary value (may have sign bit flipped)"
+(param_2: ulonglong) - "Reference value: if MSB differs from param_1, param_1's sign is flipped"
+Return: ulonglong - param_1 with sign potentially flipped to match param_2's sign
+Special Notes: This is a sign-adjustment utility likely used for floating-point operations. The 64-bit XOR with 0x8000000000000000 flips the IEEE 754 double sign bit. Callers (e.g., floating-point rounding/formatting code) use this to ensure consistent sign propagation.

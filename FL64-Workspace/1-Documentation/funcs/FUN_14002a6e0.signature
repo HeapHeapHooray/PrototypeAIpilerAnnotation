@@ -1,0 +1,12 @@
+### FUN_14002a6e0 | 0x14002a6e0 - Size: 1264
+### TAGS: [LOCALE, TIME_PUT, NUMERIC_PARSE, ISTREAMBUF]
+### Overview: "Numeric field extraction helper for time_put::do_put (narrow char). Reads digits from istreambuf_iterator<char>, handles sign (+/-), strips leading zeros, accumulates digit SSO string, converts via _Stolx base 10. Validates output against min (param_4) and max (param_5) bounds."
+### (param_1) - "undefined8 - Unused/placeholder"
+### (param_2) - "istreambuf_iterator<char>* - Input stream position (mutable, advanced during parse)"
+### (param_3) - "istreambuf_iterator<char>* - End-of-stream sentinel (for equality check)"
+### (param_4) - "int - Minimum valid value (inclusive lower bound)"
+### (param_5) - "int - Maximum valid value (inclusive upper bound)"
+### (param_6) - "uint* - Output parsed integer value"
+### (param_7) - "longlong* - ctype<char> facet for isdigit/ispace classification"
+### Return: byte - Status flags: bit 0=eof (stream exhausted), bit 1=range error (value out of bounds or parse failure)
+### Special Notes: SSO byte buffer (32 bytes) for digit accumulation. Field width determined by param_5 magnitude (1 digit for <10, 2 for <100, 3+ otherwise). Called from time_put::do_put narrow variants.

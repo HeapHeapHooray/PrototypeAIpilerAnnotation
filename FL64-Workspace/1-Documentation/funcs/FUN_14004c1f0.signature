@@ -1,0 +1,11 @@
+### FUN_14004c1f0 | 0x14004c1f0 - Size: 292
+### TAGS: [CRT, STRING, WCHAR, WCSNCPY_S, SECURE, DOCUMENTED_1]
+### Overview: "Secure wide string copy/length wrapper (wcsncpy_s-like). Validates parameters: rejects NULL dest with non-zero size (errno=0x16), rejects non-NULL dest with zero size (errno=0x16). Computes required string length via FUN_14004c314. Handles overflow: if result exceeds dest capacity, writes null to dest[0], sets errno=0x22 (ERANGE). Handles special size 0xFFFFFFFFFFFFFFFF (unbounded) with errno=0x50 (error 0x50). Returns number of chars written (including null) via param_1."
+### (param_1) - "ulonglong* output char count (set to result length excluding null)"
+### (param_2) - "LPWSTR output wide string buffer (if NULL with param_3==0: enable query-only mode)"
+### (param_3) - "ulonglong output buffer capacity in wide chars"
+### (param_4) - "byte* input multi-byte or encoding state data"
+### (param_5) - "ulonglong max input length (0xFFFFFFFFFFFFFFFF=unbounded)"
+### (param_6) - "longlong* error context structure (errno at +0x2c, error flag at +6)"
+### Return: "undefined4 - 0 on success, errno code on error (0x16=EINVAL, 0x22=ERANGE, 0x50=spill)"
+### Special Notes: Calls FUN_14004c314 (MB→WC conversion). On error: sets *(param_6+6)=1, *(param_6+0x2c)=errno. Calls FUN_140039ac8 for error handling.

@@ -1,0 +1,8 @@
+### __crt_seh_guarded_call<void>::operator()<lambda...> | 0x140045224 - Size: 41
+### TAGS: [CRT, SEH, GUARDED_CALL, LOCALE, CLEANUP, Documented-1]
+### Overview: "SEH-guarded call operator instantiation for locale data initialization with cleanup flag. Calls param_2's operator() (the guarded try-block logic), then clears bit 4 (0x10) at offset +0x3a8 of the struct pointed to by param_3's first qword (the except-block cleanup flag). The bit clearing signals that the guarded initialization completed successfully and cleanup is no longer needed."
+### (param_1: <lambda_7f2adfce497ff2baa965cd4f576ecfd1>*) - "SEH guard wrapper object (this pointer, unused in body)"
+### (param_2: <lambda_2a444430fde8c29194d880d93eed5e8f>*) - "The guarded try-block lambda — performs the actual locale initialization work"
+### (param_3: <lambda_8dff2cf36a5417162780cd64fa2883ef>*) - "The except/finally lambda — contains state pointer used to clear the cleanup-needed flag on success"
+### Return: void
+### Special Notes: Library function matched to VS 2017/2019 Release. Unlike the other SEH guarded call at 0x1400451b4 (110 lines, which uses __acrt_lock/__acrt_unlock), this is a simpler instantiation with just one guarded call and a flag clear. The flag at +0x3a8 tracks whether initialization needs cleanup on exception — it's set before the try and cleared after success.

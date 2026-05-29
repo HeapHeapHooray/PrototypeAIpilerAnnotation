@@ -1,0 +1,5 @@
+### FUN_1400448d4 | 0x1400448d4 - Size: 67
+### TAGS: [CRT, INIT, CLEANUP, ENVIRONMENT, Documented-1]
+### Overview: "CRT environment cleanup function. Calls uninitialize_environment_internal<>() on two environment blocks at DAT_140074b08 and DAT_140074b10 to tear down per-thread or process-wide environment data. Then calls free_environment<>() on two additional pointers at DAT_140074b20 and DAT_140074b18 to release environment string storage."
+### Return: void
+### Special Notes: Called during CRT teardown (exit/atexit processing). The four environment blocks represent the narrow (char*) and wide (wchar_t*) environment arrays, plus their backing string storage. This mirrors the _init_environment setup performed during CRT startup in __scrt_initialize_crt. Part of the CRT cleanup chain that also includes FUN_140044c78 and FUN_140044998.

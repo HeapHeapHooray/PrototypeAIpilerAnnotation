@@ -1,0 +1,7 @@
+FUN_14003d9f0 | 0x14003d9f0 - Size: 786
+TAGS: [CRT, STRING, SIMD, SSE, STRLEN, MEMORY]
+Overview: "SIMD-optimized string length function using SSE packed byte comparison. Loads 16-byte aligned chunks, detects null terminators via packed comparison, and computes length. Handles unaligned inputs via shift-to-align."
+(param_1) - "byte* first string pointer"
+(param_2) - "byte* second string pointer (for comparison operation)"
+Return: longlong - string length or comparison result
+Special Notes: Uses SSE 128-bit operations for null-byte detection via 16-byte aligned loads with pre-alignment shift. Fallback to non-SIMD FUN_14003d94c for interior cases. Contains 15-entry switch table for unaligned offset handling (0x00-0x0f). Similar in structure to FUN_1400563c0 (SIMD strlen variant).

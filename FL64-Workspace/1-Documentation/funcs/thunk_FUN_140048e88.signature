@@ -1,0 +1,12 @@
+### thunk_FUN_140048e88 | 0x1400490b4 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, CRT, TIME, MKTIME, TIMESTAMP, DST, Documented-1]
+### Overview: "Thunk to FUN_140048e88 — _mktime64 / time conversion. Converts date/time components (year, month, day, hour, minute, second) to a Unix timestamp (seconds since epoch). Handles leap years via __crt_time_is_leap_year, timezone offset via __tzset(), and DST adjustment via _isindst. Validates input ranges (month 1-12, day 1-31, hour 0-23, minute/second 0-59). Returns -1 on invalid input."
+### (param_1: int) - "Year (absolute, e.g. 2020)"
+### (param_2: int) - "Month (1-12)"
+### (param_3: int) - "Day of month (1-31)"
+### (param_4: uint) - "Hour (0-23)"
+### (param_5: uint) - "Minute (0-59)"
+### (param_6: uint) - "Second (0-59)"
+### (param_7: int) - "DST flag: -1=auto/unknown, 1=DST active, 0=standard time"
+### Return: longlong - Unix timestamp (seconds since epoch) or -1 on error
+### Special Notes: Thunk at 0x1400490b4 jumps to FUN_140048e88. Target is a 552-line function. Uses DAT_140068344/DAT_140068348 precomputed month day tables. /GS cookie protected (__security_check_cookie). Calls __doserrno(0x16) on invalid range.

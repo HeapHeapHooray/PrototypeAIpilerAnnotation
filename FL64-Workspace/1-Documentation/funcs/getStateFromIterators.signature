@@ -1,0 +1,10 @@
+## getStateFromIterators | 0x14003632c - Size: 199 lines
+### TAGS: [CRT, EXCEPTION, FH4, UNWIND, UWMAP4, Documented-1]
+### Overview: "Library-matched FH4::UWMap4::getStateFromIterators (VS 2019). Determines the unwound state index by counting unwound entries between iterators in the FH4 unwind map (UWMap4). Takes three iterators (begin, end, current) and two state indices. If the current iterator is outside the begin-end range, returns -1 (invalid state). Otherwise, counts entries from the closer end (begin or current) using the minimum-distance optimization and returns the adjusted state index. Uses ReadEntry to traverse the unwound entry list."
+### (param_1) - "iterator* Begin iterator (start of the unwound entry range)"
+### (param_2) - "int State index at the begin iterator"
+### (param_3) - "iterator* End iterator (end of the unwound entry range)"
+### (param_4) - "int State index at the end iterator"
+### (param_5) - "iterator* Current iterator (position to get state for)"
+### Return: int - State index at the current iterator position, or -1 if current is outside the valid range
+### Special Notes: Library-matched VS 2019 Release. Part of the FH4 exception handling unwind map infrastructure. The minimum-distance optimization selects whether to iterate from begin or end for efficiency. Works with the UWMap4 structure which maps unwound states to byte offsets in the function body.

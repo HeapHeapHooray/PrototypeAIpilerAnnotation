@@ -1,0 +1,10 @@
+### FUN_140010560 | 0x140010560 - Size: 381
+### TAGS: [UTILITY, STRING, WIDE, INSERT]
+### Overview: "Wide string insert/replace at position (wide counterpart to FUN_1400081f0). Inserts wide characters at a specific element offset (param_4) within a wide SSO string (undefined2 elements). Shifts existing data right by param_2 elements. Fills new space with a specific wide character (param_5). Handles SSO->heap transition and heap growth. Threshold: 7 wide chars. Growth: max(needed|7, cap + cap/2)."
+### (param_1) - "undefined8*: Destination wide string buffer struct"
+### (param_2) - "ulonglong: Number of wide characters to insert"
+### (param_3) - "undefined8: Source data (unused, always NULL)"
+### (param_4) - "longlong: Insertion element offset within the current string"
+### (param_5) - "undefined2: Fill wide character for the new region"
+### Return: undefined8* - Updated buffer pointer
+### Special Notes: Allocation size = (new_cap + 1) * 2 bytes. Small (<0x1000): FUN_14003092c (malloc). Large: FUN_140002280 (aligned). FUN_1400326b0 (memcpy) for data movement. Throws FUN_140001310 or FUN_140001270 on overflow.

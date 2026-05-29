@@ -1,0 +1,7 @@
+# FUN_140032088 | 0x140032088
+### Size: 24 bytes
+### TAGS: [CRT, EXCEPTION, EH, Documented-1]
+### Overview: "Stores a value into per-thread exception handler state. Gets the per-thread exception state via FUN_140033260() and writes param_1 at offset 0x68. Twin of _SetImageBase (offset 0x60) with one field offset difference. Likely stores catch handler info or unwind state."
+### (param_1: undefined8) - "Value to store (catch handler info, unwind state, or exception context)"
+### Return: void
+### Special Notes: Twin of _SetImageBase (0x140032070). Both use FUN_140033260() to get the per-thread exception state pointer. Part of the MSVC x64 EH frame management infrastructure.

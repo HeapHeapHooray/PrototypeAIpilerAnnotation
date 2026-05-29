@@ -1,0 +1,6 @@
+### __acrt_initialize_lowio | 0x1400492b4 - Size: 59
+### TAGS: [CRT, INIT, LOWIO, FILE, HANDLE, Documented-1]
+### Overview: "Initializes the low-level I/O subsystem during CRT startup. Acquires lock 7, ensures file handle 0 (stdin) exists via __acrt_lowio_ensure_fh_exists, then calls initialize_inherited_file_handles_nolock to inherit parent process file handles, and FUN_1400491ac() for additional lowio initialization. Returns success/failure."
+### Parameters: None
+### Return: bool - "true on success, false on failure (if __acrt_lowio_ensure_fh_exists fails)"
+### Special Notes: Library-matched VS 2017/2019 Release. Called from __acrt_initialize during CRT startup. Uses __acrt_lock(7)/__acrt_unlock(7) for synchronization.

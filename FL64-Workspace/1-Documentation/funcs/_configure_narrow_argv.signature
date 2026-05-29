@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md entry for _configure_narrow_argv
+## Derived from decompilation analysis
+
+### _configure_narrow_argv | 0x1400442c8 - Size: 390 lines
+### TAGS: [CRT, STARTUP, COMMAND_LINE, ARGV]
+### Overview: "CRT function to configure narrow (ANSI) command-line arguments (_argv). Parses the command line string, allocates argv array via __acrt_allocate_buffer_for_argv, and populates it via parse_command_line<char>. When param_1=1: no wildcard expansion. When param_1=2: performs wildcard expansion via thunk_FUN_14004e518. Sets global variables: __argc (_DAT_140075298) and __argv (DAT_1400752a0). Returns 0 on success."
+### (param_1) - "int mode selector: 0=skip (return 0), 1=no wildcard, 2=with wildcard expansion"
+### Return: ulonglong - 0 on success, errno code on failure (0xc=ENOMEM, 0x16=EINVAL)
+### Special Notes: Library function matched by Ghidra to Visual Studio 2019 Release. Calls __acrt_initialize_multibyte(), __acrt_allocate_buffer_for_argv(), parse_command_line<char>(). Global: _DAT_140075298 (__argc), DAT_1400752a0 (__argv), DAT_1400752b0 (command line string).

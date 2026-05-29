@@ -1,0 +1,11 @@
+### FUN_14003969c | 0x14003969c - Size: 273
+### TAGS: [CRT, PRINTF, FORMATTING, STDIO]
+### Overview: "__stdio_common_vfprintf or vsprintf wrapper. Core printf-family formatting dispatcher. Validates parameters (param_4!=0, param_2!=0, param_3!=0), calls FUN_1400378a8 for format processing, handles error codes: sets errno=0x16 (EINVAL) on NULL input, errno=0x22 (ERANGE) on -2 return. Manages per-thread locale error state via FUN_140037650/FUN_140039ac8."
+### (param_1) - "ulonglong - Output adapter handle"
+### (param_2) - "undefined1* - Format string"
+### (param_3) - "ulonglong - Format string length"
+### (param_4) - "longlong - va_list argument pointer"
+### (param_5) - "undefined4* - Locale pointer (NULL = use global locale)"
+### (param_6) - "undefined8 - Additional mode/flags parameter"
+### Return: ulonglong - Number of characters written, or 0xFFFFFFFF on error
+### Special Notes: Handles locale parameter fallback to global locale (DAT_1400722a8). Called by FUN_140001110 wrapper. Sets per-thread errno via FUN_140037650.

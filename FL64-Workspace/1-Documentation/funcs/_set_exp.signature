@@ -1,0 +1,7 @@
+## _set_exp | 0x14004bdc4 - Size: 56
+### TAGS: [CRT, MATH, IEEE754, FLOAT, EXPONENT, UTILITY, Documented-1]
+### Overview: "_set_exp — Sets the IEEE 754 double-precision exponent field. Extracts the sign bit (0x8000) and existing low bits (0x000f) from the upper 16 bits, clears the old exponent, and inserts (param_2 + 0x3fe) * 0x10 as the new biased exponent."
+### (param_1: undefined8) - "Raw IEEE 754 double value"
+### (param_2: short) - "New unbiased exponent value (bias of +0x3fe applied internally)"
+### Return: undefined8 - "Modified double value with the specified exponent"
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. The +0x3fe bias (1022) is the IEEE 754 double-precision exponent bias minus 1 (1023-1=1022). This function is used in the math library to construct floating-point values with specific exponents. Bit layout: upper 16 bits = [sign(1) | exponent(11) | high_mantissa(4)].

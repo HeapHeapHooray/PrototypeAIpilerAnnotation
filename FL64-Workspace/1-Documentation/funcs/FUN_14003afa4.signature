@@ -1,0 +1,10 @@
+### FUN_14003afa4 | 0x14003afa4 - Size: 918
+### TAGS: [CRT, FLOAT, ROUNDING, IEEE754]
+### Overview: "Floating-point rounding and packing helper. Converts an unsigned integer mantissa with exponent/position metadata into IEEE 754 single (32-bit) or double (64-bit) format. Handles all four rounding modes (FE_TONEAREST/FE_UPWARD/FE_DOWNWARD/FE_TOWARDZERO), denormal underflow, and overflow to infinity."
+### (param_1) - "ulonglong: Raw mantissa/bits to be rounded and packed"
+### (param_2) - "int: Exponent adjustment or shift position"
+### (param_3) - "ulonglong: Sign bit and size metadata (low byte used as sign)"
+### (param_4) - "char: Sticky bit flag for rounding (non-zero if trailing bits exist)"
+### (param_5) - "undefined8*: Output structure [0]=result, [1]=single(0)/double(non-0) format selector"
+### Return: undefined8 - 0=success, 2=underflow/zero, 3=overflow/inf
+### Special Notes: Uses fegetround() for current rounding mode. Produces IEEE 754 float at *param_5[0]. Denormal handling via exponent underflow shift. Overflow produces signed infinity.

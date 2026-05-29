@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### feholdexcept | 0x140056c5c - Size: 80
+### TAGS: [CRT, MATH, FP_EXCEPTION, IEEE754, Documented-1]
+### Overview: "IEEE 754 feholdexcept — saves current FP environment, sets all FP exception masks (OR with 0x1f), clears FP status register, and stores original environment at param_1. Returns 0 on success, 1 on failure."
+### (param_1: undefined8*) - "Output buffer for the saved FP environment (fegetenv format)"
+### Return: undefined8 - 0 on success, 1 on failure
+### Special Notes: Library-matched VS 2019 Release CRT. Uses fegetenv, fesetenv, and _clearfp internally. Essential for _ecvt_s and _strtod float conversion pipeline.
+### -- Signature Body Specification End --

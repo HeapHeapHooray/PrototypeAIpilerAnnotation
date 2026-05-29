@@ -1,0 +1,8 @@
+### FUN_140052960 | 0x140052960 - Size: 379
+### TAGS: [CRT, FILE_IO, GETDCWD, DIRECTORY]
+### Overview: "_getdcwd / GetCurrentDirectory implementation. Retrieves the current working directory for a specified drive (param_1). If param_1 is 0, uses _getdrive() to get current drive. Validates drive via is_valid_drive(). Constructs drive path string (e.g., L"C:."). If param_2 (output buffer) is NULL: allocates buffer via _malloc_base(param_3 * 2) and populates via FUN_1400474e4 (directory query). If param_2 is non-NULL: uses provided buffer and calls FUN_140047470 to populate. Handles empty buffer returns (0x2e = L'.' with 0 terminator)."
+### (param_1) - "uint: Drive number (1=A:, 2=B:, etc., 0=current drive)"
+### (param_2) - "undefined1 (*) [16]: Output buffer for directory path (NULL=allocate new)"
+### (param_3) - "int: Maximum path length in characters"
+### Return: undefined1 (*) [16] - Pointer to filled path buffer, or NULL on error
+### Special Notes: Uses __security_check_cookie (/GS). Sets __doserrno on error (0xf=invalid drive, 0xd=invalid data, 0x16=EINVAL). Calls _getdrive(), is_valid_drive(), FUN_1400474e4/FUN_140047470 for OS queries.

@@ -1,0 +1,9 @@
+### BuildCatchObjectInternal<class___FrameHandler3> | 0x1400339a8 - Size: 186
+### TAGS: [CRT, SEH, FH3, EXCEPTION, CATCH]
+### Overview: "Builds the catch object during C++ exception handling for FrameHandler3 (VS 2019). Structurally identical to the FH4 variant but uses _s_HandlerType struct (offset 0 for mbmIsVolatile flag vs offset +4 in FH4). Calls BuildCatchObjectHelperInternal<class___FrameHandler3> to determine action: result 1 copies via FUN_140036240, result 2 constructs via _CallMemberFunction2. Resolves image-relative addresses via _GetThrowImageBase."
+### (param_1: EHExceptionRecord*) - "The exception record from the throw site"
+### (param_2: void*) - "Establisher frame pointer"
+### (param_3: _s_HandlerType*) - "FH3 handler type descriptor (flags at offset 0, image-relative offset at +8)"
+### (param_4: _s_CatchableType*) - "Catchable type descriptor"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2019 Release. FH3 uses different struct layout from FH4 (flags at offset 0 instead of +4, offset at +8 instead of +0xc).

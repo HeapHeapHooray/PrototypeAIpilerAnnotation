@@ -1,0 +1,11 @@
+### FUN_140017eac | 0x140017eac - Size: 4376
+### TAGS: [LOCALE, NUM_PUT, HEX_FLOAT]
+### Overview: "num_put::do_put (hex float uppercase) - Formats a floating-point number as a hexadecimal string (0Xh.hhhhP±dd). Structurally identical to FUN_140016d90 but writes uppercase hex digits."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "char*: Output string buffer"
+### (param_3) - "Input iterator"
+### (param_4) - "End iterator"
+### (param_5) - "Formatting state with locale at +0x40"
+### (param_6) - "int*: Output parameter (receives exponent)"
+### Return: undefined8 - "0 on success"
+### Special Notes: Twin of FUN_140016d90 for uppercase hex float output. Both are called from the float output formatting functions FUN_140014b60/FUN_140015c78 when the hex flag (0x3000) is set in format state. Uses localeconv() for decimal point character.

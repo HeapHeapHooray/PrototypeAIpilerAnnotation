@@ -1,0 +1,8 @@
+### FUN_140001e90 | 0x140001e90 - Size: 120
+### TAGS: [UTILITY, STRING, APPEND_WIDE, DOCUMENTED_1]
+### Overview: "Wide string append (std::wstring::append). Appends param_3 wide chars from param_2 to param_1. If remaining capacity sufficient, copies inline via FUN_1400326b0 (memcpy), null-terminates, and returns. Otherwise delegates to FUN_1400020c0 for reallocation + append."
+### (param_1: undefined8*) - "Destination wide string SSO buffer"
+### (param_2: undefined8*) - "Source wide character array to append"
+### (param_3: ulonglong) - "Number of wide characters to append"
+### Return: undefined8* - "Pointer to destination buffer (may change if reallocated)"
+### Special Notes: Twin of FUN_140021624 but uses FUN_1400020c0 for reallocation instead of FUN_1400103d0.

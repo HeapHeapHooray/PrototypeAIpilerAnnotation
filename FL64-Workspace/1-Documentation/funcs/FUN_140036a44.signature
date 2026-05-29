@@ -1,0 +1,7 @@
+### FUN_140036a44 | 0x140036a44 - Size: 413
+### TAGS: [CRT, STAT, WSTAT, FILE_SYSTEM, PATH]
+### Overview: "_wstat64 implementation. Retrieves file/directory status for a wide character path. Opens the file via CreateFileW, populates a _stat64 structure with file metadata. Falls back to synthetic root-directory stat data if CreateFileW fails."
+### (param_1) - "wchar_t* - File path (wide character string, may be NULL for error)"
+### (param_2) - "_stat64* - Output stat structure (zeroed on error, filled on success)"
+### Return: undefined8 - "0 on success, 0xffffffff on error (sets errno via __doserrno)"
+### Special Notes: Calls CreateFileW with FILE_READ_ATTRIBUTES (0x80) access, FILE_SHARE_READ|WRITE|DELETE (7) share mode, OPEN_EXISTING (3), FILE_FLAG_BACKUP_SEMANTICS (0x2000000). If CreateFileW fails: checks FUN_140037108 for drive root path. If drive root: returns synthetic stat with mode from convert_to_stat_mode(0x10=FILE_ATTRIBUTE_DIRECTORY), current timestamp via thunk_FUN_140048e88. Delegates populated to common_stat_handle_file_opened<struct__stat64> for successful CreateFileW calls. Closes handle via CloseHandle after stat.

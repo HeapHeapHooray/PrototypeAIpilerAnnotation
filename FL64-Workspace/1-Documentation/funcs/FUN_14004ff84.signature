@@ -1,0 +1,7 @@
+### FUN_14004ff84 | 0x14004ff84 - Size: 22
+### TAGS: [CRT, UTILITY, CLEANUP, CFG, Documented-1]
+### Overview: "Iterates an array of object pairs (wide pointers), calling a CFG-dispatched function on non-null entries. On success returns 1; on failure iterates backward to clean up previously processed entries and returns 0."
+### (param_1) - "Pointer to start of object pair array"
+### (param_2) - "Pointer to end of object pair array (exclusive)"
+### Return: undefined8 - "1 on success (all entries processed), 0 on failure (cleanup performed)"
+### Special Notes: CFG dispatch via PTR__guard_dispatch_icall_14005a3d0. Object stride is 16 bytes (2 undefined8 slots). Cleanup path reverses through processed entries calling destructor with 0 argument.

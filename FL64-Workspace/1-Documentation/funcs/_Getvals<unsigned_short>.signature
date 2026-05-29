@@ -1,0 +1,8 @@
+### _Getvals<unsigned_short> | 0x14000fc84 - Size: 238
+### TAGS: [LOCALE, MONEY_PUNCT, FACET, INIT, WIDE, Documented-1]
+### Overview: "Wide-char moneypunct facet initializer (_Mpunct<unsigned_short>::_Getvals). Reads monetary formatting data from lconv struct (currency_symbol, int_curr_symbol, positive_sign, negative_sign, mon_decimal_point, mon_thousands_sep), converts narrow strings to wide wchar_t via FUN_14001006c and stores them in the moneypunct facet structure. Signs are validated (must be <5 for valid position specifiers) with defaults of empty string or '-'."
+### (this) - "_Mpunct<unsigned_short>* moneypunct facet to initialize"
+### (param_1) - "unsigned short flag: 0=local currency, non-0=international currency"
+### (param_2) - "lconv* localeconv data struct with monetary formatting fields"
+### Return: void
+### Special Notes: Library Function - Single Match, Visual Studio 2019 Release. Part of std::_Mpunct<unsigned_short> template. Uses _Mbrtowc for multi-byte to wide char conversion of decimal/thousands separators. _Cvtvec at this+0x48 provides codecvt data.

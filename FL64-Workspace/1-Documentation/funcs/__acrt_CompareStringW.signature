@@ -1,0 +1,11 @@
+### __acrt_CompareStringW | 0x1400575b8 - Size: 189
+### TAGS: [CRT, LOCALE, STRING, COMPARE, WIDE]
+### Overview: "Locale-aware wide string comparison used by wcsicoll/wcscoll. Normalizes string lengths via FUN_1400439b4 (handling -1 for strlen). If either length is 0 after normalization, returns collation result (3/2/1 for greater/equal/less). Otherwise delegates to FUN_1400481c8 (CompareStringEx wrapper) with locale, flags, and both strings. Used with NORM_IGNORECASE (0x1001) for case-insensitive comparison."
+### (param_1: ushort*) - "Locale handle/identifier"
+### (param_2: DWORD) - "Comparison flags (e.g. NORM_IGNORECASE = 0x1001, NORM_LINGUISTIC_CASING = 0x1000)"
+### (param_3: undefined1(*)[32]) - "First wide string to compare"
+### (param_4: int) - "Length of first string (-1 means null-terminated, auto-computed via FUN_1400439b4)"
+### (param_5: undefined1(*)[32]) - "Second wide string to compare"
+### (param_6: int) - "Length of second string (-1 means null-terminated, auto-computed)"
+### Return: ulonglong - "2 (CSTR_EQUAL), 1 (CSTR_LESS_THAN), or 3 (CSTR_GREATER_THAN) depending on collation result"
+### Special Notes: Library function matched to Visual Studio 2019 Release. Fallback to simple length-based comparison when either string is empty.

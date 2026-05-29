@@ -1,0 +1,8 @@
+### _Getvals<char> | 0x14002915c - Size: 151 lines
+### TAGS: [CRT, LOCALE, MONEY_PUNCT, FORMATTING, LIBRARY, Documented-1]
+### Overview: "std::_Mpunct<char>::_Getvals<char> — Extracts monetary formatting values from an lconv struct into a moneypunct facet. Copies currency_symbol (or int_curr_symbol), positive_sign, negative_sign, mon_decimal_point, and mon_thousands_sep. Uses FUN_140007f70 for string parsing."
+### (this) - "_Mpunct<char>* - Moneypunct facet to populate"
+### (param_1) - "char - Unused/format character"
+### (param_2) - "lconv* - Localeconv structure from CRT"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2019 Release. Part of std::_Mpunct facet initialization chain. Called during locale construction.

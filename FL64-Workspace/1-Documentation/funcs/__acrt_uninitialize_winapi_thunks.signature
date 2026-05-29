@@ -1,0 +1,6 @@
+### __acrt_uninitialize_winapi_thunks | 0x140048a48 - Size: 65
+### TAGS: [CRT, INIT, CLEANUP, WINAPI, THUNK, DOCUMENTED-1, Documented-1]
+### Overview: "CRT WinAPI thunk uninitializer — frees dynamically loaded system DLL handles in the thunk table (DAT_140074b80–DAT_140074c18). Iterates the table, calling FreeLibrary on each non-null, non-sentinel handle, then zeros the slot. Only executes when param_1 == 0."
+### (param_1: char) - "Flag: 0 = perform cleanup, non-0 = skip"
+### Return: undefined8 - "Returns 1 in all cases"
+### Special Notes: Library function matched to VS 2015/2017/2019. The thunk table stores HMODULE handles for lazily-loaded DLLs resolved via GetProcAddress during CRT initialization (e.g., kernel32, ntdll, locale APIs). Sentinel value 0xFFFFFFFFFFFFFFFF marks unloaded slots.

@@ -1,0 +1,8 @@
+## FrameUnwindToEmptyState | 0x1400317a4 - Size: 100 lines
+### TAGS: [CRT, EXCEPTION, FH3, UNWIND, FRAME_HANDLER, VS2019]
+### Overview: "FH3 FrameUnwindToEmptyState. Gets the establisher frame via GetEstablisherFrame. Computes the current unwind state from exception context via FUN_140033444. Finds the enclosing try block via CatchTryBlock. Unwinds to that try block's state via FrameUnwindToState. Core unwind primitive called when an exception propagates out of a function without a handler."
+### (param_1: __uint64*) - "Establisher frame pointer"
+### (param_2: _xDISPATCHER_CONTEXT*) - "Dispatch context with image base and function entry"
+### (param_3: _s_FuncInfo*) - "FH3 function info structure"
+### Return: void
+### Special Notes: Library-matched Visual Studio 2019 Release. Called from __InternalCxxFrameHandler<FH3> for unwind (code 0x19930524) and collided unwind (0x19930522) paths.

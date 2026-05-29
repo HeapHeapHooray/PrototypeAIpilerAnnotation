@@ -1,0 +1,9 @@
+### FUN_140057e28 | 0x140057e28 - Size: 74
+### TAGS: [CRT, EXCEPTION, SEH, CXX_FILTER, Documented-1]
+### Overview: "C++ exception SEH filter handler. Registered in the PE exception directory for functions that catch or throw C++ exceptions. Calls __C_specific_handler to attempt normal handler dispatch. If the exception is a C++ exception (code 0xE06D7363), not a continuation/termination (flags & 0x66 == 0), and the handler returns ExceptionContinueSearch (unhandled), saves the EXCEPTION_RECORD and CONTEXT into per-thread exception state via FUN_140033260 and calls FUN_1400469b0 (noreturn throw dispatcher)."
+### (param_1: _EXCEPTION_RECORD*) - "Exception record from the OS exception dispatcher"
+### (param_2: void*) - "Establisher frame pointer (stack frame of the function with __except/try block)"
+### (param_3: _CONTEXT*) - "CPU context record at the point of exception"
+### (param_4: _DISPATCHER_CONTEXT*) - "Dispatcher context (image base, function entry, etc.)"
+### Return: void - "Does not return when C++ exception is unhandled (calls FUN_1400469b0 which does not return)"
+### Special Notes: Exception code 0xE06D7363 corresponds to 'msc' | 0xE0000000 — the MSVC C++ exception magic number. FUN_1400469b0 is likely _CxxThrowException or terminate. This function bridges SEH (structured exception handling) and C++ exception handling by capturing the exception context for re-throw or termination.

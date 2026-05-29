@@ -1,0 +1,8 @@
+### FUN_140032d40 | 0x140032d40 - Size: 16 bytes
+### TAGS: [CRT, MEMORY, FILL, BYTE, Documented-1]
+### Overview: "Simple byte-by-byte memory fill loop. Sets param_3 bytes at param_1 (destination) to param_2 (fill value). Decrements param_3 to zero."
+### (param_1: undefined1*) - "Destination buffer pointer"
+### (param_2: undefined1) - "Fill byte value to write"
+### (param_3: longlong) - "Number of bytes to fill"
+### Return: void
+### Special Notes: This is the fallback memset implementation without SIMD optimization. Unlike FUN_140032d60 (the primary SIMD memset), this uses a simple byte-by-byte loop. It is called for small fills or when the SIMD path is not appropriate.

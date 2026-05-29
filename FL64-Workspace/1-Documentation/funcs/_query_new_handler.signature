@@ -1,0 +1,5 @@
+_query_new_handler | 0x140043bd0 - Size: 52
+TAGS: [CRT, MEMORY, NEW_HANDLER, OBFUSCATED, Documented-1]
+Overview: "Queries the currently registered C++ new_handler. Returns the obfuscated new_handler function pointer by XOR-ing DAT_140072020 with _DAT_1400749e0 and applying a rotate by the low 6 bits of the security cookie."
+Return: ulonglong - Obfuscated new_handler function pointer (must be decoded before use)
+Special Notes: Library-matched VS 2015/2017/2019 Release. The new_handler pointer is stored in an obfuscated/encrypted form using the security cookie (DAT_140072020) as the encryption key. The XOR rotates by (cookie & 0x3f) bits. This is a common MSVC CRT obfuscation technique to prevent direct pointer corruption via buffer overflow. The function acquires and releases __acrt_lock(0) for thread safety.

@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### __chkstk | 0x140030f70 - Size: 78
+### TAGS: [CRT, MEMORY, STACK, PROBE, Documented-1]
+### Overview: "Compiler helper for stack probing. When a function needs more than 4KB of local variables, the compiler inserts __chkstk to ensure stack pages are committed. Touches every 0x1000-byte page from the current stack limit downward, reading from GS:[0x10] (TEB stack limit)."
+### Parameters: None (uses RAX for allocation size, GS segment for stack limit)
+### Return: void
+### Special Notes: Library-matched VS 2005-2015 CRT. Called automatically by compiler-generated function prologue. Operates via TEB access and page-by-page probe.
+### -- Signature Body Specification End --

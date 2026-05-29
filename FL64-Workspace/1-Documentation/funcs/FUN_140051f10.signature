@@ -1,0 +1,6 @@
+## FUN_140051f10 | 0x140051f10 - Size: 232
+### TAGS: [CRT, LOCALE, CACHING, LCID]
+### Overview: "Locale ID caching and validation. Converts locale name to LCID via FUN_1400524b4, calls GetLocaleInfoW to get locale info string, compares against cached info in per-thread data (ptd+0xa0). On match, sets cached LCID and sets bit 2 in cached flags (puVar1[0]). Checks locale ID against 10-entry table at DAT_140065048 to skip certain locales."
+### (param_1: ushort*) - "Locale name to resolve"
+### Return: uint - "1 if resolved/match, 0 if unresolved"
+### Special Notes: /GS cookie protected. Uses per-thread data at ptd+0x3a0 for flag storage. Table DAT_140065048 has 10 LCID entries for locale exclusion. Part of locale caching subsystem.

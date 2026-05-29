@@ -1,0 +1,6 @@
+### FUN_140039e14 | 0x140039e14 - Size: 14
+### TAGS: [CRT, LOCALE, LOCK, CRITICAL_SECTION, Documented-1]
+### Overview: "Releases the locale global critical section at DAT_140074840."
+### Parameters: None
+### Return: void
+### Special Notes: Paired with _lock_locales (which enters the same critical section). This is the LeaveCriticalSection counterpart to the locale lock acquired during locale-sensitive operations. The critical section DAT_140074840 protects the CRT's global locale state from concurrent access in multi-threaded programs.

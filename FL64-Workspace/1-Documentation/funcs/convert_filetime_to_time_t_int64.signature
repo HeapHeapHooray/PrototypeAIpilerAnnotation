@@ -1,0 +1,7 @@
+### convert_filetime_to_time_t<__int64> | 0x140036d90 - Size: 152
+### TAGS: [CRT, TIME, CONVERSION, FILETIME]
+### Overview: "Converts a Windows FILETIME (100-ns intervals since 1601-01-01 UTC) to a Unix time_t (__int64, seconds since 1970-01-01). If the input FILETIME is non-zero, calls FileTimeToSystemTime() to convert FILETIME to UTC SYSTEMTIME, then SystemTimeToTzSpecificLocalTime() to convert UTC to local time, then thunk_FUN_140048e88 (mktime equivalent) to produce the time_t value. Returns -1 on any conversion failure (FileTimeToSystemTime returns 0 or SystemTimeToTzSpecificLocalTime returns 0)."
+### (param_1) - "_FILETIME Input file time (dwLowDateTime, dwHighDateTime)"
+### (param_2) - "__int64 Default/fallback value (returned as-is if FILETIME is zero)"
+### Return: __int64 - Unix time_t (seconds since 1970-01-01), or -1 on conversion error, or param_2 if FILETIME is zero
+### Special Notes: Library function matched to VS 2019 Release. GS cookie protected (__security_check_cookie). Calls thunk_FUN_140048e88 (date-to-timestamp converter). The two-step conversion (FileTimeToSystemTime → SystemTimeToTzSpecificLocalTime → mktime) handles the FILETIME→time_t transformation correctly for local time.

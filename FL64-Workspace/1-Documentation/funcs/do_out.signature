@@ -1,0 +1,13 @@
+### do_out | 0x140026430 - Size: 301
+### TAGS: [CRT, CODECVT, WCHAR_TO_MBYTE, CONVERSION, DOCUMENTED_1]
+### Overview: "MSVC std::codecvt<wchar_t,char,_Mbstatet>::do_out. Converts wide characters to multibyte (narrow) via _Wcrtomb. Iterates over input wide chars, converts each using the locale's codecvt conversion state, and writes to output char buffer. Handles partial output buffer by checking remaining space (min 5 bytes for worst-case MB output). Returns bool: true if input remains unconverted, false if all input consumed."
+### (param_1) - "codecvt facet reference data (conversion table at +0x10)"
+### (param_2) - "mbstate_t* conversion state for _Wcrtomb (mutated during multi-byte sequence tracking)"
+### (param_3) - "Input wide string pointer (initial position)"
+### (param_4) - "wchar_t* end-of-input sentinel"
+### (param_5) - "longlong* output position tracker (mutated, advances by 2 bytes per consumed wchar_t)"
+### (param_6) - "char* output char buffer (initial position)"
+### (param_7) - "char* end-of-output sentinel"
+### (param_8) - "longlong* output buffer position tracker (mutated, advances by iVar2 per written byte)"
+### Return: bool - "true input remaining (buffer full or conversion error), false all input consumed"
+### Special Notes: Library function matched to VS 2017/2019 Release. Calls _Wcrtomb, FUN_1400326b0 (memcpy). /GS protected. Does direct write to output buffer when space >= 5 bytes; otherwise uses intermediate local_40 buffer.

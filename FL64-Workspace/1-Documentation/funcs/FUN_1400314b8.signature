@@ -1,0 +1,6 @@
+### FUN_1400314b8 | 0x1400314b8 - Size: 12
+### TAGS: [CRT, STATE, FLAG, CHECK, Documented-1]
+### Overview: "Returns whether the global flag DAT_140072048 is zero, indicating a cleared state."
+### Parameters: None
+### Return: bool - "true if DAT_140072048 == 0 (flag cleared), false if non-zero (flag set)"
+### Special Notes: Minimal state query function. DAT_140072048 is likely a CRT initialization state flag or a onexit/atexit table status indicator. The check for zero provides a boolean test for whether a particular subsystem has completed its initialization or teardown.

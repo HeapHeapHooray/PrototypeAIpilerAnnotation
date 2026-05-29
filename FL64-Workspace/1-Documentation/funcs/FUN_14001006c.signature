@@ -1,0 +1,8 @@
+### FUN_14001006c | 0x14001006c - Size: 227 lines
+### TAGS: [CRT, STRING, CONVERT, MBSTOWCS, MULTIBYTE, Documented-1]
+### Overview: "Multibyte-to-wide-character string conversion (_mbstowcs equivalent). Takes a narrow multibyte string (param_1) and converts it to an allocated wide character string. First pass counts required wide chars via _Mbrtowc. Second pass allocates buffer via _calloc_base (2 bytes per char) and converts each multibyte sequence to wchar_t via _Mbrtowc. Null-terminates result. Falls through to FUN_140007928 (_xalloc) on allocation failure."
+### (param_1) - "Source narrow multibyte string (null-terminated)"
+### (param_2) - "Unused/placeholder (undefined8)"
+### (param_3) - "_Cvtvec* conversion state vector for code page"
+### Return: wchar_t* - allocated wide string buffer (caller must free)
+### Special Notes: Uses _Mbrtowc for per-character conversion. Allocation via _calloc_base. Calls FUN_140007928 on OOM (noreturn). This is statically linked MSVC UCRT code.

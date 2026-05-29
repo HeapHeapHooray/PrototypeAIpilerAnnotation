@@ -1,0 +1,7 @@
+### FUN_140001330 | 0x140001330 - Size: 100
+### TAGS: [UTILITY, STRING, WIDE]
+### Overview: "Wide string find/reverse-find helper using a 256-char lookup table. Searches backward in a wide string buffer for any character in a delimiter set."
+### (param_1) - "Output string buffer (wide string SSO struct) receiving the found prefix"
+### (param_2) - "Input wide string struct with search parameters"
+### Return: longlong* - "Pointer to the output string buffer"
+### Special Notes: Uses a character presence table (local_128[256]) to accelerate matching. Searches backward from the end until a delimiter character is found or the start is reached. Returns the substring up to and including the found character.

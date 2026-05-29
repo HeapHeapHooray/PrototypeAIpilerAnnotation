@@ -1,0 +1,8 @@
+# FUN_140031a6c | 0x140031a6c - Size: 358
+### TAGS: [CRT, EXCEPTION, FH4, UNWIND, TRYBLOCK]
+### Overview: "FH4 try block map decompression. Decompresses packed try block entries from UWMap4 format. Uses bitfield extraction tables at DAT_14005c8e0/DAT_14005c8f0 to decode variable-length packed entries. Extracts try block offsets, handler indices, and state ranges. Called from __InternalCxxFrameHandler<__FrameHandler4>."
+### (param_1) - "undefined4* output result struct (iterator position, count, state range)"
+### (param_2) - "int* compressed UWMap4 entry data stream"
+### (param_3) - "int code offset to search for in try block ranges"
+### Return: undefined4* - populated handler map entry
+### Special Notes: Calls FUN_140031df8 for state management. Reads compressed entries via bitfield packing: each entry has header nibble encoding size and shift. DAT_14005c8e0 = entry size table, DAT_14005c8f0 = bit shift table.

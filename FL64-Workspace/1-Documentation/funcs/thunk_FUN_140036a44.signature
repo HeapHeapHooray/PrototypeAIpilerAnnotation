@@ -1,0 +1,7 @@
+### thunk_FUN_140036a44 | 0x140037218 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, CRT, STAT, WSTAT, FILE_SYSTEM, Documented-1]
+### Overview: "Thunk to FUN_140036a44 — _wstat64 implementation. Retrieves file/directory status for a wide character path. Opens the file via CreateFileW with 0x80 access (FILE_READ_ATTRIBUTES), 7 share mode, OPEN_EXISTING (3). Populates a _stat64 structure with file metadata. Falls back to synthetic root-directory stat data if CreateFileW fails, using convert_to_stat_mode to generate directory mode bits and FUN_140037108 to check root-UNC paths. Calls get_drive_number_from_path for volume info."
+### (param_1: wchar_t*) - "File path (wide character string, may be NULL for error)"
+### (param_2: _stat64*) - "Output stat structure (zeroed on error, filled on success)"
+### Return: ulonglong - 0 on success, 0xffffffff on error
+### Special Notes: Thunk at 0x140037218 jumps to FUN_140036a44. Uses common_stat_handle_file_opened<struct__stat64> to populate the stat structure. Sets errno via __doserrno on NULL path input. Handles root directory paths via get_drive_number_from_path for volume ID and free space calculation.

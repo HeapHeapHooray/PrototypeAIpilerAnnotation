@@ -1,0 +1,6 @@
+### FUN_140041188 | 0x140041188 - Size: 7 bytes
+### TAGS: [CRT, LOCALE, STRING, WRAPPER, Documented-1]
+### Overview: "Thin wrapper around FUN_140041190 that passes NULL as the locale pointer (use default locale). FUN_140041190 builds a colon-separated list of 7 locale facet name:value pairs as a malloced string."
+### Parameters: None
+### Return: char* - Malloced colon-separated locale facet name:value string (7 entries, 14 strings), or NULL on allocation failure
+### Special Notes: The null locale parameter causes _LocaleUpdate to use the default/current thread locale. Calls _LocaleUpdate for locale data access and strcpy_s for buffer writes. Calls _invoke_watson on strcpy_s overflow.

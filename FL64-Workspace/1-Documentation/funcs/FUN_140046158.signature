@@ -1,0 +1,8 @@
+### FUN_140046158 | 0x140046158 - Size: 860
+### TAGS: [CRT, LOCALE, SETLOCALE, CODEPAGE]
+### Overview: "Internal _setlocale helper for updating per-thread locale category data. Lowercases locale name via FUN_140045750 (_wcslwr_s), searches locale cache, allocates and copies new locale data if not found. Handles code page detection: GB18030 (0xfde9), UTF-8 (1), ANSI. Updates per-thread locale data and manages refcounted locale pointers."
+### (param_1) - "longlong: Locale data structure pointer"
+### (param_2) - "int: Category selector (1=LC_COLLATE, 2=LC_CTYPE, 5=LC_MONETARY)"
+### (param_3) - "wchar_t*: Locale name string (e.g., L'en-US')"
+### Return: longlong - Pointer to stored locale name string (0 on failure)
+### Special Notes: Calls FUN_140045750 (wcslwr_s) for locale name normalization. Uses wcscpy_s for string copy. _calloc_base for locale string allocation. LOCK/UNLOCK for refcounted locale data. memcmp for ctype table comparison (FUN_14004d0fc). /GS protected.

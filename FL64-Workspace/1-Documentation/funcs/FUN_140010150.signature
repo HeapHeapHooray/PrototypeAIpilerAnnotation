@@ -1,0 +1,11 @@
+### -- Signature Body Specification Start --
+### FUN_140010150 | 0x140010150 - Size: 314
+### TAGS: [CRT, STRING, WIDE, GROW, COPY, SSO, MEMORY]
+### Overview: "std::wstring-like growth and reallocation with data copy. Grows a wide-character SSO buffer to at least param_2 capacity using 1.5x growth factor (new=max(param_2|7, old_cap+old_cap/2)). Copies existing data (param_4, param_2*2 bytes) via FUN_1400326b0 (memcpy), appends null terminator. Uses FUN_14003092c (malloc) for small (<0x1000 bytes) and FUN_140002280 (aligned alloc) for large allocations. Throws on overflow via FUN_140001310/FUN_140001270. Checks sentinel corruption via FUN_140039bb8."
+### (param_1) - "longlong* SSO string struct pointer: [0]=data_ptr, [2]=size, [3]=capacity"
+### (param_2) - "ulonglong requested element count (not bytes)"
+### (param_3) - "undefined8 unused / alignment"
+### (param_4) - "undefined8* source data to copy into reallocated buffer"
+### Return: longlong* - "Updated string struct pointer (param_1) with new data pointer, size, capacity"
+### Special Notes: Always appends null terminator after copy. Overflow detection: 0x7ffffffffffffffe < param_2 guard. Capacity check for wrapping: old_cap <= 0x7ffffffffffffffe - (old_cap>>1). Similar to FUN_140010290 (fill variant) and FUN_140008370 (narrow string variant).
+### -- Signature Body Specification End --

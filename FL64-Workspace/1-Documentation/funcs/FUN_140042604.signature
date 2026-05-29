@@ -1,0 +1,10 @@
+### FUN_140042604 | 0x140042604 - Size: 340
+### TAGS: [CRT, TIME_PUT, CONVERSION, INTEGER]
+### Overview: "Integer-to-wide-string conversion helper for time_put::do_put (FUN_14004171c). Converts an integer to a sequence of wide characters (shorts) via repeated division-by-10. Handles zero-padding with configurable pad character (param_5). Reverses digit order after writing. Used by strftime for field extraction of hours/minutes/seconds/year/day."
+### (param_1) - "int - Integer value to convert to wide string"
+### (param_2) - "int - Minimum field width (zero-padded if wider than digit count)"
+### (param_3) - "longlong* - Output pointer to wide-char buffer (advanced on write)"
+### (param_4) - "ulonglong* - Remaining buffer capacity (decremented on write)"
+### (param_5) - "short - Pad character: 0=no padding, non-zero=pad with this short value (e.g., 0x30='0')"
+### Return: void - Output written through param_3/param_4
+### Special Notes: Referenced in FUN_14004171c (time_put::do_put) for zero-padded integer output. Reverses digit order by in-place swapping after generation. Handles param_2 width for minimum digit count. Sets *param_4=0 on buffer exhaustion.

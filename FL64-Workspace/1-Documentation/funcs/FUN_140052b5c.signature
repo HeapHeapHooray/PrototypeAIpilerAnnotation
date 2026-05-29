@@ -1,0 +1,8 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### FUN_140052b5c | 0x140052b5c - Size: 39
+### TAGS: [CRT, PATH, DRIVE, RESOLUTION, Documented-1]
+### Overview: "Current drive path resolution wrapper. Calls FUN_140052960 with param_1=0, which resolves the current drive's root path. FUN_140052960 with drive number 0 calls _getdrive() internally to determine the current drive, then constructs a drive-letter path (e.g., 'C:.') in a wide char buffer."
+### (param_1: undefined1(*)[16]) - "Output buffer for the resolved drive path (16-byte array for wide string)"
+### (param_2: int) - "Buffer size or format parameter passed to FUN_140052960"
+### Return: void
+### Special Notes: Thin wrapper around FUN_140052960. Likely part of CRT path resolution utilities used during locale file path construction or current directory queries.

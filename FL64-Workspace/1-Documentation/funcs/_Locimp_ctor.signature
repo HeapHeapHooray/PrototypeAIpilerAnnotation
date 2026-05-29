@@ -1,0 +1,7 @@
+## _Locimp_ctor | 0x14000c41c - Size: 214 lines
+### TAGS: [LOCALE, LOCIMP, CONSTRUCTOR, CLONE, Documented-1]
+### Overview: "std::locale::_Locimp::_Locimp_ctor. Clone constructor for _Locimp locale implementation objects. Two paths: (1) if param_2 == DAT_140073d40 (global locale sentinel), creates fresh 'C' locale via FUN_14000c4f4; (2) otherwise, clones facet array from param_2 to param_1 using _Lockit, allocating facet pointer array via _malloc_base, and bumping facet refcounts via guard_dispatch_icall."
+### (param_1) - "_Locimp* Destination locale implementation object"
+### (param_2) - "_Locimp* Source locale implementation object (to clone) or DAT_140073d40 sentinel for fresh 'C' locale"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. Uses _Lockit for thread safety on clone path. Calls _Locinfo::_Locinfo("C") for fresh construction.

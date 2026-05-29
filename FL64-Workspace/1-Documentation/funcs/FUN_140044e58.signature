@@ -1,0 +1,6 @@
+### FUN_140044e58 | 0x140044e58 - Size: 19
+### TAGS: [CRT, INIT, TABLE, POINTER, Documented-1]
+### Overview: "Calls FUN_14004ff84 with a pointer table range (PTR_LAB_140060e50 to DAT_140060f50). Part of the CRT initialization sequence that registers or initializes a table of function pointers."
+### () - No parameters (void)
+### Return: void - "No return value"
+### Special Notes: FUN_14004ff84 is likely an _initterm-like function that iterates over a table of function pointers and calls each non-null entry. PTR_LAB_140060e50 through DAT_140060f50 is the table range.

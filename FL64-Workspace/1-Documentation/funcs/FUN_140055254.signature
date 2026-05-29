@@ -1,0 +1,10 @@
+### FUN_140055254 | 0x140055254 - Size: 418
+### TAGS: [CRT, MBSTOWCS, UTF8, CONVERSION, WCHAR]
+### Overview: "Multi-byte (UTF-8) to wide character (UTF-16) conversion. Converts a sequence of multi-byte characters to their wide character equivalents by iterating byte sequences and calling FUN_140057338 (mbrtowc internal) for each. Handles surrogate pair encoding for codepoints > U+FFFF."
+### (param_1) - "ushort* - Output wide character buffer (receives UTF-16 code units)"
+### (param_2) - "undefined8* - Input multi-byte string pointer (mutated to current position on return)"
+### (param_3) - "ulonglong - Maximum number of wide characters to produce (input limit)"
+### (param_4) - "uint* - Conversion state / error context (errno code at +0x2c)"
+### (param_5) - "longlong - Locale/mbstate_t structure (state at +0x30 for incomplete sequences)"
+### Return: longlong - "Number of wide characters produced (-1 on error, sets errno=0x2a)"
+### Special Notes: Determines sequence length by examining leading byte (1-3 bytes). Calls FUN_140057338 for each sequence. For codepoints > 0xFFFF: produces surrogate pair (high surrogate 0xD800-0xDBFF, low surrogate 0xDC00-0xDFFF). For param_1==NULL: calculates required output size without writing. Handles incomplete sequences by storing state.

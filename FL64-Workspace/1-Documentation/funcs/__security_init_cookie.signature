@@ -1,0 +1,6 @@
+### __security_init_cookie | 0x1400313d0 - Size: 172
+### TAGS: [CRT, SECURITY, GS, Documented-1]
+### Overview: "Initializes the buffer security check cookie (/GS). Checks if DAT_140072020 equals the sentinel value 0x2B992DDFA232 (initial state). If so, generates a new cookie by XOR-ing GetSystemTimeAsFileTime, GetCurrentThreadId, GetCurrentProcessId, and QueryPerformanceCounter results, masked to 0xFFFFFFFFFFFF (48 bits). If the result equals the sentinel, increments it. Stores the cookie at DAT_140072020 and its bitwise complement at DAT_140072018."
+### () - No parameters (void)
+### Return: void
+### Special Notes: Cookie stored at DAT_140072020, complement at DAT_140072018. Uses QPC for high-resolution entropy. 48-bit cookie ensures complement is also valid (not all-ones or zero).

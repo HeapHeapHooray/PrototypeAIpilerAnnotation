@@ -1,0 +1,6 @@
+### FUN_140007560 | 0x140007560 - Size: 47
+### TAGS: [APPLICATION, ENTRY, BRIDGE, Documented-1]
+### Overview: "Application-level entry point called by __scrt_common_main_seh. Sets up a GS security cookie on the stack then delegates to FUN_140120809."
+### () - No parameters
+### Return: void
+### Special Notes: This is the bridge between CRT startup and application code. Uses a stack canary (/GS). FUN_140120809 decompiles to LOCK/UNLOCK pairs (possibly obfuscated or optimized code).

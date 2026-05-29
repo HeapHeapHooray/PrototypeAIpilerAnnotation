@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140044d9c | 0x140044d9c - Size: 35
+### TAGS: [CRT, ONEXIT, ATEXIT, INIT, Documented-1]
+### Overview: "Initializes two global onexit/atexit tables (DAT_140074b28 and DAT_140074b40) via _initialize_onexit_table."
+### Parameters: None
+### Return: undefined8 - Returns CONCAT71(uVar1 >> 8, 1). Bit 8+ of the return value indicates success/failure of the two initializations.
+### Special Notes: Part of CRT shutdown/cleanup infrastructure. The two onexit tables hold registered atexit/_onexit handlers that are called in reverse order during process termination via exit() or _exit(). DAT_140074b28 and DAT_140074b40 are separate table instances for different registration scopes (module-level vs process-level).
+### -- Signature Body Specification End --

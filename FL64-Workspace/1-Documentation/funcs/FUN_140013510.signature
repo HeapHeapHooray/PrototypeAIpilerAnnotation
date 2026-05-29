@@ -1,0 +1,7 @@
+## FUN_140013510 | 0x140013510 - Size: 234
+### TAGS: [CRT, LOCALE, CODECVT, FACET, GETCAT]
+### Overview: "codecvt<char,char,_Mbstatet>::_Getcat variant. Allocates a 0x40-byte codecvt facet, initializes conversion tables via _Getcvt, sets vtable to PTR_FUN_14005ba70. Returns constant 2 (facet category mask for codecvt)."
+### (param_1: longlong**) - "Output facet pointer (filled if NULL)"
+### (param_2: longlong) - "Locale object (at +8 holds _Locinfo pointer)"
+### Return: undefined8 - "Always 2 (codecvt category flag)"
+### Special Notes: Only allocates if *param_1 == 0. Copies 7 qwords from _Getcvt output (_Isclocale, _Isleadbyte range, etc.). Uses _Locinfo::_Locinfo and FUN_1400024b0 (_Locinfo dtor).

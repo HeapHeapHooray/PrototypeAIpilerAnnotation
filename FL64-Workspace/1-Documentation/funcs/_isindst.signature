@@ -1,0 +1,6 @@
+### _isindst | 0x14004dff4 - Size: 48
+### TAGS: [CRT, TIME, DST, LOCALE, Documented-1]
+### Overview: "Checks if a tm struct time falls within Daylight Saving Time. Locks with __acrt_lock(6), calls FUN_14004d450 (DST validation) passing &tm_sec as the time parameter, unlocks, and returns the result."
+### (_Time: tm*) - "Standard tm struct pointer; &tm_sec is passed as the time parameter to the DST function"
+### Return: int - Non-zero if DST is active, 0 otherwise
+### Special Notes: Library-matched VS 2015/2017/2019 Release CRT. Uses lock index 6 (one of the CRT's internal locks). FUN_14004d450 is the DST calculation function documented in ARCHITECTURE.md section 21e.

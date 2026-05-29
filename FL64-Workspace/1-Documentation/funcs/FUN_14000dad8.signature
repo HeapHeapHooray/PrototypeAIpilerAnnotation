@@ -1,0 +1,10 @@
+### FUN_14000dad8 | 0x14000dad8 - Size: 31
+### TAGS: [UTILITY, STRING, COPY, RELOCATE, SSO]
+### Overview: "String data relocation helper. Copies string content from old buffer (param_2) to new buffer (param_5) with size determined by (param_3 - param_2). Returns param_3 as a sentinel/continuation marker."
+### (param_1: undefined8) - "Unused in body; likely original this pointer or string object handle"
+### (param_2: undefined8*) - "Source buffer pointer (start of data to copy)"
+### (param_3: longlong) - "End pointer (end of data, also returned). Size = param_3 - param_2"
+### (param_4: undefined8) - "Unused; possibly new buffer capacity or alignment hint"
+### (param_5: undefined8*) - "Destination buffer pointer"
+### Return: longlong - Returns param_3 (the original end pointer), enabling chained operations
+### Special Notes: Delegates to FUN_1400326b0 (a memcpy/memmove-like primitive with SSE/AVX acceleration). Used during SSO string buffer growth when the new string exceeds the inline buffer capacity. The return value preserves the end-of-data pointer for the caller.

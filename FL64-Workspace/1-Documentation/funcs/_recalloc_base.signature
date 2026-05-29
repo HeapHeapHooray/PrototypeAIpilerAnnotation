@@ -1,0 +1,8 @@
+### _recalloc_base | 0x14004fec4 - Size: 149 lines
+### TAGS: [CRT, MEMORY, REALLOC, ZERO, INIT, LIBRARY, Documented-1]
+### Overview: "CRT recalloc implementation. Reallocates memory and zero-initializes newly allocated portion. Checks for overflow (param_2 * param_3 > max allocatable), calls _msize_base to get old allocation size, calls _realloc_base to resize. If the new block is larger, zeroes the extra bytes via FUN_140032d60 (memset)."
+### (param_1) - "LPVOID - Pointer to existing allocation (or NULL for malloc-like behavior)"
+### (param_2) - "ulonglong - Element count"
+### (param_3) - "ulonglong - Element size in bytes"
+### Return: LPVOID - Pointer to the reallocated and zero-filled block, or NULL on overflow (errno=EINVAL=0xc)
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. Implements the standard CRT recalloc pattern: realloc + memset(0) for growth.

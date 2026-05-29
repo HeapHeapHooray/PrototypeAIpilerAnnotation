@@ -1,0 +1,8 @@
+### wcsncmp | 0x1400472b0 - Size: 12
+### TAGS: [CRT, STRING, WIDE, COMPARE, Documented-1]
+### Overview: "Standard wcsncmp — compares up to _MaxCount wide characters between two wide strings. Returns negative, zero, or positive based on the first differing character."
+### (_Str1: wchar_t*) - "First wide string to compare"
+### (_Str2: wchar_t*) - "Second wide string to compare"
+### (_MaxCount: size_t) - "Maximum number of wide characters to compare"
+### Return: int - 0 if equal within _MaxCount, negative if _Str1 < _Str2, positive if _Str1 > _Str2
+### Special Notes: Library-matched to VS 2017/2019 Release CRT. Handles _MaxCount == 0 edge case (returns 0). Null-terminator stops comparison. Size in binary: 44 bytes.

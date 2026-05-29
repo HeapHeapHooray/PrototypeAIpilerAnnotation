@@ -1,0 +1,6 @@
+### __acrt_initialize_multibyte | 0x14004f558 - Size: 96
+### TAGS: [CRT, INIT, MULTIBYTE, VCSTARTUP, Documented-1]
+### Overview: "Initializes the CRT multibyte character data structures. Guarded by DAT_14007528c to run once. Sets three global pointers: DAT_140075278 (multibyte data), DAT_140075280 (locale-dependent multibyte data), and DAT_140075270 (code page data) to their respective default arrays. Gets per-thread data via FUN_140047c30 and initializes per-thread multibyte locale via FUN_14004f230. Marks initialization complete by setting DAT_14007528c = 1."
+### () - No parameters
+### Return: undefined8 - "1 on success (carry flag state preserved)"
+### Special Notes: Library function VS 2019 Release. Called from __vcrt_initialize during CRT startup. References three global data arrays at 0x1400729e0, 0x1400726a0, 0x1400728d0.

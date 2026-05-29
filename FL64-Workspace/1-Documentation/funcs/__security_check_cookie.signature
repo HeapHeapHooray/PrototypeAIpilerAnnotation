@@ -1,0 +1,6 @@
+### __security_check_cookie | 0x140030670 - Size: 30
+### TAGS: [CRT, SECURITY, GS, Documented-1]
+### Overview: "/GS buffer security cookie check. Verifies that _StackCookie matches the expected cookie at DAT_140072020 and that the upper 16 bits (>> 0x30) are zero. On mismatch, calls FUN_1400306c4 (__report_gsfailure) to terminate the process."
+### (_StackCookie: uintptr_t) - "The cookie value to verify (pushed by function prologue)"
+### Return: void
+### Special Notes: Inlined function — calls are inserted at function epilogues by the compiler. Checks both equality with the global cookie and that the high bits (>> 0x30) are zero as an extra sanity check.

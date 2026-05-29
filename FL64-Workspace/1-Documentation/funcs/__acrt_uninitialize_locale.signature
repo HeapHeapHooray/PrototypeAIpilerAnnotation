@@ -1,0 +1,6 @@
+### __acrt_uninitialize_locale | 0x1400453e8 - Size: 46
+### TAGS: [CRT, LOCALE, SHUTDOWN, SEH]
+### Overview: "CRT locale uninitializer for process shutdown (VS 2017/2019 Release). Uses __crt_seh_guarded_call to safely tear down locale data structures in an SEH-protected context. Sets up lambda parameters with value 4, initializes SEH guard, then executes locale cleanup within the SEH frame."
+### Parameters: None
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017 Release and Visual Studio 2019 Release. Counterpart to __acrt_initialize_locale. Called during __scrt_uninitialize_crt phase of process shutdown.

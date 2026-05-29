@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140045690 | 0x140045690 - Size: 190
+### TAGS: [LOCALE, COPY, REFERENCE_COUNT, Documented-1]
+### Overview: "Locale data structure deep copy. Copies 0x1b qwords (27 * 8 = 216 bytes = 0xd8) from param_2 (source locale) to param_1 (destination locale). The copy is done in batches: 2 iterations of 16 qwords each, then 11 more qwords. After copying, resets a specific field (param_1[2] = 0) and increments the locale reference count via __acrt_add_locale_ref. Null-pointer and self-assignment guards."
+### (param_1: undefined8*) - "Destination locale structure buffer"
+### (param_2: undefined8*) - "Source locale structure to copy from"
+### Return: void
+### Special Notes: Guards against null pointers and self-assignment (param_1 == param_2). The 27-qword copy covers the full locale data structure. __acrt_add_locale_ref increments the per-locale reference counter for proper cleanup management.
+### -- Signature Body Specification End --

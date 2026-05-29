@@ -1,0 +1,6 @@
+### use_facet<moneypunct<char,1>> | 0x140029758 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, MONEYPUNCT, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<std::moneypunct<char,1>> — MSVC 2019 template instantiation for the international monetary facet. Lazily retrieves or creates moneypunct<char,1> (international). Thread-safe via _Lockit. Allocates atomic facet ID from DAT_140073d38 counter if uninitialized, searches locale facet array, falls back to global locale, creates facet via Getcat if not found. Caches result in DAT_140073f88."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: moneypunct<char,1>* - Pointer to the international moneypunct facet, or noreturn on failure
+### Special Notes: Facet ID: DAT_140073f48. Cached at: DAT_140073f88. Part of the moneypunct<char,1> instantiation used by money_put::do_put (international variants like FUN_14002cb58). One of 6 use_facet instantiations in the 0x140029xxx address block.

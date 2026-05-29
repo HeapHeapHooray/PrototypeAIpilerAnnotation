@@ -1,0 +1,7 @@
+# FUN_1400585cb | 0x1400585cb - Size: 32
+### TAGS: [CRT, DESTRUCTOR, CLEANUP, FREE, Documented-1]
+### Overview: "Template-generated destructor stub that frees a heap pointer at offset +0xc0 from the struct in param_2. Twin of FUN_1400583d0 and FUN_1400585ab."
+### (param_1: undefined8) - "Unused (vtable or this pointer slot)"
+### (param_2: longlong) - "Pointer to struct containing a heap-allocated field at +0xc0 to be freed"
+### Return: void
+### Special Notes: Delegates to thunk_FUN_140039c30 (free wrapper). Third instance of the +0xc0 free stub, confirming template duplication across MSVC translation units.

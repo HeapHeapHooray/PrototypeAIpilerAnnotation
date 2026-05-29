@@ -1,0 +1,9 @@
+### <should_round_up | 0x14004aa14> - Size: 278
+### TAGS: [CRT, MATH, FLOAT, ROUNDING, IEEE754]
+### Overview: "Determines whether a floating-point value should be rounded up based on the current rounding mode. Extracts a specific bit range from the mantissa using the bit mask (param_2) and shift amount (param_3). Implements all four IEEE 754 rounding modes: FE_TONEAREST (0, round-to-nearest-even with tie-breaking), FE_UPWARD (0x100, round toward +inf), FE_DOWNWARD (0x200, round toward -inf), FE_TOWARDZERO (default, truncate). Library function matched to VS 2019 Release."
+### (param_1) - "double* pointer to the floating-point value to evaluate"
+### (param_2) - "__uint64 bit mask selecting the guard and sticky bit range from mantissa"
+### (param_3) - "short shift amount to position the decision bits"
+### (param_4) - "__acrt_rounding_mode rounding mode selector (0=default query fegetround, 1=FE_TONEAREST, etc.)"
+### Return: bool - true if the value should be rounded up, false otherwise
+### Special Notes: For FE_TONEAREST, implements round-to-nearest-even tie-breaking: if guard bit == 1 and (sticky != 0 or LSB == 1), round up.

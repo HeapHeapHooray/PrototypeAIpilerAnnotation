@@ -1,0 +1,7 @@
+# __ascii_wcsicmp | 0x140037380 - Size: 62
+### TAGS: [CRT, STRING, WIDE, COMPARE, CASE_INSENSITIVE, ASCII, Documented-1]
+### Overview: "ASCII-only case-insensitive wide string comparison. Compares two wide strings (ushort*) character by character. For each char, if it falls in A-Z range (0x41-0x5A), converts to lowercase by adding 0x20. Non-letter chars are compared as-is. Loop continues while converted chars are equal and non-null. No explicit return value (result is the final difference in register)."
+### (param_1: ushort*) - "First wide string to compare"
+### (param_2: ushort*) - "Second wide string to compare"
+### Return: void (result encoded in return register via final diff of uVar3 - uVar4)
+### Special Notes: Library-matched to Visual Studio 2019 Release. Called by _wcsicmp as the ASCII-only fallback when locale is not initialized. Only handles A-Z (not full Unicode case folding).

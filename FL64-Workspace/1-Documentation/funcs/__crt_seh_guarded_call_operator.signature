@@ -1,0 +1,9 @@
+### __crt_seh_guarded_call<void>::operator() | 0x1400451b4 - Size: 110
+### TAGS: [CRT, SEH, LOCALE, LOCK, Documented-1]
+### Overview: "SEH-guarded call operator for locale data initialization. Acquires a lock via __acct_lock(param_1), iterates through locale data entries from DAT_140074d18 to DAT_140074d20, calls _updatetlocinfoEx_nolock for each non-default entry (comparing against PTR_DAT_140072150), then releases lock via __acrt_unlock(param_3). This ensures thread-safe lazy initialization of per-thread locale data."
+### (this) - "__crt_seh_guarded_call<void>* SEH guard wrapper object"
+### (param_1) - "lambda: lock key/provider"
+### (param_2) - "lambda: locale data array reference"
+### (param_3) - "lambda: unlock key/provider"
+### Return: void
+### Special Notes: Library function matched to VS 2017/2019 Release. Template parameters are lambdas providing lock/unlock behavior and locale data iteration. The actual SEH guard is a compile-time wrapper — this invocation handles the locale update step.

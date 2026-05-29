@@ -1,0 +1,10 @@
+### Rep | 0x140021460 - Size: 174
+### TAGS: [LOCALE, MONEY_PUT, REPEAT, OUTPUT, WIDE, Documented-1]
+### Overview: "std::money_put<unsigned_short>::_Rep — Fills an ostreambuf_iterator with a repeated wide character (unsigned short) a given number of times. Structurally identical to Rep at 0x140021510 (num_put variant). Loops param_4 times writing param_3 into the output iterator. Uses the same CFG dispatch pattern: writes directly if stream buffer has space, otherwise dispatches through the virtual overflow method. Returns the updated iterator state."
+### (this) - "money_put<unsigned_short>* facet context (unused in _Rep)"
+### (param_1) - "undefined8* Output destination for iterator result"
+### (param_2) - "undefined8* Output ostreambuf_iterator (state struct: [0]=stream_ptr, [1]=sbuf_ptr)"
+### (param_3) - "short Fill character to repeat"
+### (param_4) - "longlong Repeat count"
+### Return: undefined8* - Updated copy of the output iterator
+### Special Notes: Twin of Rep at 0x140021510. The two differ only in their containing class (num_put vs money_put) — both are MSVC template instantiations from different facet headers. Function size differs by 2 lines due to slight code layout differences.

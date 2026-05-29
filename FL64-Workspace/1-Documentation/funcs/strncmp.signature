@@ -1,0 +1,8 @@
+### strncmp | 0x140047230 - Size: 125
+### TAGS: [CRT, STRING, COMPARE, SSE, Documented-1]
+### Overview: "strncmp — Standard C string comparison with length limit. Uses SSE-optimized 8-byte aligned comparison for aligned inputs, with null-byte detection via magic constant 0xfefefefefefefeff. Falls back to byte-by-byte comparison for unaligned or near-page-boundary inputs. Returns negative/zero/positive for less/equal/greater."
+### (_Str1) - "char* First string to compare"
+### (_Str2) - "char* Second string to compare (computed via offset from _Str1)"
+### (_MaxCount) - "size_t Maximum number of characters to compare"
+### Return: int - 0 if equal, negative if _Str1 < _Str2, positive if _Str1 > _Str2
+### Special Notes: Library-matched VS 2012/2015/2017/2019. SSE fast path uses aligned 8-byte reads. Page-boundary check via (offset & 0xfff) < 0xff9. Magic constant detects null bytes in aligned reads.

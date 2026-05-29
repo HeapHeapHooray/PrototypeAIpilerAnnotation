@@ -1,0 +1,10 @@
+### -- Signature Body Specification Start --
+### <FUN_1400062a0 | 0x1400062a0> - Size: 72
+### TAGS: [APPLICATION, BRIDGE, DISPATCH, Documented-1]
+### Overview: "Application-level dispatch bridge. Wraps three parameters into local variables and delegates to FUN_1401004e5 (one of the high-address application dispatch functions). Uses GS cookie protection."
+### (param_1: undefined8) - "First parameter forwarded to FUN_1401004e5"
+### (param_2: undefined8) - "Second parameter forwarded to FUN_1401004e5"
+### (param_3: undefined8) - "Third parameter forwarded to FUN_1401004e5"
+### Return: void
+### Special Notes: Thin wrapper/thunk. FUN_1401004e5 is in the high-address (0x1401xxxxx) application dispatch region. GS cookie validated via DAT_140072020.
+### -- Signature Body Specification End --

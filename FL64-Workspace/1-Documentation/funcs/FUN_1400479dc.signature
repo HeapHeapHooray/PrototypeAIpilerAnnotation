@@ -1,0 +1,6 @@
+### FUN_1400479dc | 0x1400479dc - Size: 32
+### TAGS: [CRT, THREAD, PTD, DESTRUCTOR, CLEANUP]
+### Overview: "Per-thread data (PTD) destructor callback. Registered with FlsAlloc during __acrt_initialize_ptd. Calls destroy_ptd_array() and FUN_1400473d4() on the PTD structure when a thread exits."
+### (param_1: __acrt_ptd*) - "Per-thread data structure to free"
+### Return: void
+### Special Notes: FlsAlloc callback fires automatically on thread exit. Part of the PTD initialization chain documented in ARCHITECTURE.md Section 27i.

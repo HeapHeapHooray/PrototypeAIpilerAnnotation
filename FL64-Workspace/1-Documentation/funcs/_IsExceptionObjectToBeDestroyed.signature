@@ -1,0 +1,6 @@
+### _IsExceptionObjectToBeDestroyed | 0x140032314 - Size: 47
+### TAGS: [CRT, EXCEPTION, FH4, DESTROY, DOCUMENTED]
+### Overview: "Checks if a C++ exception object is scheduled for destruction. Gets the per-thread exception state via FUN_140033260(), reads the linked list of exception objects pending destruction at offset +0x58, and iterates to see if param_1 matches any entry. Returns 0 if the exception object is found (yes, it is scheduled to be destroyed), 1 if not found. Library function matched to VS 2019 Release."
+### (param_1: longlong) - "Pointer to the exception object to check"
+### Return: undefined4 - "0 = object is scheduled for destruction; 1 = object is NOT scheduled for destruction"
+### Special Notes: Library-matched VS 2019 Release CRT. The linked list nodes have the structure: [0]=object_ptr, [1]=next. This function is called during C++ exception unwinding to determine whether a thrown exception's temporary object still needs cleanup.

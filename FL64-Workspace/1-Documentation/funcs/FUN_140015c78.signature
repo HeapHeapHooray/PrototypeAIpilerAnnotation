@@ -1,0 +1,11 @@
+### FUN_140015c78 | 0x140015c78 - Size: 4372
+### TAGS: [LOCALE, NUM_PUT, FLOAT_FORMAT]
+### Overview: "num_put::do_put (float decimal uppercase) - Formats a floating-point number as a decimal string (d.ddddE±dd). Structurally identical to FUN_140014b60 but dispatches to uppercase hex float path (FUN_140017eac) when hex flag is set."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "char*: Output string buffer"
+### (param_3) - "Input iterator"
+### (param_4) - "End iterator"
+### (param_5) - "Formatting state with locale at +0x40"
+### (param_6) - "int*: Output parameter (receives exponent adjustment)"
+### Return: ulonglong - "Exponent value (local_f4)"
+### Special Notes: Twin of FUN_140014b60 for uppercase float output. Dispatches to FUN_140017eac when hex flag is set (vs FUN_140016d90 for lowercase). Both are part of MSVC num_put::do_put float formatting implementation.

@@ -1,0 +1,9 @@
+### do_scan_is | 0x140028824 - Size: 97
+### TAGS: [CRT, CTYPE, SCAN, WIDE, Documented-1]
+### Overview: "std::ctype<unsigned short>::do_scan_is (wchar_t variant). Scans a wide character range [param_3, param_4) and returns a pointer to the first character whose classification matches param_2 (the mask). Uses CFG dispatch to call the ctype facet's is() virtual method for each character. Returns param_4 (end pointer) if no matching character is found."
+### (param_1: longlong*) - "Pointer to the ctype<unsigned short> facet object"
+### (param_2: undefined2) - "Character classification mask (e.g., digit/space/alpha bit flags)"
+### (param_3: undefined2*) - "Start pointer of the wide character range to scan"
+### (param_4: undefined2*) - "End pointer (exclusive) of the wide character range"
+### Return: undefined2* - "Pointer to the first matching character, or param_4 if none found"
+### Special Notes: Library function VS 2017/2019 Release. Twinned with do_scan_not. Used by num_get, money_get, and time_get for stream parsing.

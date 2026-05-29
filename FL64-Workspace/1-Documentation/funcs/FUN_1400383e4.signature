@@ -1,0 +1,8 @@
+### FUN_1400383e4 | 0x1400383e4 - Size: 166
+### TAGS: [UTILITY, STRING, HEX, FORMAT, Documented-1]
+### Overview: "Integer-to-hexadecimal string conversion. Converts an unsigned integer (param_2) to hex digits and writes them in reverse order (right-to-left) into a character buffer. Supports both uppercase (A-F) and lowercase (a-f) hex digits via param_3 toggle. Tracks the number of digits written in an output field."
+### (param_1) - "Pointer to output descriptor struct containing buffer pointer at +0x40, remaining count at +0x30, and a data pointer at +0x458"
+### (param_2) - "Unsigned integer value to convert to hexadecimal"
+### (param_3) - "Case flag: 0=lowercase hex digits (a-f), 1=uppercase hex digits (A-F)"
+### Return: void - Output written to buffer via param_1 struct
+### Special Notes: Writes digits from right to left (LSB first), then adjusts final position. The buffer pointer at param_1+0x40 starts at the end and decrements. When param_1+0x458 is non-zero, uses it as a large buffer (0x200 bytes starting at param_1+0x50); otherwise uses inline buffer at param_1+0x50.

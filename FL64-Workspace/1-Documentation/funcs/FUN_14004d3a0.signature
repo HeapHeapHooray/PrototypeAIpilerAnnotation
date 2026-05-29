@@ -1,0 +1,5 @@
+### FUN_14004d3a0 | 0x14004d3a0 - Size: 8
+### TAGS: [CRT, TIMEZONE, DST, GLOBAL, POINTER, GETTER, Documented-1]
+### Overview: "Returns the address of the global variable DAT_140075168 which stores the DST bias value (additional minutes during Daylight Saving Time, typically 60). This is a pointer-returning accessor for time zone DST data, complementing the output-parameter-based accessor FUN_14004d3f0."
+### Return: undefined4* - "Pointer to the global DAT_140075168 (DST bias in minutes, stored as int32)"
+### Special Notes: No parameters. Twin of FUN_14004d398 (UTC bias pointer). DAT_140075168 is populated during _tzset initialization from GetTimeZoneInformation().DaylightBias. Contrast with FUN_14004d3f0 which writes the value through an output parameter. 8 bytes — a single LEA instruction.

@@ -1,0 +1,14 @@
+### __acrt_LCMapStringA | 0x140049650 - Size: 150 lines
+### TAGS: [CRT, LOCALE, STRING, MAPPING, LCMAP, LIBRARY, Documented-1]
+### Overview: "CRT wrapper for locale-aware ANSI string mapping. Creates a _LocaleUpdate context, then delegates to FUN_140049330 (__acrt_MultiByteToWideChar) with the provided format parameters. Restores locale update flags on exit if modified."
+### (param_1) - "__crt_locale_pointers* - Locale pointer descriptor"
+### (param_2) - "ushort* - LCMapStringEx map flags/options"
+### (param_3) - "uint - Source string length"
+### (param_4) - "char* - Source ANSI string"
+### (param_5) - "int - Additional flags"
+### (param_6) - "undefined8 - Output buffer / parameters"
+### (param_7) - "int - Output buffer size"
+### (param_8) - "UINT - Code page identifier"
+### (param_9) - "int - Additional parameter forwarded to FUN_140049330"
+### Return: void
+### Special Notes: Library function matched to VS 2015/2017/2019 Release. Thin wrapper — actual LCMapStringEx work done by FUN_140049330.

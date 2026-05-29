@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### __dcrt_write_console | 0x1400576e8 - Size: 190
+### TAGS: [CRT, CONSOLE, OUTPUT, WRITEFILE, Documented-1]
+### Overview: "Writes data to the console via WriteConsoleW. Library function - Visual Studio 2017/2019 (Debug/Release). First attempts WriteConsoleW with a cached console handle (DAT_140072be0). If WriteConsoleW fails with error 6 (ERROR_INVALID_HANDLE), closes the old handle (if not a special pseudo-handle), reopens CONOUT$ via CreateFileW, and retries the write. Returns success/failure status."
+### (param_1: void*) - "Data buffer to write to console"
+### (param_2: DWORD) - "Number of characters to write"
+### (param_3: LPDWORD) - "Output: number of characters actually written"
+### Return: BOOL - "TRUE on success, FALSE on failure"
+### Special Notes: Library function matched to VS 2017/2019. Uses global handle DAT_140072be0 for the console output handle. The CONOUT$ reopen handles the case where the console handle has been invalidated (e.g., after console window changes or process attach/detach).
+### -- Signature Body Specification End --

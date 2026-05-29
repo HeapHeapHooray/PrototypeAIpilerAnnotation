@@ -1,0 +1,12 @@
+### FUN_14000bf18 | 0x14000bf18 - Size: 1043
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, NARROW]
+### Overview: "num_put::do_put for narrow (char) integer formatting. Narrow-char counterpart to FUN_14001dda4/FUN_14001e1d4. Uses std::ctype<char> facet for classification, _Put()/_Rep() helpers for output and padding. Handles sign, hex prefix (0x/0X), digit grouping, three padding modes (left/right/internal). SSO threshold = 16 chars."
+### (param_1: num_put<char,...>*) - "num_put facet object (unused in this function)"
+### (param_2: undefined8) - "Output buffer reference"
+### (param_3: undefined8*) - "Output stream position/state tracking (mutated)"
+### (param_4: longlong) - "Formatting state (flags at +0x18, field width at +0x28, locale at +0x40)"
+### (param_5: undefined1) - "Padding/fill character (byte)"
+### (param_6: char*) - "Input digit string to format"
+### (param_7: ulonglong) - "Input digit string length"
+### Return: undefined8 - The original param_2 output buffer reference
+### Special Notes: Completes the num_put integer formatting triad: 2 wide variants (FUN_14001dda4/14001e1d4) + 1 narrow variant (this). Uses std::use_facet<std::ctype<char>> for ctype classification. CFG dispatch.

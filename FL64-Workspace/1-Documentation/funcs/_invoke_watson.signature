@@ -1,0 +1,10 @@
+### _invoke_watson | 0x140039be8 - Size: 71
+### TAGS: [CRT, ERROR, WATSON, FATAL, WER, Documented-1]
+### Overview: "MSVC CRT fatal error reporter. Triggers Windows Error Reporting (WER) and terminates the process. If PF_FASTFAIL_AVAILABLE (0x17) is supported, issues __fastfail(5) via swi(0x29). Otherwise calls __acrt_call_reportfault(2, 0xC0000417, 1) followed by TerminateProcess(GetCurrentProcess(), 0xC0000417)."
+### (param_1: wchar_t*) - "Expression string (unused, may be NULL)"
+### (param_2: wchar_t*) - "Function name string (unused, may be NULL)"
+### (param_3: wchar_t*) - "File string (unused, may be NULL)"
+### (param_4: uint) - "Line number (unused directly, passed to __acrt_call_reportfault contextually)"
+### (param_5: uintptr_t) - "Reserved / additional context (unused directly)"
+### Return: void (noreturn)
+### Special Notes: Library function matched to VS 2017/2019 Release. Exception code 0xC0000417 = STATUS_FATAL_APP_EXIT. Called by FUN_140039bb8 (invoke_watson thin wrapper) and other CRT functions on unrecoverable errors (heap corruption, invalid parameter, etc.).

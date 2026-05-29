@@ -1,0 +1,6 @@
+## FUN_1400306c4 | 0x1400306c4 - Size: 210 lines
+### TAGS: [CRT, SECURITY, GS, COOKIE, Documented-1]
+### Overview: "Security check failure handler (__security_check_cookie failure path). Triggered when /GS cookie check fails. Optionally captures previous context via IsProcessorFeaturePresent(0x17) check and SWI 0x29 if available. Sets up a security failure exception record (0xc0000409, STATUS_STACK_BUFFER_OVERRUN) with parameters 0/1/2 at DAT_140074040. Stores security cookies (DAT_140072020/140072018) in context frame. Calls __raise_securityfailure to terminate the process."
+### Parameters: None (void)
+### Return: void (noreturn)
+### Special Notes: Called when DAT_140072020 (security_cookie) does not equal DAT_140072018 (~security_cookie complement). Sets DAT_140074058=1, DAT_140074060=2. GS cookie validation is at the function epilogue in every /GS-protected function.

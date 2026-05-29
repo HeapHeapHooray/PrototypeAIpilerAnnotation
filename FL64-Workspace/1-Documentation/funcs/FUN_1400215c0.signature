@@ -1,0 +1,6 @@
+### FUN_1400215c0 | 0x1400215c0 - Size: 96
+### TAGS: [CRT, STRING, WIDE, DESTRUCTOR, SSO, Documented-1]
+### Overview: "Wide string deallocation helper — twin of FID_conflict:_Tidy_deallocate (0x140001590). Frees heap-allocated buffer if capacity > 7 (SSO threshold). Same sentinel validation and free pattern. Subtle difference: resets param_1[2] (size) to 0 before setting param_1[3] (capacity) to 7, whereas _Tidy_deallocate sets both field 3 then field 2. Otherwise functionally identical wide string destructor."
+### (param_1: longlong*) - "Wide string SSO buffer struct (32 bytes)"
+### Return: void
+### Special Notes: Not library-matched. Likely a separate template instantiation from a different MSVC translation unit. Twin of 0x140001590 (_Tidy_deallocate). Identical sentinel corruption → invoke_watson path.

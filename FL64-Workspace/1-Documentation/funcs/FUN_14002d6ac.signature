@@ -1,0 +1,13 @@
+# FUN_14002d6ac | 0x14002d6ac - Size: 366
+### TAGS: [LOCALE, MONEY_GET, NARROW, OUTPUT_WRAPPER]
+### Overview: "money_get::do_get narrow-char output wrapper. Calls FUN_14002abd0 to parse monetary input into an SSO narrow string, then copies the result to the output buffer (param_8). Handles sign placement at output[0] and stream state propagation via istreambuf_iterator equality check."
+### (param_1) - "undefined8 unused formatting parameter"
+### (param_2) - "undefined8* output iterator position (updated with param_3's new position)"
+### (param_3) - "istreambuf_iterator<char>* input iterator position (updated during parse)"
+### (param_4) - "istreambuf_iterator<char>* end iterator sentinel"
+### (param_5) - "char international flag"
+### (param_6) - "longlong formatting state (locale at +0x40)"
+### (param_7) - "uint* status flags (bit 0=eof, bit 1=fail)"
+### (param_8) - "longlong* output narrow string buffer (SSO string)"
+### Return: undefined8* - pointer to updated output iterator (param_2)
+### Special Notes: Narrow char counterpart to FUN_140021a30 (wide money_put) and FUN_140021cdc (wide money_put intl). Calls FUN_140004050 for buffer growth. Uses SSO with threshold 15 (narrow string). Sign detection: if formatted first char is '-', copies sign character (local_4e) to output[0]. /GS protected.

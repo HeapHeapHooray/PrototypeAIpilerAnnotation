@@ -1,0 +1,7 @@
+### FUN_140033444 | 0x140033444 - Size: 8
+### TAGS: [WRAPPER, THUNK, DEFERRED, Documented-1]
+### Overview: "Thin wrapper that dereferences param_2 (a pointer to ulonglong) and forwards param_1, param_2 cast to longlong, and *param_2 to FUN_140033454."
+### (param_1) - "First argument, forwarded verbatim to FUN_140033454 as longlong"
+### (param_2) - "Pointer to a ulonglong value; dereferenced to produce the third argument for the callee"
+### Return: void
+### Special Notes: This is a classic deferred-call or thunk pattern where the caller provides a pointer to a value rather than the value itself. FUN_140033454 receives (param_1, param_2_as_longlong, *param_2). The double use of param_2 (both as pointer and dereferenced) suggests param_2 points to a structure where the first qword is also the address/identifier needed by the target.

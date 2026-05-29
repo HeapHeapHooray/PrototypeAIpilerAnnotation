@@ -1,0 +1,14 @@
+# FUNCTION_SIGNATURES.md entry for FUN_140043668
+## Derived from decompilation analysis
+
+### FUN_140043668 | 0x140043668 - Size: 393 lines
+### TAGS: [LOCALE, TIME_PUT, WCSFTIME, FORMAT_STRING]
+### Overview: "wcsftime-like wide-char date/time formatter. Processes a wide format string, copying literal characters directly to output buffer and dispatching %-prefixed format specifiers to FUN_14004171c (time_put::do_put). Handles %#, %E, %O modifier prefixes. Returns number of characters written (excluding null terminator). Sets errno=0x16 (EINVAL) on invalid specifier, errno=0x22 (ERANGE) on buffer overflow."
+### (param_1) - "ushort* output wide-char buffer for formatted time string"
+### (param_2) - "ulonglong maximum number of characters to write (buffer capacity)"
+### (param_3) - "ushort* input format string with strftime-compatible specifiers"
+### (param_4) - "uint* time struct fields [seconds, minutes, hours, day, month, year, weekday, yearday, isdst]"
+### (param_5) - "undefined** locale data pointers for time_put facet"
+### (param_6) - "__crt_locale_pointers* locale context"
+### Return: longlong - number of characters written (excluding null), 0 on error
+### Special Notes: Delegates % specifier handling to FUN_14004171c (time_put::do_put). Uses _LocaleUpdate for locale context. __doserrno for error reporting.

@@ -1,0 +1,6 @@
+### FUN_140008a8c | 0x140008a8c - Size: 34
+### TAGS: [CRT, CLEANUP, DISPATCH, Documented-1]
+### Overview: "CFG-guarded destructor/dispatcher. Calls a function pointer via PTR__guard_dispatch_icall if non-null, passing the pointer and flag (1)."
+### (param_1: longlong*) - "Pointer to structure containing a nullable function pointer at offset 0"
+### Return: void
+### Special Notes: Uses CFG dispatch (PTR__guard_dispatch_icall) for control-flow integrity. Likely a generic cleanup/destructor trampoline called during CRT teardown.

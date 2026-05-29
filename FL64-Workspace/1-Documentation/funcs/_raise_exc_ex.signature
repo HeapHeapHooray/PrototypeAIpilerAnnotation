@@ -1,0 +1,12 @@
+_raise_exc_ex | 0x14004b858 - Size: 781
+TAGS: [CRT, EXCEPTION, FP, FLOATING_POINT, SEH]
+Overview: "Raises floating-point exception via structured exception handling (SEH). Maps float-point status flags to NTSTATUS codes, constructs exception record, saves/restores FP state via _statfp/_clrfp, and calls RaiseException."
+(param_1) - "uint* exception record buffer (6 uint32 slots)"
+(param_2) - "ulonglong* FP status/control word (in/out: bitmask of exception flags)"
+(param_3) - "ulonglong exception type mask (bits select which FP exceptions to raise)"
+(param_4) - "uint exception information data"
+(param_5) - "uint* additional exception context (operand addresses)"
+(param_6) - "uint* additional exception context (result addresses)"
+(param_7) - "int flags: 0=64-bit operands, non-0=32-bit operands"
+Return: void (noreturn via RaiseException; return path for handled exceptions)
+Special Notes: Ghidra library match from VS 2017/2019. NTSTATUS codes: 0xc000008f (denormal), 0xc0000093 (divide-by-zero), 0xc0000091 (inexact), 0xc000008e (overflow), 0xc0000090 (underflow). Default: 0xc000000d (invalid). Maps param_2 status bits back from exception result after RaiseException returns.

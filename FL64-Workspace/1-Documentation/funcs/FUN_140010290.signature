@@ -1,0 +1,11 @@
+### -- Signature Body Specification Start --
+### FUN_140010290 | 0x140010290 - Size: 314
+### TAGS: [CRT, STRING, WIDE, GROW, FILL, SSO, MEMORY]
+### Overview: "std::wstring-like growth and reallocation with single-character fill. Grows a wide-character SSO buffer to at least param_2 capacity using 1.5x growth factor, then fills all param_2 elements with param_4 character followed by null terminator. Allocates via FUN_14003092c (malloc) for small or FUN_140002280 (aligned alloc) for large. Twin of FUN_140010150 but fills rather than copies from source."
+### (param_1) - "longlong* SSO string struct pointer: [0]=data_ptr, [1]=?, [2]=size, [3]=capacity"
+### (param_2) - "ulonglong requested element count to fill"
+### (param_3) - "undefined8 unused / alignment"
+### (param_4) - "undefined2 fill character (wchar_t) to write into every element"
+### Return: longlong* - "Updated string struct pointer (param_1) with filled buffer"
+### Special Notes: Uses manual loop (not memset) for fill operation. Always appends null terminator after fill. Same growth/overflow/sentinel logic as FUN_140010150. SSO threshold 0x10 (16 wchar_t elements = 32 bytes).
+### -- Signature Body Specification End --

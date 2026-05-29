@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURE: FUN_1400da38d | 0x1400da38d
+## -- Signature Body Specification Start --
+## <FUN_1400da38d | 0x1400da38d> - Size: 3 lines
+## TAGS: [FLAG, CARRY, STATUS, TRANSIENT, Documented-1]
+## Overview: "Stores the processor carry flag (CF) into a status byte at offset 0x57 of a structure pointed to by register R9. This function captures the carry result of a preceding arithmetic or comparison operation."
+### (in_R9: longlong) - "Pointer to a structure with a status/flag field at offset +0x57"
+### (in_CF: undefined1) - "Carry flag value (1 if borrow/carry occurred, 0 otherwise) from the preceding instruction"
+### Return: void
+### Special Notes: Micro-function (3 decompiled lines, 6 bytes). This is likely a compiler-generated helper that captures the CF flag result from a comparison (CMP, SUB, or similar) and saves it into a structure field. The CF flag reflects unsigned overflow/borrow. Offset 0x57 in a structure is unusual but aligns with the application-level code at high addresses (0x1400xxxxx+). This function may be part of the FL Studio application logic rather than CRT code — it lives at address 0x1400da38d, which is in the application-level address range (above 0x1400a0000).
+## -- Signature Body Specification End --

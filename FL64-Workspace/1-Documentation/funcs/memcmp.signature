@@ -1,0 +1,8 @@
+## memcmp | 0x140032f00 - Size: 198 lines
+### TAGS: [CRT, STRING, MEMORY, COMPARE, Documented-1]
+### Overview: "Library-matched memcmp (VS). Compares two memory buffers byte-by-byte and returns an ordering result. Optimized implementation: first aligns to an 8-byte boundary by comparing individual bytes, then processes in 32-byte unrolled loops (4 x 8-byte qwords per iteration), then remaining 8-byte chunks, and finally trailing bytes. Uses byte-reversal (BSWAP-like) comparison for big-endian ordering semantics on the 8-byte comparisons. Returns -1, 0, or 1."
+### (_Buf1) - "void* Pointer to the first memory buffer"
+### (_Buf2) - "void* Pointer to the second memory buffer"
+### (_Size) - "size_t Number of bytes to compare"
+### Return: int - 0 if equal, negative if _Buf1 < _Buf2, positive if _Buf1 > _Buf2
+### Special Notes: Library-matched VS. Uses an optimization strategy with aligned 32-byte loop unrolling. The byte-reversal during comparison is a performance optimization for register-level comparison. Standard C library function.

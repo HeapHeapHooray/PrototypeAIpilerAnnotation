@@ -1,0 +1,6 @@
+### FUN_1400323f8 | 0x1400323f8 - Size: 9
+### TAGS: [CRT, EXCEPTION, TERMINATE, ABORT, Documented-1]
+### Overview: "Noreturn terminate wrapper that calls FUN_1400469b0(). This is an MSVC EH internal function used to abort/terminate when an exception cannot be handled or propagates through a noexcept boundary. FUN_1400469b0 likely calls abort() or __fastfail() to terminate the process."
+### (none) - "No parameters"
+### Return: void (noreturn)
+### Special Notes: Simple trampoline to FUN_1400469b0. Part of the C++ exception handling infrastructure. Called from CxxCallCatchBlock, BuildCatchObjectHelperInternal, or frame handler code when an unrecoverable exception state is encountered.

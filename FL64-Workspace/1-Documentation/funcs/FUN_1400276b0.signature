@@ -1,0 +1,11 @@
+FUN_1400276b0 | 0x1400276b0 - Size: 282
+TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, OSTREAM]
+Overview: "num_put::do_put integer formatting wrapper (signed variant 1). Builds printf format string from formatting flags ('%[+][#]I64d'), calls FUN_140001110 to format the integer into a temporary buffer, then delegates to FUN_14001dda4 (wide num_put backend 1) for final output."
+(param_1) - "undefined8 stream/formatting context"
+(param_2) - "undefined8* output SSO wide string buffer"
+(param_3) - "undefined8* input iterator/stream state (provides digits via param_3[0], param_3[1])"
+(param_4) - "longlong formatting state (flags at +0x18, locale at +0x40)"
+(param_5) - "short padding/fill character"
+(param_6) - "undefined8 reserved or formatting parameter"
+Return: undefined8* - pointer to output buffer (via param_2)
+Special Notes: /GS cookie protected. Builds format string on stack (64-byte buffer at local_78). Handles sign (+), hex prefix (#) flags from param_4[+0x18]. Calls FUN_14001dda4 backend. Twin pair with FUN_14002820c which calls FUN_14001e1d4 instead. See QUESTIONS.md Q28 for template duplication discussion.

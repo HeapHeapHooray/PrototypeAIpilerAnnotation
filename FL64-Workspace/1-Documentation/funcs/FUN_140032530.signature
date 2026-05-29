@@ -1,0 +1,6 @@
+### FUN_140032530 | 0x140032530 - Size: 9
+### TAGS: [CRT, EXCEPTION, EH, GLOBAL, ACCESSOR, Documented-1]
+### Overview: "Global data accessor returning the value of DAT_1400746b0. This is part of the MSVC x64 C++ exception handling infrastructure. DAT_1400746b0 likely stores a per-module or process-wide EH state pointer (e.g., the current exception handler data or image base for the module)."
+### (none) - "No parameters"
+### Return: undefined8 - "The value stored at DAT_1400746b0 (64-bit value, likely a pointer to EH-related global state)"
+### Special Notes: Simple global read. Called by FUN_14003253c (the exception dispatch helper documented in the 25-line tier). DAT_1400746b0 is initialized during CRT startup as part of EH infrastructure setup.

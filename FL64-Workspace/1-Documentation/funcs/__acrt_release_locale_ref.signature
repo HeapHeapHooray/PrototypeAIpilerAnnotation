@@ -1,0 +1,7 @@
+# __acrt_release_locale_ref | 0x140051378
+## Size: 168 lines
+## Tags: [CRT, LOCALE, REFCOUNT, THREAD_SAFE, Documented-1]
+## Overview: "Decrements reference counts for locale data structures in a thread-safe manner. Handles the main locale refcount (param_1+0x10) plus up to 4 named facet refcounts (+0xe0, +0xf0, +0xe8, +0x100) and 7 facet group entries (iterating through +0x38-based structure with per-entry refcounts at offsets -4, -8 from each pointer). Each refcount decrement is guarded by LOCK()/UNLOCK(). Finally calls __acrt_locale_release_lc_time_reference to release the lc_time string data."
+## (param_1) - "longlong — Locale data structure pointer with refcount fields: +0x10=main refcount, +0xe0/+0xf0/+0xe8/+0x100=named facet refcounts, +0x38 base for 7 facet group entries each with two refcount slots"
+## Return: void
+## Special Notes: Library-matched VS 2017/2019 Release. Does NOT free memory — only decrements refcounts. The actual deallocation is performed when refcount reaches 0. Global locale sentinel check at DAT_1400722b8 prevents releasing permanently allocated locale data. The facet group iteration uses a stride of 4*8=32 bytes between entries.

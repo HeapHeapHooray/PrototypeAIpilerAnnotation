@@ -1,0 +1,7 @@
+# FUN_140057ff0 | 0x140057ff0 - Size: 62
+### TAGS: [CRT, STRING, SSO, RESET, CLEANUP, Documented-1]
+### Overview: "String buffer cleanup/reset function. Retrieves an SSO string buffer pointer from param_2+0x28 (offset to the string struct within a larger context). If the capacity at pointer[3] > 15 (SSO threshold for narrow strings), uses the heap pointer from *puVar1 (dereferenced first field). Otherwise uses the inline buffer pointer (puVar1 directly). Sets the size field at pointer[2] to 0 and writes a null terminator at the data start. Returns 0."
+### (param_1: undefined8) - "First parameter (unused in body; may be a context or dummy)"
+### (param_2: longlong) - "Pointer to a structure containing a narrow SSO string at offset +0x28 (32-byte struct: [0]=data ptr, [1]=inline+size, [2]=size, [3]=capacity)"
+### Return: undefined8 - Always returns 0
+### Special Notes: Trivial cleanup function. SSO threshold 15. No sentinel check (unlike the more thorough FUN_1400017a0 string destructor).

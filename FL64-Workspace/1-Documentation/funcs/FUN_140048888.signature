@@ -1,0 +1,6 @@
+### FUN_140048888 | 0x140048888 - Size: 46
+### TAGS: [CRT, LOCALE, API_LOADER, GETPROCADDRESS]
+### Overview: "Locale API availability check. Calls FUN_140047f6c (GetProcAddress resolver) to query kernel32.dll for CompareStringEx. Returns true if the API is available, false if not. Part of the eager locale API loading mechanism that populates the function pointer table at DAT_140061618-140061738 during CRT initialization."
+### Parameters: None
+### Return: bool - true if CompareStringEx is available, false if not
+### Special Notes: Linked to __acrt_eagerly_load_locale_apis (0x1400488b8, 346 lines) which loads 11 locale-related APIs. CompareStringEx is one of the Windows NLS APIs resolved during CRT locale initialization.

@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### <FUN_140002300 | 0x140002300> - Size: 71
+### TAGS: [CRT, EXCEPTION, COPY_CTOR, TEMPLATE, Documented-1]
+### Overview: "std::exception copy constructor variant. Sets vtable to PTR_FUN_14005a4c8, zeroes fields [1] and [2], then calls __std_exception_copy to copy exception message data. Finally updates vtable to PTR_FUN_14005a550."
+### (param_1: undefined8*) - "Destination exception object"
+### (param_2: longlong) - "Source exception object or message data pointer"
+### Return: undefined8* - Pointer to the constructed exception object (param_1)
+### Special Notes: Template instantiation of std::exception copy constructor with vtable PTR_FUN_14005a550. Twin of FUN_140007820 (vtable PTR_FUN_14005a520) and FUN_1400078e0 (vtable PTR_FUN_14005a538). All three follow identical pattern with different final vtables.
+### -- Signature Body Specification End --

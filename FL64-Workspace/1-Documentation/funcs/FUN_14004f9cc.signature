@@ -1,0 +1,5 @@
+### FUN_14004f9cc | 0x14004f9cc - Size: 156
+### TAGS: [CRT, ENVIRONMENT, STRING, MEMORY]
+### Overview: "CRT internal function that retrieves the process environment block. Calls GetEnvironmentStringsW() to obtain the wide-character environment block, calculates total size by scanning for double-null terminator, allocates a copy via _malloc_base, copies via FUN_1400326b0 (memcpy), frees the system block via FreeEnvironmentStringsW, and returns the malloced copy. This is the CRT's __acrt_get_environment_strings or _wgetenv internal implementation."
+### Return: undefined8* - Pointer to malloced copy of environment block, or NULL on failure/empty
+### Special Notes: Calls FUN_1400473d4 between copy and FreeEnvironmentStringsW (virtual free of intermediate buffer). Used during CRT initialization to capture environment snapshot.

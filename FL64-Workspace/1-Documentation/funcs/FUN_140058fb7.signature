@@ -1,0 +1,8 @@
+# FUN_140058fb7 | 0x140058fb7
+### Size: 25 bytes
+### TAGS: [CRT, CLEANUP, ATEXIT, FREE, Documented-1]
+### Overview: "atexit cleanup handler. Frees a resource by calling FUN_140048d2c on a pointer stored at offset 0x48 in the cleanup state structure. Used to deallocate CRT internal resources during shutdown."
+### (param_1: undefined8) - "Unused context parameter"
+### (param_2: longlong) - "Cleanup state structure containing the resource pointer to free at offset 0x48"
+### Return: void
+### Special Notes: Unlike FUN_140058f06/FUN_140058f63 which release locks, this function frees memory via FUN_140048d2c (deallocation helper).

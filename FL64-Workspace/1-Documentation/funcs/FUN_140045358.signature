@@ -1,0 +1,6 @@
+### FUN_140045358 | 0x140045358 - Size: 129
+### TAGS: [UTILITY, STRING, WIDE, COPY, LOCALE]
+### Overview: "Copies a fixed-size string buffer into a malloc'd wide string. Gets the string length from FUN_1400439b4 (max 0x55 chars), allocates a new buffer, and copies via FUN_14004b154 (wcsncpy_s)."
+### (param_1) - "Source fixed-size buffer (undefined1[32]) to copy from"
+### Return: short* - "Allocated wide string copy, or NULL on failure"
+### Special Notes: Likely used by locale initialization to copy locale name strings from fixed buffers. Calls _invoke_watson on wcsncpy_s failure.

@@ -1,0 +1,6 @@
+### FUN_140002580 | 0x140002580 - Size: 47
+### TAGS: [CRT, LOCALE, FACET, DESTRUCTOR, Documented-1]
+### Overview: "Locale facet cleanup/deallocation. If param_1+8 is non-null, calls its vtable method at +0x10; if the result is non-null, calls its destructor (vtable[0]) with flag=1. Matches the _Facet_tidy_reg_t / facet deletion pattern."
+### (param_1: longlong) - "Locale facet or registration structure with cleanup object at offset +8"
+### Return: void
+### Special Notes: Part of the MSVC CRT locale facet cleanup chain. The double-indirection pattern (check +8 object, call +0x10 method, then destruct result) is consistent with _Facet_tidy_reg_t cleanup.

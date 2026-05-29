@@ -1,0 +1,6 @@
+### FUN_14004d420 | 0x14004d420 - Size: 47
+### TAGS: [CRT, ERRNO, DOSERRNO, VALIDATION]
+### Overview: "Returns the current global error code via output pointer. Reads the global value at DAT_140075160 and writes it to param_1. If param_1 is NULL, sets doserrno to 0x16 (EINVAL) and calls FUN_140039b98 (invalid parameter handler). Returns 0 on success, 0x16 on null pointer."
+### (param_1: int*) - "Output pointer for the stored error code. Must not be NULL."
+### Return: int - 0 on success, 0x16 (EINVAL) when param_1 is NULL
+### Special Notes: Part of the CRT error reporting infrastructure. DAT_140075160 is the global errno/doserrno value accessed by functions like __doserrno().

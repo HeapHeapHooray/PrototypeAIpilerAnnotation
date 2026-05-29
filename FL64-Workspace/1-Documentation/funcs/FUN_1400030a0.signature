@@ -1,0 +1,13 @@
+### FUN_1400030a0 | 0x1400030a0 - Size: 619
+### TAGS: [CRT, UTF8, UNICODE, CONVERSION]
+### Overview: "UTF-8 to UTF-16 decoder - Decodes multi-byte UTF-8 sequences into UTF-16 (ushort) output. Handles 1-byte (<0x80 ASCII), 2-byte (<0xe0), 3-byte (<0xf0), and 4-byte (<0xf8) sequences. Validates continuation bytes (checks 0x3f < byte - 0x80). Converts codepoints > 0x10000 to UTF-16 surrogate pairs (0xd800..0xdbff + 0xdc00..0xdfff). Validates against U+10FFFF maximum."
+### (param_1) - "undefined8: Unused context parameter"
+### (param_2) - "ushort*: State/accumulator for partial sequences (carry-over)"
+### (param_3) - "byte*: Current position in UTF-8 input buffer"
+### (param_4) - "byte*: End of UTF-8 input buffer"
+### (param_5) - "longlong*: Output pointer tracking (updated as bytes consumed)"
+### (param_6) - "longlong: Unused parameter"
+### (param_7) - "longlong: Unused parameter"
+### (param_8) - "longlong*: Output UTF-16 buffer pointer (updated as ushorts written)"
+### Return: bool - "true on error (invalid sequence), false on success"
+### Special Notes: Handles all valid UTF-8 sequences up to 4 bytes. Outputs UTF-16 code units, generating surrogate pairs for supplementary plane codepoints. Validates continuation byte format and U+10FFFF max.

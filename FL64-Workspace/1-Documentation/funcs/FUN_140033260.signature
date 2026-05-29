@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_140033260 | 0x140033260> - Size: 24
+### TAGS: [CRT, PTD, PER_THREAD_DATA, GUARD, TERMINATE]
+### Overview: "Per-thread data (PTD) existence guard. Calls __vcrt_getptd_noexit() to check if the CRT per-thread data structure has been allocated. If it returns NULL (PTD not initialized), calls FUN_1400437f4() which is a noreturn terminate handler."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Called by _SetImageBase, FUN_140032088, and other CRT exception handling functions to guard against uninitialized per-thread state. The noreturn path (FUN_1400437f4) terminates the process if PTD is missing.

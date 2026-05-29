@@ -1,0 +1,11 @@
+### <FUN_14000e2b0 | 0x14000e2b0> - Size: 280
+### TAGS: [LOCALE, NUM_PUT, INTEGER, FORMAT, UNSIGNED]
+### Overview: "num_put<char>::do_put integer formatter for unsigned decimal (%u) output. Structurally identical to FUN_14000e198 (octal) except the format specifier is 0x75 ('u') instead of 0x6f ('o'). Builds a format string from formatting state flags, calls FUN_140001110 for rendering, then FUN_14000bf18 for stream output."
+### (param_1) - "num_put<char,ostreambuf_iterator<char>>* this pointer"
+### (param_2) - "undefined8 output target/buffer pointer"
+### (param_3) - "undefined8* input iterator state (stream position)"
+### (param_4) - "longlong formatting state (locale, flags at +0x18, facet pointers)"
+### (param_5) - "undefined1 unused param (padding/alignment)"
+### (param_6) - "undefined8 value parameter (the integer to format)"
+### Return: undefined8 - param_2 (output buffer pointer)
+### Special Notes: Twin of FUN_14000e198 (octal). Part of num_put<char> integer formatting family.

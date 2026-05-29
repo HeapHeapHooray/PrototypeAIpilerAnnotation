@@ -1,0 +1,7 @@
+### _exception_enabled | 0x14005597c - Size: 186
+### TAGS: [CRT, FP, EXCEPTION, MATH, CONTROL_WORD]
+### Overview: "Checks whether floating-point exceptions are enabled in the FP control word. Tests bits of param_1 (exception mask) against param_2 (FP control word). For each enabled exception type (denormal=1, invalid=4, zero_divide=8, overflow=0x10, inexact=0x20), calls _set_statfp to record which exceptions fire and clears the corresponding bit from the mask. Returns true if all tested exceptions are masked (none enabled). Used by math error handlers to decide whether to raise exceptions or handle silently."
+### (param_1: uint) - "Exception mask: bit 0=denormal, bit 1=overflow, bit 2=zero_divide, bit 3=inexact, bit 4=invalid"
+### (param_2: ulonglong) - "FP control word / status word with exception flags at bits 9-12"
+### Return: bool - "true if no exceptions are enabled (all masked), false if any exception is unmasked"
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. Called from math error handlers like _except1, _raise_exc, and FP error handling routines in the CRT.

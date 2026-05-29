@@ -1,0 +1,6 @@
+### FUN_140038cdc | 0x140038cdc - Size: 972
+### TAGS: [CRT, PRINTF, FORMAT_STRING, OUTPUT]
+### Overview: "__stdio_common_vfprintf format specifier dispatcher. Routes printf-style format specifiers to type-specific handlers: d/i (signed int), o (octal), u (unsigned), x/X (hex lower/upper), a/A (hex float lower/upper), c/C (char/wide), e/E (scientific), f/F (fixed), g/G (general), n (write count), p (pointer), s/S (string), Z (wide string). Writes formatted output via string_output_adapter<char>::write_string."
+### (param_1: ulonglong*) - "Formatting state structure (flags at +5*8, width at +9*8, precision at +*8, output adapter at +0x8c)"
+### Return: ulonglong - 1 on success, 0 on error (via CONCAT71 return pattern)
+### Special Notes: Handles flag combinations: + (plus), - (minus/left), space, 0 (zero pad), # (alternate). Width and precision from state struct. Uses string_output_adapter for all output. Handles wide string (%S/%s) via FUN_14004ae14 MB→WC conversion.

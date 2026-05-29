@@ -1,0 +1,7 @@
+### FUN_1400466b0 | 0x1400466b0 - Size: 70
+### TAGS: [CRT, STRING, WIDE, COPY, SECURE, Documented-1]
+### Overview: "Wide string copy helper that checks a type tag before copying. If param_2[2] == 2 (indicating a wide string descriptor), calls FUN_14004b154 (wcsncpy_s variant) to copy up to param_2[1] wide chars from *param_2 to buffer at param_1+0x100 with capacity 0x10 (16). On wcsncpy_s failure, calls _invoke_watson (fatal). Returns 1 on success."
+### (param_1: longlong) - "Base address of destination; target buffer is at param_1 + 0x100"
+### (param_2: longlong*) - "Source descriptor: [0]=source pointer, [1]=max count, [2]=type tag (2=wide string)"
+### Return: uint - 1 on success; caller's in_EAX & 0xFFFFFF00 on non-type-2 path
+### Special Notes: This function appears to be a thin copy helper for a CRT or locale data structure that has inline string buffers. The _invoke_watson on failure indicates this is a non-recoverable operation — corruption of this data would be fatal.

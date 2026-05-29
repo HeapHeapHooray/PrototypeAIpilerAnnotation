@@ -1,0 +1,7 @@
+### __strncnt | 0x14004384c - Size: 21
+### TAGS: [CRT, STRING, COUNT, LIBRARY, VS2019]
+### Overview: "Counts characters in a string up to a maximum count, stopping at null terminator. Library-matched VS 2019 Release."
+### (_String: char*) - "Null-terminated input string"
+### (_Cnt: size_t) - "Maximum number of characters to count"
+### Return: size_t - "Number of characters before null terminator, capped at _Cnt"
+### Special Notes: _String is not modified. Returns _Cnt if no null terminator is found within the first _Cnt characters. Used by __crtLCMapStringA and other locale functions for safe bounded string length measurement.

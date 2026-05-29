@@ -1,0 +1,6 @@
+### use_facet<time_get<char,istreambuf_iterator<char>>> | 0x140029978 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, TIME_GET, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<std::time_get<char, istreambuf_iterator<char>>> — MSVC 2019 template instantiation for the time input facet. Lazily retrieves or creates the time_get<char> facet. Thread-safe via _Lockit. Allocates atomic facet ID from DAT_140073d38 counter if uninitialized, searches locale facet array, falls back to global locale, creates facet via time_get::_Getcat (not Getcat like other facets) if not found. Caches result in DAT_140073f90."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: time_get<char,istreambuf_iterator<char>>* - Pointer to the time_get facet, or noreturn on failure
+### Special Notes: Facet ID: DAT_140073f50. Cached at: DAT_140073f90. Uses time_get::_Getcat for facet creation (unlike most use_facet instantiations which use generic ::Getcat). Provides the time parsing facet used by time_get::do_get and do_get_time functions.

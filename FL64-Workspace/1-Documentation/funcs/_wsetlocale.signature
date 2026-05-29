@@ -1,0 +1,7 @@
+### _wsetlocale | 0x140045c38 - Size: 161
+### TAGS: [CRT, LOCALE, SETLOCALE, THREAD, Documented-1]
+### Overview: "_wsetlocale CRT function — Sets or retrieves the per-thread locale by category. Validates category index (must be < 6), acquires per-thread data via FUN_140047b5c, eagerly loads locale API function pointers, updates thread locale data flags (sets bit 4 at +0x3a8), then uses __crt_seh_guarded_call to perform the actual locale change operation."
+### (_Category) - "int locale category (0=LC_ALL, 1=LC_COLLATE, 2=LC_CTYPE, 3=LC_MONETARY, 4=LC_NUMERIC, 5=LC_TIME)"
+### (_Locale) - "wchar_t* locale name string (NULL to query, string to set)"
+### Return: wchar_t* - locale name string for the category, or NULL on error
+### Special Notes: Library-matched VS 2017/2019 Release. Uses __doserrno(0x16) for invalid category. Calls __acrt_eagerly_load_locale_apis and __acrt_update_thread_locale_data during init.

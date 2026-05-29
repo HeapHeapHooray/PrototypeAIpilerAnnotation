@@ -1,0 +1,12 @@
+### FUN_140012bc8 | 0x140012bc8 - Size: 1185
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE]
+### Overview: "num_put::do_put for wide (unsigned short) character integer formatting. Formats numeric output string as wide chars. Handles sign (+/-), hex prefix ('0x'/'0X' when (flags & 0x3000)==0x3000), digit grouping via ctype<unsigned_short> facet. Uses _Put() for output and _Rep() for padding. Supports field width alignment and locale decimal point detection."
+### (param_1) - "undefined8 - Unused/placeholder"
+### (param_2) - "undefined8* - Output SSO string buffer for formatted result"
+### (param_3) - "ulonglong* - Output state/iterator tracking"
+### (param_4) - "longlong - Formatting state (flags at +0x18, field width at +0x28, locale at +0x40)"
+### (param_5) - "short - Padding/fill character for field width alignment"
+### (param_6) - "byte* - Input digit string to format"
+### (param_7) - "ulonglong - Input string length"
+### Return: undefined8* - Pointer to filled output buffer
+### Special Notes: Wide (unsigned short) variant. Locale-aware: uses localeconv() decimal_point and use_facet<ctype> for character classification. Padding modes: left (0x40), right (0x100), internal (default). CFG dispatch via PTR__guard_dispatch_icall.

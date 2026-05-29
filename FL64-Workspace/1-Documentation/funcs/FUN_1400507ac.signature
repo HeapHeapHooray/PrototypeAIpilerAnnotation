@@ -1,0 +1,6 @@
+# FUN_1400507ac | 0x1400507ac - Size: 738
+### TAGS: [LOCALE, MONEYPUNCT, FACET_INIT, NARROW]
+### Overview: "moneypunct/numpunct facet initialization for narrow (char) locale. Allocates moneypunct structure (0x98 bytes via _calloc_base) and refcount (4 bytes). Copies 19 vtable/buffer pointers from the source template (PTR_DAT_140072070 series). Calls FUN_14004cf34 five times for locale string lookups: currency symbol (LCTYPE 0xe), decimal sep (0xf), thousands sep (0x10), group sizes (0xe wide, 0xf wide). Processes digit group patterns by stripping ';' separators and converting '0'-'9' characters to numeric values. Manages refcounts with LOCK/UNLOCK. Handles both fresh init (from template) and cloning (from existing locale)."
+### (param_1) - "longlong - Locale info pointer for facet initialization (__crt_locale_pointers)"
+### Return: undefined8 - 0 on success, non-zero on allocation failure (1=calloc fail, -1=locale string lookup fail)
+### Special Notes: Called during _Makexloc (0x14002c2a4) execution when constructing moneypunct facets. Uses _calloc_base for zero-initialized allocations. On failure: calls __acrt_locale_free_numeric to clean up partial init. Handles 5 locale string lookup results: 3 narrow (currency, decimal, thousands) and 2 wide (decimal, thousands).

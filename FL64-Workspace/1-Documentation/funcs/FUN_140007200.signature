@@ -1,0 +1,14 @@
+### -- Signature Body Specification Start --
+### FUN_140007200 | 0x140007200 - Size: 311
+### TAGS: [CRT, STRING, WIDE, CONCAT, GROW, MEMORY]
+### Overview: "std::wstring concatenation and growth with two-part copy. Allocates a wide-character buffer to hold concatenation of two source strings (param_5 wide chars from param_4, then param_7 wide chars from param_6). Grows to capacity param_5+param_7 aligned to 8, with minimum 10 elements. Uses 1.5x growth factor pattern. Allocates with sentinel header for large buffers (>0x1000 bytes via FUN_14003092c + alignment). Copies both segments via FUN_1400326b0 (memcpy) with null terminator."
+### (param_1) - "ulonglong* output SSO string struct: [0]=data_ptr, [2]=size, [3]=capacity"
+### (param_2) - "undefined8 unused"
+### (param_3) - "undefined8 unused"
+### (param_4) - "undefined8* first source string data pointer"
+### (param_5) - "longlong first source string element count"
+### (param_6) - "undefined8* second source string data pointer"
+### (param_7) - "longlong second source string element count"
+### Return: ulonglong* - "Filled output string struct (param_1)"
+### Special Notes: Minimum capacity = 10 wchar_t elements (20 bytes). Size is param_5+param_7. SSO-compatible (threshold 8 elements for inline storage? Possibly optimized due to 2-part copy precluding inline). Sentinel check via FUN_140039bb8 on heap blocks. Calls FUN_140001270 on size overflow wrapping beyond 0x7fffffffffffffff.
+### -- Signature Body Specification End --

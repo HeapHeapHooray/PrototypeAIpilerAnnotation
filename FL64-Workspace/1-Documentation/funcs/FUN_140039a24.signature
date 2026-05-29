@@ -1,0 +1,6 @@
+### FUN_140039a24 | 0x140039a24 - Size: 8
+### TAGS: [SETTER, GLOBAL, WRITE, Documented-1]
+### Overview: "Sets global variable _DAT_140074790 to the value of param_1, acting as a global state write primitive."
+### (param_1) - "The 64-bit value to store into _DAT_140074790"
+### Return: void
+### Special Notes: Counterpart to the getter pattern seen in other functions (FUN_140001100, FUN_140031494, etc.). The underscore prefix warning indicates overlapping symbols. Located in the 0x140074xxx data region. Likely used to configure or update a global state variable during CRT/application initialization.

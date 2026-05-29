@@ -1,0 +1,6 @@
+### FUN_140031178 | 0x140031178 - Size: 8
+### TAGS: [CLEAR, GLOBAL, RESET, Documented-1]
+### Overview: "Zeroes global variable _DAT_140074604, acting as a reset or initialization primitive for this state variable."
+### () - No parameters (void)
+### Return: void
+### Special Notes: The underscore prefix in _DAT_140074604 indicates overlapping symbols at the same address (Ghidra warning). Located near other CRT initialization globals (0x140074xxx range). Likely used during CRT startup or EH infrastructure initialization to ensure a clean initial state.

@@ -1,0 +1,10 @@
+### _Mbrtowc | 0x1400079b4 - Size: 409
+### TAGS: [CRT, LIBRARY, MBSTOWCS, UNICODE, CONVERSION, VS2017, VS2019]
+### Overview: "Visual Studio 2017/2019 library function. Converts a multi-byte character to a wide character. Handles SBCS (1 byte), DBCS (2 byte via _Isleadbyte table), and UTF-8 (4 byte) encodings. Returns -2 for incomplete sequences, -1 for invalid sequences."
+### (param_1) - "wchar_t* - Output wide character buffer"
+### (param_2) - "char* - Input multi-byte character (first byte of sequence)"
+### (param_3) - "size_t - Maximum number of bytes available in input"
+### (param_4) - "mbstate_t* - Conversion state (unused in this implementation)"
+### (param_5) - "_Cvtvec* - Locale/codecvt info containing: _Page (code page), _Isleadbyte (DBCS table), _Mbcurmax (max bytes per char), _Isclocale (C locale flag)"
+### Return: int - "Number of bytes consumed (1-4), -2 for incomplete input, -1 for invalid sequence (errno=0x2a), 0 for null character"
+### Special Notes: SBCS path (Mbcurmax==1 or Isclocale==1): direct byte-to-ushort assignment. DBCS path (Mbcurmax==2): checks Isleadbyte table for lead byte; if lead byte, consumes 2 bytes and calls MultiByteToWideChar. UTF-8 path (Mbcurmax==4): decodes 1-3 byte sequences with continuation byte validation (0x80-0xBF). Validates codepoint > 0x7FF and outside surrogate range (0xD800-0xDFFF). Returns -2 if insufficient bytes for complete sequence.

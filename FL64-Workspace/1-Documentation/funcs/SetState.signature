@@ -1,0 +1,8 @@
+### SetState | 0x1400333fc - Size: 12
+### TAGS: [CRT, EXCEPTION, FRAMEHANDLER3, STATE, Documented-1]
+### Overview: "__FrameHandler3::SetState — Sets the current state for a C++ exception handler frame. Part of MSVC x64 EH infrastructure (FH3 model). Writes the given state integer into the per-frame handler data structure at the offset specified by the FuncInfo's +0x1c field (which encodes the state variable slot offset relative to the frame base)."
+### (param_1: __uint64*) - "Frame pointer (stack frame base, typically RSP/RBP at function entry)"
+### (param_2: _s_FuncInfo*) - "Pointer to the function's FuncInfo structure describing the try/catch blocks and their state ranges. The +0x1c field contains the state variable offset within the frame."
+### (param_3: int) - "State value to set (index into the function's state machine, corresponding to which try block we are currently in)"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2019 Release CRT. Called by __InternalCxxFrameHandler during unwinding and catch-block dispatch to track which try-block the execution is currently in.

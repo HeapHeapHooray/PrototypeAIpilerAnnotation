@@ -1,0 +1,9 @@
+# FUN_14000c4f4 | 0x14000c4f4 - Size: 1293
+### TAGS: [LOCALE, LOCIMP, FACET_BUILDER, GLOBAL]
+### Overview: "_Locimp locale facet constructor for codecvt, ctype, numpunct, collate, and messages facets. Handles both fresh construction (allocates and initializes facets via FUN_14003092c) and cloning (via use_facet<> from existing locale). Uses atomic facet ID counters (DAT_140073d50/cf0/cf8/d00/d08) with _Lockit synchronization. Initializes: codecvt<unsigned_short,char,mbstate_t> (bit 2), ctype<char> (bit 8) with numpunct/codecvt sub-facets, collate (bit 2, second check). Then delegates to _Makexloc for extended facets, and calls both FUN_14001f2ec (wide) and FUN_14001e604 (narrow) full locale builders. Finalizes by OR-ing bitmask into facet mask and setting locale name via FUN_1400036e0."
+### (param_1) - "_Locinfo* locale info source"
+### (param_2) - "uint category bitmask (2=ctype/codecvt, 8=codecvt/numpunct)"
+### (param_3) - "_Locimp* locale implementation object to populate"
+### (param_4) - "locale* NULL=create new, non-NULL=clone from existing"
+### Return: _Locimp* - populated locale implementation object
+### Special Notes: This is a global locale constructor that builds both narrow and wide locale facets (delegates to FUN_14001f2ec and FUN_14001e604). Atomic facet ID allocation via DAT_140073d38 (shared counter). Part of std::locale::_Locimp construction hierarchy.

@@ -1,0 +1,6 @@
+### localeconv | 0x14003e0e8 - Size: 51
+### TAGS: [CRT, LOCALE, CONV, LCONV, Documented-1]
+### Overview: "Returns the current thread's lconv structure pointer, which contains locale-specific numeric and monetary formatting conventions (decimal point, thousands separator, currency symbol, grouping rules, etc.). Updates locale info via __acrt_update_locale_info if needed."
+### Parameters: None (void)
+### Return: lconv* - "Pointer to the lconv structure with current locale's formatting conventions. NULL on error."
+### Special Notes: Library-matched VS 2019 Release. Retrieves locale data from per-thread data structure (FUN_140047b5c). The lconv struct is located at offset +0xf8 in the locale data block. Called by num_put::do_put, money_put::do_put, and numpunct::_Init to get decimal_point and thousands_sep.

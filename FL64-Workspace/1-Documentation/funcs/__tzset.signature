@@ -1,0 +1,6 @@
+# __tzset | 0x14004dfb4 - Size: 64
+### TAGS: [CRT, TIMEZONE, DST, INIT, Documented-1]
+### Overview: "CRT timezone setter (tzset). Uses double-checked locking on global init flag DAT_140075194. If flag is 0, acquires lock via __acrt_lock(6), re-checks flag, calls FUN_14004de24 to initialize timezone data from the OS, increments the init flag atomically via LOCK/UNLOCK, and releases lock. If already initialized, returns immediately."
+### Parameters: None
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2017/2019 Release. Double-checked locking pattern for thread-safe one-time initialization. Related to FUN_14004d450 (DST validation) and FUN_14004dc9c (time zone data init). Called by time_put::do_put and other timezone-aware functions.

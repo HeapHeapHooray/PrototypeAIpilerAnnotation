@@ -1,0 +1,6 @@
+### _CallSettingFrame | 0x1400367d0 - Size: 64
+### TAGS: [CRT, SEH, EXCEPTION, FRAME, NLG, Documented-1]
+### Overview: "MSVC SEH frame setting function — part of structured exception handling. Calls _NLG_Notify() twice (before and after execution) with an intermediate call to FUN_1400364a0 for frame state management. Invokes the dispatch function pointer returned by _NLG_Notify."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Library function matched to VS 2019 Release. _NLG_Notify is the Non-local Goto notification system used by MSVC for SEH unwinding. _CallSettingFrame is called during exception handling to transfer control to catch blocks or unwind targets.

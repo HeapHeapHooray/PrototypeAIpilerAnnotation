@@ -1,0 +1,7 @@
+## FUN_140009180 | 0x140009180 - Size: 218 lines
+### TAGS: [CRT, LOCALE, CTYPE, FACET, _GETCAT, Documented-1]
+### Overview: "ctype<char>::_Getcat facet constructor. Allocates a 0x30-byte ctype facet, initializes with codecvt conversion tables from FUN_14000ee6c (_Getcvt), stores Cvtvec data and vtable pointer. Returns 2 (standard _Getcat return indicating facet created)."
+### (param_1) - "Output pointer to facet pointer (initialized on success)"
+### (param_2) - "Locale info parameter (name string at +0x28 or inline at +0x30 for 'C' locale)"
+### Return: undefined8 - Always 2 (facet category constant)
+### Special Notes: Uses FUN_14003092c (malloc) for allocation. Creates _Locinfo from locale name. Called by use_facet<ctype<char>> at 0x1400085c0. Vtable: PTR__scalar_deleting_destructor__14005b3e8.

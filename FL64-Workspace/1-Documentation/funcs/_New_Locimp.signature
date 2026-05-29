@@ -1,0 +1,6 @@
+### <_New_Locimp | 0x14000ec28> - Size: 49
+### TAGS: [CRT, LOCALE, LOCIMP, ALLOCATOR, Documented-1]
+### Overview: "std::locale::_Locimp::_New_Locimp — Allocates a new _Locimp object (0x38 bytes) via FUN_14003092c (malloc wrapper), then copy-constructs from the source _Locimp at param_1 via the _Locimp copy constructor. Returns the new _Locimp pointer, or NULL on allocation failure. Library function matched to VS 2019 Release."
+### (param_1: _Locimp*) - "Source _Locimp object to copy from"
+### Return: _Locimp* - Pointer to newly allocated and copy-constructed _Locimp, or NULL on OOM
+### Special Notes: Part of the MSVC locale locale::_Locimp infrastructure. The _Locimp structure (0x38 bytes) holds facet references and locale configuration data. Called during locale construction when cloning an existing locale.

@@ -1,0 +1,6 @@
+### <___lc_locale_name_func | 0x1400406e8> - Size: 50
+### TAGS: [CRT, LOCALE, NAME, PER_THREAD, Documented-1]
+### Overview: "Returns a pointer to the per-thread locale name array. Retrieves the per-thread data (PTD) via FUN_140047b5c, reads the locale data pointer at PTD+0x90, calls __acrt_update_locale_info to ensure freshness, then returns a pointer to the locale name character array at offset +0x128 in the locale data structure. Library function matched to VS 2019 Release."
+### Parameters: None
+### Return: wchar_t** - Pointer to per-thread locale name array (array of locale name strings)
+### Special Notes: This function is ___lc_locale_name_func from the MSVC CRT. The returned pointer is used by locale-aware functions to determine the current thread's locale setting for each category.

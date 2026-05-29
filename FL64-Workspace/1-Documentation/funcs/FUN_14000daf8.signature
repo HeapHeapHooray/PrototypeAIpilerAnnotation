@@ -1,0 +1,11 @@
+### FUN_14000daf8 | 0x14000daf8 - Size: 274
+### TAGS: [LOCALE, NUM_PUT, INTEGER, FORMAT_SIGNED]
+### Overview: "num_put::do_put for signed decimal integer (%d) - narrow char variant. Builds format string with flags (+, #, l) from formatting state at param_4+0x18, checks base flags (0xe00) to select format char: 'o' (octal), 'X'/'x' (hex), or 'd' (decimal). Calls FUN_140001110 for digit conversion, then FUN_14000bf18 for formatted output. Narrow-char counterpart to FUN_140027b60."
+### (param_1) - "num_put<char,...>* - this pointer"
+### (param_2) - "undefined8 - Output buffer context"
+### (param_3) - "undefined8* - Input iterator / digit source"
+### (param_4) - "longlong - Formatting state (flags at +0x18)"
+### (param_5) - "undefined1 - Format flags byte"
+### (param_6) - "uint - Value to format"
+### Return: undefined8 - Output buffer reference
+### Special Notes: Narrow char variant. Calls FUN_14000bf18 instead of FUN_14001e1d4 (wide variant). /GS protected.

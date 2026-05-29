@@ -1,0 +1,8 @@
+### TypeMatchHelper<class __FrameHandler4> | 0x140034ce0 - Size: 322
+### TAGS: [CRT, EH, FH4, TYPE_MATCH, EXCEPTION]
+### Overview: "FH4-specific TypeMatchHelper for C++ exception handling. Determines whether a catch handler's type (HandlerType4 at param_1) matches a thrown exception's type (_s_CatchableType at param_2 with _s_ThrowInfo at param_3). Compares type names via string comparison of the decorated names at RVA offsets resolved through _GetImageBase/_GetThrowImageBase. Checks const/volatile/reference qualifier compatibility via bit flags: param_1[4]&0x80 (const), param_1[4]&8 (volatile), param_1[4]&4 (reference), param_1[4]&2 (__unaligned); param_3->attributes bits 0/2/4/1 for const/volatile/unaligned/reference. Returns 1 if types are compatible (match or base class), 0 otherwise."
+### (param_1) - "struct FH4::HandlerType4* pointer to the catch handler's type descriptor"
+### (param_2) - "struct _s_CatchableType const* pointer to the thrown exception's catchable type descriptor"
+### (param_3) - "struct _s_ThrowInfo const* pointer to the thrown exception's type information"
+### Return: int - "1 if types are compatible (match via name equality + qualifier compatibility), 0 if incompatible"
+### Special Notes: Library function matched to Visual Studio 2019 Release CRT. Uses _GetImageBase for local module RVA resolution and _GetThrowImageBase for throw-site RVA resolution. The type name comparison is byte-by-byte string comparison with an offset subtraction for cross-module matching. Part of the FH4 exception dispatch pipeline alongside FUN_14003419c (FH4 handler) and FindHandlerForForeignException_FH4.

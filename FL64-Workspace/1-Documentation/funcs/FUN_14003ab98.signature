@@ -1,0 +1,7 @@
+### FUN_14003ab98 | 0x14003ab98 - Size: 67
+### TAGS: [CRT, STRTOD, FLOAT, PARSE, PATTERN_MATCH, Documented-1]
+### Overview: "Case-insensitive 5-character pattern matcher for floating-point string parsing. Twin of FUN_14003ab54 but with 5-character iteration loop. Compares against two parallel lookup tables at DAT_14005e7a8 and DAT_14005e7b0 (case-insensitive pairs). On match, advances both *param_1 and *param_2. Returns 1 on full 5-char match, 0 on mismatch."
+### (param_1: char*) - "Pointer to current input character (updated in-place)"
+### (param_2: undefined8*) - "Pointer to input stream source pointer (advanced on match)"
+### Return: undefined8 - Lower byte = 1 on full 5-char match, 0 on any mismatch
+### Special Notes: Twin of FUN_14003ab54 (4-char matcher). The 5-char pattern likely matches "nanny" or "inity" suffix in "infinity" parsing — parse_floating_point_possible_infinity first matches "inf" (3 chars), then uses this for the "inity" extension. Both use the parallel-table case-insensitive matching pattern with no branching per character.

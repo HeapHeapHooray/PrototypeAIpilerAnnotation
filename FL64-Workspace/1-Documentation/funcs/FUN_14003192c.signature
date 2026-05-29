@@ -1,0 +1,10 @@
+### FUN_14003192c | 0x14003192c - Size: 318
+### TAGS: [CRT, EH, TRY_BLOCK, SEARCH, FH4, FH3]
+### Overview: "C++ exception handling try-block lookup function. Searches the TryBlockMap entries for the try block that contains a given code offset (param_3). Uses binary search (upper/lower bound) to find the enclosing try block by checking if the faulting instruction pointer falls within the try block's code range [begin_offset, end_offset). Returns indices of the inner try block and enclosing try block in the output parameter array. Calls FUN_140033444 for try-block state initialization and FUN_1400437f4 (noreturn) on empty try-block map."
+### (param_1) - "undefined8* output array of 4 qwords: [0]=param_2, [1]=inner try block index, [2]=param_2, [3]=enclosing try block index+1"
+### (param_2) - "undefined8 context/function descriptor passed through to output"
+### (param_3) - "int code offset to search for in the TryBlockMap entries"
+### (param_4) - "ulonglong* pointer to exception/try-block state structure"
+### (param_5) - "longlong pointer to FuncInfo4 or _s_FuncInfo with try-block metadata"
+### Return: undefined8* - "Pointer to filled output array with try block indices"
+### Special Notes: Uses binary search (upper bound narrowing) over the TryBlockMap sorted by try-block begin offset. After binary search locates a candidate, performs a linear scan of all try blocks to find enclosing relationships. Returns (inner_index, outer_index+1) for the innermost and outermost enclosing try block. Part of both FH3 and FH4 exception dispatch pipelines.

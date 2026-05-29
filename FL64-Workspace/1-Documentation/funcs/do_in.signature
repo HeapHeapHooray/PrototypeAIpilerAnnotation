@@ -1,0 +1,13 @@
+### do_in | 0x140026144 - Size: 172
+### TAGS: [CRT, CODECVT, CONVERSION, MBTOWC, LOCALE, Documented-1]
+### Overview: "std::codecvt<ushort/wchar_t, char>::do_in — Converts a narrow multibyte character sequence to wide characters. Iterates over the input range [param_3, param_4), calling _Mbrtowc for each character. Returns 0 on complete conversion, 1 on partial conversion (incomplete multibyte sequence at end), or 2 on invalid multibyte sequence. Updates param_5 (next from input) and param_8 (next from output) iterators."
+### (param_1) - "longlong codecvt facet (locale conversion info at +0x10 as _Cvtvec)"
+### (param_2) - "undefined8 mbstate_t state reference"
+### (param_3) - "longlong Start of narrow input buffer"
+### (param_4) - "char* End of narrow input buffer"
+### (param_5) - "longlong* Output: updated 'from' pointer (next unconverted input byte)"
+### (param_6) - "wchar_t* Start of wide output buffer"
+### (param_7) - "wchar_t* End of wide output buffer"
+### (param_8) - "longlong* Output: updated 'to' pointer (next unfilled output wchar)"
+### Return: undefined8 - 0=ok (complete), 1=partial, 2=error
+### Special Notes: Two library matches (VS 2017 and VS 2019). Returns 1 (partial) when input bytes remain but output buffer is full, or when _Mbrtowc returns -2 (incomplete). Returns 2 (error) when _Mbrtowc returns -1 (invalid sequence). Advances param_5 by iVar2 bytes and param_8 by 2 bytes per successfully converted character.

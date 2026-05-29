@@ -1,0 +1,10 @@
+### parse_command_line<char> | 0x1400440a8 - Size: 447
+### TAGS: [CRT, COMMAND_LINE, PARSING, VS2019]
+### Overview: "MSVC parse_command_line<char> (Visual Studio 2019 Release). Parses a command-line string into argc/argv format. Handles double-quote escaping, backslash-quote sequences, and MBCS multi-byte characters. Populates argv array and char counts."
+### (param_1) - "Input command line string (char*)"
+### (param_2) - "Output argv array (char**), NULL to skip"
+### (param_3) - "Output character buffer (char*), NULL to skip"
+### (param_4) - "Output argument count (uint64*)"
+### (param_5) - "Output character count (uint64*)"
+### Return: void
+### Special Notes: Library Function identified by Ghidra: "void __cdecl parse_command_line<char>(char * __ptr64,char * __ptr64 * __ptr64,char * __ptr64,unsigned __int64 * __ptr64,unsigned __int64 * __ptr64)" from Visual Studio 2019 Release.

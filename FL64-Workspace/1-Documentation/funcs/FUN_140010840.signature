@@ -1,0 +1,9 @@
+# FUN_140010840 | 0x140010840 - Size: 352
+### TAGS: [CRT, STRING, WIDE, GROW, APPEND, ALIGNED]
+### Overview: "Wide string grow-and-append helper (variant 2). Similar to FUN_140007340 but uses FUN_140002280 (aligned allocation) for large buffers instead of the standard malloc. Appends a wide char to an SSO wide string. Growth: max(needed|7, cap+cap/2). SSO threshold: 8 wide chars."
+### (param_1) - "Wide string buffer struct (first qword: data pointer or inline buffer)"
+### (param_2) - "ulonglong number of additional wide chars needed"
+### (param_3) - "undefined8 unused (reserved)"
+### (param_4) - "undefined2 wide char to append"
+### Return: undefined8* - pointer to updated destination buffer
+### Special Notes: Calls FUN_140001310 (xbadalloc) on overflow, FUN_140001270 (bad_array_new_length) on size overflow, FUN_140002280 (aligned alloc) for large, FUN_14003092c (malloc) for small, thunk_FUN_140039c30 (free). Variant of FUN_140007340 with different large-allocation path.

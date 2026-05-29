@@ -1,0 +1,8 @@
+### FUN_140045418 | 0x140045418 - Size: 161
+### TAGS: [CRT, LOCALE, STRING, COPY, INIT, Documented-1]
+### Overview: "Wide string locale copy and key-initialization helper. Copies source string to destination via wcscpy_s, then conditionally calls FUN_140045bd0 to initialize locale-specific data (codecvt/ctype) when sentinel values at source+0x40 and source+0x80 are non-null. Calls _invoke_watson on wcscpy_s failure."
+### (param_1) - "wchar_t* destination buffer"
+### (param_2) - "rsize_t destination buffer size"
+### (param_3) - "wchar_t* source string with locale data at +0x40 and +0x80"
+### Return: void (noreturn on failure via _invoke_watson)
+### Special Notes: Part of locale initialization infrastructure. The offsets +0x40 and +0x80 correspond to narrow and wide locale facet data pointers within a locale structure.

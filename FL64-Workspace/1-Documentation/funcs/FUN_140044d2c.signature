@@ -1,0 +1,6 @@
+### FUN_140044d2c | 0x140044d2c - Size: 91
+### TAGS: [CRT, INIT, CLEANUP, MEMORY, Documented-1]
+### Overview: "Releases four global CRT initialization allocations (DAT_140075148, DAT_140075150, DAT_1400752a0, DAT_1400752a8) via FUN_1400473d4 and sets each to NULL. Returns 1 indicating success."
+### Parameters: None (void)
+### Return: undefined1 - "1 on success (cleanup completed)"
+### Special Notes: Called during CRT uninitialization to free startup-allocated global structures. Part of the CRT teardown pipeline. The four pointers are likely per-thread data or locale initialization structures.

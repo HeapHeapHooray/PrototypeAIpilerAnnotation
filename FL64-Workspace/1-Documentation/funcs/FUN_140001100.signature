@@ -1,0 +1,6 @@
+### FUN_140001100 | 0x140001100 - Size: 8
+### TAGS: [GETTER, GLOBAL, POINTER, Documented-1]
+### Overview: "Returns the address of global data block DAT_1400752e0, providing access to a pre-initialized structure or buffer."
+### () - No parameters (void)
+### Return: undefined * - "Pointer to DAT_1400752e0, a global data structure"
+### Special Notes: Located in the static initializer region (0x140001000 range). Serves as a simple accessor for a global data block. The pointer is used by callers that need read/write access to this global state.

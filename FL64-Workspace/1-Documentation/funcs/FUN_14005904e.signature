@@ -1,0 +1,7 @@
+# FUN_14005904e | 0x14005904e - Size: 32
+### TAGS: [CRT, LOCK, CLEANUP, CONDITIONAL, Documented-1]
+### Overview: "Conditionally releases lock type 3 (__acrt_lock(3)) if a flag byte at param_2 + 0x70 is non-zero."
+### (param_1: undefined8) - "Unused (vtable or this pointer slot)"
+### (param_2: longlong) - "Pointer to struct with a guard flag at +0x70"
+### Return: void
+### Special Notes: Checks byte at offset +0x70 as a guard flag. If non-zero (lock was acquired), calls __acrt_unlock(3). This is a conditional cleanup stub that only releases the lock if it was previously acquired, preventing double-unlock errors.

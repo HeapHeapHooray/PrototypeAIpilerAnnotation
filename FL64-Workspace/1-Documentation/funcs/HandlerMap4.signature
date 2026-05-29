@@ -1,0 +1,9 @@
+### HandlerMap4 | 0x1400352f0 - Size: 122
+### TAGS: [CRT, EXCEPTION, FH4, HANDLER_MAP, Documented-1]
+### Overview: "FH4::HandlerMap4::HandlerMap4 — Constructor for FH4 exception handler map. Decompresses a TryBlockMapEntry4 handler entry using bitfield lookup tables (DAT_14005c8e0/DAT_14005c8f0). Initializes handler count from compressed data, sets up handler entry pointers, and calls DecompHandler for full decompression."
+### (this) - "HandlerMap4* Uninitialized handler map (size 0x48+ bytes)"
+### (param_1) - "TryBlockMapEntry4* Try block map entry (handler data at +0xc offset)"
+### (param_2) - "__uint64 Image base address for relocation"
+### (param_3) - "int Additional parameter (forwarded to DecompHandler)"
+### Return: HandlerMap4* - Initialized handler map
+### Special Notes: Library-matched VS 2019 Release. Uses bitfield compression: low nibble of first byte indexes into DAT_14005c8e0 (shift) and DAT_14005c8f0 (mask). Part of FH4 (__FrameHandler4) exception handling model.

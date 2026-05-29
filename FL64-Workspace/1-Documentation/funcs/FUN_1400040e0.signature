@@ -1,0 +1,10 @@
+### FUN_1400040e0 | 0x1400040e0 - Size: 632
+### TAGS: [CRT, LOCALE, CODECVT, UTF8, UTF16, CONVERSION]
+### Overview: "std::codecvt<wchar_t, char, mbstate_t>::do_in — UTF-8 to UTF-16 decoder. Reads UTF-8 byte sequences (1-4 bytes: 0xxxxxxx, 110xxxxx, 1110xxxx, 11110xxx), validates continuation bytes (0x80-0xBF), produces UTF-16 code units with surrogate pair generation for codepoints >0xFFFF. Returns byte count consumed."
+### (param_1) - "undefined8 - codecvt facet object (unused)"
+### (param_2) - "ushort* - Output state/control: [0] holds accumulated code point or next UTF-16 unit"
+### (param_3) - "byte* - Input start pointer (UTF-8 byte sequence)"
+### (param_4) - "byte* - Input end pointer (past-the-end sentinel)"
+### (param_5) - "longlong - Maximum number of output characters to produce"
+### Return: ulonglong - Number of input bytes consumed (capped at 0x7fffffff)
+### Special Notes: Handles overlong sequence detection via continuation byte validation. Generates surrogate pairs (U+D800-U+DFFF) for codepoints > 0x10000. SSO output buffer (3 ushort slots) for partial code point state. Returns early on invalid UTF-8 sequence (stops at last valid position).

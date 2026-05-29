@@ -1,0 +1,7 @@
+### FUN_140057e74 | 0x140057e74 - Size: 121
+### TAGS: [CRT, STRING, SEARCH, SIMD, SSE, DOCUMENTED_1]
+### Overview: "SIMD-accelerated wide character search (wcschr-like). Uses SSE pshuflw instruction for 8-wide character comparison. Processes 16 bytes (8 wide chars) per iteration when address is 16-byte aligned. Returns pointer to matching wide character or NULL. Falls back to per-element comparison for unaligned data."
+### (param_1: ushort*) - "Null-terminated wide string to search"
+### (param_2: ushort) - "Wide character to find"
+### Return: ushort* - "Pointer to first occurrence of param_2 in param_1, or NULL if not found"
+### Special Notes: Uses SSE SIMD instructions (pshuflw, packed compare) for high-performance aligned searching. ~0xFE (254) byte penalty for unaligned access. Library-matched VS 2019 Release CRT.

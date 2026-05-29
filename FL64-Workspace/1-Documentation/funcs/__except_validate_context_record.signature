@@ -1,0 +1,6 @@
+## __except_validate_context_record | 0x1400364a4 - Size: 55
+### TAGS: [CRT, EXCEPTION, SEH, SECURITY, CFG, VALIDATE, Documented-1]
+### Overview: "__except_validate_context_record — Validates a CONTEXT record's RIP field against the current thread's stack limits during exception handling. If CFG is active (PTR__guard_check_icall != _guard_check_icall), checks that param_1->RIP (offset 0x98) falls within the valid stack range from the TEB. Triggers __fastfail(0xd) on violation."
+### (param_1: longlong) - "Pointer to a CONTEXT record structure; RIP at offset 0x98"
+### Return: void
+### Special Notes: Library-matched to VS 2019 Release. The stack limits come from TEB offsets +0x10 (StackLimit) and +0x08 (StackBase). The __fastfail(0xd) call (FATAL_APP_EXIT) terminates the process immediately. This prevents arbitrary code execution via corrupted exception context records.

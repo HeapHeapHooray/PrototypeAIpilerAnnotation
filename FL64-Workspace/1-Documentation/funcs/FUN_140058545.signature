@@ -1,0 +1,7 @@
+### FUN_140058545 | 0x140058545 - Size: 29
+### TAGS: [CRT, MEMORY, FREE, CLEANUP, DESTRUCTOR]
+### Overview: "Frees a heap pointer at offset 0x28 within a structure via thunk_FUN_140039c30 (free wrapper). Cleanup/destructor helper for structures holding a heap buffer at +0x28."
+### (param_1: undefined8) - "Context/this pointer (unused in function body)"
+### (param_2: longlong) - "Pointer to structure containing a freeable pointer at offset +0x28"
+### Return: void
+### Special Notes: Offset 0x28 variant. Part of cleanup helper family with offsets 0x38 (FUN_1400584fc) and 0x20 (FUN_14005885e, FUN_14005887b, FUN_140058898). Size in binary: 44 bytes.

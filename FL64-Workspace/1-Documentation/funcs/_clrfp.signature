@@ -1,0 +1,6 @@
+### _clrfp | 0x14004be70 - Size: 29
+### TAGS: [CRT, MATH, FP, EXCEPTION, Documented-1]
+### Overview: "Clears floating-point exception flags (VS 2017/2019 Release). Reads the current FP status register via _get_fpsr(), clears all FP exception flags via _fclrf(), and returns the previous exception flags masked to 6 bits (IE, DE, ZE, OE, UE, PE)."
+### Parameters: None (void)
+### Return: uint - Previous FP exception flags (low 6 bits: bit 0=INEXACT, 1=UNDERFLOW, 2=OVERFLOW, 3=DIVZERO, 4=DENORMAL, 5=INVALID)
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. The low 6 bits correspond to the x87 FP exception flags: precision, underflow, overflow, zero-divide, denormal, invalid operation.

@@ -1,0 +1,6 @@
+### FUN_140041190 | 0x140041190 - Size: 322
+### TAGS: [LOCALE, STRING, FACET_NAME, CONCATENATION]
+### Overview: "Locale facet name-to-value string builder (simpler 7-facet variant). Builds a colon-separated list of 7 locale facet name:value pairs, one per facet index 0..6. Uses _LocaleUpdate to access the per-thread locale data, then iterates 7 facet entries reading each name string (at facet+0x00) and value string (at facet+0x38) via strcpy_s. Calculates total buffer size by iterating all 7*2 strings first (two strlen passes each), then allocates via _malloc_base. Writes ':name:value:name:value:...' pairs into the buffer. Calls _invoke_watson on strcpy_s buffer overflow."
+### (param_1) - "__crt_locale_pointers* pointer to locale pointers descriptor for the target locale"
+### Return: char* - "Colon-separated 7-facet locale string buffer (malloced), or NULL on allocation failure"
+### Special Notes: This is a simpler variant of FUN_1400412dc (which builds 12 facet pairs). Both are part of locale name resolution for diagnostic or locale construction purposes. The 7 facets correspond to the basic locale facet categories. Calls _invoke_watson on any strcpy_s overflow (non-zero return). Uses FUN_1400473d4 for cleanup on function exit.

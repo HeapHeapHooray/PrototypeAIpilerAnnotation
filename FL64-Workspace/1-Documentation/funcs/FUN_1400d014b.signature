@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_1400d014b | 0x1400d014b> - Size: 24
+### TAGS: [APPLICATION, SYNCHRONIZATION, LOCK, HIGH_ADDRESS]
+### Overview: "High-address region synchronization primitive. Contains only LOCK()/UNLOCK() pairs with no other instructions. Located in the 0x1400dxxxx address range which is part of the high-address application dispatch region (same area as FUN_140120809)."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Decompilation artifact — the LOCK()/UNLOCK() pattern matches the same phenomenon seen in FUN_140120809 and other high-address functions (0x1401xxxxx region). Likely optimized, obfuscated, or VM-protected code that Ghidra cannot properly decompile. May represent an atomic operation, a synchronization primitive wrapper, or inlined interlocked instructions that Ghidra represents as LOCK()/UNLOCK().

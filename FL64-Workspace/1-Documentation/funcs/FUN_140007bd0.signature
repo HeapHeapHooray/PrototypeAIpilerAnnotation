@@ -1,0 +1,6 @@
+### FUN_140007bd0 | 0x140007bd0 (std::_Lockit::~_Lockit) - Size: 59
+### TAGS: [CRT, LOCALE, LOCKS, CLEANUP, DESTRUCTOR, Documented-1]
+### Overview: "std::_Lockit destructor. Decrements the global _Lockit reference count (DAT_140072000) atomically. If the count drops below 0, deletes all 8 critical sections at DAT_140073bb0 through DAT_140073cf0 (the iostream/locale lock array)."
+### Parameters: None
+### Return: void
+### Special Notes: Uses LOCK()/UNLOCK() primitives for atomic decrement. Paired with FUN_140007b94 (the _Lockit constructor). The 8 critical sections span 0x28 bytes each from DAT_140073bb0 to DAT_140073cf0.

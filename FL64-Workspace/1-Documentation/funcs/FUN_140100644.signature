@@ -1,0 +1,6 @@
+### FUN_140100644 | 0x140100644 - Size: 452
+### TAGS: [APPLICATION, CONTEXT_SAVE, SYNCHRONIZATION]
+### Overview: "Saves register context (R13, R14, R15) and CPU flags (CF, PF, AF, ZF, TF, IF) into a structure, calls FUN_1400da38d, then returns magic constant 0x2128d5d3. Contains LOCK/UNLOCK primitives."
+### (in_R9) - "Base pointer to a context/state structure; register and flag values are stored at various offsets within it"
+### Return: undefined8 - "Always returns 0x2128d5d3 (likely an obfuscated or decompiler-affected return value)"
+### Special Notes: High address (0x1401xxxxx). "WARNING: Removing unreachable block (ram,0x000140100770)" from Ghidra. Likely an application-level context dispatch, YIELD primitive, or SEH personality function. The register saves (R13,R14,R15) and flag state captures suggest a trampoline or fiber/thread context switch.

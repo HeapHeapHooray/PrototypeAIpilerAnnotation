@@ -1,0 +1,6 @@
+### destroy_ptd_array | 0x1400479fc - Size: 245 bytes
+### TAGS: [CRT, THREAD, PTD, CLEANUP, Documented-1]
+### Overview: "Destroys a per-thread data (__acrt_ptd) array. Frees multiple internal pointers (at offsets +0x00, +0x70, +0x58, +0x60, +0x68, +0x48, +0x50, +0x78, +0x80, +0x3c0) via FUN_1400473d4, then calls operator() for cleanup. Libraries: VS 2015/2017/2019."
+### (param_1) - "__acrt_ptd* Per-thread data structure to destroy"
+### Return: void
+### Special Notes: Checks if first pointer equals DAT_140060cb0 sentinel before freeing. Thread-local storage cleanup during DLL_PROCESS_DETACH or thread exit.

@@ -1,0 +1,9 @@
+FUN_140053a98 | 0x140053a98 - Size: 784
+TAGS: [CRT, CONSOLE, OUTPUT, WRITEFILE, ENCODING]
+Overview: "Console/text output writer with multi-encoding support. Writes text to file handle or console handle using ANSI, UTF-8, or UTF-16LE encoding. Handles console mode detection, CR/LF conversion, and error reporting."
+(param_1) - "uint file handle index into global state array DAT_140074d20"
+(param_2) - "wchar_t* input wide character buffer"
+(param_3) - "uint byte count to write"
+(param_4) - "longlong* errno context structure"
+Return: int - bytes written (non-negative) or -1 on error (with errno set)
+Special Notes: Routes to three encoding-specific writers: write_text_ansi_nolock (cVar2=0), write_text_utf8_nolock (cVar2=1), write_text_utf16le_nolock (cVar2=2). Falls back to WriteFile for non-console handles or when GetConsoleMode fails. Per-character _putwch_nolock with CR/LF expansion for console output. Global state array indexed by (param_1 & 0x3f) + handle_base.

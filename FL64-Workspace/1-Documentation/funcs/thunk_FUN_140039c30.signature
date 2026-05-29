@@ -1,0 +1,6 @@
+### thunk_FUN_140039c30 | 0x140030968 / 0x140030fc0 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, CRT, MEMORY, FREE, DEALLOCATION, Documented-1]
+### Overview: "Thunk to FUN_140039c30 — memory deallocation wrapper. Delegates to FUN_1400473d4 (_free_base), the CRT base heap deallocation routine."
+### (param_1: LPVOID) - "Pointer to memory block to free (may be NULL)"
+### Return: void
+### Special Notes: Two separate thunk instances at 0x140030968 and 0x140030fc0, both jumping to FUN_140039c30 at 0x140039c30. Duplicate thunks from different compilation units. Original FUN_140039c30 is a 17-byte function documented separately.

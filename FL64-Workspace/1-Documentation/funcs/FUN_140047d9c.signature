@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140047d9c | 0x140047d9c - Size: 190
+### TAGS: [CRT, THREAD, PER_THREAD_DATA, TLS, ARRAY, Documented-1]
+### Overview: "Gets per-thread data (PTD) using FlsGetValue with a global key (DAT_140072140). If no PTD exists, allocates a 0x3c8-byte structure via _calloc_base, initializes it via construct_ptd_array, and stores it via FlsSetValue. Handles the sentinel value 0xffffffffffffffff (FlsGetValue failure). Returns PTD indexed by param_2 * 0x3c8, allowing multiple PTD slots per thread. Calls FUN_1400473d4 for cleanup on allocation failure."
+### (param_1: undefined8) - "Unused"
+### (param_2: longlong) - "Per-thread data slot index (multiplied by 0x3c8 for offset)"
+### Return: __acrt_ptd* - "Pointer to per-thread data at offset param_2 * 0x3c8, or NULL on failure"
+### Special Notes: Uses a different FlsKey (DAT_140072140) from __vcrt_getptd_noexit (DAT_140072050), indicating separate PTD systems. The 0x3c8-byte structure is larger than the 0x80-byte structure in __vcrt_getptd_noexit. Calls construct_ptd_array for initialization.
+### -- Signature Body Specification End --

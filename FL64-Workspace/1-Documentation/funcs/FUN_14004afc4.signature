@@ -1,0 +1,9 @@
+# FUN_14004afc4 | 0x14004afc4 - Size: 376
+### TAGS: [CRT, MBTOWC, DBCS, GB18030]
+### Overview: "Multi-byte to wide char conversion helper. Converts a single multi-byte character (ANSI/DBCS/GB18030) to its wide-char equivalent. Used internally by the CRT encoding pipeline."
+### (param_1) - "LPWSTR output buffer for the converted wide character (can be NULL for dry-run)"
+### (param_2) - "byte* pointer to the input multi-byte character sequence"
+### (param_3) - "ulonglong maximum number of bytes available in the input"
+### (param_4) - "longlong* per-handle locale/encoding state (contains code page at +0xc, ctype tables at +0x0)"
+### Return: int - number of bytes consumed on success, 0 for null input, -1 on error (sets errno=0x2a)
+### Special Notes: Handles three code paths: (1) ASCII single-byte, (2) DBCS lead-byte via ctype flag check, (3) GB18030 (0xfde9) via FUN_140055210. Sets internal error state DAT_140075138 on failure.

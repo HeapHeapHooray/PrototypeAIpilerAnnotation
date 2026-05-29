@@ -1,0 +1,8 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### __std_type_info_compare | 0x140033218 - Size: 39
+### TAGS: [CRT, RTTI, TYPEINFO, COMPARE, Documented-1]
+### Overview: "MSVC RTTI type_info comparison function. Compares two type_info structures by their decorated name strings (offset +9 from the structure base, which is the __std_type_info_data name field). Performs byte-by-byte comparison until a mismatch or null terminator is found."
+### (param_1: longlong) - "Pointer to first type_info structure"
+### (param_2: longlong) - "Pointer to second type_info structure"
+### Return: uint - 0 if equal, otherwise negative if param_1 < param_2, positive if param_1 > param_2
+### Special Notes: Library-matched to VS 2019 Release. Short-circuits on identical pointers. Uses pointer arithmetic for efficient byte comparison.

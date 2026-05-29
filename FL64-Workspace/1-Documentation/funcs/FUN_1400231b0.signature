@@ -1,0 +1,12 @@
+### FUN_1400231b0 | 0x1400231b0 - Size: 129
+### TAGS: [CRT, LOCALE, NUM_GET, WRAPPER, DOUBLE]
+### Overview: "num_get::do_get wrapper for double extraction (twin of FUN_140022490). Unpacks stream state and format flags, calls do_get(double), stores the parsed double value in *param_7."
+### (param_1) - "undefined8 Not used directly"
+### (param_2) - "longlong* Output iterator buffer"
+### (param_3) - "longlong* Formatting state input"
+### (param_4) - "longlong* Input stream state"
+### (param_5) - "longlong Formatting state parameter"
+### (param_6) - "uint* Status flags"
+### (param_7) - "double* Output: parsed double value"
+### Return: longlong* - "Updated output buffer pointer"
+### Special Notes: Twin of FUN_140022490 from a different template instantiation. Identical structure but likely different vtable/facet parameters.

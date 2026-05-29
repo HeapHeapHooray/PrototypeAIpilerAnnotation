@@ -1,0 +1,13 @@
+### __acrt_WideCharToMultiByte | 0x14004d298 - Size: 173
+### TAGS: [CRT, ENCODING, WCHAR, MULTIBYTE, CONVERSION, Documented-1]
+### Overview: "__acrt_WideCharToMultiByte — CRT wrapper around WideCharToMultiByte Win32 API. Handles code page flag sanitization: for certain code pages (UTF-7/0xc42c-0xc434, UTF-8/65001, ISO-2022-JP/0xc42c, GB18030/0xfde9, etc.), the MB_ERR_INVALID_CHARS flag (bit 7) is cleared because these code pages do not support it. For UTF-7 (0xd698) and UTF-8 (65000/65001), also clears the lpUsedDefaultChar output. Delegates to the actual WideCharToMultiByte API call."
+### (param_1) - "uint CodePage identifier"
+### (param_2) - "uint dwFlags (MB_ERR_INVALID_CHARS filtered for certain code pages)"
+### (param_3) - "LPCWSTR Wide character source string"
+### (param_4) - "int Source string length (-1 = null-terminated)"
+### (param_5) - "LPSTR Destination multi-byte buffer"
+### (param_6) - "int Destination buffer size"
+### (param_7) - "LPCSTR Default character for unmappable chars"
+### (param_8) - "LPBOOL Used default char flag (cleared for UTF-7/UTF-8)"
+### Return: void (indirectly via WideCharToMultiByte)
+### Special Notes: Single library match to VS 2019 Release. The code page checks cover ISO-2022-JP (0xc42c-0xc435 range), UTF-7 (0xd698), ISO-2022-KR/CN (0xdea9-0xdeb3 range), and GB18030 (0xfde9). Called by FUN_14004c6d8 and other CRT encoding functions.

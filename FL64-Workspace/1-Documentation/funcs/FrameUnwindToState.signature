@@ -1,0 +1,9 @@
+# FrameUnwindToState | 0x140035b1c - Size: 362
+### TAGS: [CRT, EXCEPTION, FH3, UNWIND, FRAME_HANDLER]
+### Overview: "__FrameHandler3::FrameUnwindToState. Unwinds the stack to a specified state during C++ exception handling. Iterates the unwind map (UWMap) entries for a function, calling SetState and _CallSettingFrame for each state transition. Manages per-thread exception state nesting via a counter at +0x30."
+### (param_1) - "Establisher frame pointer (__uint64*)"
+### (param_2) - "_xDISPATCHER_CONTEXT* dispatch context with image base and function entry"
+### (param_3) - "_s_FuncInfo* FH3 function info structure (try block map, handler map)"
+### (param_4) - "Target state index to unwind to"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2019 Release CRT FH3. Calls GetCurrentState/SetState, _GetImageBase, _CallSettingFrame. Throws FUN_1400437f4 on invalid state.

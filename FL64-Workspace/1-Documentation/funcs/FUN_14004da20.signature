@@ -1,0 +1,6 @@
+### FUN_14004da20 | 0x14004da20 - Size: 633
+### TAGS: [CRT, TIME, TIMEZONE, TZSET, OFFSET_PARSER]
+### Overview: "CRT timezone offset setter (_tzset internal). Parses a timezone offset string in [+/-]HH:MM[:SS] format, converts hours/minutes/seconds to total seconds offset, and stores result in CRT global timezone variables. Compares against current timezone string (DAT_140075180) for early-exit optimization."
+### (param_1) - "wchar_t* - Timezone offset string (e.g., L\"+05:30\" or L\"-08:00\")"
+### Return: void
+### Special Notes: Uses FUN_14004d3b0/3b8/420/3c0/3a8/398 as timezone data accessors. Calls FUN_140055cc0 (string to long base 10) for digit parsing. Allocates string storage via _malloc_base + wcscpy_s. Uses FUN_1400473d4 for memory management. Calls _invoke_watson on allocation failure. Supports optional :SS (seconds) suffix.

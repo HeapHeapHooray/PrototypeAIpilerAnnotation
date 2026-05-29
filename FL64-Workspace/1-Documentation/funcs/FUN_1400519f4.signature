@@ -1,0 +1,6 @@
+## FUN_1400519f4 | 0x1400519f4 - Size: 233
+### TAGS: [CRT, LOCALE, CACHING, NAME_VALIDATION]
+### Overview: "Locale name caching and validation. Uses FUN_140048434 to resolve the locale name, compares against cached name in per-thread data (ptd+0x98). On match, copies the locale name via FUN_14004b154 (wcsncpy_s variant) and sets bit 2 in cached flags (ptd+0xa8). Returns resolution status derived from flags bit 2."
+### (param_1: ushort*) - "Locale name to resolve and cache"
+### Return: uint - "1 if resolved/match, 0 if unresolved"
+### Special Notes: /GS cookie protected. Calls _invoke_watson on wcsncpy_s failure. Uses post-increment loop for wcslen. Part of per-thread locale caching subsystem (ptd+0x98, ptd+0xa8, ptd+0x2f0).

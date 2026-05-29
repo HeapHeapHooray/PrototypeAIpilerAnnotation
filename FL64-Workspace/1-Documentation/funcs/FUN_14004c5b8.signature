@@ -1,0 +1,11 @@
+FUN_14004c5b8 | 0x14004c5b8 - Size: 288
+TAGS: [CRT, CONVERT, WCHAR_TO_MBYTE, WCTOMBS]
+Overview: "wcstombs_s-like secure wide-character to multi-byte conversion wrapper. Delegates to FUN_14004c6d8 (WideCharToMultiByte wrapper). Handles null parameter validation, buffer overflow detection, truncation mode, and size tracking. Returns count of bytes written excluding null terminator."
+(param_1) - "ulonglong* output pointer for written byte count (may be NULL)"
+(param_2) - "byte* output multi-byte buffer (may be NULL for size query)"
+(param_3) - "ulonglong size of output buffer in bytes"
+(param_4) - "LPCWSTR input wide character string"
+(param_5) - "ulonglong maximum input character count (0xFFFFFFFFFFFFFFFF = process entire string)"
+(param_6) - "longlong* errno/locale context structure"
+Return: undefined4 - 0 on success, EINVAL(0x16) on invalid params, ERANGE(0x22) on truncation, 0x50 on partial conversion
+Special Notes: Called by stdio subsystem for wide-to-multi-byte output conversion. Uses FUN_14004c6d8 for the actual conversion. Reports errors via param_6 errno context. When param_5 is 0xFFFFFFFFFFFFFFFF, processes the entire source string.

@@ -1,0 +1,9 @@
+### FUN_14002f20c | 0x14002f20c - Size: 263
+### TAGS: [CRT, LOCALE, COLLATE, TRANSFORM, STRING, Documented-1]
+### Overview: "collate::do_transform (narrow char). Transforms character string range [param_3, param_4) via _Strxfrm, stores into narrow SSO string buffer at param_2. Grows buffer iteratively using FUN_140004050 (string growth) until the transformed result fits."
+### (param_1) - "Collate facet object (collate<char>), with _Collvec at param_1+0x10"
+### (param_2) - "longlong* output narrow SSO string buffer (32-byte struct, SSO threshold 15)"
+### (param_3) - "char* start of input string range"
+### (param_4) - "char* end (exclusive) of input string range"
+### Return: longlong* - pointer to filled output buffer
+### Special Notes: Part of std::collate<char>::do_transform. Calls _Strxfrm in a retry loop: if _Strxfrm returns > current buffer size, grows buffer and retries. Null-terminates result.

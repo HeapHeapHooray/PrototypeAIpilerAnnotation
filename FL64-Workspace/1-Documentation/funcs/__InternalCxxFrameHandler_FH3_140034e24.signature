@@ -1,0 +1,13 @@
+# __InternalCxxFrameHandler<class___FrameHandler3> | 0x140034e24 - Size: 566
+### TAGS: [CRT, EXCEPTION, FH3, FRAME_HANDLER, DISPATCH]
+### Overview: "Top-level FH3 exception frame handler (__InternalCxxFrameHandler template instantiation). Validates exception record codes (C++ EH 0x19930520=exception, 0x19930522=collided unwind, 0x19930524=normal unwind), dispatches to FH3 state management (__FrameHandler3::FrameUnwindToEmptyState/FrameUnwindToState, FUN_140033cd4 for type matching), and returns ExceptionContinueSearch."
+### (param_1) - "EHExceptionRecord* - Exception record (code, flags, exception params)"
+### (param_2) - "__uint64* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_xDISPATCHER_CONTEXT* - Dispatch context (image base, function entry)"
+### (param_5) - "_s_FuncInfo* - FH3 function info structure (try block map, handler map)"
+### (param_6) - "int - Handler index or cookie"
+### (param_7) - "__uint64* - Handler frame pointer"
+### (param_8) - "uchar - Flags (bit 5=collided unwind, bit 6=unwind)"
+### Return: _EXCEPTION_DISPOSITION - Always ExceptionContinueSearch (1) after dispatch
+### Special Notes: Library function from Visual Studio 2019 Release. FH3 twin of __InternalCxxFrameHandler<FH4> at 0x14003505c. Validates context record via __except_validate_context_record. Uses _s_FuncInfo (FH3) instead of FuncInfo4 (FH4). For collided unwinds: computes target state via FUN_140033454, then calls FrameUnwindToState. For clean-up unwinds: calls FrameUnwindToEmptyState. When the EH code is neither C++ nor unwind/collided-unwind and param_5's 'no-unwind' bit is set, returns ExceptionContinueSearch immediately. For C++ exception dispatch (0x19930520): calls FUN_140033cd4 with the handler search parameters.

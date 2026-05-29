@@ -1,0 +1,12 @@
+### FUN_14001306c | 0x14001306c - Size: 1185
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE]
+### Overview: "num_put::do_put for wide (unsigned short) character integer formatting (variant 2). Structurally identical to FUN_140012bc8. Same logic: sign detection, hex prefix when (flags & 0x3000)==0x3000, digit grouping via ctype facet, field width padding via _Put()/_Rep(). Different vtable/facet type instantiation."
+### (param_1) - "undefined8 - Unused/placeholder"
+### (param_2) - "undefined8* - Output SSO string buffer"
+### (param_3) - "ulonglong* - Output state/iterator"
+### (param_4) - "longlong - Formatting state (flags +0x18, field width +0x28, locale +0x40)"
+### (param_5) - "short - Fill/padding character"
+### (param_6) - "byte* - Input digit string"
+### (param_7) - "ulonglong - Input length"
+### Return: undefined8* - Pointer to filled output buffer
+### Special Notes: Twin of FUN_140012bc8. Separate template instantiation from a different translation unit in MSVC's <locale> static library. Uses FUN_14003d9f0 for char lookup, FUN_140028ebc for digit group positioning.

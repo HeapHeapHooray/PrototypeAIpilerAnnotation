@@ -1,0 +1,6 @@
+### getSystemCP | 0x14004ef30 - Size: 125
+### TAGS: [CRT, LOCALE, CODEPAGE, SYSTEM, Documented-1]
+### Overview: "getSystemCP — Returns the system code page identifier based on the parameter: -2 returns OEM code page (GetOEMCP), -3 returns ANSI code page (GetACP), -4 returns locale-specific code page from per-thread locale data. Sets DAT_140075288 flag to indicate a system code page was requested."
+### (param_1) - "int Code page selector: -2=OEM, -3=ANSI, -4=locale-specific"
+### Return: int - Code page identifier
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Uses _LocaleUpdate for locale context. DAT_140075288 tracks system CP request.

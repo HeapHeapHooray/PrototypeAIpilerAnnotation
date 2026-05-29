@@ -1,0 +1,15 @@
+# FUN_14004ab2c | 0x14004ab2c - Size: 740
+### TAGS: [CRT, PRINTF, FLOAT_FORMAT, FORMAT_DISPATCHER]
+### Overview: "Floating-point format specifier dispatcher for printf %a/%A/%e/%E/%f/%F/%g/%G. Validates parameters (non-null buffers, non-zero sizes). Dispatches based on format character: 'A'/'a' (hex) → FUN_140049ffc, 'E'/'e' (scientific) → FUN_14004a3b0, 'F'/'f' (fixed) → FUN_14004a690, 'G'/'g' (general) → FUN_14004a8c0. Handles special values (NaN/Inf) with precomputed string tables (PTR_DAT_140061e00). Implements rounding mode selection and precision control. Sets errno=0x16 on parameter validation failure."
+### (param_1) - "double* - Input double value to format"
+### (param_2) - "undefined1(*)[16] - Output buffer for formatted string"
+### (param_3) - "ulonglong - Output buffer size"
+### (param_4) - "char* - Additional format parameters"
+### (param_5) - "rsize_t - Size/limit parameter"
+### (param_6) - "int - Format specifier character ('A','E','F','G','a','e','f','g')"
+### (param_7) - "uint - Precision control flags"
+### (param_8) - "ulonglong - Additional format flags (bit 3=special values, bit 4=case, bit 5=rounding mode override)"
+### (param_9) - "__acrt_rounding_mode - Rounding mode for the conversion"
+### (param_10) - "longlong* - Error/output status structure"
+### Return: undefined8 - 0 on success, errno value (0x16=Einval) on parameter error
+### Special Notes: Part of __stdio_common_vfprintf floating-point formatting subsystem. NaN/Inf string tables at PTR_DAT_140061e00: index 0-3=nan/nan/INF/Inf, 4-7=NAN/NAN/NAN/Inf, 8-11=inf/infinity/INF/INFINITY, 12-15=snan/nan/SNaN/NAN. Calls FUN_140039ac8 (invoke_watson/unexpected) on critical failures.

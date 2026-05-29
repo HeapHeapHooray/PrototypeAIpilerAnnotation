@@ -1,0 +1,10 @@
+### do_length | 0x140026230 - Size: 159
+### TAGS: [CRT, CODECVT, MB_TO_WCHAR, LENGTH, VS2019, Documented-1]
+### Overview: "std::codecvt<wchar_t,char,_Mbstatet>::do_length or <unsigned short,char,_Mbstatet>::do_length. Counts how many source bytes would be consumed to produce at most param_5 destination wide characters. Iterates through the source range calling _Mbrtowc until limit reached or error."
+### (param_1) - "codecvt: this pointer +0x10 (passed to _Mbrtowc as _Cvtvec*)"
+### (param_2) - "mbstate_t*: conversion state tracking partial sequences"
+### (param_3) - "char*: start of source multi-byte input"
+### (param_4) - "char*: end of source multi-byte input"
+### (param_5) - "longlong: maximum number of wide characters to produce"
+### Return: ulonglong - number of source bytes consumed (up to INT_MAX)
+### Special Notes: For zero-length conversion (_Mbrtowc returns 0), advances by 1 byte. Caps result to 0x7FFFFFFF. Library-matched: VS 2019 Release, codecvt facet.

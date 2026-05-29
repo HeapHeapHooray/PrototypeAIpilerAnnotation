@@ -1,0 +1,7 @@
+### FUN_1400218cc | 0x1400218cc - Size: 7
+### TAGS: [LOCALE, FACET, CONSTRUCTOR, WIDE_STRING, Documented-1]
+### Overview: "Locale facet constructor — zeroes a 4-qword struct and calls FUN_140001aa0 (wide string copy constructor) for initialization."
+### (param_1: undefined8) - "Opaque parameter forwarded to constructor"
+### (param_2: undefined8*) - "Pointer to 32-byte uninitialized struct (facet buffer)"
+### Return: undefined8* - Pointer to the initialized facet buffer
+### Special Notes: Twin of FUN_1400218a0 but uses FUN_140001aa0 (wide string copy ctor) instead of FUN_140012b00. Size in binary: 44 bytes.

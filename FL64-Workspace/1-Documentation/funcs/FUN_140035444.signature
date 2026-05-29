@@ -1,0 +1,7 @@
+### FUN_140035444 | 0x140035444 - Size: 60
+### TAGS: [CRT, EXCEPTION, COPY_CTOR, STD_EXCEPTION, Documented-1]
+### Overview: "std::exception copy constructor variant. Sets vtable to PTR_FUN_14005a4c8, zeroes fields [1] and [2], copies exception message buffer via __std_exception_copy, then updates vtable to PTR_FUN_14005ca48."
+### (param_1: undefined8*) - "Destination exception object buffer"
+### (param_2: longlong) - "Source exception object to copy from"
+### Return: undefined8* - "Pointer to the constructed exception object"
+### Special Notes: Vtable-switching construction pattern. Uses PTR_FUN_14005ca48 (different vtable from the previously documented std::exception copy ctors). Template twin from a different MSVC EH translation unit.

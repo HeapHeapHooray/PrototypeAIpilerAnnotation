@@ -1,0 +1,6 @@
+## __acrt_locale_free_lc_time_if_unreferenced | 0x140051318 - Size: 54
+### TAGS: [CRT, LOCALE, TIME, CLEANUP, REFCOUNT, Documented-1]
+### Overview: "__acrt_locale_free_lc_time_if_unreferenced — Conditionally frees locale time data. Checks if param_1 is non-NULL, not a sentinel pointer (PTR_DAT_140061780), and has zero references at offset +0x15c. If all conditions met, calls __acrt_locale_free_time followed by FUN_1400473d4 (memory free)."
+### (param_1: undefined**) - "Pointer to locale time data structure (__crt_lc_time_data*)"
+### Return: void
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. The sentinel check against PTR_DAT_140061780 ensures the function doesn't free the static "C" locale's time data. The refcount at +0x15c tracks how many locale objects reference this time data; it's only freed when the last reference is released.

@@ -1,0 +1,10 @@
+### FUN_140043648 | 0x140043648 - Size: 30
+### TAGS: [CRT, LOCALE, STRING, WIDE, WRAPPER, Documented-1]
+### Overview: "Wide-string locale processing wrapper that forwards to FUN_140043668 with a null locale pointer (default locale). Five parameters (input ushort buffer, size, source ushort buffer, output pointer, additional output) are passed through unchanged."
+### (param_1: ushort*) - "Input wide string buffer to process"
+### (param_2: ulonglong) - "Size parameter for the operation"
+### (param_3: ushort*) - "Source wide string or locale-dependent data"
+### (param_4: uint*) - "Output pointer or result code"
+### (param_5: undefined**) - "Additional output or state pointer"
+### Return: void
+### Special Notes: Wide-char counterpart to FUN_14004143c. Supplies a null __crt_locale_pointers (default locale) to FUN_140043668. Part of the MSVC wide locale string conversion API family.

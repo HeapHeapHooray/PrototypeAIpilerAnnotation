@@ -1,0 +1,7 @@
+### FUN_14004fa68 | 0x14004fa68 - Size: 866
+### TAGS: [CRT, ENVIRONMENT, PUTENV, WCHAR]
+### Overview: "CRT _wputenv_s / _wsetenv implementation. Parses 'KEY=VALUE' wide string, searches process environment block via _wcsnicoll for matching key, and updates/removes the entry. Manages heap-allocated environment block (DAT_140074b10) with _recalloc_base for growth. Calls SetEnvironmentVariableW to synchronize with OS."
+### (param_1) - "wchar_t*: Input 'KEY=VALUE' string (may omit '=VALUE' to remove)"
+### (param_2) - "int: 0=do not copy string (use directly), non-0=allocate copy with _calloc_base"
+### Return: wchar_t* - 0=success, 0xFFFFFFFFFFFFFFFF=error (errno=0x16 invalid, 0x2A file exists)
+### Special Notes: Uses __dcrt_get_or_create_wide_environment_nolock for env block access. _calloc_base for env block array (8-byte pointers). _wcsnicoll for case-insensitive key comparison. __doserrno for error reporting. /GS protected.

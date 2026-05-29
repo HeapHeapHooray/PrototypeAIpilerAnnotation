@@ -1,0 +1,7 @@
+### iswctype | 0x14004c068 - Size: 108
+### TAGS: [CRT, CTYPE, WIDE, CLASSIFICATION, Documented-1]
+### Overview: "Wide character classification function. For characters < 0x100, performs fast table lookup into the ctype table at PTR_DAT_140072128 (WORD per character). For characters >= 0x100, calls GetStringTypeW with type 1 (glyph type) to obtain classification flags. Returns the bitwise AND of the character's type flags with the requested _Type mask. WEOF (0xffff) always returns 0."
+### (_C) - "wint_t Character to classify (WEOF = 0xffff)"
+### (_Type) - "wctype_t Bitmask of type flags to test"
+### Return: int - Non-zero if character matches any of the requested type flags, 0 otherwise
+### Special Notes: Library function matched to VS 2019 Release. The table at PTR_DAT_140072128 is the CRT's ctype classification table for ASCII/ISO-8859-1. GetStringTypeW provides Unicode categorization for higher code points. Used by iswalnum, iswalpha, iswdigit, iswspace, etc.

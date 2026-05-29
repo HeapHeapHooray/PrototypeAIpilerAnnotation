@@ -1,0 +1,6 @@
+### FUN_1400307ac | 0x1400307ac - Size: 156
+### TAGS: [CRT, SECURITY, CFG, GUARD_ICALL]
+### Overview: "Control Flow Guard (CFG) failure handler. Triggered when __guard_dispatch_icall detects an invalid indirect call target. Calls IsProcessorFeaturePresent(0x17) for CFG check, invokes __fastfail(FAST_FAIL_GUARD_ICALL_FAILURE) via swi(0x29), captures exception context, and calls __raise_securityfailure to terminate the process with STATUS_STACK_BUFFER_OVERRUN (0xC0000409)."
+### (param_1) - "Exception/error code identifier forwarded to the security failure reporter"
+### Return: void (noreturn — process terminated)
+### Special Notes: References DAT_140074040 (exception code record), DAT_1400740e0 (context record), DAT_140074050 (exception address). Calls __raise_securityfailure at 0x140030843. Standard VS 2019 CFG failure path.

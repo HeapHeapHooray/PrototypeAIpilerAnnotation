@@ -1,0 +1,7 @@
+### setlocale | 0x14003e09c - Size: 76
+### TAGS: [CRT, LOCALE, STRING, API, Documented-1]
+### Overview: "Standard C library setlocale function (VS 2017/2019 Release). Calls __acrt_eagerly_load_locale_apis() to ensure locale API function pointers are resolved, then delegates to internal operator()<> dispatcher which constructs locale data and returns the canonical locale name string."
+### (_Category: int) - "Locale category: LC_ALL(0), LC_COLLATE(1), LC_CTYPE(2), LC_MONETARY(3), LC_NUMERIC(4), LC_TIME(5), LC_MESSAGES(6)"
+### (_Locale: char*) - "Locale name string (e.g., 'en-US', 'C', or NULL to query current locale). Composite format 'LC_xxx=value;...' also supported."
+### Return: char* - "Pointer to canonical locale name string, or NULL on error"
+### Special Notes: Library-matched to VS 2017/2019 Release CRT. Thin wrapper around __acrt_eagerly_load_locale_apis + internal operator() dispatcher.

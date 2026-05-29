@@ -1,0 +1,6 @@
+## FUN_140043dc0 | 0x140043dc0 - Size: 197 lines
+### TAGS: [CRT, INIT, LOCK, LOCALE, Documented-1]
+### Overview: "CRT locale/iostream initialization controller. Guarded by DAT_1400749f8 flag (skip if already initialized). Acquires a lock (DAT_1400749e8 = 1), then processes initialization based on the value at *param_1: if 0, calls FUN_140044c78 on DAT_140074b28 and checks/restores a global compare function via guard_dispatch_icall; if 1, calls FUN_140044c78 on DAT_140074b40; otherwise skips. Then calls FUN_140044fac (dynamic initializer run) for DAT_14005a480/DAT_14005a4a0 if path 0, and always for DAT_14005a4a8/DAT_14005a4b0. Finally, if param_1[1] == 0, sets DAT_1400749f8 = 1 and sets *param_1[2] = 1 (init complete flag)."
+### (param_1) - "undefined8* Pointer to initialization state structure: [0]=init path selector, [1]=done flag, [2]=completion marker"
+### Return: void
+### Special Notes: Controlled by DAT_1400749f8 (byte) as a once-completed flag. The lock uses DAT_1400749e8. The guard_dispatch_icall at 0x14005a3d0 is a CFG (Control Flow Guard) dispatch point. Calls FUN_140044fac which iterates dynamic initializer tables.

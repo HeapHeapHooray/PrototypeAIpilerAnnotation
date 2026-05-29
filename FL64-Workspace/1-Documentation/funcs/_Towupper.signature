@@ -1,0 +1,7 @@
+### _Towupper | 0x14003002c - Size: 120
+### TAGS: [CRT, LOCALE, CTYPE, WIDE_CHAR, UPPERCASE, Documented-1]
+### Overview: "Converts a wide character to uppercase using locale-aware mapping. Fast path for C locale with ASCII range check. Locale-aware path uses __crtLCMapStringW with LCMAP_UPPERCASE (0x200)."
+### (param_1: wchar_t) - "Input wide character to convert"
+### (param_2: _Ctypevec*) - "Locale ctype vector (LocaleName, ctype table, code page)"
+### Return: wchar_t - "Uppercase equivalent of param_1 (unchanged if no uppercase mapping)"
+### Special Notes: Library function matched to VS 2019 Release. If param_2->_LocaleName is NULL and param_1 < 0x100, uses fast path: subtracts 0x20 if in 'a'-'z' range (0x61-0x7a). Otherwise uses LCMapStringW. Returns original char on LCMapStringW failure.

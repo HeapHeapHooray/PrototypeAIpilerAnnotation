@@ -1,0 +1,6 @@
+## _configthreadlocale | 0x140045624 - Size: 105 lines
+### TAGS: [CRT, LOCALE, THREAD, CONFIG, Documented-1]
+### Overview: "_configthreadlocale — Enables or disables per-thread locale mode. _Flag=-1: globally enables per-thread locale (sets DAT_1400724d4=-1), returns current state. _Flag=0: query only, no change. _Flag=1: enable per-thread locale for current thread (OR bit 1 at ptd+0x3a8). _Flag=2: disable per-thread locale (AND ~bit 1). Returns 2 - (current per-thread state active). On invalid _Flag, sets errno=0x16 (EINVAL) and calls FUN_140039b98 (invoke_watson), returns -1."
+### (_Flag: int) - "0=query, 1=enable, 2=disable, -1=global enable"
+### Return: int - "2 - (per_thread_enabled ? 1 : 0). Returns 2 (disabled) or 1 (enabled) on success, -1 on error."
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Gets per-thread data via FUN_140047b5c(). Global state at DAT_1400724d4 controls system-wide per-thread locale mode.

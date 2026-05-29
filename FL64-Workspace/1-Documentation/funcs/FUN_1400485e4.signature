@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/FUN_1400485e4.signature
+### -- Signature Body Specification Start --
+### <FUN_1400485e4 | 0x1400485e4> - Size: 112
+### TAGS: [CRT, SYNCHRONIZATION, CRITICAL_SECTION, INIT, Documented-1]
+### Overview: "CRT critical section initialization wrapper — tries to load InitializeCriticalSectionEx via dynamic API lookup (FUN_140047f6c). If available (Windows Vista+): calls InitializeCriticalSectionEx with all three parameters (section, spin count, flags). If not available (Windows XP/2003): falls back to InitializeCriticalSectionAndSpinCount with two parameters. Uses CFG dispatch (PTR__guard_dispatch_icall) for the dynamically loaded function."
+### (param_1: LPCRITICAL_SECTION) - "Pointer to CRITICAL_SECTION structure to initialize."
+### (param_2: DWORD) - "Spin count for the critical section (used by both the modern and legacy path)."
+### (param_3: undefined4) - "Flags for InitializeCriticalSectionEx (passed only on Vista+ path; ignored on XP fallback). Typically 0 or CRITICAL_SECTION_NO_DEBUG_INFO."
+### Return: void
+### Special Notes: CRT internal wrapper for __crtInitializeCriticalSectionEx pattern. The dynamic API lookup (FUN_140047f6c with ordinal 0xe = kernel32.dll) allows the binary to run on Windows XP while using the newer API on Vista+. Called during CRT startup for locale locks and other synchronization primitives.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

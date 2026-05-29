@@ -1,0 +1,7 @@
+### _LocaleUpdate | 0x140036e28 - Size: 155
+### TAGS: [CRT, LOCALE, RAII, UPDATE]
+### Overview: "RAII locale update class constructor (_LocaleUpdate::_LocaleUpdate). If param_1 is NULL and per-thread locale data is active (DAT_140074b6c != 0), gets per-thread locale data via FUN_140047b5c, calls __acrt_update_locale_info and FUN_140048af8 to refresh locale state, and sets a dirty flag (bit 1 at offset +0x3a8) to track that locale was modified. If param_1 is provided, directly copies locale pointer references from the __crt_locale_pointers structure. Returns early when param_1 is not NULL or when per-thread locale is inactive."
+### (this) - "_LocaleUpdate* Output structure storing locale pointers at +0x08, +0x10, and dirty flag at +0x18"
+### (param_1) - "__crt_locale_pointers* Locale to use. NULL means use per-thread locale and mark dirty."
+### Return: _LocaleUpdate* - Pointer to initialized _LocaleUpdate object
+### Special Notes: Library function matched to VS 2017/2019 Debug/Release. The dirty flag (bit 1, value 2) is cleared by _LocaleUpdate destructor (FUN_140039a2c or similar) to restore original state.

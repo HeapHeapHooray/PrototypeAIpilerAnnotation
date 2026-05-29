@@ -1,0 +1,8 @@
+### FUN_1400476a0 | 0x1400476a0 - Size: 179
+### TAGS: [LOCALE, FORMAT, OUTPUT, STRING, Documented-1]
+### Overview: "String format helper — processes a format modifier specifier (param_2) against a locale context. If param_2 is NULL or empty string, falls back to FUN_140052b5c for default formatting. Otherwise, uses internal state via FUN_1400474e4 (format parse), FUN_1400475bc (output builder) with a temporary locale struct. Handles both NULL input (creates temporary context) and non-NULL input paths."
+### (param_1) - "undefined1 (*) [16] - Output/result array (16-byte buffer)"
+### (param_2) - "short* - Format modifier specifier string (wide), or NULL for default"
+### (param_3) - "ulonglong - Length or modifier parameter"
+### Return: undefined1 (*) [16] - Pointer to output buffer (param_1 if successful, 0 on failure in non-NULL path)
+### Special Notes: When param_2 is non-NULL, creates a local_38/local_30/local_28/local_20 locale context. Calls FUN_140047470 to validate/parse the modifier. If validation fails, returns 0. Uses FUN_140039c30 to free temporary resources.

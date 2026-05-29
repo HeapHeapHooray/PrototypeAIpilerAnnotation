@@ -1,0 +1,6 @@
+### FUN_140044ed4 | 0x140044ed4 - Size: 8
+### TAGS: [CRT, SECURITY, GLOBAL, SETTER, CFG, COOKIE, Documented-1]
+### Overview: "Global state setter that stores param_1 into the global variable _DAT_140074b60. This global is the security cookie complement/reference value used by the CRT CFG dispatch gate (FUN_140044edc) for rotated XOR comparison against the /GS security cookie."
+### (param_1: undefined8) - "Value to store into _DAT_140074b60 (typically the security cookie or its encoded complement)"
+### Return: void
+### Special Notes: _DAT_140074b60 is read by FUN_140044edc (CRT CFG dispatch gate) which compares it against DAT_140072020 (the GS security cookie) using rotated XOR. This setter is likely called during __security_init_cookie to establish the reference value. 8 bytes — a single store instruction.

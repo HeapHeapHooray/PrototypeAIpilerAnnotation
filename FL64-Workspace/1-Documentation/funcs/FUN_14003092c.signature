@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_14003092c | 14003092c> - Size: 58
+### TAGS: [CRT, MEMORY, MALLOC, ALLOCATOR, Documented-1]
+### Overview: "malloc wrapper with retry via new_handler callback. Calls _malloc_base, retries on failure if new_handler returns non-zero, otherwise throws or invokes_watson."
+### (param_1: ulonglong) - "Allocation size in bytes"
+### Return: LPVOID - "Pointer to allocated memory (never returns NULL on success)"
+### Special Notes: Calls FUN_140043b94 to invoke new_handler retry. For 0xFFFFFFFFFFFFFFFF size, throws bad_array_new_length. For other OOM, calls FUN_140007928 (fatal).
+### -- Signature Body Specification End --

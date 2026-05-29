@@ -1,0 +1,6 @@
+### __acrt_update_thread_locale_data | 0x140051420 - Size: 109
+### TAGS: [CRT, LOCALE, THREAD, DATA, Documented-1]
+### Overview: "Updates per-thread locale data for the current thread. Retrieves the per-thread data structure via FUN_140047b5c, checks if an update is needed by comparing DAT_1400724d4 with flags in the PTD (offset +0x3a8). If stale or no locale data present (offset +0x90), acquires lock 4, calls _updatetlocinfoEx_nolock to refresh the locale info pointer, then releases the lock. Aborts via FUN_1400437f4 on failure."
+### (param_1) - "None (void function) — uses implicit per-thread data"
+### Return: undefined** - Pointer to updated locale info structure
+### Special Notes: Library function matched to VS 2017/2019 Release. The lock ID 4 suggests a dedicated locale lock. The check at offset +0x3a8 compares version/update flags from DAT_1400724d4. Called before any locale-dependent operation to ensure current locale data.

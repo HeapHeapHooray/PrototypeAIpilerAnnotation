@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/type_case_Z.signature
+### -- Signature Body Specification Start --
+### <type_case_Z | 0x1400390a8> - Size: 115
+### TAGS: [CRT, PRINTF, FORMAT, OUTPUT, Documented-1]
+### Overview: "MSVC CRT __crt_stdio_output::output_processor::type_case_Z — handles the %Z printf format specifier. Advances output cursor (+0x18), reads wide string pointer from state. If NULL: writes '(null)' to output. Determines output precision based on state flags: mode 0xd or 0xc routes to specific width handling. Writes precision and width metadata to state at +0x48/+0x4c."
+### (param_1: longlong) - "Output processor state structure pointer. Fields: +0x18=cursor/iterator, +0x34=formatting mode, +0x39=alternate flag, +0x40=output string ptr, +0x48=field width, +0x4c=precision."
+### Return: undefined8 - "Always returns 1 in bit 0 (success). Formatting state is modified in-place."
+### Special Notes: Library-matched to Visual Studio 2019 Debug/Release — 6+ candidate matches (template instantiation variants for console_output_adapter and stream_output_adapter with both format_validation_base and standard_base). Part of the __crt_stdio_output printf engine. %Z is a Microsoft extension for wide-char string output in narrow printf.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

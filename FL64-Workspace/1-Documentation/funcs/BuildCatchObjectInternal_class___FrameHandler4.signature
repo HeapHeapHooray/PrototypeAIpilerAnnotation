@@ -1,0 +1,9 @@
+### BuildCatchObjectInternal<class___FrameHandler4> | 0x140033a68 - Size: 187
+### TAGS: [CRT, SEH, FH4, EXCEPTION, CATCH]
+### Overview: "Builds the catch object during C++ exception handling for FrameHandler4 (VS 2019). Computes catch object location based on handler type's mbmIsVolatile flag (offset +4). Calls BuildCatchObjectHelperInternal<class___FrameHandler4> to determine action: result 1 means copy via FUN_140036240 with __AdjustPointer; result 2 means construct via _CallMemberFunction2 with __AdjustPointer. Resolves image-relative addresses via _GetThrowImageBase for __CxxPointerBasedUnwind."
+### (param_1: EHExceptionRecord*) - "The exception record from the throw site"
+### (param_2: void*) - "Establisher frame pointer (stack frame for the catch site)"
+### (param_3: HandlerType4*) - "FH4 handler type descriptor with flags at offset +4 and image-relative offset at +0xc"
+### (param_4: _s_CatchableType*) - "Catchable type descriptor with adjustment info at +8 and copy ctor address at +0x18"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2019 Release. Part of the __CxxFrameHandler4 exception handling chain. Called from CatchIt<class__FrameHandler4>.

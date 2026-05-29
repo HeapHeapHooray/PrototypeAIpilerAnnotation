@@ -1,0 +1,6 @@
+### FUN_140055480 | 0x140055480 - Size: 10
+### TAGS: [CRT, MATH, FPU, MXCSR, CONTROL, Documented-1]
+### Overview: "Writes a value directly to the MXCSR register (x87 SSE status/control word). This is likely _set_mxcsr or an inline version thereof. MXCSR controls SSE floating-point rounding mode, exception masks, and flush-to-zero/denormals-are-zero flags. The param_1 value encodes all MXCSR bits (control word in low bits, status flags in high bits)."
+### (param_1: undefined4) - "32-bit value to write to MXCSR. Bit layout: [31:16]=status flags, [15:8]=mask bits, [7:0]=control bits (rounding mode at [14:13])."
+### Return: void
+### Special Notes: This is a fundamental FPU control primitive. Paired with FUN_1400554d4 (read MXCSR) and FUN_1400554c8 (extract rounding mode). Used by _controlfp_s, fegetround, and the math error handling pipeline (_clearfp, _fclrf).

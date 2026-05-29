@@ -1,0 +1,7 @@
+### FUN_140056320 | 0x140056320 - Size: 157
+### TAGS: [CRT, STRING, STRCHR, STRPBRK, SEARCH, Documented-1]
+### Overview: "Builds a 256-bit (32-byte) bloom filter bitmask from a set of characters (param_2), then scans param_1 for the first matching character. Returns a pointer to the matching character, or NULL if none found. Implementation of strpbrk/strcspn using bitmask O(1) membership test."
+### (param_1) - "byte*: input string to scan"
+### (param_2) - "byte*: set of characters to search for (null-terminated)"
+### Return: byte* - pointer to first matching character in param_1, or NULL if no match
+### Special Notes: Structurally identical to FUN_14003d94c but returns a pointer instead of an offset. Does NOT set bit 0 of the bloom filter (unlike FUN_14003d94c which forces match). Used as fallback by SIMD strlen implementations (FUN_1400563c0 calls this). Throws via FUN_140030798 on buffer overflow. /GS protected.

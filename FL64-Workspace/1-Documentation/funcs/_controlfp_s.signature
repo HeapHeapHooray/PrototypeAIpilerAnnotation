@@ -1,0 +1,8 @@
+### _controlfp_s | 0x140056b8c - Size: 99
+### TAGS: [CRT, MATH, FP_CONTROL, SECURE, Documented-1]
+### Overview: "Secure version of _controlfp. Validates param_2 (new value) against valid bitmask 0xfcf0fce0 restricted by param_3 (mask). If validation passes, calls _control87 to set FP control word, optionally storing previous state via param_1. On invalid parameter, sets errno to EINVAL (0x16), stores previous FP state in param_1 if non-null, and calls FUN_140039b98 (invoke_watson)."
+### (_CurrentState: uint*) - "Output pointer for previous FP control word value (can be NULL)"
+### (_NewValue: uint) - "New FP control word value to set"
+### (_Mask: uint) - "Bitmask of which FP control bits to modify"
+### Return: errno_t - "0 on success, 0x16 (EINVAL) on invalid parameter"
+### Special Notes: Library function VS 2019 Release. Masks param_3 with 0xfff7ffff to strip reserved bit. Validation mask is 0xfcf0fce0 covering all standard x87 FP control bits.

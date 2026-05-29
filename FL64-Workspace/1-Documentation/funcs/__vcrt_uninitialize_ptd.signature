@@ -1,0 +1,6 @@
+### __vcrt_uninitialize_ptd | 0x140033384 - Size: 34
+### TAGS: [CRT, TLS, FIBER, CLEANUP, Documented-1]
+### Overview: "VC Runtime per-thread data cleanup. Frees the Fls (fiber-local storage) slot allocated for CRT per-thread data via __vcrt_FlsFree, resets the slot to -1."
+### () - No parameters
+### Return: undefined1 - 1 (success indicator)
+### Special Notes: Library-matched to VS 2019 Release. Complementary to __vcrt_initialize_ptd. Uses DAT_140072050 as the Fls slot key.

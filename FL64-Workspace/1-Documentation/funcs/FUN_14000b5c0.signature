@@ -1,0 +1,11 @@
+# FUN_14000b5c0 | 0x14000b5c0 - Size: 2064
+### TAGS: [LOCALE, NUM_GET, PARSE_HEX]
+### Overview: "num_get::do_get for hex/decimal integer parsing (narrow char via istreambuf_iterator). Parses numeric input from istreambuf_iterator<char> stream. Detects sign (+/-), hex prefix (0x/0X), octal prefix (leading 0). Digit extraction via ctype<char> facet using FUN_140032610 for character-to-digit lookup. Handles digit grouping via group count table. Produces null-terminated digit string in output buffer."
+### (param_1) - "undefined8 unused"
+### (param_2) - "char* output digit string buffer"
+### (param_3) - "istreambuf_iterator<char>* input stream position"
+### (param_4) - "istreambuf_iterator<char>* end-of-stream sentinel"
+### (param_5) - "uint formatting flags (bits 9-11: base mask 0xe00)"
+### (param_6) - "locale* locale for facet lookup"
+### Return: uint - detected base (8, 10, or 16)
+### Special Notes: Uses std::istreambuf_iterator<char>::equal for stream comparison. Uses FUN_140032610 for char classification lookup. Ctype classification string: "0123456789ABCDEFabcdef-+Xx".

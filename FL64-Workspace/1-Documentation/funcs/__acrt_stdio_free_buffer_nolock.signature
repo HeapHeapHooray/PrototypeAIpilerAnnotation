@@ -1,0 +1,6 @@
+# __acrt_stdio_free_buffer_nolock | 0x140049bc4 - Size: 64
+### TAGS: [CRT, STDIO, BUFFER, FREE, CLEANUP, Documented-1]
+### Overview: "CRT stdio buffer free without locking. Checks two flag bits at offset +0x14 in the parameter: bit 13 (0x2000, HAS_ALLOCATED_BUFFER) and bit 6 (0x40, BUFFER_IS_ALLOCATED). If both are set, frees param_1[1] (the buffer pointer) via FUN_1400473d4, acquires a lock to clear both flag bits, zeros the buffer pointers at [0] and [1], and zeros [2]. Returns void."
+### (param_1: undefined8*) - "Pointer to stdio FILE structure or equivalent. Contains flags at +0x14, data buffer pointers at [0] and [1], and size/count at [2]."
+### Return: void
+### Special Notes: No locking (caller must hold lock). Library-matched to Visual Studio 2019 Release. Part of stdio cleanup pipeline called during __acrt_uninitialize_stdio.

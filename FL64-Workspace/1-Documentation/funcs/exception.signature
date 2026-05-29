@@ -1,0 +1,7 @@
+### exception | 0x140001170 - Size: 50
+### TAGS: [CRT, EXCEPTION, COPY_CTOR, Documented-1]
+### Overview: "std::exception copy constructor (VS 2019). Copies the exception message and state from param_1 to this via __std_exception_copy, including the vtable pointer and message fields."
+### (this: exception*) - "Destination exception object"
+### (param_1: exception*) - "Source exception object to copy from"
+### Return: exception* - "Pointer to the constructed exception object"
+### Special Notes: Sets vtable to PTR_FUN_14005a4c8. Zeroes fields [1] and [0x10] before copying via __std_exception_copy. Part of the MSVC exception hierarchy documented in Section 5 of ARCHITECTURE.md.

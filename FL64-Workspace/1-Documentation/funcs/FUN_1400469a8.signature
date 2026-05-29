@@ -1,0 +1,5 @@
+### FUN_1400469a8 | 0x1400469a8 - Size: 8
+### TAGS: [CRT, GLOBAL, POINTER, GETTER, Documented-1]
+### Overview: "Returns the address of the global variable DAT_140074b74. This is a pointer-returning accessor for a global data location whose exact role is not yet identified."
+### Return: undefined* - "Pointer to the global variable DAT_140074b74"
+### Special Notes: No parameters. Returns a pointer to global data at 0x140074b74. 8 bytes — a single LEA instruction. The role of DAT_140074b74 needs further investigation but is likely a CRT internal state variable based on its address range (0x140074... falls in the CRT global data region).

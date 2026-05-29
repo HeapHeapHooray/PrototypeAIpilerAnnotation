@@ -1,0 +1,12 @@
+# FUN_140023df8 | 0x140023df8 - Size: 1384
+### TAGS: [LOCALE, TIME_PUT, STRFTIME, WIDE]
+### Overview: "time_put::do_put for wide (unsigned short) characters (variant 2). Structurally identical to FUN_140023890 except it calls FUN_1400192e4 instead of FUN_140018fc8 for recursive composite format string handling. Same format specifier switch with identical a/A/b/B/c/d/D/e/H/I/j/m/M/p/r/R/S/T/t/U/w/W/x/X/Y/y/C handling. Uses FUN_14001a6a0 for numeric field extraction with range validation."
+### (param_2) - "longlong* output wide-char SSO string buffer"
+### (param_3) - "longlong* input stream position"
+### (param_4) - "longlong* end-of-stream sentinel"
+### (param_5) - "longlong formatting state (locale at +0x40)"
+### (param_6) - "uint* status flags (bit 0=eof, bit 1=error)"
+### (param_7) - "uint* time struct fields"
+### (param_8) - "char format specifier"
+### Return: longlong* - pointer to formatted output buffer
+### Special Notes: Twin of FUN_140023890 with different recursive handler (FUN_1400192e4 vs FUN_140018fc8). Both are wide-char instantiations from different translation units in the MSVC <locale> static library.

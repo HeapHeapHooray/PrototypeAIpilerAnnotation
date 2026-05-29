@@ -1,0 +1,10 @@
+### FUN_140004670 | 0x140004670 - Size: 429
+### TAGS: [UTILITY, STRING, WIDE, APPEND_FILL, GROW]
+### Overview: "Wide string append with fill character and growth. Appends param_4 copies of param_5 (wide char) to a wide string buffer, growing the capacity as needed."
+### (param_1) - "Destination wide string SSO buffer (4 qwords: data ptr/size/capacity)"
+### (param_2) - "Number of fill characters to append (count of param_5 to add)"
+### (param_3) - "Unused or source context parameter"
+### (param_4) - "Number of fill characters to append (used as loop count for fill)"
+### (param_5) - "Fill wide character (undefined2) to append param_4 times"
+### Return: undefined8* - "Pointer to the updated destination buffer"
+### Special Notes: Growth algorithm: new_cap = max(param_2 | 7, old_cap + old_cap/2). If old capacity <= 7 (SSO), copies old inline data from param_1 directly; otherwise from *param_1 (heap pointer). Fills appended space with param_5. Null-terminates after fill. Frees old heap buffer if previously heap-allocated. Calls FUN_14003092c (malloc), FUN_1400326b0 (memcpy), thunk_FUN_140039c30 (free). Throws FUN_140001310 (xbadalloc) on overflow or FUN_140001270 (bad_array_new_length) on size overflow.

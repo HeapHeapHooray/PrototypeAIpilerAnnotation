@@ -1,0 +1,12 @@
+### do_get | 0x14000ccd8 - Size: 339
+### TAGS: [CRT, LOCALE, NUM_GET, PARSING, LIBRARY]
+### Overview: "std::num_get<char>::do_get for unsigned short (unsigned short &) output. Parses numeric input from istreambuf_iterator<char>, extracts digits via FUN_14000b5c0 (hex/decimal parser), converts via _Stoulx. Handles sign, overflow detection, EOF. Library function matched to Visual Studio 2019 Release CRT."
+### (this) - "num_get<char>* - Facet object (this pointer)"
+### (param_2) - "undefined8* - Output: filled istreambuf_iterator state"
+### (param_3) - "istreambuf_iterator<char>* - Input stream position (advanced)"
+### (param_4) - "istreambuf_iterator<char>* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (ios_base &, locale at +0x40)"
+### (param_6) - "uint* - Status flags (set 2=error, OR 1=eof)"
+### (param_7) - "short* - Output: parsed unsigned short value (or -1 on error)"
+### Return: undefined8* - pointer to filled output iterator
+### Special Notes: Library function matched to VS 2019 Release. Uses CFG dispatch (PTR__guard_dispatch_icall). Three instances exist at 0x14000ccd8, 0x140021e50, 0x140022b70 — identical template instantiations from different translation units. Sets status 2 on parse failure, ORs 1 on EOF.

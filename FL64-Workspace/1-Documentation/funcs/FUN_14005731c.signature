@@ -1,0 +1,7 @@
+### FUN_14005731c | 0x14005731c - Size: 8 bytes
+### TAGS: [CRT, UTILITY, INITIALIZER, Documented-1]
+### Overview: "Structure initializer. Zeros out *param_2 (sets the pointed-to value to 0) and returns param_1 unchanged. Used to initialize an output field to a cleared/null state."
+### (param_1: undefined8) - "Value to return (pass-through, typically an existing state or pointer)"
+### (param_2: undefined8*) - "Pointer to output slot to zero-initialize"
+### Return: undefined8 - The value of param_1 (pass-through for chaining)
+### Special Notes: Minimal initializer pattern. The return of param_1 enables chaining or assignment in expressions. Context: used in math error handler structure initialization.

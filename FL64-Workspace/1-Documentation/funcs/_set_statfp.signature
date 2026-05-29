@@ -1,0 +1,6 @@
+### _set_statfp | 0x14004bf0c - Size: 31
+### TAGS: [CRT, MATH, FPU, STATUS, SSE, LIBRARY]
+### Overview: "MSVC library function _set_statfp. Sets the x87/SSE floating-point status flags. Reads the current FP status register via _get_fpsr(), ORs the lower 6 bits (param_1 & 0x3f = status flags mask), and writes back via FUN_140055480 (which sets MXCSR)."
+### (param_1: uint) - "Status flag mask (lower 6 bits: IE, DE, ZE, OE, UE, PE exception flags)"
+### Return: void
+### Special Notes: Identified as Library Function - Single Match for both VS 2017 and VS 2019 Release. The lower 6 bits correspond to the x87 FP status word exception flags (bit 0=IE, 1=DE, 2=ZE, 3=OE, 4=UE, 5=PE). FUN_140055480 writes to the MXCSR register via a compiler intrinsic. This function is part of the MSVC CRT math support library.

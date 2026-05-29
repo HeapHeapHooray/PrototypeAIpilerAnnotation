@@ -1,0 +1,7 @@
+### FUN_140044ff0 | 0x140044ff0 - Size: 71
+### TAGS: [CRT, INIT, INITTERM, Documented-1]
+### Overview: "_initterm / _initterm_e implementation. Iterates over a table of function pointers (static initializers) from param_1 to param_2 (exclusive). For each non-null entry, calls it via CFG dispatch (PTR__guard_dispatch_icall). Returns immediately if any entry returns non-zero. Returns 0 if all entries succeed."
+### (param_1: undefined8*) - "Pointer to start of initializer table (array of function pointers)"
+### (param_2: undefined8*) - "Pointer to end of initializer table (exclusive bound)"
+### Return: undefined8 - "0 on success; non-zero (first error code) if any initializer fails"
+### Special Notes: Called by __scrt_common_main_seh for C++ module static initialization. The table contains pointers to FUN_140001000 (FLReWire), FUN_140001030 (FLEngine), FUN_140001060 (ILTools), FUN_140001090 (_Init_locks #1), FUN_1400010c8 (_Init_locks #2). Updated with 71-line decompilation revealing CFG dispatch and early-return-on-failure behavior.

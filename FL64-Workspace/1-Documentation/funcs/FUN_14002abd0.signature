@@ -1,0 +1,12 @@
+### FUN_14002abd0 | 0x14002abd0 - Size: 5507
+### TAGS: [LOCALE, MONEY_GET, PARSING]
+### Overview: "money_get::do_get - Locale-aware monetary value parsing. Uses istreambuf_iterator to read characters, matches against moneypunct pattern ($, +, v, x, space), extracts digit groups, handles sign placement, thousands separators, and decimal points."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "Output string buffer (SSO string struct)"
+### (param_3) - "Input istreambuf_iterator<char>"
+### (param_4) - "End istreambuf_iterator<char>"
+### (param_5) - "bool: international flag"
+### (param_6) - "Formatting state with locale at offset +0x40"
+### (param_7) - "char* - decimal digit pattern (e.g. \"0123456789-\")"
+### Return: longlong* - "Pointer to filled output string buffer"
+### Special Notes: Uses moneypunct<char,0>/moneypunct<char,1> facets and ctype<char> facet for digit classification. Grouping count tracked in local_58/uStack_50. Pattern characters stored in local_d0[4] char array from moneypunct::pos_format(). PTR__guard_dispatch_icall for CFG dispatch.

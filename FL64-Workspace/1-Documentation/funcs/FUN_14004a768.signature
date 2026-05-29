@@ -1,0 +1,11 @@
+### FUN_14004a768 | 0x14004a768 - Size: 341
+### TAGS: [CRT, FORMATTING, OUTPUT, PADDING]
+### Overview: "Output formatting/padding helper. Adjusts and pads formatted output buffer: handles negative sign prefix, zero-padding via FUN_140032d60, truncation, decimal point insertion via FUN_140039580. Used by float formatting pipeline (%g/%G handler FUN_14004a8c0). Handles positive/negative width direction."
+### (param_1) - "undefined8* - Input/output string buffer for formatted output"
+### (param_2) - "undefined8 - Size/capacity constraint parameter"
+### (param_3) - "int - Width parameter (positive=right-align, negative=left-align)"
+### (param_4) - "int* - Format descriptor array ([0]=sign char, [1]=digit count, [2]=source string)"
+### (param_5) - "char - Flag: non-zero enables zero-padding with '0' suffix"
+### (param_6) - "longlong* - Locale/state context (for decimal point retrieval via +0xf8 at [3])"
+### Return: undefined8 - Always 0
+### Special Notes: Calls FUN_1400326b0 (memcpy) and FUN_140032d60 (memset). Used exclusively by float formatting helpers. Handles both right-aligned (positive width) and left-aligned (negative width using param_4[1]) output.

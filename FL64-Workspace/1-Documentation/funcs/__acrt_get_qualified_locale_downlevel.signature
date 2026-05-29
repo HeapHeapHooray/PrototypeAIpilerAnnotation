@@ -1,0 +1,9 @@
+### __acrt_get_qualified_locale_downlevel | 0x1400526e0 - Size: 638
+### TAGS: [CRT, UCRT, LOCALE, QUALIFICATION, LCID, CODEPAGE]
+### Overview: "Resolves a locale name/identifier into a fully qualified locale with LCID and code page. Translates locale names via TranslateName, resolves LCID via GetLcidFromLanguage/GetLcidFromLangCountry or GetUserDefaultLCID, validates code page via IsValidCodePage and locale via IsValidLocale, fills locale info strings via FUN_1400486b8 and GetLocaleInfoW. Returns 1 on success, 0 on failure."
+### (param_1) - "longlong - Locale info pointer (name at +0x80, code page at +0x100)"
+### (param_2) - "UINT* - Output code page ID"
+### (param_3) - "__acrt_ptd* - Output per-thread locale data buffer"
+### (param_4) - "undefined4 - Flags for locale qualification"
+### Return: undefined8 - 1 on success (locale qualified), 0 on failure
+### Special Notes: Ghidra library match from VS 2017/2019. Calls EnumSystemLocalesW for locale enumeration. Uses FUN_140047b5c for per-thread data. Falls back to GetUserDefaultLCID when no locale name is set. Part of the UCRT locale qualification chain.

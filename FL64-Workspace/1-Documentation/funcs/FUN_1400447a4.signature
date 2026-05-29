@@ -1,0 +1,6 @@
+### FUN_1400447a4 | 0x1400447a4 - Size: 186
+### TAGS: [CRT, LOCALE, INIT, STRING, CONVERSION]
+### Overview: "Iterates through global ANSI string table DAT_140074b08, converts each entry to wide char via __acrt_MultiByteToWideChar, allocates wide buffer via _calloc_base, registers each wide string via thunk_FUN_14004fa68, then frees temporary resources via FUN_1400473d4. Returns 0 on success or 0xffffffff on error (allocation failure or conversion failure)."
+### Parameters: None
+### Return: undefined8 - "0 on success, 0xffffffff on failure"
+### Special Notes: A locale initialization function that populates wide string resources from a table of ANSI string pointers. thunk_FUN_14004fa68 likely registers strings for locale-aware lookup.

@@ -1,0 +1,7 @@
+### FUN_14003179c | 0x14003179c - Size: 5 bytes
+### TAGS: [CRT, UTILITY, BIT_FLAG, TEST, Documented-1]
+### Overview: "Bit-0 flag test. Extracts and returns the least significant bit of a byte pointed to by param_2."
+### (param_1: undefined8) - "Unused (present for calling convention compatibility)"
+### (param_2: byte*) - "Pointer to byte whose bit 0 is to be tested"
+### Return: byte - *param_2 & 1 (0 or 1)
+### Special Notes: 5-byte primitive function. Not a thunk. Likely used as a flag test in CRT or EH infrastructure where a boolean is derived from a byte's LSB.

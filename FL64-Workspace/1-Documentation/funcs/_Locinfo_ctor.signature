@@ -1,0 +1,7 @@
+## _Locinfo_ctor | 0x14000eba0 - Size: 105 lines
+### TAGS: [CRT, LOCALE, CONSTRUCTOR, INIT, Documented-1]
+### Overview: "std::_Locinfo::_Locinfo_ctor static method. Retrieves current locale name via setlocale(0, NULL), stores it at param_1+0x48 via FUN_1400036e0 (wstring assign). If param_2 (desired locale name) is non-NULL, attempts setlocale(0, param_2) and stores result at param_1+0x58; otherwise stores L'*' (wildcard/C locale marker) at param_1+0x58. Called from _Locinfo constructor to populate locale name strings."
+### (this: _Locinfo*) - "Locinfo struct being initialized, locale name stored at +0x48, category name at +0x58"
+### (param_1: char*) - "Desired locale name string (e.g. 'C', 'en-US'). Pass NULL to get current locale."
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. setlocale(0, NULL) returns current C locale name (read-only query). If setlocale fails, stores '*'. Calls FUN_1400036e0 (wide string assign from narrow) for conversion.

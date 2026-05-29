@@ -1,0 +1,7 @@
+### FUN_140046784 | 0x140046784 - Size: 242 bytes
+### TAGS: [CRT, LOCALE, COLLATION, CATEGORY, Documented-1]
+### Overview: "Locale collation category setup function (likely _Setloc for LC_COLLATE). Validates locale name against digit characters (ctype bit 4), copies locale/category names via FUN_14004b154 (wcsncpy_s) and FUN_140050fa8 (wcsncpy_s). Sets up category-specific locale data for collation ordering."
+### (param_1) - "longlong Destination locale structure (receives copied names at +0x80 and +0x120)"
+### (param_2) - "longlong* Source locale descriptor: [0]=name string, [1]=category type (2/3), [2]=flags"
+### Return: ulonglong - non-zero on success (bit 0 set), zero on failure
+### Special Notes: Category type 2=LC_COLLATE, type 3=LC_CTYPE for digit validation. Invoke_watson on failure. Uses __pctype_func for character classification.

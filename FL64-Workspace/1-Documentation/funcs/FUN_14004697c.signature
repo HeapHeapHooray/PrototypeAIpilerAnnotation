@@ -1,0 +1,6 @@
+### FUN_14004697c | 0x14004697c - Size: 43
+### TAGS: [CRT, LOCALE, CONFIG, THREAD, Documented-1]
+### Overview: "_configthreadlocale or locale configuration setter. Sets a global locale config flag with thread safety."
+### (param_1) - "New configuration value (0 = per-thread locale disabled, 1 = per-thread locale enabled)"
+### Return: uint - "Previous configuration value, or 0xFFFFFFFF on invalid param"
+### Special Notes: Uses LOCK()/UNLOCK() for thread safety. Sets errno=0x16 (EINVAL) and calls FUN_140039b98 (invoke_watson) on invalid parameter (>1). Global state at DAT_140074b70.

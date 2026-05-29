@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### __acrt_locale_add_lc_time_reference | 0x1400512f0 - Size: 39
+### TAGS: [CRT, LOCALE, REFCOUNT, LC_TIME, Documented-1]
+### Overview: "Increments the reference count on an __lc_time_data structure (at offset +0x15c). Thread-safe via LOCK/UNLOCK. Returns the new reference count value. Returns 0x7fffffff for NULL or sentinel pointer (PTR_DAT_140061780), indicating an unbounded/shared reference."
+### (param_1: undefined**) - "Pointer to __lc_time_data structure, or NULL, or sentinel PTR_DAT_140061780"
+### Return: int - New reference count value, or 0x7fffffff for NULL/sentinel
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. Part of CRT locale time data lifetime management. Paired with __acrt_locale_release_lc_time_reference for refcounting.

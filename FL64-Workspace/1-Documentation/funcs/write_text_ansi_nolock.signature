@@ -1,0 +1,8 @@
+### write_text_ansi_nolock | 0x1400535e0 - Size: 258
+### TAGS: [CRT, FILE_IO, TEXT, ANSI, Documented-1]
+### Overview: "CRT low-level text output function for ANSI mode (write_text_ansi_nolock). Converts linefeed '\n' to CRLF '\r\n', writes in 5KB chunks via WriteFile, tracks bytes written and error state. No locking (assumes caller holds lock)."
+### (param_1) - "int File descriptor/handle index"
+### (param_2) - "char* Input buffer pointer"
+### (param_3) - "uint Input buffer end position (offset from buffer start)"
+### Return: DWORD* - "Pointer to a 3-DWORD result struct [0]=error_code, [1]=bytes_written, [2]=newline_count"
+### Special Notes: Library-matched to VS 2017/2019 Release. The handle is obtained from per-handle state table DAT_140074d20. CRLF conversion uses a local 5KB stack buffer (local_1428). GS cookie protected.

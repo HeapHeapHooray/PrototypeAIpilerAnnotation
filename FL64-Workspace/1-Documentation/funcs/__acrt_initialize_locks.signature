@@ -1,0 +1,8 @@
+### -- Signature Body Specification Start --
+### <__acrt_initialize_locks | 0x140039d40> - Size: 72
+### TAGS: [CRT, LOCKS, INIT, SYNCHRONIZATION, Documented-1]
+### Overview: "Initialize 14 critical sections (0xe) used for CRT synchronization. Each critical section is initialized via FUN_1400485e4 with spin count 4000. Tracks initialized count in DAT_1400749d0. On any failure, calls __acrt_uninitialize_locks to release all previously initialized locks."
+### Parameters: None (void)
+### Return: undefined8 - non-zero on success (bit 0 set). On failure, returns __acrt_uninitialize_locks() result with lower byte cleared.
+### Special Notes: Library-matched VS 2017/2019 Release. Critical sections stored at DAT_1400747a0 with 0x28-byte stride. Called from __vcrt_initialize during CRT startup. Each critical section uses 4000 spin count for efficient multi-threaded access.
+### -- Signature Body Specification End --

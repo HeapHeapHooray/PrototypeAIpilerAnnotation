@@ -1,0 +1,6 @@
+### __acrt_uninitialize_stdio | 0x140049900 - Size: 91
+### TAGS: [CRT, STDIO, SHUTDOWN, CLEANUP, Documented-1]
+### Overview: "Uninitializes the stdio subsystem during CRT shutdown. Flushes all streams via common_flush_all, frees per-stream buffers via __acrt_stdio_free_buffer_nolock, deletes per-stream critical sections, and frees the global stdio handle array."
+### (param_1: bool) - "true = flush all streams before freeing, false = just free buffers"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. Iterates 3 stdio streams (stdin/stdout/stderr: loop of 3 * 8 = 0x18 bytes stride). Frees global handle array at DAT_140075130. Called from CRT uninitialize chain.

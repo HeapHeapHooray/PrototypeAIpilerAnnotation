@@ -1,0 +1,8 @@
+### __acrt_call_reportfault | 0x1400398c8 - Size: 347
+### TAGS: [CRT, ERROR, WER, EXCEPTION]
+### Overview: "CRT function for Windows Error Reporting fault reporting. Captures current thread context via RtlCaptureContext, looks up function entry via RtlLookupFunctionEntry, performs virtual unwind via RtlVirtualUnwind, constructs an EXCEPTION_POINTERS record with the specified exception code/flags, clears the unhandled exception filter, and calls UnhandledExceptionFilter to trigger WER/crash dialog. Calls FUN_140031178 for re-raise if debugger not present and param_1 != -1."
+### (param_1) - "int retry/dismiss flag: -1=suppress re-raise, otherwise re-raise via FUN_140031178"
+### (param_2) - "DWORD exception code to report"
+### (param_3) - "DWORD exception flags"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release CRT. Calls IsDebuggerPresent to skip re-raise when debugger attached. Part of __acrt_reportfault pipeline. /GS protected.

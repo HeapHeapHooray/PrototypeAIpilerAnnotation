@@ -1,0 +1,6 @@
+### use_facet<> | 0x140010cd4 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, CODECVT, COLLATE, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<codecvt/collate> — MSVC 2019 template instantiation (0x140010xxx cluster). Lazily retrieves or creates locale facet. Thread-safe via _Lockit. Allocates facet ID from DAT_140073d38 counter, searches locale facet array, falls back to global locale. Caches result in DAT_140073e70. Facet ID: DAT_140073dc0."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: _Facet_base* - Pointer to the requested facet, or noreturn on failure
+### Special Notes: Twin of 0x1400109a4 with different DAT pointers. Cached at: DAT_140073e70. Facet ID: DAT_140073dc0.

@@ -1,0 +1,6 @@
+### FUN_1400376b8 | 0x1400376b8 - Size: 152
+### TAGS: [CRT, LOCALE, STRTOL, STRING]
+### Overview: "Locale-aware string-to-long conversion wrapper (strtol/strtoul with locale update). Sets up locale context via _LocaleUpdate pattern (DAT_140074b6c check, PTR_PTR_1400722a8/PTR_DAT_1400722b0 global pointers), calls FUN_140037530 (strtol core) for the actual conversion, then cleans up per-thread locale state. If locale was active (local_20 == 0x02), clears dirty flag (bit 1 at +0x3a8). Conditionally restores error context via FUN_140037650. Returns the 32-bit conversion result."
+### (param_1) - "int* Input string pointer (updated as parsing advances)"
+### Return: ulonglong - Parsed integer value (32-bit result, upper bits zeroed via & 0xffffffff)
+### Special Notes: Uses the same _LocaleUpdate pattern as FUN_140039a2c. References PTR_PTR_1400722a8 and PTR_DAT_1400722b0. Calls FUN_140037530 for core conversion, FUN_140037650 for error context restoration. Likely the CRT's strtol implementation with per-thread locale support.

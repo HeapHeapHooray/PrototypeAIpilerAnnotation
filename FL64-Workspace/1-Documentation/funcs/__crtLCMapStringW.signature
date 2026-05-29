@@ -1,0 +1,11 @@
+### __crtLCMapStringW | 0x1400305d8 - Size: 136 lines
+### TAGS: [CRT, LOCALE, LCMAPSTRING, NLS, WIDE]
+### Overview: "CRT wrapper around the Windows NLS LCMapStringEx API for wide-character locale-aware string mapping. Computes the effective source length: if _CchSrc > 0, first calls FUN_1400439b4 (AVX2 wcslen, wide string length) to count non-null characters, but caps at _CchSrc. Then calls LCMapStringEx with the locale name, mapping flags (LCMAP_UPPERCASE/LOWERCASE/SORTKEY), source string, adjusted length, destination buffer/size."
+### (_LocaleName) - "LPCWSTR Locale name string (e.g., L'en-US')"
+### (_DWMapFlag) - "DWORD Mapping operation flags (e.g., LCMAP_UPPERCASE=0x200, LCMAP_LOWERCASE=0x100, LCMAP_SORTKEY=0x400)"
+### (_LpSrcStr) - "LPCWSTR Source wide character string to map"
+### (_CchSrc) - "int Source string length in characters (-1 = null-terminated)"
+### (_LpDestStr) - "LPWSTR Destination buffer for mapped output"
+### (_CchDest) - "int Destination buffer size in characters"
+### Return: int - Number of characters written to destination, or 0 on error
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release CRT. The _CchSrc handling ensures that the function works correctly for both counted and null-terminated strings. Part of the locale-aware string transformation pipeline used by _wcslwr_s, _wcsupr_s, and locale collation functions.

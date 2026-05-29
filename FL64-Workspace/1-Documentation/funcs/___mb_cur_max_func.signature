@@ -1,0 +1,6 @@
+### ___mb_cur_max_func | 0x14004071c - Size: 47
+### TAGS: [CRT, LOCALE, MULTIBYTE, PER_THREAD, DOCUMENTED]
+### Overview: "Returns the maximum length in bytes for a multi-byte character in the current per-thread locale. Retrieves PTD via FUN_140047b5c(), reads locale data pointer at PTD+0x90, calls __acrt_update_locale_info, then returns the int value at offset +0x8 in the locale data structure. Library function matched to VS 2019 Release."
+### Parameters: None
+### Return: int - "Max bytes per multi-byte character (1 for single-byte locales like 1252, 2 for DBCS like 932/936/949/950, 4 for GB18030)"
+### Special Notes: Library-matched VS 2019 Release CRT. This implements the C standard MB_CUR_MAX macro, which depends on the current locale's encoding. For UTF-8 locales this can return up to 4.

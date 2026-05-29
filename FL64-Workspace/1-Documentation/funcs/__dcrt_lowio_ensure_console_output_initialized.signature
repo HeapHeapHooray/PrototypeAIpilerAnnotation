@@ -1,0 +1,6 @@
+### __dcrt_lowio_ensure_console_output_initialized | 0x140057678 - Size: 82
+### TAGS: [CRT, LOWIO, CONSOLE, OUTPUT, INIT, Documented-1]
+### Overview: "Lazy-initializes the CRT console output handle. If DAT_140072be0 is the sentinel 0xFFFFFFFFFFFFFFFE (uninitialized), creates a handle to CONOUT$ via CreateFileW. Returns true if the handle is valid."
+### Parameters: None
+### Return: bool - true if console handle is valid (non-INVALID_HANDLE_VALUE), false otherwise
+### Special Notes: Library function VS 2017/2019 Debug and Release. Called during CRT lowio initialization. CONOUT$ opened with GENERIC_WRITE (0x40000000), FILE_SHARE_READ|FILE_SHARE_WRITE (3), OPEN_ALWAYS (3).

@@ -1,0 +1,7 @@
+### FUN_140057fb0 | 0x140057fb0 - Size: 38
+### TAGS: [CRT, DESTRUCTOR, STRING, CLEANUP, LOCALE]
+### Overview: "Struct cleanup/destructor. Checks the 'needs cleanup' flag (bit 0 at offset 0x20). If set, clears it and calls FUN_1400017a0 (narrow string destructor) on the string at offset 0x28."
+### (param_1: undefined8) - "Unused parameter (forwarded from template destructor signature)"
+### (param_2: longlong) - "Pointer to struct containing a narrow SSO string at offset 0x28 and a cleanup flag at offset 0x20."
+### Return: void
+### Special Notes: Template-generated destructor for a locale facet or locale-related structure. One of a family of similar cleanup functions in the 140058xxx range with different offset combinations.

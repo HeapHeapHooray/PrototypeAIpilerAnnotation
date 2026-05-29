@@ -1,0 +1,9 @@
+### FUN_14004cb40 | 0x14004cb40 - Size: 292
+### TAGS: [CRT, MATH, POW, FP_ERROR, DISPATCH, DOCUMENTED_1]
+### Overview: "Math result dispatcher called from pow() (FUN_14003e120). Dispatches based on param_4 operation type: 2=overflow (calls FUN_140055a38 with type 2, flags 0x22), 3+4+5=NaN handling via _handle_nan, 6=underflow (type 1, flags 0x21), 7+8=precision error (type 4, flags 0x22), 9=denormal (type 3, flags 0x22). Non-match cases pass param_3 through unchanged. Wraps FUN_140055a38 for math error reporting."
+### (param_1) - "undefined8 reference to math error table (DAT_1400620b4)"
+### (param_2) - "undefined8 output result storage"
+### (param_3) - "ulonglong input/result value (double bits)"
+### (param_4) - "uint dispatch selector: 2=overflow, 3-5=NaN, 6=underflow, 7-8=precision, 9=denormal"
+### Return: "ulonglong - computed result after error handling (passes param_3 through unchanged for non-match)"
+### Special Notes: Calls _handle_nan for cases 3-5. Calls FUN_140055a38 (FP math error handler) for cases 2,6,7-9 with appropriate type/flags parameters. Called from FUN_14003e120 (pow) chain.

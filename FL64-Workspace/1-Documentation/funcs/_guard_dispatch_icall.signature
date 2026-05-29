@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURE: _guard_dispatch_icall | 0x140057f20
+## -- Signature Body Specification Start --
+## <_guard_dispatch_icall | 0x140057f20> - Size: 2 lines (inlined)
+## TAGS: [CFG, SECURITY, GUARD, DISPATCH, Documented-1]
+## Overview: "Control Flow Guard (CFG) indirect call dispatcher. Called before every indirect function call compiled with /guard:cf. Validates that the target address is a valid CFG-annotated call target before dispatching. Decompiler note: 'This is an inlined function' — the actual implementation is embedded at each call site."
+### (UNRECOVERED_JUMPTABLE: code *) - "CFG-validated function pointer to dispatch to"
+### Return: void - Dispatches to the function pointer (does not return to caller in the normal sense)
+### Special Notes: Part of MSVC's Control Flow Guard security feature (/guard:cf compile flag). Each call site has an embedded check (`test [target]_guard_check_icall_ptr` or equivalent). The decompiler shows "Could not recover jumptable" and "Treating indirect jump as call" because the CFG check/int3 sequence is difficult to model. The function itself is an x64 code pattern: `mov rax, qword ptr [rcx]; jmp rax` preceded by CFG validation. Its presence confirms FL64.exe was compiled with /guard:cf enabled.
+## -- Signature Body Specification End --

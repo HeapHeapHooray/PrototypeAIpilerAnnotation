@@ -1,0 +1,6 @@
+## FUN_14003af2c | 0x14003af2c - Size: 56
+### TAGS: [CRT, STRTOD, FLOAT, ASSERT, DOUBLE, Documented-1]
+### Overview: "__crt_strtox::floating_point_value::as_double — Returns the double interpretation of a floating_point_value union. Asserts that the value is marked as double (param_1[1] != 0). Calls _invoke_watson if the is_double flag is not set."
+### (param_1: undefined8*) - "Pointer to floating_point_value struct: [0]=value (double/float), [1]=is_double flag byte"
+### Return: undefined8 - "The raw 8-byte value interpreted as double (conceptually a double value)"
+### Special Notes: Library function from __crt_strtox namespace, used in strtod/strtof conversion pipeline. The is_double flag distinguishes between double and float interpretations stored in the same struct. Twin of FUN_14003af68 (as_float).

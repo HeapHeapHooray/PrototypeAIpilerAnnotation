@@ -1,0 +1,10 @@
+### do_compare | 0x14002d508 - Size: 66
+### TAGS: [CRT, LOCALE, COLLATE, COMPARE, TEMPLATE_TWIN, Documented-1]
+### Overview: "std::collate<unsigned_short>::do_compare — Template instantiation twin of 0x1400217a0 and 0x1400217e4. Identical structure: compares two wide char ranges via thunk_FUN_140010016, returns -1/0/1."
+### (param_1: undefined8) - "Unused (this pointer)"
+### (param_2: ushort*) - "Pointer to first wide string low bound"
+### (param_3: ushort*) - "Pointer to first wide string high bound"
+### (param_4: ushort*) - "Pointer to second wide string low bound"
+### (param_5: ushort*) - "Pointer to second wide string high bound"
+### Return: ulonglong - "0 if equal, 1 if first > second, 0xFFFFFFFF if first < second"
+### Special Notes: Third twin in the collate<unsigned_short>::do_compare triplet from MSVC <locale> template instantiations.

@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140058d2d | 0x140058d2d - Size: 36
+### TAGS: [CRT, EXCEPTION, SEH, RETHROW, Documented-1]
+### Overview: "Stores the exception pointers into a context structure at offset +0x58, then calls ExFilterRethrow to re-raise an SEH exception as a C++ exception."
+### (param_1: _EXCEPTION_POINTERS*) - "Exception information record (exception record + context record)"
+### (param_2: longlong) - "Context/state structure pointer. Exception pointers stored at +0x58, EH record at +0xb8, int* state at +0x20."
+### Return: void
+### Special Notes: Part of the SEH-to-C++ exception translation layer. Used in __except filters that need to rethrow the SEH exception as a typed C++ exception. Calls ExFilterRethrow with exception record and state parameters extracted from param_2.
+### -- Signature Body Specification End --

@@ -1,0 +1,6 @@
+### _errcode | 0x14004b2f0 - Size: 67
+### TAGS: [CRT, MATH, FP, EXCEPTION, ERROR_CODE, Documented-1]
+### Overview: "Maps floating-point exception status flags to CRT error codes. Checks bits in param_1: bit 5 (0x20) -> returns 5 (FP_SECPL, precision exception); bit 3 (0x08) -> returns 1 (FP_SECPL, inexact/denormal); bit 2 (0x04) -> returns 2 (FP_SECPL, underflow); bit 0 (0x01) -> returns 3 (FP_SECPL, overflow); bit 1 (0x02) -> returns (param_1 & 2)*2 (zerodiv). Returns 0 on no bits set."
+### (param_1: uint) - "Floating-point exception status flags from FP control/status word"
+### Return: int - Error code: 0=no error, 1=inexact/denormal, 2=underflow, 3=overflow, 5=precision/div-by-zero, 4=invalid operation
+### Special Notes: Library function matched to VS (generic). Called by FUN_14004b428 (math error handler wrapper) and FUN_14004b530 (float rounding) during FP exception processing. Part of the CRT math error reporting pipeline that connects FP hardware exceptions to errno values and matherr callbacks. Priority order: bit 5 > bit 3 > bit 2 > bit 0 > bit 1.

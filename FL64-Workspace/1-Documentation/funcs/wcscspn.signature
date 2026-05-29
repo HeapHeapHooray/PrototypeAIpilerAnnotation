@@ -1,0 +1,7 @@
+# wcscspn | 0x1400510ac - Size: 63
+### TAGS: [CRT, STRING, WIDE, SEARCH, SPAN, Documented-1]
+### Overview: "Standard C wide string complement span (wcscspn). Finds the first character in _Str that matches any character in _Control. Uses a double loop: outer iterates over _Str, inner checks each wide char against all chars in _Control. Returns the count of wide characters before the first match (offset >> 1 for wchar_t stride)."
+### (_Str: wchar_t*) - "Wide string to search for matching characters"
+### (_Control: wchar_t*) - "Wide string containing characters to match against"
+### Return: size_t - Number of wide characters in _Str before the first occurrence of any character from _Control
+### Special Notes: Library-matched to Visual Studio 2017/2019 Release. Standard C library function. O(n*m) algorithm with no early exit optimization. The (longlong)pwVar1 - (longlong)_Str >> 1 computes the character count.

@@ -1,0 +1,9 @@
+### Put | 0x1400200f8 - Size: 184
+### TAGS: [CRT, LOCALE, MONEY, OUTPUT, STREAM, TEMPLATE]
+### Overview: "std::money_put<wchar_t, std::ostreambuf_iterator<wchar_t, std::char_traits<wchar_t>>>::_Put — static method that outputs formatted monetary data character by character to a stream buffer. Template instantiation identical to the unsigned short variant at 0x140020040 but for wchar_t character type. Iterates through the input string, writing each character to the stream iterator's buffer. Handles buffer overflow by setting the iterator's fail byte. Uses _guard_dispatch_icall for Control Flow Guard dispatch when the buffer's put area is exhausted. Returns the modified output iterator."
+### (param_1: undefined8*) - "Output destination (ostreambuf_iterator result)"
+### (param_2: undefined8*) - "Stream buffer iterator state (current position, buffer pointer, remaining count)"
+### (param_3: short*) - "Input character string to output"
+### (param_4: longlong) - "Number of characters to output"
+### Return: undefined8* - "The output iterator after writing all characters"
+### Special Notes: Library function matched to Visual Studio 2019 Release. wchar_t variant of the money_put::_Put template. Decompiled code is identical to the unsigned short variant at 0x140020040; differs only in template parameter (wchar_t vs unsigned short).

@@ -1,0 +1,6 @@
+### FUN_14004d3b8 | 0x14004d3b8 - Size: 8 bytes
+### TAGS: [CRT, GLOBAL, ACCESSOR, Documented-1]
+### Overview: "Global data accessor. Returns the value of DAT_140075178, an 8-byte global value used by the CRT or application initialization code."
+### Parameters: None
+### Return: undefined8 - Value of DAT_140075178
+### Special Notes: The global DAT_140075178 is in the .data section. Its exact purpose is context-dependent — it may be a flag, pointer, or status field referenced by higher-level CRT initialization or locale functions.

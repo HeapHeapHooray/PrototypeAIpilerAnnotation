@@ -1,0 +1,7 @@
+### __scrt_uninitialize_crt | 0x140030b6c - Size: 41
+### TAGS: [CRT, STARTUP, SHUTDOWN, INIT, Documented-1]
+### Overview: "__scrt_uninitialize_crt — Uninitializes the C Runtime. Calls __acrt_uninitialize and __vcrt_uninitialize."
+### (param_1) - "bool: Whether to perform full uninitialization (terminate vs cleanup)"
+### (param_2) - "char: If non-zero, skips uninitialization if DAT_1400745c0 (initialized flag) is zero"
+### Return: undefined8 - "1 on success (always), actual status from __vcrt_uninitialize in lower byte"
+### Special Notes: Library-matched to Visual Studio 2019 Release. Called from __scrt_common_main_seh during process shutdown. Guards against double-uninitialization via DAT_1400745c0.

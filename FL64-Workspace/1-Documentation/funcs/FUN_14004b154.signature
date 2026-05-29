@@ -1,0 +1,9 @@
+### FUN_14004b154 | 0x14004b154 - Size: 252
+### TAGS: [CRT, STRING, WIDE, SECURE, Documented-1]
+### Overview: "wcsncpy_s variant. Secure wide string copy with truncation and overflow detection. Uses inverted pointer arithmetic for source access. Returns 0 on success, EINVAL (0x16) on null pointer, ERANGE (0x22) on truncation."
+### (param_1) - "short* Destination wide string buffer"
+### (param_2) - "longlong Destination buffer size (in wide chars)"
+### (param_3) - "longlong Source pointer encoded as offset from dest (unusual calling convention)"
+### (param_4) - "longlong Max chars to copy (-1 = unlimited, copy until null terminator)"
+### Return: ulong - "0 on success, 0x16 (EINVAL) or 0x22 (ERANGE) on truncation"
+### Special Notes: Uses dest-to-src pointer arithmetic for source access. When param_4 == -1, copies until null or dest_size, places sentinel null. On overflow, null-terminates and returns ERANGE. Calls __doserrno and FUN_140039b98 (invoke_watson).

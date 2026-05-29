@@ -1,0 +1,7 @@
+### FUN_14003987c | 0x14003987c - Size: 76
+### TAGS: [CRT, UTILITY, ITERATOR, STATE, Documented-1]
+### Overview: "CRT iterator/state lookup helper. Checks a readiness byte at param_2+0x10: if zero (uninitialized), saves current GetLastError, initializes offset at param_2+8 to 0, sets readiness byte to 1, restores GetLastError. If non-zero (ready), reads cached offset from param_2+8. Returns param_1 + offset*8 — a computed pointer into a stride-8 structure."
+### (param_1: longlong) - "Base pointer for computed addressing via offset"
+### (param_2: longlong) - "State struct: +0x08 = offset (8-byte index), +0x10 = readiness flag (byte)"
+### Return: longlong - "Computed pointer: param_1 + offset*8 (base + index*stride)"
+### Special Notes: The readiness flag pattern (save LastError → init → restore LastError) is typical of CRT lazy initialization with errno preservation. Used by low-level I/O or locale infrastructure for stride-8 data structure navigation.

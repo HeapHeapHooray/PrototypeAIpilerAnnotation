@@ -1,0 +1,6 @@
+### FUN_140007928 | 0x140007928 - Size: 31
+### TAGS: [EXCEPTION, THROW, CRT, BAD_ALLOC]
+### Overview: "Constructs and throws a C++ exception of type std::bad_alloc. Calls FUN_1400077c4 to build the bad_alloc object, then _CxxThrowException to raise it."
+### () - No parameters
+### Return: void
+### Special Notes: The exception object is initialized with the "bad allocation" message string and vtable PTR_FUN_14005a4e0. ThrowInfo at DAT_1400702f8 identifies the type. This function is referenced by the SSO string growth path (FUN_140001bc0) when allocation fails.

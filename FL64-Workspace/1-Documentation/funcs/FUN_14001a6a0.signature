@@ -1,0 +1,11 @@
+# FUN_14001a6a0 | 0x14001a6a0 - Size: 1360
+### TAGS: [LOCALE, TIME_PUT, NUMERIC_PARSE]
+### Overview: "Numeric field extraction helper for time_put::do_put. Reads digit characters from an istreambuf_iterator-like stream, handles optional sign (+/-), strips leading zeros, accumulates digit string up to field width (based on max value), and converts to integer via _Stolx. Returns parsed value in output parameter with status flags. Used by time_put functions to extract bounded numeric fields: hour (0-23), minute (0-59), second (0-59), day (1-31), month (1-12), year (0-99/0-9999), weekday (0-6), yearday (0-366)."
+### (param_2) - "longlong* input stream position (modified)"
+### (param_3) - "longlong* end-of-stream sentinel"
+### (param_4) - "int minimum valid value (inclusive)"
+### (param_5) - "int maximum valid value (inclusive)"
+### (param_6) - "uint* output parsed integer value"
+### (param_7) - "longlong* ctype facet for character classification"
+### Return: byte - status flags (bit 0=eof, bit 1=range error)
+### Special Notes: Uses SSO byte buffer (32 bytes) for temporary digit accumulation. Reads one character at a time via istreambuf_iterator, checking isdigit via ctype facet. Converts digit string to integer via _Stolx with base 10. Range validation: value must be between param_4 and param_5 inclusive.

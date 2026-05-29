@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/capture_previous_context.signature
+### -- Signature Body Specification Start --
+### <capture_previous_context | 0x1400308b8> - Size: 113
+### TAGS: [CRT, EXCEPTION, SEH, UNWIND, Documented-1]
+### Overview: "MSVC CRT capture_previous_context — captures execution context of the caller (not current context) for exception handling. Calls RtlCaptureContext() to get current context, then uses RtlLookupFunctionEntry + RtlVirtualUnwind (up to 2 iterations) to walk up the call stack to the caller's frame. The caller's context is written into param_1 CONTEXT struct. Used by __InternalCxxFrameHandler for exception context capture during throw."
+### (param_1: PCONTEXT) - "Output CONTEXT structure (x64 register state). Receives the caller's execution context after virtual unwind: Rip, Rsp, Rbp, and other non-volatile registers."
+### Return: void - "Context is written into param_1 in-place. Returns early if RtlLookupFunctionEntry returns NULL (no unwind info — leaf function)."
+### Special Notes: Library-matched to Visual Studio 2015/2017/2019 Release. The 2-iteration unwind captures at least one frame above the current function. Used by C++ exception handling (FH3/FH4) to capture the context at the throw site for stack unwinding and catch block dispatch.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

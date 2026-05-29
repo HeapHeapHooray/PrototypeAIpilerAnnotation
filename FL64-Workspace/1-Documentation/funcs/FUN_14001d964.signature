@@ -1,0 +1,8 @@
+### FUN_14001d964 | 0x14001d964 - Size: 323
+### TAGS: [LOCALE, MONEYPUNCT, WIDE, GETVALS, FACET_INIT, FID_CONFLICT]
+### Overview: "moneypunct facet initialization (wide char, FID-conflict variant). Structurally identical to FUN_14001d820 but calls FID_conflict__Getvals instead of std::_Mpunct<unsigned_short>::_Getvals<unsigned_short>. Reads _Cvtvec locale conversion data, copies monetary grouping via FUN_140007f70, validates frac_digits, builds 4-char pos_format/neg_format patterns from the same 100-entry lookup table. Forces pattern to 0x76782b24 when param_3 (intl flag) is non-zero."
+### (param_1) - "longlong pointer to the moneypunct facet structure (treated as opaque pointer)"
+### (param_2) - "undefined8 locale reference"
+### (param_3) - "char international flag"
+### Return: void - "Populates the moneypunct facet in-place"
+### Special Notes: This is a FID (Function ID) conflict twin of FUN_14001d820. Both functions implement the same logic but Ghidra's library function matching could not resolve the exact identity due to different _Getvals call targets (one is a reconstructed function name, the other a FID_conflict placeholder). The code is 100% structurally identical otherwise.

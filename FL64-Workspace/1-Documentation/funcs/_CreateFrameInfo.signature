@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <_CreateFrameInfo | 140031fb8> - Size: 58
+### TAGS: [CRT, EXCEPTION, FH4, FRAME, Documented-1]
+### Overview: "Creates and links a C++ exception frame info node into the per-thread exception handler chain. Part of the __FrameHandler4 infrastructure."
+### (param_1: undefined8*) - "Uninitialized frame info structure to populate"
+### (param_2: undefined8) - "Function entry or image base pointer to store as frame anchor"
+### Return: undefined8* - "Pointer to the initialized frame info node"
+### Special Notes: Library-matched VS 2019 Release. Uses FUN_140033260 to get per-thread exception state. Links into singly-linked list at thread_state+0x58.
+### -- Signature Body Specification End --

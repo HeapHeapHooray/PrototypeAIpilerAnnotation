@@ -1,0 +1,15 @@
+### FUN_140049ffc | 0x140049ffc - Size: 947
+### TAGS: [CRT, PRINTF, HEX_FLOAT, FORMATTING]
+### Overview: "Hex float formatting helper for printf/sprintf (%a/%A). Converts a double to a hexadecimal floating-point string: '0xh.hhhhp±dd'. Handles sign (leading '-'), special values (NaN→'P', Inf→'P'), hex digit rounding with carry propagation, 'p'/'P' exponent separator, and exponent formatting with leading zeros. Supports uppercase/lowercase via param_7 toggle."
+### (param_1: double*) - "Input IEEE 754 double value to format"
+### (param_2: undefined1(*)[16]) - "Output string buffer pointer (mutated during write)"
+### (param_3: ulonglong) - "Output buffer capacity"
+### (param_4: char*) - "Formatting flags/state for locale conv"
+### (param_5: rsize_t) - "Reserved size parameter"
+### (param_6: uint) - "Precision: number of hex fraction digits"
+### (param_7: byte) - "Case selector: 0=lowercase (0x/0p), non-0=uppercase (0X/0P)"
+### (param_8: int) - "Formatting mode/flags"
+### (param_9: __acrt_rounding_mode) - "Rounding mode (FE_TONEAREST, FE_UPWARD, FE_DOWNWARD, FE_TOWARDZERO)"
+### (param_10: longlong*) - "Error state/errno output structure"
+### Return: undefined8 - 0 on success, errno code (0x22=ERANGE) on buffer overflow
+### Special Notes: Calls FUN_14004a3b0 for NaN/Inf formatting. Uses should_round_up for rounding decision with carry propagation and digit '9'→'0'→carry cascade. Exponent range computed as (exponent - 0x3ff) with bias adjustment for denormals.

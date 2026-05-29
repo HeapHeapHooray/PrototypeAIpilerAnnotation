@@ -1,0 +1,10 @@
+### FUN_140057338 | 0x140057338 - Size: 473
+### TAGS: [CRT, UTF8, UNICODE, DECODE, DOCUMENTED_1]
+### Overview: "UTF-8 decoder that reads bytes from a UTF-8 input buffer, decodes multi-byte sequences (2-byte, 3-byte, 4-byte), validates continuation bytes (0x80-0xBF mask), checks code point validity (excludes surrogate range 0xD800-0xDFFF, upper bound 0x10FFFF), and returns the decoded Unicode code point. Handles partial sequences with state persistence."
+### (param_1) - "ulonglong Input address (used when param_2 is NULL as direct input)"
+### (param_2) - "byte* UTF-8 input buffer (NULL = use param_1 as direct input)"
+### (param_3) - "ulonglong Maximum input length"
+### (param_4) - "uint* Output decoded code point (NULL = use default DAT_1400752d0)"
+### (param_5) - "longlong Error handling context"
+### Return: ulonglong - decoded code point value, or 0xFFFFFFFFFFFFFFFE for partial/incomplete sequences
+### Special Notes: __security_check_cookie protected. Uses state persistence for multi-call partial sequence handling.

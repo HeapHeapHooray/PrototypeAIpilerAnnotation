@@ -1,0 +1,7 @@
+### FUN_140001600 | 0x140001600 - Size: 40
+### TAGS: [UTILITY, STRING, MOVE, WSSTRING, Documented-1]
+### Overview: "Wide string move-assignment operator. Transfers ownership from param_2 to param_1, leaving param_2 in an empty state."
+### (param_1) - "Destination wide string buffer"
+### (param_2) - "Source wide string buffer (emptied after move)"
+### Return: longlong* - "Pointer to the destination string"
+### Special Notes: Frees old content in param_1 before moving. After the move, param_2 has capacity=7, size=0, empty string.

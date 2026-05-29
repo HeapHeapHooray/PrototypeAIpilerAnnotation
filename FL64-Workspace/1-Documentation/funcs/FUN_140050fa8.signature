@@ -1,0 +1,9 @@
+### FUN_140050fa8 | 0x140050fa8 - Size: 260
+### TAGS: [CRT, STRING, WIDE, SECURE, Documented-1]
+### Overview: "wcsncpy_s - Secure wide string copy with truncation. Copies at most param_2 wide chars from param_3 to param_1, respecting param_4 as max count. Returns 0 on success, EINVAL (0x16) on null pointer, ERANGE (0x22) on truncation."
+### (param_1) - "short* Destination wide string buffer"
+### (param_2) - "longlong Size of destination buffer in wide chars"
+### (param_3) - "short* Source wide string"
+### (param_4) - "longlong Max number of chars to copy (-1 = copy full source)"
+### Return: ulong - "0 on success, 0x16 (EINVAL) or 0x22 (ERANGE) on error"
+### Special Notes: Library function from VS 2017/2019 Release. Calls __doserrno and FUN_140039b98 (invoke_watson) on parameter error. When param_4 == -1, copies full source with sentinel null.

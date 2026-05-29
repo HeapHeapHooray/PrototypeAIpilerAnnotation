@@ -1,0 +1,7 @@
+### FUN_140031df8 | 0x140031df8 - Size: 447
+### TAGS: [CRT, EXCEPTION, FH4, COMPRESSED_ENTRY]
+### Overview: "FH4 compressed exception handler data decoder. Reads packed nibble-based entries from a byte stream using DAT_14005c8e0/DAT_14005c8f0 lookup tables. Populates four uint fields (at param_1+0x18, 0x1c, 0x20, 0x24) from each encoded block. Handles both initial and iterative decoding."
+### (param_1) - "Output context structure; holds byte stream pointer at +0x10, current position at +0x08, and decoded values at +0x18, +0x1c, +0x20, +0x24"
+### (param_2) - "Iteration count descriptor; +0x08 holds the number of remaining decode iterations"
+### Return: void
+### Special Notes: Used by FH4 exception handling (UWMap4::ReadEntry, HandlerMap4::HandlerMap4). Same DAT_14005c8e0/DAT_14005c8f0 tables used by FUN_140035ca8 (FH4 unwind state manager).

@@ -1,0 +1,7 @@
+### FUN_140058d52 | 0x140058d52 - Size: 119
+### TAGS: [CRT, EXCEPTION, EH, CLEANUP, FH4, Documented-1]
+### Overview: "Exception handler cleanup function (FH4 model). Checks if the exception object is scheduled for destruction via _IsExceptionObjectToBeDestroyed. If so, calls __DestructExceptionObject. Updates per-thread exception state by copying exception pointers from param_2 offsets +0xc0 and +0x40 into the per-thread data at offsets +0x20 and +0x28."
+### (param_1: undefined8) - "Unused parameter (reserved)"
+### (param_2: longlong) - "Exception handler context/frame. Fields: +0x20=exception code check (-0x1f928c9d sentinel), +0xb8=handler map pointer, +0xc0=exception info, +0x40=additional context"
+### Return: void
+### Special Notes: Part of the FH4 (FrameHandler4) exception handling infrastructure. References FUN_140033260 (get per-thread state). The sentinel check at +0x20 == 0 verifies the handler frame is valid. piVar1[6]==4 and piVar1[8]+0xe66cfae0U < 3 are version/structure size checks.

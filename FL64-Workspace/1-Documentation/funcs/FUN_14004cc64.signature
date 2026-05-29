@@ -1,0 +1,9 @@
+### FUN_14004cc64 | 0x14004cc64 - Size: 321
+### TAGS: [MATH, ERROR, FLOAT, FP_EXCEPTION, NaN]
+### Overview: "CRT math library error/exception dispatcher for floating-point operations. Called from pow() (FUN_14003f7c0) and similar math functions. Dispatches on param_4 (operation/error type selector): 0=return param_3 unchanged, 1=return 0 (zero result), 2=set FE_DIVBYZERO|FE_INVALID with raise=4 (overflow to inf), 3=return param_3, 4-5=sqrt via FUN_140055cb0, 6=set FE_INEXACT with raise=1 (zero), 7=set FE_DIVBYZERO|FE_INVALID with raise=4 (inf), 9=set FE_DIVBYZERO with raise=3 (inf). Calls FUN_140055b60 to configure the actual floating-point exception state with the math-errno table at DAT_1400635e0."
+### (param_1) - "float first operand or context value"
+### (param_2) - "float second operand or context value"
+### (param_3) - "float input value to potentially return as-is"
+### (param_4) - "uint error/operation type selector (0=passthrough, 1=zero, 2=overflow, 3=passthrough, 4-5=sqrt, 6=inexact, 7=overflow, 9=div-by-zero)"
+### Return: float - "Result value (param_3, 0, sqrt, or inf depending on the operation type)"
+### Special Notes: Called from FUN_14003f7c0 (pow) as the error/special-value handler. Uses the math error table at DAT_1400635e0 (0x1d entries) via FUN_140055b60. Parameters map to _matherr or __set_errno patterns with different subcodes. Size includes the FUN_140055b60 call overhead and the switch dispatch table.

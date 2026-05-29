@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <_msize_base | 14005697c> - Size: 57
+### TAGS: [CRT, MEMORY, HEAP, SIZE, QUERY, Documented-1]
+### Overview: "Queries the allocated size of a heap block via HeapSize. Returns the usable size of a memory block allocated by malloc/calloc/realloc."
+### (param_1: longlong) - "Pointer to the heap-allocated memory block"
+### Return: undefined8 - "Size of the allocated block in bytes, or 0xFFFFFFFFFFFFFFFF on error"
+### Special Notes: Library-matched VS 2017/2019 Release. Uses global heap handle DAT_1400752c0. Returns -1 and sets errno=0x16 (EINVAL) when ptr is NULL.
+### -- Signature Body Specification End --

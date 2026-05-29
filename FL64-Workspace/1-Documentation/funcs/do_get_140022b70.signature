@@ -1,0 +1,12 @@
+### do_get | 0x140022b70 - Size: 339
+### TAGS: [CRT, LOCALE, NUM_GET, PARSING, LIBRARY]
+### Overview: "std::num_get<char>::do_get for unsigned short (unsigned short &) output — duplicate template instantiation at different address. Identical to do_get at 0x14000ccd8. Parses numeric input from istreambuf_iterator<char> via FUN_14000b5c0 and _Stoulx, handles sign/overflow/EOF. Third of three identical copies from different MSVC static library translation units."
+### (this) - "num_get<char>* - Facet object (this pointer)"
+### (param_2) - "undefined8* - Output: filled istreambuf_iterator state"
+### (param_3) - "istreambuf_iterator<char>* - Input stream position"
+### (param_4) - "istreambuf_iterator<char>* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (ios_base &, locale at +0x40)"
+### (param_6) - "uint* - Status flags (set 2=error, OR 1=eof)"
+### (param_7) - "short* - Output: parsed unsigned short value"
+### Return: undefined8* - pointer to filled output iterator
+### Special Notes: Duplicate template instantiation of num_get<char>::do_get. Structurally identical to 0x14000ccd8 and 0x140021e50 variants. Represents third copy from separate MSVC locale TU.

@@ -1,0 +1,7 @@
+### FUN_140001800 | 0x140001800 - Size: 218 lines
+### TAGS: [UTILITY, STRING, COPY_CTOR, SSO, NARROW, Documented-1]
+### Overview: "Narrow string (std::string) copy constructor with SSO threshold 15. Copies a narrow string from param_2 into an uninitialized buffer at param_1. For SSO (length <= 15), copies inline directly. For heap-allocated (length > 15), allocates new buffer via 1.5x growth formula (uVar2 | 0xf), with small/large allocation paths (<0x1000 via FUN_14003092c, >=0x1000 via aligned +0x27 overhead pattern). Copies data + null terminator via FUN_1400326b0 (memcpy). Sets size and capacity fields."
+### (param_1) - "Destination uninitialized SSO string buffer (32-byte struct)"
+### (param_2) - "Source string (may be inline or heap-allocated based on capacity)"
+### Return: undefined8* - pointer to destination buffer
+### Special Notes: Structurally identical to FUN_140001da0. The two copies are template instantiations from different translation units in MSVC's std::string implementation. SSO threshold: 15 chars. Throws FUN_140001270 (bad_array_new_length) on capacity overflow and FUN_140039bb8 (invoke_watson) on allocation failure.

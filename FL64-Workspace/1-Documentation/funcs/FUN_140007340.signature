@@ -1,0 +1,7 @@
+# FUN_140007340 | 0x140007340 - Size: 361
+### TAGS: [CRT, STRING, WIDE, GROW, APPEND]
+### Overview: "Wide string grow-and-append helper. Checks capacity, computes new size (growth: max(needed|7, cap+cap/2)), allocates via FUN_14003092c (small) or aligned path (large), copies old data, appends new data, frees old heap buffer. SSO threshold: 8 wide chars."
+### (param_1) - "Wide string buffer struct (first qword: data pointer or inline buffer)"
+### (param_2) - "Number of wide chars to append"
+### Return: undefined8* - pointer to updated destination buffer
+### Special Notes: Calls FUN_140001310 (xbadalloc) on overflow, FUN_140001270 (bad_array_new_length) on size overflow, FUN_14003092c (malloc), thunk_FUN_140039c30 (free). Variant of FUN_1400020c0 with different growth path.

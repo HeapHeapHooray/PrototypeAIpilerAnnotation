@@ -1,0 +1,9 @@
+### Ffmt | 0x140008ba8 - Size: 36
+### TAGS: [LOCALE, NUM_PUT, FFORMAT, PRINTF, VS2019, Documented-1]
+### Overview: "num_put::_Ffmt — Builds a printf-style format string buffer based on formatting flags. Writes '%', optional '+' and '#' flags, '.*' (width/precision placeholders), and select specifier: a/A/e/E/f/F/g/G based on flag bits (0x2000=f/F, 0x3000=a/A, 0x1000=e/E, default=g/G with case from bit 2)."
+### (param_1) - "num_put context (unused)"
+### (param_2) - "Output buffer pointer to write format string into"
+### (param_3) - "Precision specifier char (e.g. '2' for .2); or null char for default"
+### (param_4) - "Formatting flags bitmask (bits: 0x1000=scientific, 0x2000=fixed, 0x3000=hex, 0x4=uppercase, 0x20=showpos, 0x10=showbase)"
+### Return: undefined1* - "Pointer to start of output buffer (param_2)"
+### Special Notes: Library: Visual Studio 2019 Release. Output format example: "%.2f" or "%+#.*g". Uses bit testing to select specifier character. Standard format string: '%' [ '+' ] [ '#' ] '.' [precision] specifier.

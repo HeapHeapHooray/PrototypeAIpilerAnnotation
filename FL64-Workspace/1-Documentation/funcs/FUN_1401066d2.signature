@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <FUN_1401066d2 | 1401066d2> - Size: 2
+### TAGS: [APPLICATION, STUB, NOP, Documented-1]
+### Overview: "No-op function (empty body). Immediately returns without performing any operation."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Minimal 2-line function (single ret instruction). Located in the high-address region (0x1401xxxxx) alongside other application-level functions like FUN_140120809, FUN_1401004e5, etc. May serve as a placeholder, debug breakpoint target, or stub for optional initialization callbacks.
+### -- Signature Body Specification Start --

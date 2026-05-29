@@ -1,0 +1,6 @@
+### FUN_1400553f8 | 0x1400553f8 - Size: 95
+### TAGS: [CRT, FILE_IO, HANDLE, STATE, Documented-1]
+### Overview: "File handle EOF flag query. Checks if a file handle has the EOF mark set (bit 6 at offset +0x38 in the handle table entry). Returns the flag byte masked with 0x40, or 0 on invalid handle. For handle 0xfffffffe (invalid) or out-of-range handles, sets errno=9 (EBADF)."
+### (param_1: uint) - "File descriptor/handle index. Valid range: 0 <= param_1 < DAT_140075120"
+### Return: byte - "Handle state byte & 0x40 (EOF flag), or 0 on invalid handle"
+### Special Notes: Handle table at DAT_140074d20 with 0x48-byte stride per entry. Index = (param_1 >> 6) * 0x48 + (param_1 & 0x3f). Calls __doserrno and FUN_140039b98 (invoke_watson) on invalid handle.

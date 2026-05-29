@@ -1,0 +1,11 @@
+### do_put | 0x140028168 - Size: 162
+### TAGS: [LOCALE, NUM_PUT, FORMATTING, WIDE, Documented-1]
+### Overview: "std::num_put<unsigned short>::do_put — Wide char num_put dispatch wrapper (variant 2). Structurally identical to do_put@0x14002760c but delegates to FUN_14001e1d4 instead of FUN_14001dda4. Template instantiation twin from a different MSVC <locale> translation unit."
+### (param_1) - "undefined8 unused"
+### (param_2) - "undefined8* output buffer pointer"
+### (param_3) - "undefined8* stream state/iterator"
+### (param_4) - "longlong formatting state (locale at +0x40)"
+### (param_5) - "short format/padding character"
+### (param_6) - "undefined8 format data"
+### Return: undefined8* - output buffer pointer
+### Special Notes: GS cookie protected. Twin of do_put@0x14002760c. Evidences MSVC template duplication across translation unit boundaries.

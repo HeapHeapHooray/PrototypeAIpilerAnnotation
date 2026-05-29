@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURE: FUN_14003147c | 0x14003147c
+## -- Signature Body Specification Start --
+## <FUN_14003147c | 0x14003147c> - Size: 2 lines
+## TAGS: [UTILITY, CONSTANT, FLAG, Documented-1]
+## Overview: "Returns the constant value 0x4000. This value corresponds to bit 14 of a bitmask, which in the MSVC CRT's ctype classification scheme represents the _HEX (hexadecimal digit) flag."
+### (void) - "No parameters"
+### Return: undefined8 - Always returns 0x4000
+### Special Notes: Micro-function (2 decompiled lines, 6 bytes). The value 0x4000 matches the MSVC ctype flag for _HEX (CT_HEX = 0x4000 in ctype.h). This function may be a non-inlined return of the ctype hex digit flag mask, used during locale/ctype table initialization. Address 0x14003147c is in the CRT security init / CFG region (0x140031000-0x140032000), suggesting it may have originated from a template or macro in __security_init_cookie's compilation unit.
+## -- Signature Body Specification End --

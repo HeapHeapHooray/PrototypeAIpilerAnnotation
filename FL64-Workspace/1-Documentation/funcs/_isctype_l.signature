@@ -1,0 +1,8 @@
+### _isctype_l | 0x14004c0d4 - Size: 264
+### TAGS: [CRT, CTYPE, LOCALE, CLASSIFICATION, Documented-1]
+### Overview: "Locale-aware character type classification. For single-byte chars (_C+1 < 0x101), looks up type flags directly from ctype table. For multi-byte chars, converts via FUN_14004d0fc and returns type flags masked with requested _Type."
+### (_C) - "Character to classify (int, may be EOF or negative)"
+### (_Type) - "Bitmask of type flags to test against (e.g. _UPPER=1, _LOWER=2, _DIGIT=4, etc.)"
+### (_Locale) - "Locale pointer for classification context"
+### Return: int - Non-zero if character has requested type, 0 otherwise
+### Special Notes: Library function matched to VS 2019 Release CRT. Called by isalpha, isdigit, isspace, etc. Uses _LocaleUpdate for per-thread locale access.

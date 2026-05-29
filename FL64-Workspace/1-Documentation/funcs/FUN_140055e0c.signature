@@ -1,0 +1,9 @@
+### FUN_140055e0c | 0x140055e0c - Size: 245 bytes
+### TAGS: [CRT, ENVIRONMENT, STRING, WIDE, Documented-1]
+### Overview: "Wide environment variable retrieval (_wgetenv_s variant). Uses __acrt_lock(0xb) for thread safety, calls common_getenv_nolock<wchar_t> to look up parameter, returns required buffer size and copies value. Validates null pointers and zero-size parameters."
+### (param_1) - "ulonglong* Output: Required buffer size (wide chars including null)"
+### (param_2) - "wchar_t* Output: Environment variable value buffer"
+### (param_3) - "ulonglong param_3 size of output buffer in wide chars"
+### (param_4) - "wchar_t* Input: Environment variable name to look up"
+### Return: errno_t - 0 success, 0x22 (ERANGE) buffer too small, 0x16 (EINVAL) invalid parameter
+### Special Notes: Calls __doserrno on invalid param. Invoke_watson on wcscpy_s failure. Common_getenv_nolock is a template instantiation for wchar_t.

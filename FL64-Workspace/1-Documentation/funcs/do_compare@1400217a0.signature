@@ -1,0 +1,10 @@
+### do_compare | 0x1400217a0 - Size: 66
+### TAGS: [CRT, LOCALE, COLLATE, COMPARE, TEMPLATE, Documented-1]
+### Overview: "std::collate<unsigned_short>::do_compare — Library function matched to VS 2015/2017/2019. Compares two wide character ranges via thunk_FUN_140010016 (collation compare). Returns -1, 0, or 1."
+### (param_1: undefined8) - "Unused (this pointer)"
+### (param_2: ushort*) - "Pointer to first wide string low bound"
+### (param_3: ushort*) - "Pointer to first wide string high bound"
+### (param_4: ushort*) - "Pointer to second wide string low bound"
+### (param_5: ushort*) - "Pointer to second wide string high bound"
+### Return: ulonglong - "0 if equal, 1 if first > second, 0xFFFFFFFF if first < second"
+### Special Notes: Part of collate<unsigned_short> template instantiation. Delegates actual comparison to a separate helper function. Twin instantiations exist at 0x1400217e4 and 0x14002d508.

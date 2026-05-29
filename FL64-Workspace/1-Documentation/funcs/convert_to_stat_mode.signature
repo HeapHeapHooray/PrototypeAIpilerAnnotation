@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### convert_to_stat_mode | 0x140036ec4 - Size: 315
+### TAGS: [CRT, FILE, STAT, MODE, CONVERT, ATTRIBUTES]
+### Overview: "CRT _stat helper — converts file attribute flags and optional path to POSIX stat mode bits (_S_IFMT, _S_IFDIR, _S_IFREG, _S_IEXEC). Checks for executable extensions (.exe, .cmd, .bat, .com) via _wcsicmp to set executable bit. Distinguishes directories (0x4140) vs files (0x8100) using path trailing slash / drive-letter patterns."
+### (param_1) - "int file attribute flags (from _wfindfirst / _wfindnext, e.g., _A_SUBDIR bit 4)"
+### (param_2) - "wchar_t* file path string, or NULL (used to detect directory trailing slashes and compute executable bit)"
+### Return: ushort - "POSIX stat.st_mode bits packed: bits 0-2 (S_IFMT), bits 3-5 (S_IFDIR/S_IFREG), bit 6 (S_IEXEC), bit 7 (S_IFCHR?)"
+### Special Notes: Library: Visual Studio 2019 Release. Extension check uses FUN_140057d78 (wcsrchr for L'.') then _wcsicmp against known executable extensions. Path drive-letter + colon detection for DOS device names. Mode computation uses bit rotations: (uVar6 >> 6 & 7) | (uVar6 >> 3 & 0x38) | uVar6.
+### -- Signature Body Specification End --

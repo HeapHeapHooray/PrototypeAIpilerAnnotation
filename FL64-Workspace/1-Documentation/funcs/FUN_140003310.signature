@@ -1,0 +1,6 @@
+### FUN_140003310 | 0x140003310 - Size: 226 lines
+### TAGS: [CRT, LOCALE, DESTRUCTOR, SSO, STRING, Documented-1]
+### Overview: "Destructor for a C++ locale or locale-adjacent struct containing both a narrow string (SSO threshold 15 at +0x40) and a wide string (SSO threshold 7 at +0x60). Sets vtable to PTR_FUN_140069980. Frees wide string heap buffer if capacity > 7, resets to empty SSO state (size=0, capacity=7). Frees narrow string heap buffer if capacity > 15, resets to empty SSO state (size=0, capacity=15). Checks for a function pointer at offset +0x18 (param_1[3]) and calls its vtable-dispatched method (offset +0x10) for additional cleanup."
+### (param_1) - "Pointer to struct being destroyed (contains vtable, narrow+wide strings, callback pointer)"
+### Return: void
+### Special Notes: The struct layout is: vtable (+0x00), unknown (0x00-0x3f), narrow string SSO at +0x40 (capacity at +0x78), wide string SSO at +0x60 (capacity at +0x88). The vtable-dispatched call at the end suggests this is a polymorphic class destructor. Throws FUN_140039bb8 (invoke_watson) on heap sentinel corruption during free.

@@ -1,0 +1,8 @@
+### FUN_1400452e0 | 0x1400452e0 - Size: 118
+### TAGS: [CRT, STRING, WIDE, LOWERCASE, LOCALE, Documented-1]
+### Overview: "Wide string locale-aware lowercasing wrapper. Calls FUN_14004b154 (wcsncpy_s variant) to lowercase a wide string. First attempts on a buffer at offset +0x258 from param_1[2] with max size 0x55 wide chars. If that fails, attempts on the primary buffer at *param_1 with size param_1[1]. On success, sets param_1[3] = 1. On double failure, calls _invoke_watson (fatal error/noreturn)."
+### (param_1: undefined8*) - "Struct: [0]=wide string buffer, [1]=buffer capacity, [2]=secondary buffer base, [3]=success flag (byte)"
+### (param_2: longlong) - "Source wide string pointer to lowercase"
+### (param_3: longlong) - "Maximum number of wide chars to process"
+### Return: void (noreturn on error via _invoke_watson)
+### Special Notes: Called from _wcslwr_s pipeline (FUN_140045750). The secondary buffer at +0x258 provides a fallback for locale-aware transformation when the primary buffer path fails. Both FUN_14004b154 calls must succeed or the process is terminated.

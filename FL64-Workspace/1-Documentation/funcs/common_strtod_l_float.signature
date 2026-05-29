@@ -1,0 +1,8 @@
+### common_strtod_l<float> | 0x14003a09c - Size: 165
+### TAGS: [CRT, STRTOD, FLOAT, PARSE, LOCALE, Documented-1]
+### Overview: "Float (32-bit) specialization of common_strtod_l. Converts a character string to a float value with locale support. Validates input pointer, sets doserrno=0x16 (EINVAL) on null input with invoke_watson, performs _LocaleUpdate for locale context, delegates to parse_floating_point<> template for the actual parsing, and sets doserrno=0x22 (ERANGE) on overflow/underflow (SLD_STATUS value 2 or 3)."
+### (param_1) - "Input character string (char* or wchar_t*) to parse"
+### (param_2) - "Output pointer-to-end-of-parse (set to point after last parsed character)"
+### (param_3) - "__crt_locale_pointers* locale context (may be NULL for current locale)"
+### Return: float - Parsed floating-point value (0.0 on error)
+### Special Notes: Library-matched VS 2017/2019 Release. Template instantiation: common_strtod_l<float,char> and common_strtod_l<float,wchar_t>. Calls parse_floating_point<float> for core parsing logic. Restores locale flags on exit.

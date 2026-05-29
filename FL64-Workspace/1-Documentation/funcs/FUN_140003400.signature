@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_140003400 | 0x140003400> - Size: 683
+### TAGS: [LOCALE, CTYPE, FACET_CONSTRUCTOR, LOCIMP]
+### Overview: "ctype<char> facet constructor for 'C' locale. Creates the classic/global ctype<char> facet for the "C" locale. Allocates facet via malloc, initializes conversion tables via _Getcvt, registers with _Locimp via _Locimp_Addfac, sets facet ID counter (DAT_140073d38 increment)."
+### (param_1) - "undefined8* - Output ctype facet object buffer (0xe8 size)"
+### Return: undefined8* - Pointer to constructed facet object
+### Special Notes: Sets vtable to PTR_FUN_140069980 (initial) then PTR_FUN_140069990 (final). Uses _Locinfo with "C" locale string. _Getcvt populates codecvt conversion tables. Allocates 0x40-byte facet structure via FUN_14003092c (malloc). Sets SSO capacities: narrow 0xf (15 chars), wide 7 chars.
+### -- Signature Body Specification End --

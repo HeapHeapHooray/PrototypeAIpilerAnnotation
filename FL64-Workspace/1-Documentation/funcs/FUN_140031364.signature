@@ -1,0 +1,6 @@
+### FUN_140031364 | 0x140031364 - Size: 14
+### TAGS: [CRT, EXCEPTION, SEH, FILTER, Documented-1]
+### Overview: "Installs a custom unhandled exception filter. Registers FUN_140031374 as the top-level exception handler for unhandled exceptions."
+### Parameters: None
+### Return: void
+### Special Notes: Calls SetUnhandledExceptionFilter with FUN_140031374 as the filter function. This is called during CRT initialization to set up custom handling for otherwise unhandled exceptions. The previous filter (returned by SetUnhandledExceptionFilter) is discarded. Part of the VS 2019 CRT startup sequence.

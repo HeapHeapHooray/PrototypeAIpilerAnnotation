@@ -1,0 +1,8 @@
+# FUN_14003a96c | 0x14003a96c - Size: 487
+### TAGS: [CRT, STRTOD, FLOAT_PARSE, NAN, SPECIAL_VALUE]
+### Overview: "NaN string parser for _strtod / hex float parsing pipeline. Parses 'nan' or 'nan(n-char-sequence)' from input character stream. Case-insensitive matching for 'n'/'N', 'a'/'A' through DAT_14005e7a0/DAT_14005e7a4 lookup tables. On 'nan(n-chars)' path, recursively calls FUN_14003ab98 (n-char-sequence validation) and FUN_14003ab54 (n-char-sequence continuation). Returns status codes: 4=bare nan, 5=NaN(n-char-seq) valid, 6=NaN(n-char-seq) with continuation, 7=initial nan matched (3 chars). On input stream mismatch, reverses the consumed characters via param_2 pointer."
+### (param_1) - "char* - Input character buffer (updated during parse)"
+### (param_2) - "longlong* - Input stream pointer (advanced on consume, reversed on mismatch)"
+### (param_3) - "longlong - Input start boundary (reset position on mismatch)"
+### Return: undefined8 - Status code: 4=bare nan matched, 5=nan(n-char-seq) complete, 6=nan(n-char-seq) with trailing chars, 7=initial 'nan' matched returning to caller
+### Special Notes: Called from FUN_14003a32c (hex float parser) as part of NaN detection before hex digit parsing. Uses __doserrno for error reporting with errno=0x16 (EINVAL). The DAT_14005e7a0/DAT_14005e7a4 tables store the valid characters of 'nan' (uppercase and lowercase variants) for case-insensitive matching via & 0xdf mask. Uses a length counter: iterates exactly 3 times for 'n','a','n', then checks for '(' to enter n-char-sequence mode.

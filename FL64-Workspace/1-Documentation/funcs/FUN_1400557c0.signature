@@ -1,0 +1,10 @@
+### FUN_1400557c0 | 0x1400557c0 - Size: 337
+### TAGS: [CRT, ENCODING, GB18030, CONVERSION]
+### Overview: "GB18030 wide-to-multi-byte character converter. Handles the special code page 0xfde9 (GB18030) conversion path called from FUN_14004c6d8 (WC→MB wrapper). Iterates over wide character input, converting each character via FUN_140057514, accumulating bytes into output buffer. Handles null-terminated strings and partial buffer scenarios."
+### (param_1) - "byte* - Output byte buffer (multi-byte sequence result)"
+### (param_2) - "undefined8* - Input/output: pointer to wide char source (advanced on read)"
+### (param_3) - "ulonglong - Output buffer remaining capacity"
+### (param_4) - "int* - Locale code page / conversion flags"
+### (param_5) - "longlong - Encoding state parameter (forwarded to FUN_140057514)"
+### Return: longlong - Total bytes written to output, or -1 on error
+### Special Notes: Called from FUN_14004c6d8 for GB18030 code path (see QUESTIONS.md Q40). Uses FUN_140057514 for per-character WC→MB lookup. Handles null input (param_1==0) for length-only calculation. Returns -1 on conversion error.

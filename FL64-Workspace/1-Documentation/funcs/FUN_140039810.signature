@@ -1,0 +1,6 @@
+### FUN_140039810 | 0x140039810 - Size: 106
+### TAGS: [CRT, THREAD, PTD, MEMORY]
+### Overview: "CRT per-thread data (ptd) manager. Checks if *param_1 (ptd pointer) is NULL. If so: saves GetLastError, checks if initialization is pending (param_1[2] char), either returns existing cached data or allocates new ptd via FUN_140047d9c. If not NULL: returns existing ptd."
+### (param_1) - "longlong* pointer to ptd storage (per-thread data slot)"
+### Return: __acrt_ptd* - pointer to per-thread data structure
+### Special Notes: Part of __vcrt_getptd family. Handles initialization flag at param_1[2] and cached pointer at param_1[1]. Restores GetLastError to preserve error state.

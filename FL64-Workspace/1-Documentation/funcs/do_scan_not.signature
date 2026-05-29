@@ -1,0 +1,9 @@
+### do_scan_not | 0x140028888 - Size: 97
+### TAGS: [CRT, CTYPE, SCAN, WIDE, Documented-1]
+### Overview: "std::ctype<unsigned short>::do_scan_not (wchar_t variant). Inverse of do_scan_is — scans [param_3, param_4) and returns pointer to the first character whose classification does NOT match param_2 (the mask). Uses CFG dispatch for the ctype is() call. Inverted loop condition: continues while is(mask, *c) != 0."
+### (param_1: longlong*) - "Pointer to the ctype<unsigned short> facet object"
+### (param_2: undefined2) - "Character classification mask to negate"
+### (param_3: undefined2*) - "Start pointer of the wide character range to scan"
+### (param_4: undefined2*) - "End pointer (exclusive) of the wide character range"
+### Return: undefined2* - "Pointer to the first non-matching character, or param_4 if all match"
+### Special Notes: Library function VS 2017/2019 Release. Twin of do_scan_is with inverted comparison. Used by locale facet parsing routines.

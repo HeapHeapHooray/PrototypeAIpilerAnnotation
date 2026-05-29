@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+
+import pyghidra
+from pyghidra.api import open_project, program_context
+import os
+import sys
+import time
+import json
+from pathlib import Path
+
+# Attempt to locate Ghidra if GHIDRA_INSTALL_DIR is not set
+if 'GHIDRA_INSTALL_DIR' not in os.environ:
+    # Common paths or the one we found
+    possible_paths = [
+        '/snap/ghidra/current/ghidra_12.0_PUBLIC',
+        '/opt/ghidra',
+        os.path.expanduser('~/ghidra')
+    ]
+    for path in possible_paths:
+        if os.path.isdir(path):
+            os.environ['GHIDRA_INSTALL_DIR'] = path
+            break
+
+def get_without_tag(project_location, project_name, program_path, tag_name, sort_size=False):
+    """
+    Opens a Ghidra project and lists all functions that do not have the specified tag.
+    """
+    try:
+        # Initialize Ghidra
+        pyghidra.start()
+    except Exception as e:
+        print(f"Error starting Ghidra: {e}")
+        print("Please ensure GHIDRA_INSTALL_DIR is set correctly.")
+        return
+
+    while True:
+        try:
+            # Open the existing project
+            with open_project(project_location, project_name, create=False) as project:
+                # Open the specific program context
+                with program_context(project, program_path) as program:
+                    print(f"Successfully opened: {program.getName()}")
+                    
+                    fm = program.getFunctionManager()
+                    # Iterate through all functions in address order
+                    functions = fm.getFunctions(True)
+                    
+                    results = []
+                    for func in functions:
+                        tags = func.getTags()
+                        has_tag = False
+                        for tag in tags:
+                            if tag.getName() == tag_name:
+                                has_tag = True
+                                break
+                        
+                        if not has_tag:
+                            results.append({
+                                "address": str(func.getEntryPoint()),
+                                "name": func.getName(),
+                                "size": func.getBody().getNumAddresses()
+                            })
+                    
+                    if sort_size:
+                        results.sort(key=lambda x: x["size"], reverse=True)
+                        print(f"{'Address':<16} | {'Size':<10} | {'Function Name'}")
+                        print("-" * 55)
+                    else:
+                        print(f"{'Address':<16} | {'Function Name'}")
+                        print("-" * 40)
+                    
+                    for res in results:
+                        if sort_size:
+                            print(f"{res['address']:<16} | {res['size']:<10} | {res['name']}")
+                        else:
+                            print(f"{res['address']:<16} | {res['name']}")
+                    
+                    print("-" * (55 if sort_size else 40))
+                    print(f"Total functions without tag '{tag_name}': {len(results)}")
+            break
+        except Exception as e:
+            if "lock" in str(e).lower():
+                print("Failed to acquire project lock, retrying in 2s...", file=sys.stderr)
+                time.sleep(2)
+            else:
+                print(f"An error occurred: {e}")
+                break
+
+if __name__ == "__main__":
+    sort_size = False
+    if "--sort-size" in sys.argv:
+        sort_size = True
+        sys.argv.remove("--sort-size")
+
+    if len(sys.argv) < 2:
+        print("Usage: python3 aipiler_get_without_tag <tag_name> [--sort-size] [program_location]")
+        print("Example: python3 aipiler_get_without_tag AI_PROCESSED --sort-size")
+        sys.exit(1)
+        
+    tag_name = sys.argv[1]
+
+    project_aipiler = Path(__file__).parent.parent / "project.aipiler"
+    with open(project_aipiler) as f:
+        data = json.loads(f.read())
+
+    PROJ_LOC = data["project_location"]
+    PROJ_NAME = data["project_name"]
+    PROG_PATH = data["program_location"]
+    
+    # Allow command line overrides
+    if len(sys.argv) > 2:
+        PROG_PATH = sys.argv[2]
+    
+    get_without_tag(PROJ_LOC, PROJ_NAME, PROG_PATH, tag_name, sort_size)

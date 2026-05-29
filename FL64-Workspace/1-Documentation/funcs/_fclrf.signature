@@ -1,0 +1,6 @@
+### _fclrf | 0x14005548a - Size: 20
+### TAGS: [CRT, MATH, FP, CLEAR, MXCSR, Documented-1]
+### Overview: "Clears all floating-point exception flags in the MXCSR register. Masks off the lower 6 bits (MXCSR & 0xFFFFFFC0), clearing: precision (bit 0), underflow (bit 1), overflow (bit 2), divide-by-zero (bit 3), denormal (bit 4), and invalid operation (bit 5) flags."
+### () - No parameters (void)
+### Return: void - "MXCSR exception flags cleared"
+### Special Notes: Library-matched VS 2017/2019 Release. Inline MXCSR manipulation. Counterpart to _clrfp which saves/restores around the clear. Used after FP exception checks to reset the exception state.

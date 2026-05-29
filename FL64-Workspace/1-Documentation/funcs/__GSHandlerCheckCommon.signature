@@ -1,0 +1,7 @@
+### __GSHandlerCheckCommon | 0x140030e78 - Size: 91
+### TAGS: [CRT, SECURITY, GS, SEH, HANDLER, Documented-1]
+### Overview: "Extracts the local variable allocation size from a GS handler's exception handler data structure. Reads the security cookie offset from the function's exception handler entry and calculates the stack frame size for cookie verification."
+### (param_1: undefined8) - "Exception record or context pointer (unused directly)"
+### (param_2: longlong) - "Pointer to the function's exception handler data (scope table entry)"
+### Return: ulonglong - "Stack frame local variable size in bytes, used by __security_check_cookie for cookie placement verification"
+### Special Notes: Library-matched VS 2017/2019 Release. Called by __GSHandlerCheck_SEH and __GSHandlerCheck_EH. Reads *(param_2+8) for image base offset and decodes handler data at (uVar2+3+uVar1) with nibble alignment (mask 0xf, align 0xfffffff0).

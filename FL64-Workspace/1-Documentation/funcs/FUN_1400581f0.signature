@@ -1,0 +1,7 @@
+### FUN_1400581f0 | 0x1400581f0 - Size: 38
+### TAGS: [CRT, DESTRUCTOR, CLEANUP, LOCALE]
+### Overview: "Struct cleanup/destructor. Checks the 'needs cleanup' flag (bit 0 at offset 0x40). If set, clears it and calls FID_conflict__Tidy_deallocate on the data pointer at offset 0x60."
+### (param_1: undefined8) - "Unused parameter"
+### (param_2: longlong) - "Pointer to struct containing a data pointer at offset 0x60 and a cleanup flag at offset 0x40."
+### Return: void
+### Special Notes: Uses flag at offset 0x40 and data at offset 0x60 — a different struct layout than the 0x20-flag variants. Likely a distinct template instantiation for a different struct type.

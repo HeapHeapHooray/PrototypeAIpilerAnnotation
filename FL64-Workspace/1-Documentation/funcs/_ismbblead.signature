@@ -1,0 +1,6 @@
+### _ismbblead | 0x14004b2c4 - Size: 18 bytes
+### TAGS: [CRT, MBCS, LEAD_BYTE, CHARACTER_CLASSIFICATION, Documented-1]
+### Overview: "Checks if a byte is a multibyte character lead byte using the default locale. Calls FUN_14004b250 with NULL locale (current), the character, type 0, and flag 4."
+### (_C: uint) - "Character/byte value to test for lead-byte status"
+### Return: int - Non-zero if _C is a DBCS lead byte; zero otherwise
+### Special Notes: Library function matched to VS 2019 Release. Calls FUN_14004b250 (internal _isctype_l style check with mask 4).

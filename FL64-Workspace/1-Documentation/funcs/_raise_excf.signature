@@ -1,0 +1,11 @@
+### _raise_excf | 0x14004bb68 - Size: 42
+### TAGS: [CRT, MATH, FP_EXCEPTION, RAISE, Documented-1]
+### Overview: "_raise_excf — Floating-point exception raising wrapper. Delegates to _raise_exc_ex with the 'float' flag set."
+### (param_1) - "uint*: Exception flags/state"
+### (param_2) - "ulonglong*: Exception record context"
+### (param_3) - "ulonglong: Additional parameter"
+### (param_4) - "uint: Exception code"
+### (param_5) - "uint*: Input/output double"
+### (param_6) - "uint*: FP control word"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2017/2019 Release. Thin wrapper that calls _raise_exc_ex(param_1, param_2, param_3, param_4, param_5, param_6, 1) where the final argument 1 indicates 'float mode'. Part of the CRT math exception pipeline used by matherr and _ecvt_s.

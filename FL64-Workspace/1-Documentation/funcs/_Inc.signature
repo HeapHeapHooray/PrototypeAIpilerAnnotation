@@ -1,0 +1,6 @@
+### _Inc | 0x14000bdd4 - Size: 98
+### TAGS: [CRT, LOCALE, ITERATOR, STREAM, Documented-1]
+### Overview: "std::istreambuf_iterator<char, std::char_traits<char>>::_Inc. Advances the iterator to the next character in the input stream. If the associated stream buffer has available characters (via the sbumpc virtual or the putback-count path), reads one character. If EOF (0xFFFFFFFF) is reached, sets the iterator to the end-of-stream sentinel state (nullptr data + flag byte = 1)."
+### (this: istreambuf_iterator<char>*) - "Pointer to the iterator to advance"
+### Return: void
+### Special Notes: Library function VS 2019 Release. Uses CFG dispatch (_guard_dispatch_icall) for virtual sbumpc call. Two code paths: fast path if putback count > 0, else calls virtual sbumpc via vtable.

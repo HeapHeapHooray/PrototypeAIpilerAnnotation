@@ -1,0 +1,7 @@
+### FUN_1400386cc | 0x1400386cc - Size: 106
+### TAGS: [CRT, PRINTF, STRING, PARSE]
+### Overview: "Format string parsing helper for printf/numeric processing. Skips delimiter characters (non-matching chars relative to ctype whitespace), finds start of digit sequence, strips leading zeros, and shifts the remaining digit string left (in-place). Used during printf float/numeric field parsing."
+### (param_1) - "char* input/output string buffer (modified in-place)"
+### (param_2) - "longlong* state pointer referencing ctype table at *(*param_2 + 0xf8)"
+### Return: void
+### Special Notes: Modifies param_1 in-place. The (char + 0xbb) & 0xdf test checks for case-insensitive 'e'/'E' (exponent marker).

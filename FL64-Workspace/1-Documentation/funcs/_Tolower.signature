@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### _Tolower | 0x14000ef2c - Size: 301
+### TAGS: [CRT, CTYPE, TOLOWER, CASE_CONVERSION, LOCALE]
+### Overview: "MSVC CRT _Tolower function. Converts character to lowercase with locale-aware case mapping. For ASCII uppercase (0x41-0x5a) with 'C' locale: fast path (+0x20). For non-'C' locale or non-ASCII: calls __crtLCMapStringA(0x100) for LCMAP_LOWERCASE. Handles DBCS lead bytes via ctype bit 15 (0x8000) test."
+### (param_1: int) - "Input character (codepoint) to convert"
+### (param_2: _Ctypevec*) - "ctype vector with locale info (NULL=use per-thread locale via ___lc_locale_name_func/___lc_codepage_func)"
+### Return: int - "Lowercased character (or original if not uppercase)"
+### Special Notes: VS 2019 CRT library function. Two code paths: direct ASCII fast path (C locale) and __crtLCMapStringA slow path (non-C locale). DBCS lead byte detection via ctype bit 15.

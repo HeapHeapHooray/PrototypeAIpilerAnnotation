@@ -1,0 +1,10 @@
+### FUN_14000f920 | 0x14000f920 - Size: 867
+### TAGS: [LOCALE, COLLATE, COMPARE, WIDE, PATTERN_MATCH]
+### Overview: "Wide character collate comparison helper (variant 2). Structurally identical to FUN_14000f5bc. Same SSO string state machine, same comparison logic with param_5 selecting direct vs ctype-mediated comparison. Different template instantiation producing near-identical decompiled output."
+### (param_1) - "longlong*: Input stream/iterator state (mutable)"
+### (param_2) - "longlong*: End-of-stream sentinel"
+### (param_3) - "ulonglong: Input character count"
+### (param_4) - "short*: Pattern wide string to match against"
+### (param_5) - "char: 1=direct comparison, non-1=ctype-mediated comparison"
+### Return: undefined4 - Match position index (0xFFFFFFFE=no match, 0xFFFFFFFF=continue, other=matched)
+### Special Notes: Twin of FUN_14000f5bc. Separate template instantiation in MSVC <locale> static library.

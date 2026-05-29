@@ -1,0 +1,6 @@
+### FUN_140031494 | 0x140031494 - Size: 8
+### TAGS: [GETTER, GLOBAL, POINTER, Documented-1]
+### Overview: "Returns the address of global data block DAT_140074620, serving as an accessor for a CRT or EH infrastructure structure."
+### () - No parameters (void)
+### Return: undefined * - "Pointer to DAT_140074620"
+### Special Notes: Located near other CRT globals (0x140074xxx range). Adjacent to FUN_140031178's target (DAT_140074604). Part of the cluster of simple getter/zero functions in the CRT security/EH initialization region.

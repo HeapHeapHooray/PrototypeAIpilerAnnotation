@@ -1,0 +1,6 @@
+### FUN_14004995c | 0x14004995c - Size: 11
+### TAGS: [CRT, LOCKING, CRITICAL_SECTION, SYNCHRONIZATION, Documented-1]
+### Overview: "Enters a CRITICAL_SECTION located at offset +0x30 within a structure. The CRITICAL_SECTION is at param_1 + 0x30. This is a wrapper for EnterCriticalSection — part of the low-level CRT synchronization layer. Used by locale locking, file I/O locking, or thread-safe initialization."
+### (param_1: longlong) - "Pointer to a structure that contains a CRITICAL_SECTION at offset +0x30"
+### Return: void
+### Special Notes: Ghidra warning: 'Could not recover jumptable'. The indirect call to EnterCriticalSection uses CFG dispatch (PTR__guard_dispatch_icall). Twin of FUN_140049968 (LeaveCriticalSection at the same offset).

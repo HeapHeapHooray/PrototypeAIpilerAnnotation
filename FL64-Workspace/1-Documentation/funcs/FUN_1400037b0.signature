@@ -1,0 +1,9 @@
+### FUN_1400037b0 | 0x1400037b0 - Size: 988
+### TAGS: [LOCALE, TIME_GET, INPUT_PARSE, NARROW]
+### Overview: "Narrow character time/money facet input processor (time_get::do_get variant, narrow char). Narrow counterpart to FUN_140003b90. Reads characters from a byte range, classifies via vtable dispatch (offset +0x38: returns 0=skip, 1=accumulate, 3=other), and accumulates into an SSO string buffer (SSO threshold 16 chars). Handles overflow by throwing or copying facet data."
+### (param_1: longlong) - "Facet state object (contains vtable at +0x8, facet data at +0x60/+0x68)"
+### (param_2: longlong*******) - "Output SSO narrow string buffer for accumulated input data"
+### (param_3: undefined1*) - "Input byte stream start position (2-byte stride for wide source)"
+### (param_4: undefined1*) - "Input byte stream end position"
+### Return: longlong******* - Pointer to filled output buffer
+### Special Notes: SSO threshold = 16 narrow chars. Uses +0x38 vtable offset (vs +0x30 in the wide variant FUN_140003b90). Calls FUN_140001f30 (narrow string append with growth), FUN_140004820, FUN_140004360, FUN_140001800 (narrow string copy ctor). Throws via FUN_1400023a0.

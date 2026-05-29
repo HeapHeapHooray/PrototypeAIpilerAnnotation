@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_14000ee6c | 0x14000ee6c - Size: 190
+### TAGS: [LOCALE, CTYPE, CODEPAGE, INIT, Documented-1]
+### Overview: "Locale ctype code page initialization. Gets the current ANSI code page via ___lc_codepage_func and stores it in param_1[0]. Allocates a 0x200-byte buffer (0x100 * 2 = 256 wide chars) for ctype character type data via _calloc_base. Copies the __pctype_func() table entries into this buffer in 8-qword batches (4 iterations, 16 qwords each = 64 qwords = 512 bytes). Sets a flag at param_1[4] to indicate table ownership (1=owned, 0=shared). Copies locale name from ___lc_locale_name_func()[1] into param_1+6, optionally normalizing via FUN_140040fe8."
+### (param_1: UINT*) - "Output locale/code page structure: [0]=code page, [2]=ctype table pointer, [4]=ownership flag, [6]=locale name pointer"
+### Return: UINT* - "Pointer to the initialized structure (param_1)"
+### Special Notes: Called during locale initialization. The ctype table is 256 entries of 2 bytes each (unsigned short type flags). Ownership flag determines whether to free the table on cleanup.
+### -- Signature Body Specification End --

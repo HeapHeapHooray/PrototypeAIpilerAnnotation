@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### __acrt_lowio_destroy_handle_array | 0x140048c0c - Size: 80
+### TAGS: [CRT, LOWIO, HANDLE, DESTRUCTOR, Documented-1]
+### Overview: "Destroys a lowio handle array. Iterates through 0x73 CRITICAL_SECTION entries in the array, calls DeleteCriticalSection on each, then frees the array allocation via FUN_1400473d4."
+### (param_1: LPCRITICAL_SECTION) - "Pointer to handle array to destroy (or NULL, in which case this is a no-op)"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release CRT. Each lowio file handle slot has an associated critical section for thread-safe access.
+### -- Signature Body Specification End --

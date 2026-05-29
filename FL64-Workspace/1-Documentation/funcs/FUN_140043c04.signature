@@ -1,0 +1,7 @@
+### FUN_140043c04 | 0x140043c04 - Size: 385
+### TAGS: [CRT, SIGNAL, ERROR_HANDLER, DISPATCH]
+### Overview: "CRT signal/abort handler dispatch. Iterates per-thread signal handler list from __acrt_ptd (per-thread data) looking for a matching signal number (param_1). When found, checks handler state: 0=unused (return 0), 5=ignore (clear and return 1), 1=SIG_DFL (dispatch to default handler via guard_dispatch_icall with signal-specific code). Handles specific signal numbers: SIGABRT(-0x3fffff73, code 0x82), SIGFPE(-0x3fffff72, 0x83), SIGILL(-0x3fffff71, 0x86), SIGINT(-0x3fffff70, 0x81), SIGSEGV(-0x3fffff6f, 0x84), SIGTERM(-0x3fffff6e, 0x8a), SIGBREAK(-0x3fffff6d, 0x85), SIGABRT_COMPAT(-0x3ffffd4c, 0x8e), SIGABRT2(-0x3ffffd4b, 0x8d)."
+### (param_1) - "int: Signal number to dispatch (negative for CRT internal signals)"
+### (param_2) - "undefined8: Handler context/parameter for signal dispatch"
+### Return: undefined4 - 0 (no handler), 1 (ignored), -1/0xffffffff (handled by SIG_DFL)
+### Special Notes: Uses PTR__guard_dispatch_icall_14005a3d0 for CFG-protected dispatch. Accesses per-thread data via FUN_140047cd4(). Reuses output buffer state from p_Var5+8 for nested handler dispatch.

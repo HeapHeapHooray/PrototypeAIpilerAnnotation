@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <thunk_FUN_14004fa68 | 14004febc> - Size: 5 (thunk to 14004fa68)
+### TAGS: [CRT, ENVIRONMENT, PUTENV, SETENV, Documented-1]
+### Overview: "Environment variable management (_wputenv_s). Searches for '=' in the input 'var=value' string. Looks up the variable in the global environment block. If value exists after '=', updates or appends the entry and calls SetEnvironmentVariableW. If '=' is at the end (no value), removes the variable from both the internal list and the OS environment."
+### (param_1: wchar_t*) - "Environment string in 'name=value' format. If value is empty, removes the variable."
+### (param_2: int) - "Flag: 0 = internal update only, non-zero = also update OS environment via SetEnvironmentVariableW"
+### Return: wchar_t* - "0 on success, 0xFFFFFFFFFFFFFFFF on error (errno=0x16 EINVAL)"
+### Special Notes: Thunk resolves to 0x14004fa68. Manages global environ pointer at DAT_140074b10. Uses _calloc_base/_recalloc_base for growable environment array. Calls SetEnvironmentVariableW for OS-level synchronization.
+### -- Signature Body Specification Start --

@@ -1,0 +1,7 @@
+### FUN_1400583f0 | 0x1400583f0 - Size: 7
+### TAGS: [CRT, LOCALE, DESTRUCTOR, CLEANUP, Documented-1]
+### Overview: "Locale info destructor — checks if bit 0 at param_2+0xb0 is set (in-use flag); if so, clears it and calls FUN_1400024b0 (_Locinfo destructor) on the locale info at param_2+0x20."
+### (param_1: undefined8) - "Unused or context parameter"
+### (param_2: longlong) - "Pointer to locale info struct with in-use flag at +0xb0 and _Locinfo at +0x20"
+### Return: void
+### Special Notes: Part of locale lifecycle management. Ensures locale data is freed only when the in-use flag indicates active use. Size in binary: 44 bytes.

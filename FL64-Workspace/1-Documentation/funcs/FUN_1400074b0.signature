@@ -1,0 +1,6 @@
+## FUN_1400074b0 | 0x1400074b0 - Size: 101 lines
+### TAGS: [CRT, STRING, WIDE, DESTRUCTOR, SSO, CLEANUP, Documented-1]
+### Overview: "Wide string SSO destructor/cleanup. Checks if param_1 points to a heap-allocated wide string (capacity > 7). If heap-allocated, dereferences the data pointer at *param_1, validates the aligned allocation sentinel (for allocations >= 0x1000 bytes: checks that the pointer at (data_ptr - 8) is within 0x20 alignment). If sentinel check fails, calls FUN_140039bb8 (invoke_watson). Frees the heap buffer via thunk_FUN_140039c30. Resets string to empty SSO state: capacity=7, size=0, null-terminated first char."
+### (param_1: undefined8*) - "Wide string SSO buffer (32-byte struct): [0]=data_ptr, [2]=size, [3]=capacity"
+### Return: void
+### Special Notes: Wide string destructor for MSVC SSO wstring. Twin pattern to narrow string destructor (FUN_1400017a0). Sentinel validation uses the aligned+0x27 overhead pattern common to MSVC's large allocation tracking.

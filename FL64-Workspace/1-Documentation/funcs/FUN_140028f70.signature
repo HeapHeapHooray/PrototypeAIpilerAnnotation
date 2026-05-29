@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### FUN_140028f70 | 0x140028f70 - Size: 313
+### TAGS: [CRT, STRING, WIDE, ASSIGN, SSO, COPY]
+### Overview: "std::wstring assign/copy operation. Copies a source wide string (param_1, either from SSO or heap buffer) into a fresh SSO-compatible string struct at param_2. If source is heap buffer (lVar1 non-null), reads the string via FUN_140001ba0 (string constructor). Properly frees old buffers using thunk_FUN_140039c30 when SSO capacity exceeded. Returns pointer to constructed output."
+### (param_1) - "longlong source string handle/descriptor (offset 0x8 points to SSO or heap buffer)"
+### (param_2) - "undefined8* output string struct (16 bytes: [0]=data_ptr, [1]=?, [2]=size, [3]=capacity)"
+### Return: undefined8* - "Filled output string struct (same as param_2)"
+### Special Notes: Uses __security_check_cookie (DAT_140072020 canary at stack offset local_28). Default SSO capacity = 0xF (15). When source offset 0x28 is non-null, uses it as direct buffer pointer; otherwise constructs from offset 0x30 (inline SSO). Proper cleanup of both intermediate and source buffers on overwrite.
+### -- Signature Body Specification End --

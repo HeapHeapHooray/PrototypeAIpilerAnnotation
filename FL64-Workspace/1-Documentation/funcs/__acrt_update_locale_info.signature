@@ -1,0 +1,7 @@
+### __acrt_update_locale_info | 0x140048a8c - Size: 49
+### TAGS: [CRT, LOCALE, THREAD, Documented-1]
+### Overview: "Updates per-thread locale information. Checks if the cached locale pointer at param_2 differs from the global DAT_140074d18 and if thread locale flags (DAT_1400724d4) allow updates. If so, calls __acrt_update_thread_locale_data() and updates the pointer."
+### (param_1: longlong) - "Thread locale data structure containing flags at offset +0x3a8"
+### (param_2: longlong*) - "Pointer to cached locale info pointer (updated if stale)"
+### Return: void
+### Special Notes: Library-matched VS 2017/2019 Release CRT. Part of the per-thread locale update mechanism. DAT_1400724d4 contains thread-local locale configuration flags.

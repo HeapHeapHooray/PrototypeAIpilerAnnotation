@@ -1,0 +1,6 @@
+### FUN_140049968 | 0x140049968 - Size: 11
+### TAGS: [CRT, LOCKING, CRITICAL_SECTION, SYNCHRONIZATION, Documented-1]
+### Overview: "Leaves a CRITICAL_SECTION located at offset +0x30 within a structure. Twin of FUN_14004995c (the EnterCriticalSection counterpart). Part of the low-level CRT synchronization layer providing critical section leave/enter at a standardized offset within CRT structures."
+### (param_1: longlong) - "Pointer to a structure that contains a CRITICAL_SECTION at offset +0x30"
+### Return: void
+### Special Notes: Ghidra warning: 'Could not recover jumptable'. Uses CFG dispatch (PTR__guard_dispatch_icall). Twin of FUN_14004995c with identical offset (+0x30). Together they bracket critical sections used in locale, file I/O, or thread-safe CRT state updates.

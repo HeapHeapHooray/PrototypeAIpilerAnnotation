@@ -1,0 +1,11 @@
+# FUN_14000df0c | 0x14000df0c - Size: 490
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, NARROW, DUPLICATE]
+### Overview: "Narrow char num_put::do_put integer formatter (variant 2, FUN_140008c3c target with 'L' format). Twin of FUN_14000dd20 but calls Ffmt with 'L' (wide/long) format specifier. Identical structure including FUN_140008c3c dispatch. Completes the 4 narrow num_put::do_put integer formatting set."
+### (param_1) - "num_put<char,ostreambuf_iterator<char>>* - num_put facet object (Ghidra-recovered type)"
+### (param_2) - "undefined8 - Output ostreambuf_iterator for narrow char output"
+### (param_3) - "ulonglong* - Input numeric value (packed as ulonglong)"
+### (param_4) - "longlong - Formatting state structure (flags at +0x18, precision at +0x20)"
+### (param_5) - "undefined1 - Padding/fill character (byte)"
+### (param_6) - "double - Input numeric value (IEEE 754 double representation)"
+### Return: undefined8 - Updated output iterator pointer
+### Special Notes: Narrow twin of FUN_14000dd20 with Ffmt 'L' modifier. Part of 8-function num_put::do_put integer formatting family.

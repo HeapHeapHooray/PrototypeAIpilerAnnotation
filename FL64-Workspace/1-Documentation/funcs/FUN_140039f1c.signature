@@ -1,0 +1,7 @@
+# FUN_140039f1c | 0x140039f1c - Size: 366
+### TAGS: [MATH, SCALBN, LDEXP, FP_MANIPULATION]
+### Overview: "scalbn/ldexp implementation. Scales a double by an integer exponent (x * 2^n). Saves/restores FP control word via _ctrlfp. Handles: NaN/Inf via _sptype, zero passthrough, subnormals via _set_exp with temporary exponent shift, and overflow/underflow detection."
+### (param_1) - "double input value (x)"
+### (param_2) - "int integer exponent (n) to scale by"
+### Return: double - scaled result (x * 2^n)
+### Special Notes: Uses _ctrlfp(0x1f80, 0xffc0) to save and set default FP control word, restores on exit. Uses FUN_14004bc94 for exponent extraction and FUN_14004bf40 for overflow path. Handles gradual underflow via 0x600 temporary exponent bias. Calls FUN_14004b428 for the special NaN+Inf+overflow case. /GS protected.

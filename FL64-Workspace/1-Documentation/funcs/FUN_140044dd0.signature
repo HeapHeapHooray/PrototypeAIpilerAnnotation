@@ -1,0 +1,6 @@
+# FUN_140044dd0 | 0x140044dd0 - Size: 61
+### TAGS: [CRT, TERMINATION, CLEANUP, SHUTDOWN, Documented-1]
+### Overview: "CRT termination orchestrator. Saves the security cookie (DAT_140072020) into a local variable, then calls 5 cleanup functions in sequence: FUN_140039a24 (likely errno/crt cleanup), FUN_140043b8c (locale/wstring cleanup), FUN_14004e09c (environment or lowio cleanup), FUN_140044ed4 (additional cleanup), FUN_140044028 (final cleanup/exit). All five share the saved cookie value as a parameter. Returns 1."
+### Parameters: None
+### Return: undefined1 - Always returns 1 (success indicator)
+### Special Notes: Part of the CRT shutdown pipeline. Called during _cexit or exit() processing. The 5 cleanup functions are called with the security cookie as a parameter, suggesting they perform cookie-protected operations. The functions clean up different CRT subsystems: errno, locale, environment, and stdio.

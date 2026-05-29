@@ -1,0 +1,7 @@
+### FUN_140058100 | 0x140058100 - Size: 32
+### TAGS: [CRT, MEMORY, FREE, CLEANUP, DESTRUCTOR]
+### Overview: "Frees a heap-allocated buffer at offset 0xf8 in a structure. Calls thunk_FUN_140039c30 (free) on *(param_2 + 0xf8). Used as a cleanup/destructor helper for locale or facet structures."
+### (param_1: undefined8) - "Context/this pointer (unused in this function)"
+### (param_2: longlong) - "Pointer to structure containing a freeable pointer at offset 0xf8"
+### Return: void
+### Special Notes: Twin of FUN_1400583b0 (offset 0xa0). Different structure layouts share the same cleanup pattern. See Q:n in QUESTIONS.md.

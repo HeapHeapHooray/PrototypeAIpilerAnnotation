@@ -1,0 +1,7 @@
+# _SetImageBase | 0x140032070
+### Size: 24 bytes
+### TAGS: [CRT, EXCEPTION, EH, SETIMAGEBASE, Documented-1]
+### Overview: "Stores the image base address into per-thread exception handler state. Gets the per-thread exception state via FUN_140033260() and writes param_1 at offset 0x60. Used by the C++ exception handling infrastructure to register the image base for EH data lookup."
+### (param_1: undefined8) - "Image base address or function entry pointer to store"
+### Return: void
+### Special Notes: Library function — Single Match, Visual Studio 2019 Release. Called from _CallSettingFrame and _CallSettingFrameEncoded during exception handling frame setup.

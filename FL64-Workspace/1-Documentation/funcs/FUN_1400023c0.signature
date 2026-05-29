@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### <FUN_1400023c0 | 0x1400023c0> - Size: 10
+### TAGS: [CRT, EXCEPTION, COPY_CTOR, BAD_CAST, Documented-1]
+### Overview: "std::bad_cast copy constructor. Sets vtable to base std::exception (PTR_FUN_14005a4c8), zeroes fields [1] and [2], copies exception message via __std_exception_copy, then updates vtable to PTR_FUN_140069968 (bad_cast/bad_conversion vtable). Returns constructed object pointer."
+### (param_1: undefined8*) - "Destination exception object buffer"
+### (param_2: longlong) - "Source exception object to copy from"
+### Return: undefined8* - "Pointer to the constructed exception object (param_1)"
+### Special Notes: Copy constructor counterpart to FUN_140002350 (bad_cast constructor). Both use final vtable PTR_FUN_140069968. Vtable in high data range (0x140069xxx) distinguishes it from std::exception variants.
+### -- Signature Body Specification End --

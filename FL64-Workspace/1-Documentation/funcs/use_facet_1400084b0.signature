@@ -1,0 +1,6 @@
+### use_facet<> | 0x1400084b0 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<codecvt/messages> — MSVC 2019 template instantiation. Lazily retrieves or creates a locale facet. Thread-safe via _Lockit. Allocates atomic facet ID from DAT_140073d38 counter if uninitialized, searches locale facet array, falls back to global locale, and creates facet via _Getcat if not found. Caches result in DAT_140073d30."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: _Facet_base* - Pointer to the requested facet, or noreturn on failure
+### Special Notes: Facet ID: DAT_140073d08. Cached at: DAT_140073d30. Creation via codecvt::_Getcat. Part of the 9 use_facet<> template instantiations in this binary.

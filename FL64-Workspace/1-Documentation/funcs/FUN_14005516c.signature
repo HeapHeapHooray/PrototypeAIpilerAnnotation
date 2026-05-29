@@ -1,0 +1,9 @@
+### FUN_14005516c | 0x14005516c - Size: 162
+### TAGS: [CRT, UTF8, UNICODE, ENCODING, Documented-1]
+### Overview: "Unicode code point to UTF-8 encoder. Takes a Unicode scalar value (up to 0x10FFFF) and encodes it as 1-4 UTF-8 bytes in the output buffer. Handles all valid code point ranges and detects surrogate code points (0xD800-0xDFFF) as errors, routing to FUN_140057324."
+### (param_1) - "byte* output buffer for UTF-8 bytes"
+### (param_2) - "uint Unicode code point to encode"
+### (param_3) - "undefined8* error state pointer (set to 0 on success)"
+### (param_4) - "longlong encoding context"
+### Return: undefined8 - 1 on success, result of FUN_140057324 on surrogate error
+### Special Notes: Encoding: 1-byte (0xxxxxxx) for U+0000-U+007F, 2-byte (110xxxxx 10xxxxxx) for U+0080-U+07FF, 3-byte for U+0800-U+FFFF, 4-byte for U+10000-U+10FFFF.

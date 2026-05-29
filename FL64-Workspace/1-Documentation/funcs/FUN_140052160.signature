@@ -1,0 +1,6 @@
+### FUN_140052160 | 0x140052160 - Size: 586
+### TAGS: [LOCALE, CACHING, VALIDATION, CRT]
+### Overview: "Locale name matching and caching - Validates and caches locale name match results in per-thread data. Gets locale ID from name via FUN_1400524b4. Retrieves locale info strings via GetLocaleInfoW. Compares against cached locale/sort names via _wcsicmp. Sets per-thread locale state flags at puVar2 (ptd+0x3a0): bit 0=default country, bit 1=matched, bit 8=sort matched, bit 9=language matched. Resolution logic for partial/full matches."
+### (param_1) - "ushort*: Locale name string to validate"
+### Return: uint - "(~flags >> 2) & 1 — 0=unresolved, 1=resolved"
+### Special Notes: Uses FUN_1400524b4 (locale name to ID), GetLocaleInfoW, _wcsicmp, TestDefaultLanguage. Per-thread data at p_Var5+0x3a0. LCTYPE constants: 0x1001=locale name, 0x1002=sort name. Cached in puVar2[0..2] (flags, lang, sort locales).

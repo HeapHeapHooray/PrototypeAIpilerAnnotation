@@ -1,0 +1,10 @@
+### FUN_140039a2c | 0x140039a2c - Size: 155
+### TAGS: [CRT, LOCALE, CLEANUP, ERROR]
+### Overview: "Locale-aware CRT cleanup/error function. Sets up locale context, calls FUN_140039ac8 (likely __acrt_invoke_watson or error display), then cleans up per-thread locale state. If per-thread locale was active (local_20 == 0x02), clears dirty flag (bit 1 at offset +0x3a8) to restore original state. Conditionally restores errno or error context via FUN_140037650 if local_18/local_10 flags indicate local error storage was modified."
+### (param_1) - "wchar_t* Error message or format string"
+### (param_2) - "wchar_t* Additional error context parameter"
+### (param_3) - "wchar_t* Third error context parameter"
+### (param_4) - "uint Flags or error code"
+### (param_5) - "uintptr_t Additional context or handle"
+### Return: void
+### Special Notes: Likely the _LocaleUpdate destructor or __acrt_invoke_watson wrapper. References PTR_PTR_1400722a8 and PTR_DAT_1400722b0 (global locale pointers) when per-thread locale inactive. DAT_140074b6c controls per-thread locale activation.

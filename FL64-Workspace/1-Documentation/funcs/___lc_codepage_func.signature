@@ -1,0 +1,6 @@
+### ___lc_codepage_func | 0x140040688 - Size: 47
+### TAGS: [CRT, LOCALE, CODE_PAGE, PER_THREAD, DOCUMENTED]
+### Overview: "Returns the current per-thread locale's code page identifier. Retrieves the per-thread data (PTD) via FUN_140047b5c(), reads the locale data pointer at PTD+0x90 into a local variable, calls __acrt_update_locale_info to ensure freshness, then returns the code page (UINT) at offset +0xC in the locale data structure. Library function matched to VS 2019 Release."
+### Parameters: None
+### Return: UINT - "Current thread's locale code page (e.g., 1252 for Western European, 932 for Japanese Shift-JIS)"
+### Special Notes: This is ___lc_codepage_func from the MSVC CRT, used by all locale-aware functions that need to know the ANSI code page for string encoding conversions.

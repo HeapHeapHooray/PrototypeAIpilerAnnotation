@@ -1,0 +1,11 @@
+# FUN_14002741c | 0x14002741c - Size: 492
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE, DUPLICATE]
+### Overview: "Wide char num_put::do_put integer formatter (variant 2, FUN_140012bc8 target with 'L' format). Twin of FUN_14002722c but calls Ffmt with 'L' (wide/long) format specifier character instead of '\0'. Identical structure: precision extraction, SSO buffer allocation, Ffmt format generation, FUN_140001110 for SSO assignment, FUN_140012bc8 for final integer dispatch."
+### (param_1) - "undefined8 - Format specifier/stream state context"
+### (param_2) - "undefined8* - Output ostreambuf_iterator for wide char output"
+### (param_3) - "ulonglong* - Input numeric value (packed as ulonglong)"
+### (param_4) - "longlong - Formatting state structure (flags at +0x18, precision at +0x20)"
+### (param_5) - "short - Padding/fill character"
+### (param_6) - "double - Input numeric value (IEEE 754 double representation)"
+### Return: undefined8* - Updated output iterator pointer
+### Special Notes: Structurally identical to FUN_14002722c except Ffmt 'L' vs '\0' parameter. Calls FUN_140012bc8 (same target). Part of 8-function num_put::do_put integer formatting family.

@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <thunk_FUN_14004e518 | 14004ec34> - Size: 5 (thunk to 14004e518)
+### TAGS: [CRT, STRING, ARGV, COMMAND_LINE, WILDCARD, Documented-1]
+### Overview: "Command-line argument wildcard expansion (argv globbing). Parses an array of argument strings, expands wildcard patterns (glob matching), allocates a new argv array with expanded entries, and returns the expanded result."
+### (param_1: undefined8*) - "Pointer to original argv array (array of char* pointers)"
+### (param_2: undefined8*) - "Output pointer receiving the expanded argv array pointer"
+### Return: ulonglong - "0 on success, 0x16 (EINVAL) if param_2 is NULL, 0xFFFFFFFF on allocation failure"
+### Special Notes: Thunk resolves to the real function at 0x14004e518. Called from _configure_narrow_argv (mode 2) to expand glob patterns (e.g. *.txt) into matching file names. Allocates argv buffer via __acrt_allocate_buffer_for_argv. Frees original argv on success.
+### -- Signature Body Specification Start --

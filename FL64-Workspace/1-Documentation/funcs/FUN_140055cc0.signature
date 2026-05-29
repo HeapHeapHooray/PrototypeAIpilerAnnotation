@@ -1,0 +1,9 @@
+### FUN_140055cc0 | 0x140055cc0 - Size: 177
+### TAGS: [CRT, LOCALE, WCTOUL, PARSING, Documented-1]
+### Overview: "Locale-aware wide string to unsigned integer parser — wraps FUN_1400469dc (wcstoul) with a context struct. Creates a local context (local_48, local_38), initializes post-processing flags from DAT_140074b6c and globals (PTR_PTR_1400722a8/PTR_DAT_1400722b0). If param_2 is non-NULL, stores param_1 in it. Calls FUN_1400469dc with the context, then applies conditional post-processing: clears bit 1 at +0x3a8, sets field at +0x20 and +0x24."
+### (param_1) - "longlong - Input wide string or value to parse"
+### (param_2) - "longlong* - Optional output pointer for parsed value (stored at *param_2 = param_1)"
+### (param_3) - "uint - Base for numeric conversion (0 = auto-detect, 2-36)"
+### (param_4) - "undefined4 - Format flags or locale parameters"
+### Return: uint - Parsed numeric result from FUN_1400469dc
+### Special Notes: Same post-processing pattern as FUN_14004ca18 — clear bit 1 at +0x3a8 (local_20==2), then conditionally set fields at +0x20 and +0x24. These post-processing steps are common across the locale formatting subsystem and likely handle stream state cleanup.

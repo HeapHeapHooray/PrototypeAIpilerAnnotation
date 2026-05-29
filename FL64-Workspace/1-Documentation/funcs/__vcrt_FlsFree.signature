@@ -1,0 +1,6 @@
+### __vcrt_FlsFree | 0x140036674 - Size: 70
+### TAGS: [CRT, TLS, FIBER, FLS, WINAPI, Documented-1]
+### Overview: "CRT wrapper for FlsFree (Fiber Local Storage free). Uses FUN_1400364dc for dynamic API resolution of FlsFree from kernel32. If available, calls via CFG dispatch (PTR__guard_dispatch_icall). Falls back to TlsFree when FlsFree is unavailable on older Windows versions."
+### (param_1: undefined4) - "FLS index to free (originally allocated by FlsAlloc)"
+### Return: void
+### Special Notes: Library function matched to VS 2017/2019 Release. The dynamic API resolution pattern handles backward compatibility — FlsFree is available on Windows Vista+, while TlsFree works on older systems. This is also documented in __vcrt_FlsSetValue (0x140036704) with the same pattern.

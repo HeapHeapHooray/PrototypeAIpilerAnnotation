@@ -1,0 +1,7 @@
+### FUN_1400439b4 | 0x1400439b4 - Size: 470
+### TAGS: [CRT, STRING, WCSLEN, SSE2, AVX2, DOCUMENTED_1]
+### Overview: "Optimized wide string length (wcslen) function with ISA-dispatch. Uses three tiers based on DAT_140072030 CPU feature level: (1) byte-by-byte fallback for < SSE2, (2) SSE2 16-byte aligned loop checking 8 wide chars at a time via packed word comparison, (3) AVX2 32-byte aligned loop checking 16 wide chars at a time via vpcmpeqw. Handles unaligned start addresses."
+### (param_1) - "undefined1(*)[32] Input wide string (ushort-based)"
+### (param_2) - "ulonglong Maximum length to search"
+### Return: ulonglong - String length in wide characters (excluding null terminator)
+### Special Notes: SSE2 path checks 8 ushorts at once with packed compare; AVX2 path uses vpcmpeqw_avx2 for 16-wide SIMD. Falls back to scalar loop for unaligned tails.

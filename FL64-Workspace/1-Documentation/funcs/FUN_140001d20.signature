@@ -1,0 +1,8 @@
+### FUN_140001d20 | 0x140001d20 - Size: 20
+### TAGS: [UTILITY, STRING, APPEND_NARROW, Documented-1]
+### Overview: "Narrow string append (std::string::append). Appends param_3 bytes from param_2 to param_1's buffer, growing if needed."
+### (param_1) - "Destination narrow string buffer"
+### (param_2) - "Source character array to append"
+### (param_3) - "Number of bytes to append"
+### Return: longlong* - "Pointer to the destination buffer"
+### Special Notes: If the new data fits in remaining capacity, copies inline. Otherwise delegates to FUN_140001f30 for reallocation + append.

@@ -1,0 +1,6 @@
+### _Locimp_dtor | 0x14000eb24 - Size: 123
+### TAGS: [CRT, LOCALE, DESTRUCTOR, FACET, Documented-1]
+### Overview: "std::locale::_Locimp::_Locimp_dtor — Locale implementation destructor. Acquires _Lockit for thread safety, iterates through the facet array (param_1+0x18 entries), decrements reference counts via _guard_dispatch_icall, frees facet objects when count reaches zero, then frees the facet array itself via thunk_FUN_140039c30 (free)."
+### (param_1) - "_Locimp* Locale implementation object (facet array at +0x10, facet count at +0x18)"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. Part of std::locale lifecycle management. Called during locale destruction or when _Locimp reference count reaches zero.

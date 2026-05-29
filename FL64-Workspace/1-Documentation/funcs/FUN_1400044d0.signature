@@ -1,0 +1,9 @@
+### FUN_1400044d0 | 0x1400044d0 - Size: 401
+### TAGS: [UTILITY, STRING, WIDE, PUSH_BACK, GROW]
+### Overview: "Wide string append single character (push_back). Appends a single wide character (param_4) to a wide string SSO buffer, growing the capacity as needed. Null-terminates the result."
+### (param_1) - "undefined8* - Destination wide string SSO buffer (4 qwords: data ptr/size/capacity)"
+### (param_2) - "undefined8 - Unused/ignored parameter"
+### (param_3) - "undefined8 - Unused/ignored parameter"
+### (param_4) - "undefined2 - Single wide character to append to the string"
+### Return: undefined8* - "Pointer to the updated destination buffer"
+### Special Notes: Growth algorithm: new_cap = max(1 | 7, old_cap + old_cap/2) (always at least 8). If capacity <= 7 (SSO): copies old inline data from param_1 directly; otherwise from *param_1 (heap pointer). Appends param_4 at the end, writes null terminator. Frees old heap buffer if previously heap-allocated. Calls FUN_14003092c (malloc), FUN_1400326b0 (memcpy), thunk_FUN_140039c30 (free). Throws FUN_140001310 (xbadalloc) on overflow, FUN_140001270 (bad_array_new_length) on capacity overflow.

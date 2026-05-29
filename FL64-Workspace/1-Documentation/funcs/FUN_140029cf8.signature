@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140029cf8 | 0x140029cf8 - Size: 308
+### TAGS: [LOCALE, COLLATE, FACET_CONSTRUCTOR, ALTERNATE]
+### Overview: "Alternate collate facet constructor. Structurally identical to FUN_1400136e8 and FUN_140013820 but with vtable PTR_FUN_14005c568. Third variant in the collate facet construction triad."
+### (param_1: longlong*) - "Output collate facet pointer (initialized if *param_1 == 0)"
+### (param_2: longlong) - "Locale identifier/name parameter for resolution"
+### Return: undefined8 - "Always 1 on success"
+### Special Notes: Third collate constructor variant. Reflects MSVC template instantiation for different collate facets (collate<char>, collate<unsigned_short>, and an additional variant).

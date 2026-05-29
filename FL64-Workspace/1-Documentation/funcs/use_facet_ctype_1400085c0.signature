@@ -1,0 +1,6 @@
+### use_facet<ctype<char>> | 0x1400085c0 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, CTYPE, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<std::ctype<char>> — MSVC 2019 template instantiation. Lazily retrieves or creates the ctype<char> locale facet. Thread-safe via _Lockit. Allocates atomic facet ID from DAT_140073d38 counter if uninitialized, searches locale facet array for ctype, falls back to global locale, and creates facet via FUN_140009180 if not found. Caches result in DAT_140073d10."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: ctype<char>* - Pointer to the ctype<char> facet, or noreturn on failure
+### Special Notes: Facet ID: DAT_140073d50. Cached at: DAT_140073d10. Creation via FUN_140009180 (ctype<char>::_Getcat). This is the most commonly used use_facet instantiation — called by num_get, num_put, money_get, money_put, time_put, time_get facets.

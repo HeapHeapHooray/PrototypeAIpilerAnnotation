@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### FUN_140012798 | 0x140012798 - Size: 76
+### TAGS: [CRT, DESTRUCTOR, LOCALE, FACET_TEMPLATE, Documented-1]
+### Overview: "Locale facet destructor (template instantiation, variant). Sets vtable to PTR_FUN_14005c090, frees heap pointer at param_1[3] via FUN_140039c30 (free), resets vtable to base PTR_FUN_14005b3b8, optionally frees self if param_2 bit 0 is set."
+### (param_1: undefined8*) - "Pointer to locale facet object to destroy"
+### (param_2: uint) - "Flag: bit 0 set = also free the facet object itself"
+### Return: undefined8* - pointer to destroyed object
+### Special Notes: Template facet destructor from VS 2019 locale library. Frees 1 heap pointer at index [3].
+### -- Signature Body Specification End --

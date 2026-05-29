@@ -1,0 +1,6 @@
+### FUN_140048e10 | 0x140048e10 - Size: 117
+### TAGS: [CRT, FILE_IO, HANDLE, DESCRIPTOR, Documented-1]
+### Overview: "CRT file descriptor to OS handle getter. Maps a CRT file descriptor (param_1) to its underlying OS HANDLE. Validates handle index: param_1 must be >= 0 and < DAT_140075120 (max descriptors). Checks bit 0 at flags+0x38 in the per-handle state table. If valid and open, returns the HANDLE at offset +0x28 from the handle table entry. On failure (invalid fd or closed handle), sets errno to EBADF (9), calls FUN_140039b98, and returns -1. Special case: param_1 == 0xfffffffe returns -1 with errno = 9."
+### (param_1: uint) - "CRT file descriptor index (0=stdin, 1=stdout, 2=stderr, or opened fd)"
+### Return: undefined8 - "OS HANDLE on success, 0xffffffffffffffff on error"
+### Special Notes: Uses DAT_140074d20 global handle table with 0x48-byte entries. Index calculation: (fd>>6)*0x48 + (fd & 0x3f). DAT_140075120 is the max FD count. Part of the CRT lowio layer.

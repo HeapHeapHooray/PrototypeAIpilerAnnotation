@@ -1,0 +1,7 @@
+### FUN_1400496e8 | 0x1400496e8 - Size: 245 bytes
+### TAGS: [CRT, LOCALE, CHARACTER, CASE_MAP, Documented-1]
+### Overview: "Locale-aware wide character case mapping (towupper/towlower variant). Applies case conversion to a WCHAR using __acrt_LCMapStringW (LCMAP_UPPERCASE=0x100). Handles GB18030 (0xfde9) codepage with ASCII fast path; for wide chars >= 0x100, uses locale-specific LCMapStringW lookup table."
+### (param_1) - "WCHAR Input character to map"
+### (param_2) - "__crt_locale_pointers* Locale context (NULL = current locale)"
+### Return: WCHAR - Mapped (uppercase/lowercase) character, or input unchanged on failure
+### Special Notes: Uses _LocaleUpdate to access locale data. For codepage 0xfde9: ASCII < 0x80 uses ctype table, >= 0x80 uses LCMapStringW. Non-GB18030: < 0x100 uses ctype table, >= 0x100 uses locale case-mapping table.

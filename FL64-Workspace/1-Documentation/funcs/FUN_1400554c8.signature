@@ -1,0 +1,6 @@
+### FUN_1400554c8 | 0x1400554c8 - Size: 9
+### TAGS: [BITMASK, STATUS, Documented-1]
+### Overview: "Extracts bits 8-9 (0x300 mask) from the input parameter, filtering for a 2-bit status or mode field."
+### (param_1) - "Input value to be masked; typically a status register, flags word, or mode enumeration"
+### Return: uint - "The masked result, containing only the two bits at positions 8-9"
+### Special Notes: 0x300 = 0b1100000000, selecting exactly 2 bits. This is likely checking a specific sub-field within a larger flags/status dword. At 9 bytes, it's the largest of the 8-byte primitive group due to the AND immediate instruction encoding.

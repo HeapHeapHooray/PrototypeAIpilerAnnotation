@@ -1,0 +1,6 @@
+### FUN_140030bec | 0x140030bec - Size: 182
+### TAGS: [CRT, INIT, STARTUP, CONFIG, LATE_INIT]
+### Overview: "Late CRT initialization function called after __scrt_initialize_crt. Sets stdio mode via FUN_140044eac(2), configures file translation mode via _set_fmode from FUN_14003147c, initializes global config from FUN_140002e90 stored via FUN_1400469a8, initializes onexit tables via __scrt_initialize_onexit_tables(1), registers atexit cleanup (FUN_140031510), configures narrow argv via _configure_narrow_argv, initializes thread locale via FUN_140031484/FUN_1400314b8, configures thread locale mode via _configthreadlocale, and initializes C locale/stdio via FUN_14000cc9c. On any failure, calls FUN_140031180(7) to abort with status 7."
+### Parameters: None
+### Return: void (calls abort via FUN_140031180(7) on failure)
+### Special Notes: Part of the VS 2019 CRT initialization chain. SUCCESS returned via a conditional that checks FUN_140044f14. The atexit(FUN_140031510) ensures shutdown cleanup. Calls _guard_check_icall for CFG validation.

@@ -1,0 +1,6 @@
+## FUN_140007f70 | 0x140007f70 - Size: 99 lines
+### TAGS: [UTILITY, STRING, GROUPING, ALLOCATE, COPY, LOCALE]
+### Overview: "Grouping string parser and allocator. Calculates the length of the input grouping string (from localeconv), allocates a copy via _calloc_base, and copies the data via FUN_1400326b0 (memcpy). Returns the allocated copy. On allocation failure, calls FUN_140007928 (xalloc, noreturn). Called from numpunct::_Init to parse the grouping string from localeconv()."
+### (param_1: undefined8*) - "Input grouping string from localeconv (e.g., '\\3\\3\\0')"
+### Return: undefined8* - "Pointer to calloc'd copy of the grouping string"
+### Special Notes: Grouping string format: each byte is a digit group size, '\\0' terminates. Called by FUN_14001daa8 (numpunct<unsigned_short>::_Init) and other numpunct initializers.

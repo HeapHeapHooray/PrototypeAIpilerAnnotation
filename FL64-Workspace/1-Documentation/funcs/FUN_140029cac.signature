@@ -1,0 +1,7 @@
+### FUN_140029cac | 0x140029cac - Size: 76
+### TAGS: [CRT, DESTRUCTOR, LOCALE, FACET_TEMPLATE, Documented-1]
+### Overview: "Locale facet destructor (frees pointer at index [2]). Sets vtable to PTR_FUN_14005c7c8, frees heap pointer at param_1[2] via thunk_FUN_140039c30, resets vtable to base PTR_FUN_14005b3b8, optionally frees self if param_2 & 1 is set. Part of MSVC locale facet destruction chain."
+### (param_1: undefined8*) - "Pointer to locale facet object"
+### (param_2: uint) - "Flag: if bit 0 set, also free the facet object itself"
+### Return: undefined8* - "Pointer to the (now destroyed) facet object"
+### Special Notes: Twin of FUN_140012ab4 (same freed slot [2]), differs in vtable (PTR_FUN_14005c7c8).

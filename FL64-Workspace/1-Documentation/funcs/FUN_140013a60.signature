@@ -1,0 +1,7 @@
+### FUN_140013a60 | 0x140013a60 - Size: 263
+### TAGS: [CRT, LOCALE, FACET, CODECVT, CONSTRUCTOR, Documented-1]
+### Overview: "Locale codecvt facet constructor (codecvt<unsigned_short,char,_Mbstatet> variant 2). Allocates 0x60-byte facet object via FUN_14003092c, initializes with codecvt conversion data from _Getcvt. Vtable: PTR_FUN_14005bac8."
+### (param_1) - "longlong* output pointer to constructed facet (set on success)"
+### (param_2) - "longlong locale info context (used to get Locinfo name for initialization)"
+### Return: undefined8 - always 2 (success/created indicator)
+### Special Notes: Facet vtable PTR_FUN_14005bac8. Twin of FUN_140013958 with different vtable (codecvt<unsigned_short> vs codecvt<wchar_t>).

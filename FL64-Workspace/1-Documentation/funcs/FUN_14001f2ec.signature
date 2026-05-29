@@ -1,0 +1,9 @@
+### FUN_14001f2ec | 0x14001f2ec - Size: 3304
+### TAGS: [LOCALE, LOCIMP, FACET_BUILDER]
+### Overview: "_Locimp constructor (wide variant) - Builds a std::locale::_Locimp by adding locale facets for the wide (wchar_t) locale. Structurally identical to FUN_14001e604 but with different vtable pointers and facet ID counters."
+### (param_1) - "longlong: Category identifier"
+### (param_2) - "uint: Bitmask of facets to add"
+### (param_3) - "_Locimp*: Locale implementation object to populate"
+### (param_4) - "longlong: 0=create new facets, non-zero=clone from existing locale"
+### Return: void
+### Special Notes: Twin of FUN_14001e604 for wide locale. Uses separate ID counters (DAT_140073d48, 140073da8, etc.). Functions FUN_140013820 (narrow) vs FUN_1400136e8 (wide) for collate facet bit detection.

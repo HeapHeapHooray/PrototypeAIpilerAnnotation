@@ -1,0 +1,7 @@
+### FUN_140001aa0 | 0x140001aa0 - Size: 249
+### TAGS: [UTILITY, STRING, COPY_WIDE, SSO, Documented-1]
+### Overview: "Wide string (wstring) copy constructor with SSO. Copies a wide string from param_2 to param_1, allocating heap storage if length > 7 (SSO threshold). Uses FUN_14003092c for allocation and FUN_1400326b0 (memcpy) for data copy. Previously misdocumented as narrow string."
+### (param_1) - "undefined8* Destination wide string SSO buffer (32-byte struct)"
+### (param_2) - "undefined8* Source wide string to copy"
+### Return: void
+### Special Notes: SSO threshold = 7 wide chars. Allocates with min capacity = len|7. Growth overflow throws FUN_140001270 (bad_array_new_length). Large allocations use aligned + 0x27 overhead pattern. CORRECTED from previous 'narrow string' classification - this is wide string (element size 2 bytes).

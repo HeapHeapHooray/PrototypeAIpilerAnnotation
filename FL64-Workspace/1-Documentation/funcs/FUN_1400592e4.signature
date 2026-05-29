@@ -1,0 +1,6 @@
+# FUN_1400592e4 | 0x1400592e4 - Size: 62
+### TAGS: [CRT, ATEXIT, CLEANUP, FACET, DESTRUCTOR, Documented-1]
+### Overview: "Atexit/Fac_tidy cleanup handler (likely ~_Fac_tidy_reg_t). Checks if DAT_140073d70 (a global function pointer, likely a locale facet destructor) is non-null. If so, calls it through CFG dispatch (PTR__guard_dispatch_icall). If the return value is non-null, calls the CFG dispatch again with the returned pointer and flag 1 (indicating destruction/deallocation). This is an atexit-registered cleanup handler for locale facet data."
+### Parameters: None
+### Return: void
+### Special Notes: CFG dispatch via PTR__guard_dispatch_icall_14005a3c8. The twin pattern matches FUN_140059130, FUN_1400591a0, FUN_140059210 (the DLL cleanup handlers that also call CFG dispatch). DAT_140073d70 is the locale facet data pointer to destroy.

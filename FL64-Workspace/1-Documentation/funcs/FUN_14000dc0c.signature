@@ -1,0 +1,11 @@
+### FUN_14000dc0c | 0x14000dc0c - Size: 274
+### TAGS: [LOCALE, NUM_PUT, INTEGER, FORMAT_UNSIGNED]
+### Overview: "num_put::do_put for unsigned decimal integer (%u) - narrow char variant. Structurally identical to FUN_14000daf8 but uses format char 'u' (unsigned decimal) instead of 'd' (signed decimal). Builds format string from formatting state flags, calls FUN_140001110 then FUN_14000bf18. Narrow-char counterpart to FUN_140027c74."
+### (param_1) - "num_put<char,...>* - this pointer"
+### (param_2) - "undefined8 - Output buffer context"
+### (param_3) - "undefined8* - Input iterator / digit source"
+### (param_4) - "longlong - Formatting state (flags at +0x18)"
+### (param_5) - "undefined1 - Format flags byte"
+### (param_6) - "uint - Value to format"
+### Return: undefined8 - Output buffer reference
+### Special Notes: Twin of FUN_14000daf8 with format 'u' vs 'd'. Narrow-char twin of FUN_140027c74. /GS protected.

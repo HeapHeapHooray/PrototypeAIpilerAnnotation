@@ -1,0 +1,7 @@
+### FUN_140056788 | 0x140056788 - Size: 8 bytes
+### TAGS: [CRT, STRING, MBS, MULTIBYTE, WRAPPER, Documented-1]
+### Overview: "Thin wrapper around _mbsdec_l with a null locale pointer (use current locale). _mbsdec_l decrements a multi-byte character string pointer by one character, handling DBCS lead bytes correctly."
+### (param_1: uchar*) - "Start pointer of the multi-byte string (lower bound for decrement)"
+### (param_2: uchar*) - "Current position to decrement by one multi-byte character"
+### Return: void (result returned indirectly? _mbsdec_l returns uchar* — the new pointer position)
+### Special Notes: The null locale causes _mbsdec_l to use the current thread's locale for lead-byte detection. Calls _LocaleUpdate internally via _mbsdec_l. If _Start >= _Pos or either is NULL, sets doserrno=0x16 (EINVAL) and calls FUN_140039b98 (invoke_watson).

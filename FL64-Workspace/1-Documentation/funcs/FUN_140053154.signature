@@ -1,0 +1,10 @@
+### FUN_140053154 | 0x140053154 - Size: 1162
+### TAGS: [CRT, CONSOLE, OUTPUT, WRITEFILE, LOCALE]
+### Overview: "Console output writer with locale-aware character encoding conversion. Reads bytes from input buffer, converts via MultiByteToWideChar then WideCharToMultiByte for the console output code page (GetConsoleOutputCP). Handles GB18030 (0xfde9) special case, DBCS lead bytes, and LF->CRLF translation. Writes to console handle via WriteFile."
+### (param_1) - "DWORD* - Output status array: [0]=GetLastError code, [1]=bytes processed, [2]=extra lines due to CRLF expansion"
+### (param_2) - "uint - Character position/index within the console line buffer"
+### (param_3) - "byte* - Input byte buffer to write"
+### (param_4) - "ulonglong - Number of bytes in input buffer (low 32 bits used)"
+### (param_5) - "longlong* - Console state structure (code page info at +0x3, ctype at +0xc, output handle parent)"
+### Return: DWORD* - param_1 (status array). On error, param_1[0] = GetLastError().
+### Special Notes: Locks/unlocks console via FUN_140039580. Uses per-handle state in DAT_140074d20 indexed by param_2 >> 6 (block) and param_2 & 0x3f (entry). DBCS lead bytes are accumulated across calls via state flags at +0x3d. GB18030 uses a special 4-byte sequence detection path.

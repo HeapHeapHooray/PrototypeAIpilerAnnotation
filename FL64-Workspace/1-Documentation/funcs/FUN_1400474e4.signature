@@ -1,0 +1,7 @@
+## FUN_1400474e4 | 0x1400474e4 - Size: 213 lines
+### TAGS: [CRT, PATH, RESOLUTION, BUFFER, Documented-1]
+### Overview: "GetFullPathNameW wrapper with managed buffer. Resolves a relative wide-character path to its full absolute path. Manages buffer allocation: if existing buffer is too small, frees old heap buffer (if owned), allocates new one via _malloc_base, and re-calls GetFullPathNameW. Returns 0 on success, error code on failure."
+### (param_1) - "longlong Buffer descriptor struct: +0x10=buffer_ptr, +0x18=capacity, +0x20=used_size, +0x28=owns_flag"
+### (param_2) - "undefined8* Pointer to input wide string (LPCWSTR*)"
+### Return: ulong - 0 on success, error code (0xc=ENOMEM, etc.) on failure
+### Special Notes: Calls GetFullPathNameW for path resolution, _malloc_base for allocation, FUN_140039c30 (free) for cleanup. Ownership tracking via byte flag at +0x28.

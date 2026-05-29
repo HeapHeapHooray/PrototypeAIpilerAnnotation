@@ -1,0 +1,9 @@
+### FUN_14004df34 | 0x14004df34 - Size: 127
+### TAGS: [CRT, STRING, CONVERT, WIDE_TO_MULTI, Documented-1]
+### Overview: "Wide-to-ANSI string conversion helper. Copies wide source string via wcsncpy_s (FUN_14004b154) into a wide buffer, then converts to multi-byte via __acrt_WideCharToMultiByte. Invokes _invoke_watson on buffer overflow."
+### (param_1) - "LPCWSTR source wide string"
+### (param_2) - "short* intermediate wide buffer (0x40 chars)"
+### (param_3) - "LPSTR destination multi-byte buffer (0x40 bytes)"
+### (param_4) - "uint code page identifier for conversion"
+### Return: void - output written to param_3
+### Special Notes: Library-matched VS 2019 CRT. Calls FUN_14004b154 (wcsncpy_s variant). Part of CRT wide-to-ANSI conversion pipeline.

@@ -1,0 +1,7 @@
+### FUN_140048af8 | 0x140048af8 - Size: 49
+### TAGS: [CRT, LOCALE, THREAD, PTD, Documented-1]
+### Overview: "Per-thread data (PTD) update function. Checks if param_2 pointer differs from global DAT_140075280 and thread locale flags allow update. If so, calls FUN_14004f5b8 to get fresh data and updates the pointer."
+### (param_1: longlong) - "Thread locale data structure with flags at +0x3a8"
+### (param_2: longlong*) - "Pointer to cached per-thread data pointer (updated if stale)"
+### Return: void
+### Special Notes: Twin pattern of __acrt_update_locale_info but updates a different global (DAT_140075280) and calls FUN_14004f5b8 instead. Likely updates timezone/multibyte per-thread data.

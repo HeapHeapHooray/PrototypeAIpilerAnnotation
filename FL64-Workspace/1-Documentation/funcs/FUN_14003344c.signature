@@ -1,0 +1,7 @@
+### FUN_14003344c | 0x14003344c - Size: 8
+### TAGS: [EH, FRAMEHANDLER4, DISPATCHER, Documented-1]
+### Overview: "C++ exception handling dispatcher that calls __FrameHandler4::StateFromIp with the dispatcher context's first qword as the IP/state parameter."
+### (param_1) - "Pointer to a FuncInfo4 structure (FrameHandler4 function table)"
+### (param_2) - "Pointer to a _xDISPATCHER_CONTEXT structure, whose first 8 bytes are the image-relative IP"
+### Return: void
+### Special Notes: This is a C++ EH FrameHandler4 thunk. It extracts the image-relative instruction pointer from the dispatcher context (*(uint64 *)param_2) and passes it to StateFromIp. This is part of the x64 SEH/Table-Based EH infrastructure for the /EHa or /EHsc compiled code. Located at 0x14003344c, immediately after FUN_140033444, suggesting a related EH handling cluster.

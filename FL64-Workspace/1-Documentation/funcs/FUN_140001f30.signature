@@ -1,0 +1,10 @@
+### FUN_140001f30 | 0x140001f30 - Size: 387
+### TAGS: [UTILITY, STRING, APPEND_NARROW_GROW]
+### Overview: "Narrow string append with reallocation (already documented). Grows a narrow string buffer when capacity is insufficient. Copies old data then new data, null-terminates, frees old heap buffer. Growth: max(needed|0xf, cap + cap/2)."
+### (param_1) - "undefined8*: Destination narrow string buffer struct (first field is data pointer)"
+### (param_2) - "ulonglong: Extra space needed beyond current size"
+### (param_3) - "undefined8: Original capacity/data parameter"
+### (param_4) - "undefined8*: Source chars to append"
+### (param_5) - "ulonglong: Bytes to append"
+### Return: undefined8* - Updated buffer pointer
+### Special Notes: SSO threshold 15. Small allocs (<0x1000): FUN_14003092c (malloc). Large allocs: FUN_140002280 (aligned with +0x27 overhead). Throws FUN_140001310 or FUN_140001270 on overflow.

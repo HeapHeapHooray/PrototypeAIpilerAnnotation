@@ -1,0 +1,11 @@
+### __acrt_LCMapStringW | 0x140052d14 - Size: 135 lines
+### TAGS: [CRT, LOCALE, STRING, MAPPING, LCMAP, Documented-1]
+### Overview: "Thin wrapper around FUN_14004873c (locale-aware string mapping) for wide-character strings. Calculates effective source length via FUN_1400439b4 (null-terminated string length), then calls FUN_14004873c with LCMapStringEx-compatible parameters for locale-specific case mapping or string transformation."
+### (param_1) - "ushort* - Locale name or LCID for mapping context"
+### (param_2) - "DWORD - LCMapStringEx mapping flags (LCMAP_UPPERCASE, LCMAP_LOWERCASE, LCMAP_SORTKEY, etc.)"
+### (param_3) - "undefined1(*)[32] - Source wide-character string buffer"
+### (param_4) - "int - Source string length (if <= 0, calculated from null terminator)"
+### (param_5) - "LPWSTR - Destination buffer for mapped output"
+### (param_6) - "int - Destination buffer size in wide characters"
+### Return: void (result written to param_5)
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Calls FUN_1400439b4 for length calculation then delegates to FUN_14004873c for the actual LCMapStringEx call. Used by ctype code page initialization (FUN_14004074c) for upper/lower case mapping tables.

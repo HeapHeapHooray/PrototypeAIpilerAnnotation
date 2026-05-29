@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md entry for FUN_140042dfc
+## Derived from decompilation analysis
+
+### FUN_140042dfc | 0x140042dfc - Size: 394 lines
+### TAGS: [LOCALE, LOCINFO, MONTH_STRINGS]
+### Overview: "Locale month name string table builder. Iterates 12 months, calculates total buffer size needed for short+long month name pairs (colon-separated, e.g. 'Jan:January:Feb:February:...'), allocates buffer via _malloc_base, and copies each month name pair separated by colons using wcscpy_s. Uses _LocaleUpdate for locale context and accesses locale data at +0x1d0 for month names."
+### Parameters: None (void)
+### Return: wchar_t* - allocated packed string buffer of month pairs, NULL on allocation failure
+### Special Notes: Calls _LocaleUpdate::_LocaleUpdate, _malloc_base, wcscpy_s, FUN_1400473d4. Colons separate short and long forms. _invoke_watson on wcscpy_s error. Twin of FUN_140042c70 (weekday builder) with 12 iterations instead of 7.

@@ -1,0 +1,11 @@
+## FUN_140039ac8 | 0x140039ac8 - Size: 206 lines
+### TAGS: [CRT, SECURITY, VALIDATE, COOKIE, CFG, Documented-1]
+### Overview: "CRT validation and dispatch function. Performs a security cookie check by XOR-comparing DAT_140072020 with a decoded pointer from per-thread data or a global reference. If validation fails (mismatch), calls _invoke_watson (fatal error, noreturn). If validation passes, dispatches to a target function via CFG dispatch (PTR__guard_dispatch_icall). Acts as a guarded function call gateway."
+### (param_1) - "wchar_t* First parameter forwarded to the target function"
+### (param_2) - "wchar_t* Second parameter forwarded to target"
+### (param_3) - "wchar_t* Third parameter forwarded to target"
+### (param_4) - "uint Fourth parameter forwarded to target"
+### (param_5) - "uintptr_t Fifth parameter forwarded to target"
+### (param_6) - "longlong* Per-thread data pointer for cookie validation fallback"
+### Return: void - Dispatches to target via CFG or aborts via _invoke_watson
+### Special Notes: VS 2019 Release. Security cookie stored at DAT_140072020. Calls FUN_140039810 (get per-thread data) and FUN_14003987c (get global reference). CFG dispatch via PTR__guard_dispatch_icall_14005a3d0. The cookie validation uses DAT_140072020 XOR *ptr >> (DAT_140072020 & 0x3f) pattern — standard MSVC encoded pointer verification.

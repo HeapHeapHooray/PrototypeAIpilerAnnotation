@@ -1,0 +1,6 @@
+### _commit | 0x1400530c0 - Size: 19
+### TAGS: [CRT, FILE_IO, COMMIT, FLUSH, VS2019, Documented-1]
+### Overview: "_commit — CRT function that flushes a file's buffer to disk. Validates the file handle, checks if it's open and valid, then calls FUN_140053034 to perform the actual FlushFileBuffers operation. Sets errno=9 (EBADF) on invalid handles."
+### (_FileHandle) - "File descriptor/handle index to commit"
+### Return: int - "0 on success, -1 on error (errno=9 EBADF)"
+### Special Notes: Libraries: Visual Studio 2017 Release, Visual Studio 2019 Release. Validates handle is NOT -2 (invalid sentinel) and is within global handle table range (DAT_140075120). Checks handle table entry at (&DAT_140074d20)[handle>>6] + 0x38 + (handle&0x3f)*0x48 for bit 0 (open flag). Calls __doserrno on error.

@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_14002d578 | 0x14002d578 - Size: 305
+### TAGS: [LOCALE, MONEY_GET, OUTPUT_WRAPPER, NARROW]
+### Overview: "Narrow-char money_get::do_get output wrapper. Calls FUN_14002abd0 (money_get::do_get), converts result via FUN_14003d93c, handles stream state propagation with eof/error detection. Counterpart to FUN_140021ba4 (money_put wrapper)."
+### (param_1: undefined8) - "Stream context, forwarded to money_get"
+### (param_2: undefined8*) - "Output iterator/state (updated with end-of-stream position)"
+### (param_3: istreambuf_iterator<char>*) - "Input stream position (mutable during parse)"
+### (param_4: istreambuf_iterator<char>*) - "End-of-stream sentinel"
+### (param_5: char) - "International flag"
+### (param_6: longlong) - "Formatting state (locale at +0x40)"
+### (param_7: uint*) - "Status flags (bit 0=eof, bit 1=error)"
+### (param_8: undefined8*) - "Output string buffer for converted result"
+### Return: undefined8* - "Updated output iterator (param_2)"
+### Special Notes: Uses std::istreambuf_iterator<char>::equal for stream comparison. SSO cleanup with sentinel check. Complementary to FUN_140021ba4 (money_put wrapper).

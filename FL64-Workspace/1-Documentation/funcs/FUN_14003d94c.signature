@@ -1,0 +1,7 @@
+### FUN_14003d94c | 0x14003d94c - Size: 159
+### TAGS: [CRT, STRING, MEMCHR, STRSPN, SEARCH, Documented-1]
+### Overview: "Builds a 256-bit (32-byte) bloom filter bitmask from a set of characters (param_2), then scans param_1 for the first character matching the set. Returns the index (offset) of the first matching character. Implementation of strcspn/memchr variant using bitmask O(1) membership test."
+### (param_1) - "byte*: input string to scan"
+### (param_2) - "byte*: set of characters to search for (null-terminated)"
+### Return: longlong - offset index of first matching character from the start of param_1
+### Special Notes: Sets bit 0 of the bloom filter to always match (local_38[0] |= 1). Used as fallback by SIMD strlen implementations (FUN_14003d9f0 calls this). Throws via FUN_140030798 on buffer overflow. /GS protected.

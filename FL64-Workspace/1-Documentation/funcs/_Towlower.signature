@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <_Towlower | 0x14002ffb8> - Size: 115
+### TAGS: [CRT, LOCALE, STRING, CASE_CONVERT, WIDE, Documented-1]
+### Overview: "MSVC CRT _Towlower — wide character lowercase conversion. For C locale (NULL locale name) and ASCII chars < 0x100: fast path via inline range check (A-Z → a-z, +0x20). For non-C locale: uses __crtLCMapStringW with LCMAP_LOWERCASE (0x100) for locale-aware conversion. Returns original char unchanged if mapping fails."
+### (param_1: wchar_t) - "Input wide character to convert to lowercase."
+### (param_2: _Ctypevec*) - "Locale ctype vector. If NULL, uses per-thread locale data. Determines whether C locale fast path or LCMapStringW conversion is used."
+### Return: wchar_t - "Lowercase equivalent of param_1, or original character if no lowercase mapping exists. For C locale: param_1+0x20 for A-Z, unchanged otherwise."
+### Special Notes: Library-matched to Visual Studio 2019 Release — single match. Called by CRT ctype/wctype locale infrastructure. Counterpart to _Towupper (which would add 0x20 subtract pattern for A-Z→a-z).
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

@@ -1,0 +1,14 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/FUN_14004b250.signature
+### -- Signature Body Specification Start --
+### <FUN_14004b250 | 0x14004b250> - Size: 115
+### TAGS: [CRT, LOCALE, CTYPE, CLASSIFY, Documented-1]
+### Overview: "Character classification check (_isctype_l or similar). Uses _LocaleUpdate to get locale context. Tests if (param_2 & 0xff) has matching type flags: checks byte mask at locale+0x19+char_index against param_4, and/or ushort mask at *locale_ptr + char_index*2 against param_3. Returns 1 if either mask matches, 0 otherwise. Used by isalpha/isdigit/isspace etc."
+### (param_1: __crt_locale_pointers*) - "Locale pointer for _LocaleUpdate context. Provides access to per-thread locale data and ctype classification tables."
+### (param_2: uint) - "Character to classify. Only low byte (param_2 & 0xff) is used for table lookup."
+### (param_3: uint) - "ushort mask for ctype type flags table check (bitmask test: param_3 & table[char*2] != 0)"
+### (param_4: byte) - "byte mask for simple byte-level type check at locale_offset+0x19+char (param_4 & byte[char]) != 0"
+### Return: undefined8 - "1 if character matches either mask test, 0 otherwise."
+### Special Notes: Uses RAII via _LocaleUpdate (destructor clears bit 1 at +0x3a8). This is the central character classification dispatch — called by isalpha, isdigit, isspace, ispunct, isxdigit, etc. The two-mask design supports both the standard ctype array (ushort) and extended byte-level flags.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

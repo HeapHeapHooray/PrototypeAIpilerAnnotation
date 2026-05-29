@@ -1,0 +1,13 @@
+# FUN_140021a30 | 0x140021a30 - Size: 371
+### TAGS: [LOCALE, MONEY_PUT, WIDE, OUTPUT_WRAPPER]
+### Overview: "money_put::do_put wide-char output wrapper (non-international). Calls FUN_14001abf0 to format monetary value into an SSO wide string, then copies the result to the output buffer (param_8). Handles sign placement and stream state propagation."
+### (param_1) - "undefined8 unused formatting parameter"
+### (param_2) - "longlong* output iterator position (updated)"
+### (param_3) - "longlong* input iterator position"
+### (param_4) - "longlong* end iterator sentinel"
+### (param_5) - "char international flag (0 = non-international)"
+### (param_6) - "longlong formatting state (locale at +0x40)"
+### (param_7) - "uint* status flags (bit 0=eof, bit 1=fail)"
+### (param_8) - "longlong* output wide string buffer (SSO wstring)"
+### Return: longlong* - pointer to updated output iterator (param_2)
+### Special Notes: Sign placement: if formatted string starts with '-', copies sign character (local_44) to output[0] and shifts remaining chars. Uses SSO with threshold 7. Calls FUN_1400216a0 for buffer growth. /GS protected.

@@ -1,0 +1,9 @@
+### FUN_140037750 | 0x140037750 - Size: 239
+### TAGS: [CRT, STRING, COPY, SECURE, Documented-1]
+### Overview: "Secure string copy with truncation detection (strncpy_s variant). Copies up to param_2 characters from source (param_3) to dest (param_1). Handles special case param_4=-1 (infinite copy until null terminator or param_2 limit). Returns 0 on success, EINVAL (0x16) on NULL pointers, ERANGE (0x22) on truncation. Calls invoke_watson on parameter validation failure."
+### (param_1) - "Destination char buffer"
+### (param_2) - "Maximum characters to copy (dest buffer size in elements)"
+### (param_3) - "Source char pointer (may be offset from dest for overlapping copy idiom)"
+### (param_4) - "Copy limit (-1 = unlimited, otherwise max chars from source)"
+### Return: ulong - 0=success, 0x16=EINVAL, 0x22=ERANGE
+### Special Notes: Uses non-standard source addressing (param_3 is relative offset from param_1). Internal helper, not the public strncpy_s (which is at a different address). Calls __doserrno and FUN_140039b98 (invoke_watson) on errors.

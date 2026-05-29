@@ -1,0 +1,7 @@
+### FUN_140002910 | 0x140002910 - Size: 6
+### TAGS: [CRT, LOCALE, FACET, DESTRUCTOR, Documented-1]
+### Overview: "Locale facet destructor — sets vtable to PTR_FUN_14005b3b8 (base locale facet vtable). If param_2 bit 0 is set, frees the object via thunk_FUN_140039c30."
+### (param_1: undefined8*) - "Pointer to locale facet object to destroy"
+### (param_2: ulonglong) - "Flag: bit 0 set = free self via thunk_FUN_140039c30"
+### Return: undefined8* - Pointer to the destroyed object
+### Special Notes: Twin of FUN_140002400 — identical decompilation and behavior. Both are locale facet destructors from different translation units. Size in binary: 43 bytes.

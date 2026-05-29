@@ -1,0 +1,8 @@
+# FUN_14001dc34 | 0x14001dc34 - Size: 367
+### TAGS: [LOCALE, NUMPUNCT, FACET_INIT, GROUPING]
+### Overview: "numpunct facet initializer. Builds a numpunct<char>/num_put formatting structure: retrieves locale decimal point and thousands separator via localeconv(), parses grouping string via FUN_140007f70, allocates 'true'/'false' boolean strings via FUN_14001006c, and copies character conversion tables from _Getcvt."
+### (param_1) - "longlong output numpunct structure (0x30 bytes: grouping ptr at +0x10, bool_str ptr at +0x20, bool_str ptr at +0x28, decimal_pt at +0x18, thousands_sep at +0x1a)"
+### (param_2) - "undefined8 unused"
+### (param_3) - "char flag: 0=use localeconv() for separators, non-0=use '.' and ',' via _Mbrtowc"
+### Return: void
+### Special Notes: Uses localeconv() for C locale data. _Mbrtowc converts '.' and ',' to wide chars when param_3 != 0 (C++ locale mode). FUN_140007f70 parses ISO grouping string. /GS protected.

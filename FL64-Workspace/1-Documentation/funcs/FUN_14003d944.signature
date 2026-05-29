@@ -1,0 +1,7 @@
+### FUN_14003d944 | 0x14003d944 - Size: 8
+### TAGS: [CRT, STRTOD, WRAPPER, LOCALE, TWIN, Documented-1]
+### Overview: "Twin of FUN_14003d93c — identical wrapper around common_strtod_l<> with null locale (C locale). Parses a decimal string to double using the 'C' locale. Template instantiation duplicate from a different MSVC CRT compilation unit."
+### (param_1: longlong) - "Input string to parse (null-terminated decimal string)"
+### (param_2: longlong*) - "Output pointer for end-of-parse position (stored by common_strtod_l)"
+### Return: void - "Result is a void wrapper; actual parsed double value is handled through common_strtod_l internals"
+### Special Notes: Identical to FUN_14003d93c. Template instantiation twin from a separate MSVC CRT translation unit. 8 bytes — one of the smallest functions in the binary. Part of MSVC CRT string-to-double conversion pipeline.

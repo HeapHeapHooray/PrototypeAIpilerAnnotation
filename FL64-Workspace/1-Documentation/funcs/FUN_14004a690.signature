@@ -1,0 +1,13 @@
+## FUN_14004a690 | 0x14004a690 - Size: 213 lines
+### TAGS: [CRT, PRINTF, FLOAT, FIXED, FORMAT, Documented-1]
+### Overview: "Printf %f/%F fixed-format float output helper. Calls FUN_140053f2c (_ecvt_s) to convert double to decimal digits, then FUN_140053da8 to format the exponent part, and FUN_14004a768 to write the final formatted output (sign, integer digits, decimal point, fraction digits). Sets output to empty string on formatting failure."
+### (param_1) - "ulonglong* Raw IEEE 754 double bits of the value to format"
+### (param_2) - "undefined8* Output buffer for formatted string"
+### (param_3) - "longlong Available space for output (-1 = unlimited)"
+### (param_4) - "char* Additional output parameter (sign/char output)"
+### (param_5) - "rsize_t Buffer capacity"
+### (param_6) - "int Significant digit count"
+### (param_7) - "int Format flags/options ('f' vs 'F' case)"
+### (param_8) - "longlong* Output state (position tracking)"
+### Return: void - Output written to param_2
+### Special Notes: Part of printf float pipeline. Called from FUN_14004ab2c (printf float format dispatcher). Handles sign at local_18[0].

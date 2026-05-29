@@ -1,0 +1,8 @@
+# FUN_140005d80 | 0x140005d80 - Size: 1296
+### TAGS: [APPLICATION, ENGINE_CHOICE, DLL_LOADER, BUILD_SELECTION]
+### Overview: "FL Studio Engine Choice DLL loader. This is application-specific FL Studio code (not CRT). Takes a DLL path and an output buffer, loads engine DLLs from a 'Builds\\' subdirectory, and calls their ShowEngineChoice entry point to determine which engine build variant to use. Flow: (1) GetFileAttributesW validates source path, (2) FUN_140001330 reverse-finds path separator, (3) FUN_140007200 constructs 'Builds\\' subdirectory path, (4) _wstat64 checks directory existence, (5) GetFileAttributesW validates target DLL, (6) LoadLibraryW loads DLL, (7) GetProcAddress retrieves ShowEngineChoice, (8) Calls ShowEngineChoice with string parameter, (9) If return==0: use original path; if non-zero: process choice string, (10) FreeLibrary unloads DLL. Uses SSO wide strings throughout."
+### (param_1) - "longlong* output wide string buffer for chosen DLL path"
+### (param_2) - "LPCWSTR input source DLL path (from which Builds\\ subdir is derived)"
+### (param_3) - "LPCWSTR fallback DLL path string"
+### Return: longlong* - pointer to filled output buffer with selected DLL path
+### Special Notes: This is the FIRST clearly application-specific DLL loading function in FL64.exe. Uses GetFileAttributesW, LoadLibraryW, GetProcAddress, FreeLibrary. The ShowEngineChoice DLL entry point determines which engine build variant to load. Allocates 0x8000 byte buffer for ShowEngineChoice's response string. Built with /GS (__security_check_cookie).

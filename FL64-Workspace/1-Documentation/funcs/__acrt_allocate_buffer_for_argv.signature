@@ -1,0 +1,8 @@
+### __acrt_allocate_buffer_for_argv | 0x140044268 - Size: 93
+### TAGS: [CRT, ARGV, MEMORY, ALLOCATOR, Documented-1]
+### Overview: "Allocates a contiguous buffer to hold argv (argument vector) and environment string data during CRT startup. Calculates total size as (argc * 8) + (env_count * env_stride) and allocates via _calloc_base."
+### (param_1: ulonglong) - "Argument count (argc) — used for pointer array sizing at 8 bytes each"
+### (param_2: ulonglong) - "Environment string count — number of environment block entries"
+### (param_3: ulonglong) - "Environment string size — per-entry stride for environment block"
+### Return: LPVOID - "Pointer to allocated zero-initialized buffer, or NULL on overflow/failure"
+### Special Notes: Library-matched VS 2019 Release. Performs overflow check: param_1 < 0x1fffffffffffffff and param_2 * param_3 < ~(param_1 * 8). Calls _calloc_base then FUN_1400473d4(NULL) to signal allocation complete.

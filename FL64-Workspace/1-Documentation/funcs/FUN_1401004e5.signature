@@ -1,0 +1,6 @@
+### FUN_1401004e5 | 0x1401004e5 - Size: 47
+### TAGS: [APPLICATION, HIGH_ADDRESS, DECOMPILATION_ARTIFACT]
+### Overview: "Three LOCK()/UNLOCK() pairs followed by a return. Located in the high-address (0x1401xxxxx) region. Decompilation artifact — the actual operations are not visible in the decompiled output, suggesting optimized, obfuscated, or VM-protected code. Same pattern as FUN_140120809 and FUN_1401209ce."
+### Parameters: None
+### Return: void
+### Special Notes: The LOCK/UNLOCK pairs are likely a decompilation artifact where Ghidra cannot reconstruct the original control flow. This is in the same address region as the application core dispatch functions.

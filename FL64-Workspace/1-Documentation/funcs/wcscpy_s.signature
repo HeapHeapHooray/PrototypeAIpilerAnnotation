@@ -1,0 +1,8 @@
+## wcscpy_s | 0x140037840 - Size: 101 lines
+### TAGS: [CRT, STRING, WIDE, SECURE, COPY, VS2015, VS2017, VS2019]
+### Overview: "Secure wide string copy (wcscpy_s). Copies null-terminated wide string from _Src to _Dst up to _SizeInWords. Returns 0 on success. On null params, sets errno=0x16 (EINVAL) and calls FUN_140039b98. On truncation (size exhausted before null), sets errno=0x22 (ERANGE) and calls FUN_140039b98."
+### (_Dst: wchar_t*) - "Destination wide string buffer"
+### (_SizeInWords: rsize_t) - "Destination buffer size in wide characters"
+### (_Src: wchar_t*) - "Source null-terminated wide string"
+### Return: errno_t - "0=success, 0x16=EINVAL, 0x22=ERANGE"
+### Special Notes: Library-matched Visual Studio 2015/2017/2019 Release. Calls __doserrno and FUN_140039b98 (invoke_watson) on error.

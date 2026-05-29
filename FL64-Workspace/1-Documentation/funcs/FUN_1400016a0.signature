@@ -1,0 +1,7 @@
+### FUN_1400016a0 | 0x1400016a0 - Size: 240 bytes
+### TAGS: [UTILITY, STRING, COPY, WIDE, SSO, Documented-1]
+### Overview: "Wide string (std::wstring) copy constructor with Small String Optimization (SSO threshold 7). Copies source wide string into destination buffer, allocating heap if length > 7. Uses FUN_14003092c (malloc) for small allocations (<0x1000 bytes) and 0x20-aligned pattern for large allocations. Uses FUN_1400326b0 (memcpy) for data copy. SSO inline when capacity <= 7."
+### (param_1) - "undefined8* Destination SSO wide string buffer (32-byte struct)"
+### (param_2) - "undefined8* Source wide string"
+### Return: undefined8* - pointer to destination buffer
+### Special Notes: Min capacity = len | 7. Throws FUN_140001270 (bad_array_new_length) on overflow. Aligned allocation pattern: lVar4 = FUN_14003092c(size + 0x27), puVar5 = (lVar4 + 0x27) & ~0x1f, puVar5[-1] = lVar4.

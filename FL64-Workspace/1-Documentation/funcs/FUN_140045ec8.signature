@@ -1,0 +1,8 @@
+### FUN_140045ec8 | 0x140045ec8 - Size: 654
+### TAGS: [LOCALE, CRT, SETLOCALE, COMPOSITE_STRING, WIDE]
+### Overview: "Wide composite locale string parser for _setlocale internal. Parses semicolon-delimited LC_xxx=value pairs from a wide string and calls FUN_140046158 (_setlocale internal) for each category. Also handles raw wide locale name via FUN_140045750 fallback."
+### (param_1) - "longlong - Per-thread locale data pointer (from FUN_140047b5c)"
+### (param_2) - "int - Locale category (non-zero=direct set, 0=parse composite string)"
+### (param_3) - "wchar_t* - Locale name string: either a category name for param_2!=0, or composite LC_xxx=value[;LC_yyy=value] string for param_2==0"
+### Return: void
+### Special Notes: When param_2==0, parses strings like L\"LC_COLLATE=German_Germany.1252;LC_CTYPE=German_Germany.1252\". Uses PTR_u_LC_COLLATE_140060fe8 lookup table for category matching via wcsncmp. Calls _invoke_watson on buffer overflow. Calls FUN_140045cdc (locale commit/refresh) after all categories are set.

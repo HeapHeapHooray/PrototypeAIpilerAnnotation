@@ -1,0 +1,6 @@
+## __acrt_uninitialize_locks | 0x140039da4 - Size: 55
+### TAGS: [CRT, UCRT, LOCKS, CLEANUP, SHUTDOWN, Documented-1]
+### Overview: "__acrt_uninitialize_locks — Destroys all UCRT (Universal C Runtime) critical sections during CRT shutdown. Iterates the lock count at DAT_1400749d0, calling DeleteCriticalSection on each lock at DAT_1400747a0 + i*0x28. Decrements count as it goes. Returns 1."
+### Parameters: None
+### Return: undefined8 - "Always returns 1 (success)"
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. Twin of __vcrt_uninitialize_locks — this handles the UCRT-specific lock array. CRT shutdown calls __vcrt_uninitialize_locks first, then __acrt_uninitialize_locks, matching the initialization order (VCRT initialized first).

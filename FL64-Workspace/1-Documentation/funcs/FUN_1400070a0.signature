@@ -1,0 +1,8 @@
+### FUN_1400070a0 | 0x1400070a0 - Size: 349
+### TAGS: [UTILITY, STRING, CONVERT, WIDE, SSO]
+### Overview: "Narrow string to wide string conversion with SSO. Converts each char in an input range [param_2, param_3) to short (wchar_t) and stores in a wide string SSO buffer (param_1). Grows buffer via FUN_140007340 when capacity is exceeded. Moves SSO state or copies via FUN_140001900. Handles buffer ownership transfer and heap deallocation."
+### (param_1) - "longlong* destination SSO wide string buffer (32-byte struct)"
+### (param_2) - "char* start of narrow input string"
+### (param_3) - "char* end (exclusive) of narrow input string"
+### Return: longlong* - pointer to the filled destination buffer
+### Special Notes: SSO threshold 7. Calls FUN_140007340 for heap growth, FUN_140001900 for wstring assign, and thunk_FUN_140039c30 for old buffer free. Uses FUN_1400044d0 for per-character append on overflow. /GS protected via __security_check_cookie.

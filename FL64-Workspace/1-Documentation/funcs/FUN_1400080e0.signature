@@ -1,0 +1,9 @@
+### FUN_1400080e0 | 0x1400080e0 - Size: 267
+### TAGS: [CRT, STRING, SSO, GROW, REALLOC, NARROW, Documented-1]
+### Overview: "Narrow string growth/initialization helper (std::string::_Grow or _Eos variant). Calculates new capacity using 1.5x growth factor (max(param_2|0xF, old_cap + old_cap/2)) with overflow checks. Allocates new buffer: small allocations (<0x1000) via FUN_14003092c (malloc wrapper), large allocations (>=0x1000) via FUN_140002280 (0x20-aligned with 0x27-overhead). Initializes buffer with param_4 (fill byte) via FUN_140032d60 (memset-like), null-terminates, frees old buffer if heap-allocated (capacity > 15), updates string struct."
+### (param_1) - "longlong* Pointer to narrow string SSO struct (32 bytes: [data_ptr, size, union, capacity])"
+### (param_2) - "ulonglong Minimum requested new size"
+### (param_3) - "undefined8 Unused/ignored"
+### (param_4) - "byte Fill byte for buffer initialization (e.g., 0 for _Eos, or a padding value)"
+### Return: longlong* - Pointer to the updated string struct
+### Special Notes: Throws FUN_140001310 (xbadalloc) if param_2 > 0x7fffffffffffffff. Throws FUN_140039bb8 (invoke_watson) on heap sentinel corruption during old buffer free. Growth formula: new = max(param_2|0xF, old_cap + old_cap/2) up to 0x7fffffffffffffff. Twin pair with FUN_140007fd4 (which copies data instead of filling).

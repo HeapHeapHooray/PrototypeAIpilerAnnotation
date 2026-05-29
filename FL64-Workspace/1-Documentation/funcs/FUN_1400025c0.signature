@@ -1,0 +1,17 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_1400025c0 | 0x1400025c0 - Size: 191
+### TAGS: [CRT, MULTIBYTE, CONVERSION, MBTOWC, Documented-1]
+### Overview: "Multi-byte to wide character conversion with boundary tracking. Iterates over a multibyte source range [param_3, param_4), converting each character to wide via _Mbrtowc. Tracks positions in both source and destination buffers through param_5 and param_6 pointers. Handles -2 (incomplete sequence), -1 (invalid sequence), and 0 (null character) return values from _Mbrtowc. Returns 0 on success, 1 on incomplete input, 2 on invalid sequence."
+### (param_1: longlong) - "Locale/cvtvec state (cvtvec at param_1+0x10)"
+### (param_2: undefined8) - "Unused"
+### (param_3: longlong) - "Start of multibyte source buffer"
+### (param_4: char*) - "End of multibyte source buffer (exclusive)"
+### (param_5: longlong*) - "In/out: current source position pointer (advanced on each conversion)"
+### (param_6: wchar_t*) - "Destination wide string start" (Note: original shows param_6 as wchar_t*, param_8 as longlong* for tracking)
+### (param_7: longlong*) - "In/out: current destination position pointer (advanced by 2 bytes per wide char)"
+### (param_8: longlong*) - "In/out: current destination position tracking (advanced by 2 per wide char)"
+### Return: undefined8 - "0=success, 1=incomplete input (-2 from _Mbrtowc), 2=invalid sequence (-1 from _Mbrtowc)"
+### Special Notes: Uses mbstate_t for conversion state. Calls _Mbrtowc with _Cvtvec from param_1+0x10. SSO wstring destination buffer.
+### -- Signature Body Specification End --

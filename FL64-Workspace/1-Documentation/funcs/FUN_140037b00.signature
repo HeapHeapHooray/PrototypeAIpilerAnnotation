@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_140037b00 | 0x140037b00> - Size: 688
+### TAGS: [CRT, STRTOL, STRTUL, INTEGER, PARSE]
+### Overview: "strtol/strtoul implementation. Parses string to unsigned long integer. Handles sign (+/-), auto base detection (0x/0X=hex, 0=octal, else decimal), digit validation per base, overflow detection via multiplication overflow check."
+### (param_1) - "longlong* - Output state/errno context"
+### (param_2) - "longlong* - Input string pointer (updated on consumption)"
+### (param_3) - "uint - Requested base (0=auto-detect, 2-36)"
+### (param_4) - "uint - Flags: bit 0=signed, bit 1=negative sign seen, bit 2=overflow, bit 3=non-numeric"
+### Return: uint - Parsed unsigned long value
+### Special Notes: Calls __doserrno on error. Validates base range (0 or 2-36). Uses byte-level character classification for digit detection (0x30-0x39, 0x41-0x46, 0x61-0x66). Overflow detection: checks (uVar13 * base + digit < uVar13) for rollover.
+### -- Signature Body Specification End --

@@ -1,0 +1,6 @@
+### __doserrno | 0x140039d20 - Size: 32
+### TAGS: [CRT, ERROR, ERRNO, DOS, TWIN]
+### Overview: "Twin of __doserrno at 0x140039d00. Identical function returning pointer to per-thread doserrno value. Separate compilation context produces duplicate."
+### (void)
+### Return: ulong* - "Pointer to per-thread (or global) doserrno value"
+### Special Notes: Template duplication from different CRT compilation units. See Q:n in QUESTIONS.md.

@@ -1,0 +1,7 @@
+### _ctrlfp | 0x14004be90 - Size: 99
+### TAGS: [CRT, MATH, FP_CONTROL, Documented-1]
+### Overview: "Controls the floating-point status register. Reads current FP status via _get_fpsr(), applies param_1 (new value) masked by param_2, and writes result via FUN_140055480 (_set_fpsr companion). If DAT_1400724d0 is zero or bit-6 is unset, clears bit 6 before writing."
+### (param_1: uint) - "New FP control flag values"
+### (param_2: uint) - "Bitmask controlling which FP status bits to update"
+### Return: uint - "Previous FP status register value (before modification)"
+### Special Notes: Library function VS 2017/2019 Release. Bit 6 corresponds to the denormal-operand exception flag (DM).

@@ -1,0 +1,8 @@
+# FUN_1400326b0 | 0x1400326b0 - Size: 1363
+### TAGS: [CRT, MEMORY, MEMCPY, MEMMOVE, AVX]
+### Overview: "Optimized memcpy/memmove implementation with four code paths: (1) small-size switch table for 0-15 bytes with individual load/store patterns, (2) medium-size copy for 16-255 bytes, (3) large forward copy with 128-byte aligned loops using SSE/AVX register pairs (16 qwords per iteration), (4) overlapping-buffer memmove fallback with reverse-copy logic. Additionally contains AVX non-temporal store path (vmovntdq) for sizes >256 with 256-byte aligned loop and remainder handling via large jumptable."
+### (param_1) - "undefined8* Destination buffer"
+### (param_2) - "undefined8* Source buffer"
+### (param_3) - "ulonglong Number of bytes to copy"
+### Return: undefined8* - Pointer to destination buffer
+### Special Notes: Three tiered implementations: (A) switch table for 0-15 bytes, (B) 128-byte loop for medium sizes with rep movsb-like pattern for 16-256, (C) AVX vmovntdq non-temporal 256-byte loop for large copies with DAT_140072030/DAT_140074600 feature checks. Memmove path checks for overlap and reverses copy direction. Large jumptables at DAT_14008a088 and DAT_14008a040 handle remaining bytes after alignment.

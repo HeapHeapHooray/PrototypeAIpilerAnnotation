@@ -1,0 +1,12 @@
+### FUN_14000d6fc | 0x14000d6fc - Size: 872
+### TAGS: [LOCALE, NUM_GET, PARSE_INT, ISTREAMBUF]
+### Overview: "num_get::do_get for integer parsing via istreambuf_iterator<char>. Parses numeric input by calling FUN_14000b5c0 for base detection and digit extraction, then _Stolx for string-to-integer conversion. When flags & 0x4000 (hex mode), uses ctype facet for digit matching via FUN_140007c40. Sets status flags and end-of-stream detection."
+### (param_1) - "undefined8: Thread-local stream state"
+### (param_2) - "undefined8*: Output iterator state (stream position)"
+### (param_3) - "istreambuf_iterator<char>*: Input stream position"
+### (param_4) - "istreambuf_iterator<char>*: End-of-stream sentinel"
+### (param_5) - "longlong: Formatting state (flags at +0x18, locale at +0x40)"
+### (param_6) - "uint*: Output status flags (bit 0=eof, bit 1=error)"
+### (param_7) - "undefined1*: Output sign/validity flag"
+### Return: undefined8* - Updated iterator state at param_2
+### Special Notes: CFG dispatch via PTR__guard_dispatch_icall_14005a3c8. Hex mode flagged by (flags & 0x4000). SSO char buffer for digit storage. use_facet for locale retrieval.

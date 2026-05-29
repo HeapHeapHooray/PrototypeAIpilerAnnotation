@@ -1,0 +1,8 @@
+### _Init (std::numpunct<char>::_Init) | 0x14000be38 - Size: 248
+### TAGS: [CRT, LOCALE, NUMPUNCT, FACET, Documented-1]
+### Overview: "std::numpunct<char>::_Init - Initializes the narrow char numpunct locale facet. Gets locale data via localeconv(), codecvt tables via _Getcvt(), parses grouping string via FUN_140007f70, sets up false/true boolean strings, and initializes decimal_point and thousands_sep (from locale or hardcoded '.'/',' for C locale)."
+### (this) - "numpunct<char>* The numpunct facet object to initialize"
+### (param_1) - "_Locinfo* Locale information (not directly used, provides chaining context)"
+### (param_2) - "bool 1 = 'C' locale (hardcoded '.' decimal and ',' thousands), 0 = system locale"
+### Return: void
+### Special Notes: Library-matched to VS 2019 Release. Calls FUN_140007f70 for grouping parsing. Stores grouping at this+0x10, "false" at this+0x20, "true" at this+0x28. decimal_point at this+0x18, thousands_sep at this+0x19.

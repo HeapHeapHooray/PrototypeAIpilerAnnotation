@@ -1,0 +1,5 @@
+### FUN_140048184 | 0x140048184 - Size: 68
+### TAGS: [CRT, LOCALE, API, ARE_FILE_APIS_ANSI, RESOLUTION, Documented-1]
+### Overview: "Dynamically resolves and calls the AreFileApisANSI Windows API via FUN_140047f6c. If the API is available (Windows 2000+), calls it via indirect jump and returns the result. If unavailable (e.g., Win9x), returns 1 (default ANSI mode)."
+### Return: INT_PTR - 1 if API unavailable or if AreFileApisANSI returns non-zero (ANSI mode active); 0 if OEM (non-ANSI) file APIs are in use
+### Special Notes: Part of the __acrt_eagerly_load_locale_apis family. Called during CRT locale initialization to determine the current file API character encoding (ANSI vs OEM). The result affects how MultiByteToWideChar and similar functions handle file path encoding.

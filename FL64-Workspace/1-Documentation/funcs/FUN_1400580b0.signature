@@ -1,0 +1,6 @@
+### FUN_1400580b0 | 0x1400580b0 - Size: 29
+### TAGS: [CRT, STUB, CALLBACK]
+### Overview: "Stub function that immediately returns 0. Likely a disabled callback, uninstrumented cleanup path, or placeholder for conditional functionality within the CRT locale/facet infrastructure."
+### () - void
+### Return: undefined8 - Always 0
+### Special Notes: No parameters, no side effects. Pure stub.

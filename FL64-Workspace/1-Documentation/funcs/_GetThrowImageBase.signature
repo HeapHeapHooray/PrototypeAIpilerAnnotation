@@ -1,0 +1,6 @@
+### _GetThrowImageBase | 0x14003205c - Size: 18
+### TAGS: [CRT, EXCEPTION, EH, THROW_IMAGE_BASE, Documented-1]
+### Overview: "Retrieves the throw site image base address for exception handling. Calls FUN_140033260() to get the frame handler data, then returns the qword at offset +0x68, which holds the throw image base pointer. Used during exception unwinding to locate the module that performed the throw."
+### () - No parameters (void)
+### Return: undefined8 - "Throw site image base address"
+### Special Notes: Library-matched VS 2019 Release. Offset +0x68 is the throw image base in the handler data struct. Twin of _GetImageBase which gets the containing image base at +0x60.

@@ -1,0 +1,6 @@
+### FUN_140058b31 | 0x140058b31 - Size: 23
+### TAGS: [CRT, EXCEPTION, SEH, CHECK]
+### Overview: "Checks if the first dword of param_1 equals 0xC0000005 (STATUS_ACCESS_VIOLATION)."
+### (param_1: undefined8*) - "Pointer to an exception record or context structure; first field is a dword exception code"
+### Return: bool - "true if exception code == 0xC0000005 (ACCESS_VIOLATION)"
+### Special Notes: 0xC0000005 = STATUS_ACCESS_VIOLATION, a common SEH exception code. This is likely a filter function used in __except() filters to distinguish access violations from other exceptions.

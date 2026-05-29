@@ -1,0 +1,10 @@
+### FH4::DecompFuncInfo | 0x14003164c - Size: 290
+### TAGS: [CRT, EXCEPTION, FH4, FUNC_INFO, DECOMPRESS, DOCUMENTED_1]
+### Overview: "FH4::DecompFuncInfo - decompresses FH4 exception handling FuncInfo4 from packed byte stream. Reads FuncInfo4 header byte, extracts flag bits: bit 0=has unwind map, bit 1=has try block map, bit 2=has handler map, bit 3=has IP-to-state map, bit 4=extended info. Uses DAT_14005c8e0/DAT_14005c8f0 nibble lookup tables for variable-length field decoding. For bit 1 (try block map): uses relocatable pointer arithmetic (param_3 image base + int32 offset) then iterates compressed entries to match param_4 (offset selector). Returns bytes consumed from input stream."
+### (param_1) - "uchar* input packed byte stream for FuncInfo4"
+### (param_2) - "FuncInfo4* output decompressed function info structure (flags at byte 0, plus optional uint32 fields at +4, +8, +0xc, +0x10, +0x14)"
+### (param_3) - "__uint64 image base for relocatable pointer resolution"
+### (param_4) - "int offset selector for try block map matching"
+### (param_5) - "bool true=skip compressed try block iteration (fast path), false=full decompression with matching"
+### Return: "__int64 - number of bytes consumed from input stream (size of compressed FuncInfo4)"
+### Special Notes: Ghidra library match to VS 2019 Release CRT. Uses compressed nibble encoding: each flag bit selects a field; field size determined by nibble lookup from DAT_14005c8e0. Try block map entries use relocatable int32 offsets resolved against param_3. Called from __InternalCxxFrameHandler<FH4> during exception dispatch.

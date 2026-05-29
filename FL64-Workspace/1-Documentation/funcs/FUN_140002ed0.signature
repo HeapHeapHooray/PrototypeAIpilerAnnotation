@@ -1,0 +1,13 @@
+### FUN_140002ed0 | 0x140002ed0 - Size: 450
+### TAGS: [CRT, UTF, CONVERSION, WIDE_TO_MULTIBYTE]
+### Overview: "UTF-16 to UTF-8 converter. Reads UTF-16 code units from input buffer, decodes surrogate pairs (high 0xD800-0xDBFF, low 0xDC00-0xDFFF), encodes to 1-4 byte UTF-8 sequences. Handles partial surrogates via state parameter."
+### (param_1) - "Surrogate pair state: 0/1 = no pending, >=2 = high surrogate stored, value holds the high surrogate code unit"
+### (param_2) - "Input UTF-16 string (ushort*), advanced as code units are consumed"
+### (param_3) - "Total input length in bytes"
+### (param_4) - "Input end pointer (ushort*)"
+### (param_5) - "Output byte position pointer (updated on each write)"
+### (param_6) - "Output buffer total capacity in bytes"
+### (param_7) - "Output buffer end pointer (updated on each write)"
+### (param_8) - "Output byte buffer pointer"
+### Return: bool - "True if entire input was consumed (param_3 == *param_5), false if output buffer full or invalid low surrogate"
+### Special Notes: Part of the CRT's wide-to-multi-byte conversion pipeline. Called from FUN_14004c6d8 and similar WC->MB functions.

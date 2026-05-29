@@ -1,0 +1,6 @@
+## FUN_14003af68 | 0x14003af68 - Size: 56
+### TAGS: [CRT, STRTOD, FLOAT, ASSERT, FLOAT_TYPE, Documented-1]
+### Overview: "__crt_strtox::floating_point_value::as_float — Returns the float interpretation of a floating_point_value union. Asserts that the value is NOT marked as double (param_1[1] == 0). Calls _invoke_watson if the is_double flag is set."
+### (param_1: undefined8*) - "Pointer to floating_point_value struct: [0]=value (double/float), [1]=is_double flag byte"
+### Return: undefined8 - "The raw 8-byte value interpreted as float (conceptually a float value, lower 32 bits valid)"
+### Special Notes: Twin of FUN_14003af2c (as_double). Together they form the type-safe accessor pair for the __crt_strtox floating_point_value union. Used by the strtof conversion path.

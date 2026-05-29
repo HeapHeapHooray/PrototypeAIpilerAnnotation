@@ -1,0 +1,6 @@
+### FUN_140100808 | 0x140100808 - Size: 426
+### TAGS: [APPLICATION, DISPATCH, LOCK, UNLOCK, TBD]
+### Overview: "High-address function with LOCK/UNLOCK and bit manipulation on CPU registers (R13, R11). Contains WARNING: Removing unreachable block, suggesting decompilation difficulties or obfuscation. Likely application-level dispatch in the FL64 startup chain, related to FUN_140120809."
+### () - "Reads from unaff_R13 (byte pointer), unaff_RBX (register state), in_R11 (return address/context)"
+### Return: longlong - "Computed result from register bit manipulation (0x1520ccdd on certain conditions)"
+### Special Notes: Located at high address range (0x140100000+) matching Q2's pattern. Tests bit 7 of *unaff_R13 for branching, conditionally calls FUN_1400d014b. LOCK()/UNLOCK() pairs suggest synchronization. Three decompiler warnings about unreachable blocks. Unresolved purpose — needs assembly-level review.

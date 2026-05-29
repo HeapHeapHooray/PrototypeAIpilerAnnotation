@@ -1,0 +1,15 @@
+### FUN_14004a8c0 | 0x14004a8c0 - Size: 338
+### TAGS: [CRT, PRINTF, FORMATTING, FLOAT]
+### Overview: "Printf %g/%G general-format float output handler. Called from FUN_14004ab2c (printf float format dispatcher) for the 'G'/'g' format specifier. Converts double to string via FUN_140053f2c (_ecvt_s), adjusts decimal point position, handles precision-based format selection between fixed and scientific. Calls FUN_14004a4ac for padding/truncation and FUN_14004a768 for output adjustment."
+### (param_1) - "ulonglong* - Pointer to raw IEEE 754 double bits"
+### (param_2) - "undefined8* - Output character buffer"
+### (param_3) - "ulonglong - Output buffer size (-1=unlimited via 0xffffffffffffffff)"
+### (param_4) - "char* - Temporary digit buffer (output from _ecvt_s)"
+### (param_5) - "rsize_t - Temp buffer capacity"
+### (param_6) - "int - Requested precision"
+### (param_7) - "char - Format flags"
+### (param_8) - "int - Additional format flags"
+### (param_9) - "int - Width/truncation parameter"
+### (param_10) - "longlong* - Locale/state context"
+### Return: void - Output written through param_2
+### Special Notes: Identified as the %g/%G handler in the printf float formatting subsystem (ARCHITECTURE.md section 21h). Dispatches between fixed (%f) and scientific (%e) notation based on exponent magnitude. Calls _ecvt_s for core conversion.

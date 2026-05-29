@@ -1,0 +1,8 @@
+### FUN_140057ae0 | 0x140057ae0 - Size: 32
+### TAGS: [CRT, MATH, ERROR, LOG10, HANDLER]
+### Overview: "Math error handler for log10. Delegates to FUN_140057b00 with function name 'log10' and error code 0x1b, forwarding value parameters and result pointer."
+### (param_1: undefined8) - "Double input value (forwarded to FUN_140057b00)"
+### (param_2: undefined8) - "Double output/result pointer (forwarded)"
+### (param_3: int) - "Context/status parameter (forwarded)"
+### Return: void (result written to param_2 via FUN_140057b00)
+### Special Notes: One of several per-function math error wrappers. Connected to _matherr dispatch pipeline. See Q:n in QUESTIONS.md.

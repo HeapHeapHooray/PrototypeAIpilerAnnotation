@@ -1,0 +1,10 @@
+### FUN_14004cf34 | 0x14004cf34 - Size: 455
+### TAGS: [CRT, LOCALE, LCTYPE, STRING_QUERY, DOCUMENTED_1]
+### Overview: "CRT locale string data query function. Retrieves locale-specific string information (LCTYPE queries like month names, weekday names, AM/PM strings, locale identifiers). Three modes: (0) single-character query via FUN_140048434 with 2-byte buffer, (1) narrow string query via FUN_14004cdb0 with 1-byte allocation, (2) wide string query via FUN_140048434 with 2-byte allocation. Handles buffer size errors with re-query pattern."
+### (param_1) - "__crt_locale_pointers* Locale context for the query"
+### (param_2) - "int Mode selector: 0=single_char, 1=narrow_string, 2=wide_string"
+### (param_3) - "ushort* Locale name or identifier string"
+### (param_4) - "LCTYPE Locale type constant (e.g. LOCALE_SDAYNAME1, LOCALE_SMONTHNAME1, etc.)"
+### (param_5) - "longlong* Output pointer: mode0=byte*, mode1=char*_calloc, mode2=wchar_t*_calloc"
+### Return: LPWSTR - 0 on success, 0xFFFFFFFF on error, or filled output pointer
+### Special Notes: Uses _calloc_base for allocation, FUN_1400473d4 for cleanup. __security_check_cookie protected.

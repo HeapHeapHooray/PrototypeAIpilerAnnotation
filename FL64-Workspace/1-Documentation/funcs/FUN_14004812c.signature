@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md Entry
+## FUN_14004812c | 0x14004812c - Size: 88
+### TAGS: [CRT, API_RESOLVER, PROCESS, TERMINATION, POLICY]
+### Overview: "AppPolicyGetProcessTerminationMethod wrapper. Resolves the function pointer from the import table via FUN_140047f6c using the ordinal 0x18 and function name. If the API is unavailable on the current Windows version, returns 0xc0000225 (STATUS_NOT_FOUND). Otherwise calls through the resolved function pointer. Part of the CRT's delayed-API-load pattern for Windows 8+ process policy APIs."
+### (param_1: undefined8) - "Process handle or policy context (typically 0xfffffffffffffffa = current process)"
+### Return: INT_PTR - "API result on success, 0xc0000225 (STATUS_NOT_FOUND) if API unavailable"
+### Special Notes: Uses FUN_140047f6c for dynamic API resolution. Stores resolved pointer at DAT_140061754. Pattern matches other AppPolicy* wrappers in the CRT.

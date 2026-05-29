@@ -1,0 +1,5 @@
+### FUN_14004f8bc | 0x14004f8bc - Size: 270
+### TAGS: [CRT, ENVIRONMENT, STRING, CONVERSION, WIDE_TO_ANSI, Documented-1]
+### Overview: "CRT environment block retrieval and wide-to-ANSI conversion. Calls GetEnvironmentStringsW() to obtain the wide-char environment block, walks the double-null-terminated string to determine total length, converts via __acrt_WideCharToMultiByte to ANSI, allocates output buffer via _malloc_base, and returns the ANSI environment block. Frees the wide block via FreeEnvironmentStringsW on completion."
+### Return: LPSTR - Heap-allocated ANSI environment block (double-null-terminated), or NULL on failure
+### Special Notes: Two-phase WideCharToMultiByte: first call with NULL dest to get required size, then allocate and convert. Uses __acrt_WideCharToMultiByte with code_page=0 (current ANSI codepage). Part of CRT environment initialization — likely __acrt_get_environment_strings or _crtGetEnvironmentStringsA.

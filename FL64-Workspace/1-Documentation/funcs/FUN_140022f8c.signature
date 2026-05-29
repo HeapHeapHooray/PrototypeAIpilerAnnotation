@@ -1,0 +1,12 @@
+### <FUN_140022f8c | 0x140022f8c> - Size: 277
+### TAGS: [LOCALE, NUM_GET, FLOAT, PARSE, LONG]
+### Overview: "num_get<char>::do_get for float parsing via longlong stream iterators (uppercase exponent). Calls FUN_140015c78 (decimal float uppercase num_put) to render the input into an 800-byte char buffer, then parses via FUN_14000cbf0 to extract the float value. Applies exponent scaling via FUN_140039f1c (ldexp) when the exponent differs from the default 1e9 sentinel. Twin of FUN_14002226c (lowercase exponent variant)."
+### (param_1) - "undefined8 output formatting context"
+### (param_2) - "longlong* output stream state (copied from param_3 after parsing)"
+### (param_3) - "longlong* input stream position (uppercase 'E' exponent expected)"
+### (param_4) - "longlong* end-of-stream sentinel"
+### (param_5) - "longlong formatting state (locale with facet data)"
+### (param_6) - "uint* status output flags (bit 1=fail, bit 0=eof)"
+### (param_7) - "float* output parsed floating-point value"
+### Return: longlong* - param_2 (output stream state pointer)
+### Special Notes: Twin of FUN_14002226c. Calls FUN_140015c78 (uppercase 'E') vs FUN_140014b60 (lowercase 'e').

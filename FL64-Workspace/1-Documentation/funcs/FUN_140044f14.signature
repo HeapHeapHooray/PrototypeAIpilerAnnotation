@@ -1,0 +1,6 @@
+### FUN_140044f14 | 0x140044f14 - Size: 37
+### TAGS: [CRT, SECURITY, ENCODING, DATA_PROTECTION]
+### Overview: "Data encoding/decoding function using the GS security cookie (DAT_140072020). Computes a rotation amount as (0x40 - (DAT_140072020 & 0x3f)) & 0x3f, rotates param_1 by that amount, then XORs the result with DAT_140072020. Stores the final value in DAT_140074b60."
+### (param_1: ulonglong) - "Value to encode/decode (likely a pointer or sensitive data field)"
+### Return: void - "Result is stored in global variable DAT_140074b60"
+### Special Notes: Uses the same security cookie (DAT_140072020) that __security_init_cookie initializes at startup. The rotate-then-XOR pattern is characteristic of MSVC's EncodePointer/DecodePointer implementation used for Control Flow Guard (CFG) pointer protection. The complement DAT_140072018 is NOT used here (only the cookie itself).

@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <_NLG_Notify | 0x140036470> - Size: 24
+### TAGS: [CRT, NLG, NON_LOCAL_GOTO, SETJMP, LONGJMP, SEH]
+### Overview: "Non-local Goto (NLG) notification function. Calls FUN_140036490() which handles setjmp/longjmp notification for the MSVC structured exception handling (SEH) subsystem. Library-matched to Visual Studio 2019 Release."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Called by _CallSettingFrame and _CallSettingFrameEncoded during SEH frame setup. Part of MSVC's __NLG_Notify system that tracks setjmp/longjmp targets for proper SEH unwind. This is the public entry point; the actual work is done by FUN_140036490.

@@ -1,0 +1,9 @@
+### <FUN_14004106c | 0x14004106c> - Size: 281
+### TAGS: [CRT, STRING, WCHAR, MULTIBYTE, CONVERT]
+### Overview: "WideCharToMultiByte wrapper for locale-aware wide-to-multibyte string conversion. Converts a wide-char input string (param_1) into a multi-byte output buffer (param_2) using the specified code page (param_4). Handles empty input by clearing the output buffer. Errors are reported via __doserrno with errno=0x22 (invalid parameter) on buffer overflow or code page failure."
+### (param_1) - "LPCWSTR input wide string to convert (nullable; NULL clears output buffer)"
+### (param_2) - "longlong output buffer descriptor struct (offset +0x10=ptr, +0x18=capacity, +0x20=written count, +0x28=flags/active)"
+### (param_3) - "undefined8 unused/unclear parameter (passed through to __acrt_WideCharToMultiByte)"
+### (param_4) - "uint Windows code page identifier (e.g. 0=CP_ACP, 65001=UTF-8, 936=GBK)"
+### Return: ulong - 0 on success, errno value (0x22=invalid param) on failure
+### Special Notes: Uses __acrt_WideCharToMultiByte internally. When param_1 is NULL, clears output buffer fields.

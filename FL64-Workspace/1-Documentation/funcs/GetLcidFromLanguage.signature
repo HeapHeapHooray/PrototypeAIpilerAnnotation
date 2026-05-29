@@ -1,0 +1,6 @@
+### GetLcidFromLanguage | 0x1400520c8 - Size: 150 lines
+### TAGS: [CRT, LOCALE, LCID, LANGUAGE, ENUM, LIBRARY, Documented-1]
+### Overview: "MSVC CRT function that converts a language name string to a Windows LCID (Locale Identifier). Gets per-thread locale data via FUN_140047b5c(), checks if the language name has length 3 (ISO 639-2 code), counts alphabetic characters, calls EnumSystemLocalesW with callback FUN_1400523ac to find matching locale. Clears param_1 flags on exit."
+### (param_1) - "byte* - Output flags byte array (cleared on exit if certain conditions)"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. Paired with GetLocaleNameFromLanguage (0x140051670) — GetLocaleNameFromLanguage goes name→locale name, GetLcidFromLanguage goes name→LCID.

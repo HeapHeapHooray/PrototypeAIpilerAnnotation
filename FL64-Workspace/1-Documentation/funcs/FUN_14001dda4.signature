@@ -1,0 +1,12 @@
+### FUN_14001dda4 | 0x14001dda4 - Size: 1069
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE]
+### Overview: "num_put::do_put for wide (unsigned short) character integer formatting. Handles sign detection (+/-), hex prefix ('0x'/'0X' when flags & 0xe00 == 0x800), digit grouping via ctype<unsigned_short> facet, and three padding modes (left=0x40, right=0x100, internal=default) via _Put()/_Rep() helpers. SSO threshold = 8 wide chars."
+### (param_1: undefined8) - "Stream/formatting context (unused in this function)"
+### (param_2: undefined8*) - "Output SSO wide string buffer"
+### (param_3: undefined8*) - "Output stream position/state tracking (mutated)"
+### (param_4: longlong) - "Formatting state (flags at +0x18, field width at +0x28, locale at +0x40)"
+### (param_5: short) - "Padding/fill character"
+### (param_6: char*) - "Input digit string to format"
+### (param_7: ulonglong) - "Input digit string length"
+### Return: undefined8* - Pointer to the output buffer (via param_2)
+### Special Notes: CFG dispatch via PTR__guard_dispatch_icall. Uses use_facet<std::ctype<unsigned_short>> for classification. Calls Put() for output and Rep() for padding. /GS cookie protected.

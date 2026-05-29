@@ -1,0 +1,6 @@
+__acrt_uninitialize | 0x140044e6c - Size: 53
+TAGS: [CRT, SHUTDOWN, UNINITIALIZE, Documented-1]
+Overview: "CRT uninitialization function. If param_1 is true, flushes all pending output via common_flush_all and returns 1. Otherwise calls FUN_140050018 to uninitialize a range of CRT data structures."
+(param_1: bool) - "If true, flush all stdio buffers before returning. If false, perform general CRT cleanup via FUN_140050018."
+Return: undefined8 - 1 when param_1=true (after flush), otherwise the result of FUN_140050018
+Special Notes: Library-matched VS 2019 Release. FUN_140050018 is called with range parameters 0x140060e50 and 0x140060f50 representing the start and end of CRT global data to clean up.

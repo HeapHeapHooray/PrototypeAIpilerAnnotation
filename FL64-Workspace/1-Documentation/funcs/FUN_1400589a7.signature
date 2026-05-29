@@ -1,0 +1,7 @@
+### FUN_1400589a7 | 0x1400589a7 - Size: 38
+### TAGS: [CRT, DESTRUCTOR, CLEANUP, LOCALE]
+### Overview: "Struct cleanup/destructor. Checks the 'needs cleanup' flag (bit 0 at offset 0x30). If set, clears it and calls FID_conflict__Tidy_deallocate on the data pointer at offset 0x68."
+### (param_1: undefined8) - "Unused parameter"
+### (param_2: longlong) - "Pointer to struct containing a data pointer at offset 0x68 and a cleanup flag at offset 0x30."
+### Return: void
+### Special Notes: Twin of FUN_140058981 but uses FID_conflict__Tidy_deallocate instead of thunk_FUN_1400215c0. Same offset layout (0x30/0x68), different deallocation function — template instantiation variant.

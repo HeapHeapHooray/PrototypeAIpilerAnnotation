@@ -1,0 +1,7 @@
+# FUN_1400454bc | 0x1400454bc - Size: 357
+### TAGS: [CRT, LOCALE, NAME_PARSE, QUALIFIED]
+### Overview: "Locale name parser. Parses qualified locale names (e.g. 'en_US.UTF-8') into components: language (0x40 bytes), region/territory (0x40 bytes), and code page/sort (0x10 bytes). Delimiters: '_' separates components, '.' separates code page, ',' terminates. Returns -1 on malformed input."
+### (param_1) - "Output buffer (0x1C8 bytes: 3 fields of size 0x40, 0x40, 0x10)"
+### (param_2) - "wchar_t* input locale name string"
+### Return: undefined8 - 0 on success, 0xFFFFFFFF on error
+### Special Notes: Calls FUN_140032d60 (memset) to zero buffer. Calls FUN_14004b154 for field storage. Invokes _invoke_watson on internal error. Maximum component lengths: 0x3F for language/region, 0x0F for code page.

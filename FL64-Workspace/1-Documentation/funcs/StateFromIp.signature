@@ -1,0 +1,8 @@
+## StateFromIp | 0x1400334bc - Size: 231
+### TAGS: [CRT, EXCEPTION, FH4, FRAME_HANDLER]
+### Overview: "__FrameHandler4::StateFromIp. Maps an instruction pointer to an exception handling state index. Iterates try block entries using compressed encoding format with bitfield extraction tables DAT_14005c8e0 and DAT_14005c8f0. Each entry's size/offset encoded in nibble-packed format. Returns state index for the try block containing the IP, or -1 if none match."
+### (param_1: FuncInfo4*) - "FH4 function info structure"
+### (param_2: _xDISPATCHER_CONTEXT*) - "Dispatch context with image base at +8 and function entry at +0x10"
+### (param_3: __uint64) - "Instruction pointer (relative offset) to map"
+### Return: int - "State index (>=0) for matching try block, or -1 if no match"
+### Special Notes: Library function matched to VS 2019. Uses bitfield tables at DAT_14005c8e0 (4 bytes) and DAT_14005c8f0 (4 bytes) for compressed entry decoding. Position-relative addressing via image base.

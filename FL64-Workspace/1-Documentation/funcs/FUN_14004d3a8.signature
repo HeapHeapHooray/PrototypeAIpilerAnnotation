@@ -1,0 +1,5 @@
+### FUN_14004d3a8 | 0x14004d3a8 - Size: 8
+### TAGS: [CRT, ERROR, GLOBAL, POINTER, GETTER, ERRNO, Documented-1]
+### Overview: "Returns the address of the global variable DAT_140075160 which stores the current CRT error code (errno/doserrno value). This is a pointer-returning accessor for the global error state, complementing the output-parameter-based accessor FUN_14004d420."
+### Return: undefined4* - "Pointer to the global DAT_140075160 (current error code, stored as int32)"
+### Special Notes: No parameters. DAT_140075160 is the same global accessed by __doserrno() and the CRT error reporting infrastructure. Contrast with FUN_14004d420 which writes the value through an output parameter with NULL-check validation. 8 bytes — a single LEA instruction.

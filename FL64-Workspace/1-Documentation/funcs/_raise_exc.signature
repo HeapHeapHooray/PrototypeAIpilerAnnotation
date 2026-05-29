@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### _raise_exc | 0x14004b830 - Size: 39
+### TAGS: [CRT, FP_EXCEPTION, MATH, RAISE, Documented-1]
+### Overview: "CRT floating-point exception raising wrapper. Calls _raise_exc_ex with the additional parameter (param_6) set to 0. Used by the math error reporting pipeline (FUN_14004b428) to signal FP exceptions such as overflow, underflow, divide-by-zero, or inexact results."
+### (param_1: uint*) - "FP exception flags/state structure"
+### (param_2: ulonglong*) - "Context data for exception handling"
+### (param_3: ulonglong) - "Additional context parameter"
+### (param_4: uint) - "Exception code or type identifier"
+### (param_5: uint*) - "Potential output or additional state pointer"
+### (param_6: uint*) - "Passed as NULL (0) to _raise_exc_ex — suppresses extended behavior"
+### Return: void
+### Special Notes: Library-matched to VS 2017/2019 Release. Thin forwarding wrapper — all logic is in _raise_exc_ex. Part of the CRT math error handling pipeline.

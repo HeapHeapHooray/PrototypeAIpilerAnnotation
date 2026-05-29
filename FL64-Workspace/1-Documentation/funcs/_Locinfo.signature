@@ -1,0 +1,7 @@
+### _Locinfo | 0x140002430 - Size: 119
+### TAGS: [CRT, LOCALE, CONSTRUCTOR, INIT, LOCK, Documented-1]
+### Overview: "std::_Locinfo::_Locinfo constructor. Acquires a _Lockit lock, zero-initializes the _Locinfo struct (12 fields at offsets 0x00-0x60), then calls _Locinfo_ctor if a locale name is provided. If no locale name (NULL), calls FUN_140007990 with error argument."
+### (this: _Locinfo*) - "_Locinfo struct being constructed (lock at +0x00, data at +0x08..+0x60)"
+### (param_1: char*) - "Locale name string (e.g. 'C', 'en-US'). NULL triggers error path."
+### Return: _Locinfo* - "Constructed _Locinfo pointer (or error via FUN_140007990)"
+### Special Notes: Library function matched to VS 2019 Release. If param_1 is NULL, the function hits a software interrupt (swi(3)) for breakpoint/error. _Lockit is stored at offset 0 of the struct.

@@ -1,0 +1,8 @@
+### FUN_140036240 | 0x140036240 - Size: 9
+### TAGS: [CRT, CALLBACK, DISPATCH, INDIRECT, Documented-1]
+### Overview: "Indirect call dispatcher. Calls through a function pointer (UNRECOVERED_JUMPTABLE) with two parameters. The name 'UNRECOVERED_JUMPTABLE' is a Ghidra artifact — this is actually a callback dispatcher that forwards param_1 and param_3 through the function pointer. Used for dispatching to registered callbacks or vtable-like dispatch."
+### (param_1: undefined8) - "First parameter forwarded to the target function"
+### (UNRECOVERED_JUMPTABLE: undefined*) - "Function pointer to dispatch through. Ghidra could not recover the jumptable but correctly identified this as the target address."
+### (param_3: undefined8) - "Second parameter forwarded to the target function"
+### Return: void
+### Special Notes: Ghidra warning: 'Could not recover jumptable'. The function pointer dispatch likely uses CFG guard (PTR__guard_dispatch_icall). This pattern appears in CRT locale/function dispatch where function pointers are stored in tables and called via indirect dispatch.

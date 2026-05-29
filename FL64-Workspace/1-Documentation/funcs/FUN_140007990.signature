@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140007990 | 0x140007990 - Size: 34
+### TAGS: [CRT, EXCEPTION, THROW, CXX, Documented-1]
+### Overview: "Constructs an exception object via FUN_140002300 and throws it using _CxxThrowException with ThrowInfo at DAT_140070428. Third member of the exception throw wrapper triad."
+### (param_1: longlong) - "The exception value or error code to wrap and throw."
+### Return: void (noreturn)
+### Special Notes: Third variant in a set of three exception throw wrappers (FUN_140007948, FUN_14000796c, FUN_140007990). Each uses a different exception constructor (FUN_140007820, FUN_1400078e0, FUN_140002300) and a different ThrowInfo structure. This triplet pattern matches the three standard exception types thrown by MSVC CRT string functions: bad_array_new_length, xbad_alloc (or xout_of_range), and a third type possibly related to invalid_argument or length_error.
+### -- Signature Body Specification End --

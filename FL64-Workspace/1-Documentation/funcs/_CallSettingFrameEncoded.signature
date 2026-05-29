@@ -1,0 +1,8 @@
+### _CallSettingFrameEncoded | 0x140036880 - Size: 71
+### TAGS: [CRT, SEH, EXCEPTION, CALLSETTINGFRAME, Documented-1]
+### Overview: "MSVC SEH frame setting function. Calls _NLG_Notify() to get a dispatch function pointer, invokes it with param_3, then calls FUN_1400364a0() for frame cleanup and _NLG_Notify() again. Part of the structured exception handling frame chain management."
+### (param_1) - "First parameter (reserved for SEH frame info, unused in body)"
+### (param_2) - "Second parameter (reserved for SEH frame info, unused in body)"
+### (param_3) - "Third parameter — passed to the NLG dispatch function pointer; typically the target frame or continuation context"
+### Return: void
+### Special Notes: Library function matched to VS 2017/2019 Debug and Release. _NLG_Notify() is the Non-local Goto notification system used by MSVC for SEH unwinding. This is the `_CallSettingFrame` function from the CRT's EH facilities (the "Encoded" variant for the CFG-aware path).

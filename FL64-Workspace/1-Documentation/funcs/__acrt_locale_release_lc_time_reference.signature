@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### __acrt_locale_release_lc_time_reference | 0x140051350 - Size: 37
+### TAGS: [CRT, LOCALE, REFCOUNT, TIME, Documented-1]
+### Overview: "Decrements the reference count on a locale time data structure, freeing it if the count reaches zero. Returns 0x7FFFFFFF on NULL or sentinel pointer."
+### (param_1: undefined**) - "Pointer to the __crt_lc_time_data structure to release. If NULL or equals &PTR_DAT_140061780 (sentinel), returns 0x7FFFFFFF."
+### Return: int - Previous reference count before decrement, or 0x7FFFFFFF for sentinel/NULL
+### Special Notes: Library-matched to VS 2017/2019 Release CRT. Thread-safe via LOCK()/UNLOCK() pair. The refcount is stored at offset +0x15c from param_1. Counterpart to __acrt_locale_add_lc_time_reference.
+### -- Signature Body Specification End --

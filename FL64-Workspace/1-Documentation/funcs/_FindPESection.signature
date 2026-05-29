@@ -1,0 +1,7 @@
+### _FindPESection | 0x140057ba0 - Size: 68
+### TAGS: [CRT, PE, LOADER, SECTION, PORTABLE_EXECUTABLE, Documented-1]
+### Overview: "Finds a PE section header by relative virtual address (RVA). Walks the PE header from the DOS header (e_lfanew at +0x3c) to the NT headers, then iterates the section table. Returns the IMAGE_SECTION_HEADER whose VirtualAddress <= rva < VirtualAddress + Misc.PhysicalAddress (virtual size). Returns NULL if no section contains the RVA."
+### (pImageBase: PBYTE) - "Base address of the loaded PE image in memory"
+### (rva: DWORD_PTR) - "Relative virtual address to look up in the section table"
+### Return: PIMAGE_SECTION_HEADER - Pointer to the IMAGE_SECTION_HEADER for the containing section, or NULL if no section matches
+### Special Notes: Library function matched to VS 2015/2017/2019 Release. Used by CRT startup to find sections (e.g., for .rsrc, .reloc) during initialization and by __scrt_is_nonwritable_in_current_image. The section table starts at: imageBase + e_lfanew + sizeof(IMAGE_NT_HEADERS) = imageBase + e_lfanew + 0x18 + optional_header_size.

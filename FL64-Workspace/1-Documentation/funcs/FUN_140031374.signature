@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md Entry
+## FUN_140031374 | 0x140031374 - Size: 90
+### TAGS: [CRT, EXCEPTION, EH, FRAME_HANDLER, CXX_FRAME_HANDLER]
+### Overview: "C++ exception frame handler secondary check. Validates exception record magic number (0xE06D7363), category (==4), and subcode range. On match, stores exception record pointer and parameter via FUN_1400323d0/FUN_1400323e4 into per-thread state, then calls FUN_1400469b0 (noreturn). Part of the MSVC x64 EH dispatch chain for catching foreign exceptions or re-dispatching."
+### (param_1: undefined8*) - "Exception record pointer (first qword points to struct with magic at [0], category at [6], subcode at [8])"
+### Return: undefined8 - "0 if no match (exception not handled here), noreturn via FUN_1400469b0 on match"
+### Special Notes: Checks magic == 0xE06D7363 (-0x1f928c9d), category == 4, subcode in [0..2) or 0x1994000. Likely part of __CxxFrameHandler or __InternalCxxFrameHandler's secondary dispatch chain.

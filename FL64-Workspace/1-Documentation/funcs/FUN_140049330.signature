@@ -1,0 +1,14 @@
+FUN_140049330 | 0x140049330 - Size: 799
+TAGS: [CRT, CONVERT, MBYTE_TO_WCHAR, LOCALE, CASE_MAP]
+Overview: "MultiByteToWideChar wrapper with locale-aware case transformation. Converts multi-byte string to wide, applies locale-specific processing via FUN_14004873c, then converts back. Handles stack/heap temporary buffer allocation with 0x400-byte threshold."
+(param_1) - "longlong* locale info context (code page at +0xc)"
+(param_2) - "ushort* output wide buffer"
+(param_3) - "uint processing flags"
+(param_4) - "char* input multi-byte string"
+(param_5) - "int input byte count"
+(param_6) - "undefined8 output buffer for case-mapped result"
+(param_7) - "int output buffer size limit"
+(param_8) - "UINT code page (0=use from param_1)"
+(param_9) - "int flags (non-zero adds 0x8 to conversion flags)"
+Return: ulonglong - number of wide characters produced (0 on failure)
+Special Notes: Uses __acrt_MultiByteToWideChar for initial conversion, FUN_14004873c for locale-specific case mapping, then __acrt_WideCharToMultiByte for reverse conversion. Stack-allocated temp buffer for sizes < 0x400 bytes; heap allocated via _malloc_base for larger sizes. Markers 0xcccc (stack) and 0xdddd (heap) for buffer identification.

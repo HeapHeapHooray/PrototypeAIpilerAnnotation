@@ -1,0 +1,7 @@
+### <FUN_14002eb88 | 0x14002eb88> - Size: 49
+### TAGS: [CRT, STRING, NARROW, GETTER, SSO, Documented-1]
+### Overview: "Retrieves a narrow string pointer from a struct field at offset +0x30 and copies it into an output SSO buffer via FUN_140001ba0 (narrow string assign from null-terminated). Zero-initializes output (capacity=15 for narrow SSO)."
+### (param_1: longlong) - "Pointer to source struct containing the narrow string pointer at +0x30"
+### (param_2: longlong*) - "Output SSO narrow string buffer to receive the copy"
+### Return: longlong* - Pointer to the filled output buffer
+### Special Notes: Offset +0x30 is the latest offset among the narrow getter twins. Twin of FUN_14000cca4 (+0x20), FUN_14000da68 (+0x10), FUN_14000e6bc (+0x28). These 4 narrow getters likely read named locale fields (language, script, region, sort) from a locale name descriptor structure.

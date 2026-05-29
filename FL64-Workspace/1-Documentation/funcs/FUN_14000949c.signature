@@ -1,0 +1,11 @@
+### FUN_14000949c | 0x14000949c - Size: 4233
+### TAGS: [LOCALE, NUM_PUT, FLOAT_FORMAT]
+### Overview: "num_put::do_put (float decimal lowercase) - Formats a floating-point number as a decimal string (d.dddde±dd). Checks (flags & 0x3000) == 0x3000 to route to hex float path (FUN_14000a528). Otherwise writes sign, integer/fraction/exponent digits with locale-aware decimal point and rounding."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "char*: Output string buffer"
+### (param_3) - "Input istreambuf_iterator<char>"
+### (param_4) - "End istreambuf_iterator<char>"
+### (param_5) - "Formatting state with locale at +0x40"
+### (param_6) - "int*: Output (receives exponent adjustment)"
+### Return: ulonglong - "Exponent value (local_e4)"
+### Special Notes: Dispatches to FUN_14000a528 when (flags & 0x3000) == 0x3000. Max precision: 0x24 (36) digits. Rounding via '9'->'0' carry cascade. Uses localeconv() decimal_point. Uses ctype and moneypunct facets.

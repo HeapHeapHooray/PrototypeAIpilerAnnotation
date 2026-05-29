@@ -1,0 +1,9 @@
+### FUN_140038738 | 0x140038738 - Size: 141
+### TAGS: [CRT, PRINTF, FORMAT, WIDTH_PARSER, Documented-1]
+### Overview: "Printf field width or star width parser. Reads a decimal integer from the format string via FUN_140037b00 (strtol) to parse the field width or precision specifier. Part of the printf format parser state machine (called from FUN_1400387c8 during '%*' handling)."
+### (param_1) - "longlong: Format state structure with input stream at +8 and remaining count at +0x10"
+### (param_2) - "uint*: Output parsed width value"
+### (param_3) - "undefined8: Additional parameter forwarded to FUN_140037b00"
+### (param_4) - "undefined4: Radix/base for conversion (10 for decimal)"
+### Return: undefined1 - "1 on success, 0 on error (e.g., ERANGE 0x22)"
+### Special Notes: Called from the printf format parser FUN_1400387c8. Reads from the format string using FUN_140037b00 base-10 conversion. Handles ERANGE (0x22) overflow detection.

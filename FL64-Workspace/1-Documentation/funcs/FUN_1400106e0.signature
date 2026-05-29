@@ -1,0 +1,11 @@
+### FUN_1400106e0 | 0x1400106e0 - Size: 347
+### TAGS: [UTILITY, STRING, APPEND, WIDE, SSO, GROW]
+### Overview: "Wide string growth and append with parameterized format. Calculates new capacity (1.5x growth, min next capacity = (current_size + param_2) | 7), allocates via FUN_14003092c (small) or FUN_140002280 (large, 0x20-aligned), copies old data and appends formatted content via FUN_140012640, then frees old buffer. Throws on overflow."
+### (param_1) - "undefined8* destination wide string SSO buffer"
+### (param_2) - "ulonglong number of wide chars to append"
+### (param_3) - "undefined8 first format parameter (forwarded to FUN_140012640)"
+### (param_4) - "longlong second format parameter"
+### (param_5) - "longlong third format parameter"
+### (param_6) - "undefined2 fourth format parameter"
+### Return: undefined8* - updated destination buffer pointer
+### Special Notes: SSO threshold 7. Growth formula: max(size+param_2|7, cap+cap/2). Calls thunk_FUN_140039c30 (free) for old heap buffers. Throws FUN_140001310 (xbadalloc) on size overflow, FUN_140001270 (bad_array_new_length) on capacity overflow. invoke_watson on free sentinel corruption.

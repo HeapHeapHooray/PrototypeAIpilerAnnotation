@@ -1,0 +1,6 @@
+### __crt_time_is_leap_year<int> | 0x1400415c8 - Size: 93
+### TAGS: [CRT, TIME, LEAP_YEAR, Documented-1]
+### Overview: "Determines whether a given year is a leap year using standard Gregorian calendar rules: divisible by 4, but not by 100 unless also by 400."
+### (param_1: int) - "Year value to test (e.g. 2024)"
+### Return: bool - "true if leap year, false otherwise"
+### Special Notes: Library-matched VS 2019 Release. Uses modular arithmetic with signed overflow handling via bitmask 0x80000003. Handles mod-100 and mod-400 edge cases per Gregorian calendar.

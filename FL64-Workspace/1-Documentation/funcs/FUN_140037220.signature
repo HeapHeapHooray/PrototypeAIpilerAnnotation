@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found of the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140037220 | 0x140037220 - Size: 307
+### TAGS: [LOCALE, CTYPE, CASE_CONVERSION, LCMAPSTRINGA]
+### Overview: "Locale-aware character case conversion (likely toupper/tolower helper). For ASCII (<0x100): looks up ctype table bit 0 (uppercase). For non-ASCII: calls __acrt_LCMapStringA with LCMAP_UPPERCASE (0x100). Handles DBCS lead bytes via ctype bit 15 (0x8000) test."
+### (param_1: uint) - "Input character (codepoint) to convert"
+### (param_2: __crt_locale_pointers*) - "Per-thread locale pointers for _LocaleUpdate"
+### Return: uint - "Converted character (uppercased if input was lowercase), or 0xFFFFFFFF on invalid input"
+### Special Notes: Uses _LocaleUpdate RAII wrapper for locale context. ctype table at local_20[0][0x22]. DBCS lead byte handling via ctype bit 15 check. /GS protected.

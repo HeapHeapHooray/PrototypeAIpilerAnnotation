@@ -1,0 +1,9 @@
+### _Copy_unchecked<char*, ostreambuf_iterator<char>> | 0x1400290ac - Size: 175
+### TAGS: [CRT, ALGORITHM, COPY, OUTPUT_ITERATOR, Documented-1]
+### Overview: "std::_Copy_unchecked<char*, ostreambuf_iterator<char>> — Copies a range of characters [param_2, param_3) from a char* input range to an ostreambuf_iterator<char> output. For each character, checks if the stream buffer has available space. If the buffer's internal count > 0 and pointer is valid, writes directly and decrements the count. Otherwise dispatches through the virtual overflow method via CFG dispatch. Returns the final iterator state."
+### (param_1) - "undefined8* Output destination for iterator result"
+### (param_2) - "byte* Start of input range"
+### (param_3) - "byte* End of input range (exclusive)"
+### (param_4) - "undefined8* Output ostreambuf_iterator (state struct: [0]=stream_ptr, [1]=sbuf_ptr)"
+### Return: undefined8* - Updated copy of the output iterator
+### Special Notes: Narrow char counterpart to the Rep() family (which does repeated single-char fill). Uses the same CFG dispatch pattern. When the stream buffer's sbuf is null (lVar2 == 0), sets the iterator to failed state (byte 1 at param_4). When sbuf._Pninc fails (returns -1), same failure path.

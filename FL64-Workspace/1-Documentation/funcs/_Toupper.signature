@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### _Toupper | 0x14000f05c - Size: 317
+### TAGS: [CRT, LOCALE, CTYPE, UPPER, CHAR]
+### Overview: "MSVC CRT _toupper / _toupper_l — converts a character to uppercase using the current or provided locale. Delegates to __crtLCMapStringA (LCMAP_UPPERCASE) for non-ASCII and locale-aware conversion; uses inline ASCII lower-to-upper (subtract 0x20) for C locale fast path with islower()/ctype table check."
+### (param_1) - "int character to convert (treated as unsigned char, extended in multi-byte path)"
+### (param_2) - "_Ctypevec* locale ctype vector descriptor, or NULL to use current per-thread locale via ___lc_locale_name_func / ___lc_codepage_func"
+### Return: int - "Uppercase version of input character, or original if no uppercase mapping exists or character has no case"
+### Special Notes: Library: Visual Studio 2019 Release. Fast path: direct subtract 0x20 when param_2 is NULL for C locale and char is in [a-z]. Non-C path uses 2-byte LCMapStringA buffer for MBCS. Uses __pctype_func for ctype table lookup.
+### -- Signature Body Specification End --

@@ -1,0 +1,11 @@
+### FUN_140014b60 | 0x140014b60 - Size: 4372
+### TAGS: [LOCALE, NUM_PUT, FLOAT_FORMAT]
+### Overview: "num_put::do_put (float decimal lowercase) - Formats a floating-point number as a decimal string (d.dddde±dd). Handles sign, digit grouping, decimal point via locale, and exponent notation (e/E). Dispatches to FUN_140016d90 when hex float format flag is set."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "char*: Output string buffer"
+### (param_3) - "Input iterator"
+### (param_4) - "End iterator"
+### (param_5) - "Formatting state with locale at +0x40"
+### (param_6) - "int*: Output parameter (receives exponent adjustment)"
+### Return: ulonglong - "Exponent value (local_f4)"
+### Special Notes: Checks (state & 0x3000) == 0x3000 to route to hex float path (FUN_140016d90). Otherwise formats as decimal, with max precision 0x24 (36) digits. Handles rounding (carry propagation from '9' to '0' with cascade). Uses localeconv() decimal_point.

@@ -1,0 +1,11 @@
+## FUN_14004bbc4 | 0x14004bbc4 - Size: 205 lines
+### TAGS: [CRT, MATH, MATHERR, ERROR_HANDLER, Documented-1]
+### Overview: "CRT matherr (math error) handler dispatcher. Searches a table of known math error codes (DAT_140061ee0 to 0x1400620b0, stride 16 bytes) for a matching param_2 error code. If found and a handler exists (non-NULL function pointer at PTR_DAT_140061ee8 + iVar3*16), saves FP control word via _ctrlfp(0xffc0), calls the user-registered matherr handler via FUN_140044edc wrapper, restores control word, and returns the potentially modified result. If no handler: calls _set_errno_from_matherr directly."
+### (param_1) - "int Error code / type identifier for the math error"
+### (param_2) - "int Error code to search for in the matherr error table"
+### (param_3) - "undefined8 Context parameter forwarded to matherr handler"
+### (param_4) - "undefined8 Additional context forwarded to matherr handler"
+### (param_5) - "undefined8 Input/output double value (modified by handler)"
+### (param_6) - "uint FP control word to save/restore via _ctrlfp"
+### Return: undefined8 - The (possibly modified) result from matherr handler, or unmodified param_5 if no handler
+### Special Notes: VS 2019 Release. Error code table at DAT_140061ee0 with 4-int stride (0x40-byte entries). The FUN_140044edc wrapper manages the user's _matherr callback. _set_errno_from_matherr maps math errors to errno values (EDOM=0x21, ERANGE=0x22, etc.).

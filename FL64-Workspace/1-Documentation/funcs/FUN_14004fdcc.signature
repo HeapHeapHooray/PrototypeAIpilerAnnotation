@@ -1,0 +1,6 @@
+### FUN_14004fdcc | 0x14004fdcc - Size: 237
+### TAGS: [CRT, STRING, ENVIRONMENT, ALLOCATION, Documented-1]
+### Overview: "Environment block duplication helper. Takes a null-terminated array of wide string pointers (like environ/_wenviron), allocates a top-level pointer array via _calloc_base, then for each non-null entry allocates a separate wide-string buffer and copies the string via wcscpy_s. Uses FUN_1400473d4 for synchronization. Crashes via invoke_watson on allocation failure or wcscpy_s error. Returns NULL on NULL input."
+### (param_1) - "Null-terminated array of wide string pointers (e.g., _wenviron)"
+### Return: LPVOID - Pointer to newly allocated environment block copy (calloc'd), or NULL on NULL input
+### Special Notes: Called during CRT environment initialization. Uses _calloc_base for both levels of allocation (pointer array + individual strings). FUN_1400437f4 is the noreturn failure handler for allocation errors.

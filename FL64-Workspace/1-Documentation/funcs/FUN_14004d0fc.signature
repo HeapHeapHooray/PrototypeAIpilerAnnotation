@@ -1,0 +1,12 @@
+### FUN_14004d0fc | 0x14004d0fc - Size: 409
+### TAGS: [CRT, GETSTRINGTYPE, CTYPE, CHARACTER_CLASS, LOCALE]
+### Overview: "GetStringTypeW wrapper built on _LocaleUpdate infrastructure. Converts a multi-byte input string to wide characters using __acrt_MultiByteToWideChar, then calls GetStringTypeW to classify each character's type (CT_CTYPE1/CT_CTYPE2/CT_CTYPE3). Wraps the locale update pattern with stack/heap buffer management."
+### (param_1) - "__crt_locale_pointers* - Locale pointers (used for _LocaleUpdate; if NULL, uses current locale)"
+### (param_2) - "DWORD - GetStringTypeW info type: CT_CTYPE1 (1), CT_CTYPE2 (2), or CT_CTYPE3 (3)"
+### (param_3) - "LPCSTR - Input multi-byte (ANSI) character string to classify"
+### (param_4) - "int - Length of input string in bytes (-1 for null-terminated)"
+### (param_5) - "LPWORD - Output array of character type flags (one WORD per character)"
+### (param_6) - "UINT - Code page for MultiByteToWideChar conversion (if 0, uses from locale context)"
+### (param_7) - "int - Flag: non-zero adds 8 to conversion flags (MBT_PRECOMPOSED → MBT_PRECOMPOSED|MBT_ERR_INVALID_CHARS)"
+### Return: BOOL - "Non-zero on success, 0 on failure"
+### Special Notes: Uses _LocaleUpdate::_LocaleUpdate for locale context. Calls __acrt_MultiByteToWideChar to query required buffer size and perform conversion. Buffer allocation: stack (__chkstk) if < 0x400 bytes, heap (_malloc_base) with 0xdddd sentinel marker for larger buffers. Sets locale update flags on completion (/GS protected).

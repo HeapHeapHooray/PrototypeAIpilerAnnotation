@@ -1,0 +1,12 @@
+### FUN_14002ebbc | 0x14002ebbc - Size: 631
+### TAGS: [LOCALE, NUM_PUT, DO_PUT, INTEGER, NARROW]
+### Overview: "num_put::do_put for narrow (char) integer formatting (variant 3). Uses std::use_facet<std::ctype<char>> for character classification. Strips leading zeros from input digit string (param_7), builds SSO (15-char) or heap buffer, then formats output via FUN_140001da0 (narrow string builder) and FUN_14002cb58 (narrow money_put international). Third narrow integer num_put variant in the binary."
+### (param_1) - "undefined8 - Stream state/context"
+### (param_2) - "undefined8 - Output iterator (updated with formatted result)"
+### (param_3) - "undefined8* - Format state info (flags/width from ios)"
+### (param_4) - "char - Character width/padding char"
+### (param_5) - "longlong - Locale facet data at +0x40"
+### (param_6) - "undefined1 - Format flags or specifier"
+### (param_7) - "char* - Input integer as narrow digit string buffer"
+### Return: undefined8 - Updated output iterator (same as param_2)
+### Special Notes: Third narrow integer variant alongside FUN_140008c3c (703 lines) and FUN_14000bf18 (~1089 lines, SSO 16). Uses FUN_14002cb58 output path. SSO threshold: 15 chars. Calls FUN_140032610 for digit lookup within sign/prefix table.

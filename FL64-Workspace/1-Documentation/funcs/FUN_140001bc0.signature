@@ -1,0 +1,8 @@
+### FUN_140001bc0 | 0x140001bc0 - Size: 345
+### TAGS: [UTILITY, STRING, ASSIGN, NARROW, SSO, CORE]
+### Overview: "Core narrow string SSO assignment. Copies param_3 bytes from param_2 into param_1's SSO buffer. When capacity is sufficient (param_3 <= current capacity), copies inline. Otherwise, grows via 1.5x factor, allocates new buffer (small via FUN_14003092c, large via 0x20-aligned with 0x27-overhead pattern), copies data via FUN_1400326b0 (memcpy), null-terminates, and frees old heap buffer. SSO threshold: 15 chars."
+### (param_1) - "longlong* destination narrow string SSO buffer (32-byte struct)"
+### (param_2) - "undefined8* source character array"
+### (param_3) - "ulonglong number of bytes to assign"
+### Return: longlong* - destination buffer pointer
+### Special Notes: SSO threshold 15 chars. Growth: max(param_3|0xF, cap + cap/2). Throws FUN_140001310 (xbadalloc) on overflow > 0x7FFFFFFFFFFFFFFF, FUN_140001270 (bad_array_new_length) on capacity wrap, FUN_140039bb8 (invoke_watson) on heap sentinel corruption. Allocator: small < 0x1000 via FUN_14003092c; large >= 0x1000 via FUN_14003092c with 0x27-overhead + 0x20-alignment.

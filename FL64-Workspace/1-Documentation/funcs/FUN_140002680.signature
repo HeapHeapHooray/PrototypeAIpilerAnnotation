@@ -1,0 +1,13 @@
+### FUN_140002680 | 0x140002680 - Size: 272
+### TAGS: [CRT, CONVERT, ENCODING, WCTOMB]
+### Overview: "Wide-to-multibyte string conversion function. Converts wide characters (wchar_t) from input range [param_3, param_4) to multi-byte output in [param_6, param_7) via _Wcrtomb. Handles two paths: (1) single-character conversion with buffer space check (<5 bytes remaining) and _Wcrtomb with fallback, and (2) bulk conversion path for large remaining space. Updates param_5 (source consumed) and param_8 (destination filled) pointers."
+### (param_1) - "longlong - Cvtvec conversion state context (+0x10 is _Cvtvec)"
+### (param_2) - "mbstate_t* - Conversion shift state (saved/restored on insufficient buffer)"
+### (param_3) - "longlong - Source wide string start pointer"
+### (param_4) - "wchar_t* - Source wide string end pointer (exclusive)"
+### (param_5) - "longlong* - Input: source pointer. Output: updated consumed position"
+### (param_6) - "char* - Destination multi-byte buffer start"
+### (param_7) - "char* - Destination buffer end (exclusive)"
+### (param_8) - "longlong* - Output: updated destination fill position"
+### Return: bool - true if incomplete character at end (error), false if fully consumed
+### Special Notes: Returns true when input not fully consumed (source != end) or buffer too small. Uses FUN_1400326b0 (memcpy) for small-buffer path. /GS protected.

@@ -1,0 +1,9 @@
+### _Getwctypes | 0x14002ff88 - Size: 47
+### TAGS: [CRT, CTYPE, WIDE, LOCALE, DOCUMENTED]
+### Overview: "Wide character type classification for a range. Calls GetStringTypeW(CT_CTYPE1, param_1, count, (LPWORD)param_3) to classify each wide character in [param_1, param_2) into type flag categories (upper, lower, digit, space, punct, control, etc.). Returns param_2 (the end pointer). Library function matched to VS 2015/2017/2019 Release."
+### (param_1: wchar_t*) - "Start of wide character range to classify"
+### (param_2: wchar_t*) - "End of wide character range (exclusive)"
+### (param_3: short*) - "Output buffer for character type flags (one ushort per input character)"
+### (param_4: _Ctypevec*) - "Unused in this implementation (ctype vector descriptor)"
+### Return: wchar_t* - "Returns param_2 (the end pointer) unchanged"
+### Special Notes: Library-matched VS 2015/2017/2019 Release CRT. The count is computed as ((longlong)param_2 - (longlong)param_1) >> 1. This is the multi-character variant of _Getwctype.

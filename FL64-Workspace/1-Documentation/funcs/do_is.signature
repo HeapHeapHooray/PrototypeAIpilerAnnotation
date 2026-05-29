@@ -1,0 +1,8 @@
+### do_is | 0x14002620c - Size: 34
+### TAGS: [CRT, LOCALE, CTYPE, WIDE_CHAR, Documented-1]
+### Overview: "std::ctype<unsigned short/wchar_t>::do_is. Checks if a wide character matches a given mask by calling _Getwctype and testing the result against the mask."
+### (param_1: longlong) - "Pointer to ctype facet (ctype base + 0x10 = _Ctypevec)"
+### (param_2: ushort) - "Mask flags to test against (e.g., _UPPER, _LOWER, _DIGIT, etc.)"
+### (param_3: wchar_t) - "Wide character to classify"
+### Return: bool - "(param_2 & _Getwctype(param_3)) != 0"
+### Special Notes: Library-matched to VS 2017/2019 Release. Twin instantiation for both ctype<unsigned_short> and ctype<wchar_t>.

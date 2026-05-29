@@ -1,0 +1,12 @@
+### FUN_1400265d4 | 0x1400265d4 - Size: 653
+### TAGS: [LOCALE, NUM_PUT, DO_PUT, INTEGER, WIDE]
+### Overview: "num_put::do_put for wide (unsigned short) integer formatting. Processes a pre-converted digit string from param_7: strips leading zeros, detects sign, builds SSO (7-char) or heap-allocated buffer, then passes to FUN_140012b00 (string builder) and FUN_1400201b0 (wide money_put output formatter) for final formatting with locale-aware digit grouping and padding."
+### (param_1) - "undefined8 - Stream state/context"
+### (param_2) - "undefined8* - Output iterator (updated with formatted result)"
+### (param_3) - "ulonglong* - Format state info (flags/width from ios)"
+### (param_4) - "char - Character width/padding char"
+### (param_5) - "longlong - Locale facet data at +0x40"
+### (param_6) - "short - Format flags or specifier"
+### (param_7) - "short* - Input integer as wide digit string buffer"
+### Return: undefined8* - Updated output iterator (same as param_2)
+### Special Notes: Uses use_facet<> to get locale facet. SSO threshold: 7 wide chars. Calls FUN_1400326b0 for SSO copy or FUN_140010150 for heap copy. CFG dispatch via PTR__guard_dispatch_icall.

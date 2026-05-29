@@ -1,0 +1,11 @@
+### FUN_140027c74 | 0x140027c74 - Size: 276
+### TAGS: [LOCALE, NUM_PUT, INTEGER, FORMAT_UNSIGNED]
+### Overview: "num_put::do_put for unsigned decimal integer (%u). Structurally identical to FUN_140027b60 but uses format char 'u' (unsigned decimal) instead of 'd' (signed decimal). Builds format string from formatting state flags, calls FUN_140001110 then FUN_14001e1d4."
+### (param_1) - "undefined8 - Stream/state context"
+### (param_2) - "undefined8* - Output SSO string buffer"
+### (param_3) - "undefined8* - Input iterator / digit source"
+### (param_4) - "longlong - Formatting state (contains flags at +0x18)"
+### (param_5) - "short - Padding/fill character"
+### (param_6) - "uint - Value to format"
+### Return: undefined8* - Pointer to filled output buffer
+### Special Notes: Twin of FUN_140027b60 with format 'u' vs 'd'. CFG dispatch via PTR__guard_dispatch_icall. /GS protected.

@@ -1,0 +1,9 @@
+### common_stat_handle_file_opened<struct__stat64> | 0x140036be4 - Size: 427
+### TAGS: [CRT, LIBRARY, STAT, FILE_INFO, VS2019]
+### Overview: "CRT library function from Visual Studio 2019 that populates a _stat64 structure from an open file handle. Determines file type (disk/pipe/char), retrieves file information, converts file attributes and timestamps to stat format."
+### (param_1) - "wchar_t* - File path (used for drive number resolution and DBCS mode detection)"
+### (param_2) - "int - Device/volume identifier for pipes and character devices"
+### (param_3) - "void* - Open file HANDLE (CreateFileW or similar)"
+### (param_4) - "_stat64* - Output stat structure to populate with file metadata"
+### Return: bool - "true on success, false on error (sets errno via __doserrno)"
+### Special Notes: Uses GetFileType to distinguish disk files (type 1), pipes (type 3), character devices (type 2). For disk files: calls GetFileInformationByHandle, convert_to_stat_mode for attribute→st_mode mapping, convert_filetime_to_time_t for three timestamps. For pipes: returns synthetic mode (0x1000=S_IFIFO) or (0x2000=S_IFCHR). For char devices: mode=0x2000. Uses get_drive_number_from_path for drive number resolution on disk files. /GS protected.

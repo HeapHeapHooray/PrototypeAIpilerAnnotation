@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md entry for FUN_14004dc9c
+## Derived from decompilation analysis
+
+### FUN_14004dc9c | 0x14004dc9c - Size: 391 lines
+### TAGS: [CRT, TIMEZONE, DST, INITIALIZATION]
+### Overview: "CRT time zone initialization. Retrieves time zone configuration via GetTimeZoneInformation, computes bias in minutes (UTC offset), determines DST active flag and DST bias. Converts time zone standard/daylight names from wide to multibyte using FUN_14004df34. Stores results in global gettable state (bias, DST flag, DST bias). Initializes name buffers to zero before population."
+### Parameters: None (void)
+### Return: void (noreturn on failure via _invoke_watson)
+### Special Notes: Calls FUN_14004d3b0, FUN_14004d3b8 for buffer structure pointers, FUN_14004d420/FUN_14004d3c0/FUN_14004d3f0 for prerequisite checks. Global DAT_140075180 (old timezone data), DAT_1400751a0 (TIME_ZONE_INFORMATION), DAT_140075190 (initialized flag). Uses __security_check_cookie. __crtLCMapStringW equivalent via FUN_14004df34.

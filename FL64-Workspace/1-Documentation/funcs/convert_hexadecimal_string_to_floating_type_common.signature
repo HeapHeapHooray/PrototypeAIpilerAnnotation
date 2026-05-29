@@ -1,0 +1,8 @@
+# convert_hexadecimal_string_to_floating_type_common | 0x14003d304
+## Size: 172 lines
+## Tags: [CRT, STRTOD, HEX_FLOAT, PARSE, Documented-1]
+## Overview: "Converts a hexadecimal floating-point string representation to a floating_point_value struct. Iterates hex digits from the input string, accumulates the value as a base-16 integer with exponent tracking, then calls FUN_14003afa4 for final IEEE 754 rounding and packing. Handles leading/trailing zeros via a secondary while loop that scans past remaining null digits. Part of the __crt_strtox namespace, library-matched to VS 2017/2019 Release."
+## (param_1) - "floating_point_string* — Input hex float string descriptor containing digit buffer, length, and exponent offset fields"
+## (param_2) - "floating_point_value* — Output floating point value struct; field at +0x40 (param_2[8]) selects precision mode (0=double, non-zero=extended) affecting carry limit (0x17 vs 0x1d+0x17) and overflow bound (0xffffff vs 0x1fffffff000000+0xffffff)"
+## Return: SLD_STATUS - Status code from FUN_14003afa4 indicating conversion result (success, underflow, overflow, invalid)
+## Special Notes: Accumulates hex digits via uVar3 = uVar3 * 16 + digit. Exponent increments by -4 per hex digit. Shift count for FUN_14003afa4 constructed from pfVar4 address arithmetic. Library function matched to VS 2017/2019 CRT.

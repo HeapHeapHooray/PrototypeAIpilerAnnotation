@@ -1,0 +1,10 @@
+### FUN_14000f5bc | 0x14000f5bc - Size: 867
+### TAGS: [LOCALE, COLLATE, COMPARE, WIDE, PATTERN_MATCH]
+### Overview: "Wide character collate comparison helper. Compares wide character input against a pattern string using ctype facet for character transformation. Uses SSO string buffer to track match progress in a skip/accumulate state machine. param_5 selects direct comparison (1) vs ctype-mediated comparison (non-1). Returns match position."
+### (param_1) - "longlong*: Input stream/iterator state (mutable)"
+### (param_2) - "longlong*: End-of-stream sentinel"
+### (param_3) - "ulonglong: Input character count"
+### (param_4) - "short*: Pattern wide string to match against"
+### (param_5) - "char: 1=direct comparison, non-1=ctype-mediated comparison"
+### Return: undefined4 - Match position index (0xFFFFFFFE=no match, 0xFFFFFFFF=continue, other=matched position)
+### Special Notes: Uses std::locale::_Init and use_facet<>. Inc() and equal() helper for stream iteration. Pattern delimiter is *param_4 (first char is separator). SSO buffer for progress tracking.

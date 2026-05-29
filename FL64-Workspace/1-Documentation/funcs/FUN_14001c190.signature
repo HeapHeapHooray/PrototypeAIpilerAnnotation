@@ -1,0 +1,12 @@
+### FUN_14001c190 | 0x14001c190 - Size: 5532
+### TAGS: [LOCALE, MONEY_PUT, FORMATTING]
+### Overview: "money_put::do_put (international variant) - Locale-aware monetary value formatting output for international format. Structurally identical to FUN_14001abf0 but with international formatting pattern."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "Output string buffer (SSO string struct)"
+### (param_3) - "Input iterator"
+### (param_4) - "End iterator"
+### (param_5) - "bool: international flag (true for this variant)"
+### (param_6) - "Formatting state flags"
+### (param_7) - "short* - decimal pattern characters from moneypunct"
+### Return: longlong* - "Pointer to filled output string buffer"
+### Special Notes: Twin of FUN_14001abf0 with international = true. Uses FID_conflict__Tidy_deallocate (variant name) for cleanup. Part of MSVC <money> put implementation.

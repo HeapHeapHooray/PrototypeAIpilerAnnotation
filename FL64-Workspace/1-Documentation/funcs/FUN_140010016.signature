@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <FUN_140010016 | 140010016> - Size: 57
+### TAGS: [CRT, STRING, COMPARE, WIDE, UTILITY, Documented-1]
+### Overview: "Wide character range comparison (wcscmp-like with explicit end pointers). Compares two ushort arrays bounded by explicit end pointers."
+### (param_1: ushort*) - "Start of first wide string"
+### (param_2: ushort*) - "End (exclusive) of first wide string"
+### (param_3: ushort*) - "Start of second wide string"
+### (param_4: ushort*) - "End (exclusive) of second wide string"
+### Return: ulonglong - "0 if equal, 1 if param_1 > param_3, 0xFFFFFFFF if param_1 < param_3"
+### Special Notes: Bounded comparison unlike standard wcscmp. Returns early if either range is exhausted. Used by locale facet or string utility code.
+### -- Signature Body Specification Start --

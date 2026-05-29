@@ -1,0 +1,8 @@
+FUN_140002aa0 | 0x140002aa0 - Size: 282
+TAGS: [LOCALE, CODECVT, UTF8, ENCODING]
+Overview: "std::codecvt<char, char, mbstate_t>::do_out implementation. Converts a narrow (byte) string from internal encoding to UTF-8 external encoding. Bytes <= 0x7f are copied directly; bytes > 0x7f are encoded as 2-byte UTF-8 sequences (0xc0 | (byte >> 6), 0x80 | (byte & 0x3f)). Output written to an SSO narrow string buffer. Buffer grown via FUN_140004360 when SSO capacity (15 bytes) is exceeded."
+(param_1) - "longlong* output SSO narrow string buffer (32-byte struct with SSO threshold 15)"
+(param_2) - "byte* input SSO narrow string source (pointer and struct fields)"
+(param_3) - "undefined8 formatting/locale context (forwarded to FUN_140004360 for growth)"
+Return: longlong* - pointer to filled output buffer
+Special Notes: SSO threshold 15. Uses FUN_140004360 for append with growth when capacity is exceeded. This is the MSVC codecvt facet for UTF-8 output encoding. Results in 2x expansion for bytes > 0x7f. Part of the C++ locale encoding conversion pipeline.

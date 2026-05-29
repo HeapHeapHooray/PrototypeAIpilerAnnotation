@@ -1,0 +1,6 @@
+### DeleteCriticalSection | 0x14000ee44 - Size: 7 bytes
+### TAGS: [CRT, SYNCHRONIZATION, CRITICAL_SECTION, THUNK, WINAPI, Documented-1]
+### Overview: "IAT thunk to kernel32!DeleteCriticalSection. Releases a critical section object previously initialized by InitializeCriticalSection."
+### (lpCriticalSection: LPCRITICAL_SECTION) - "Pointer to the CRITICAL_SECTION object to release"
+### Return: void
+### Special Notes: Direct import thunk — no wrapping or validation. The function at 0x14000ee4c (InitializeCriticalSectionEx with spin count 4000) is the CRT's preferred init path for these sections.

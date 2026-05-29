@@ -1,0 +1,6 @@
+### entry | 0x140030e44 - Size: 5
+### TAGS: [ENTRY_POINT, CRT, STARTUP, Documented-1]
+### Overview: "CRT entry point called by the OS loader. Initializes security cookie then delegates to CRT common main (SEH variant)."
+### () - No parameters (void entry point)
+### Return: void - "Does not return; calls exit internally."
+### Special Notes: This is the entry point specified in the PE header. Calls __security_init_cookie() then __scrt_common_main_seh().

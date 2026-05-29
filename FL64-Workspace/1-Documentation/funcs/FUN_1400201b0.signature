@@ -1,0 +1,14 @@
+### FUN_1400201b0 | 0x1400201b0 - Size: 2383
+### TAGS: [LOCALE, MONEY_PUT, FORMATTING_WIDE]
+### Overview: "money_put::do_put (wide char) - Formats a monetary value into a wide-char (short) string. Iterates a formatting pattern ('$', ' ', '+', 'v', 'x') and outputs currency symbol, sign, digit groups, and spaces accordingly. Handles padding and grouping."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "undefined8*: Output string buffer"
+### (param_3) - "ulonglong*: Output count / state"
+### (param_4) - "char: Flags (0=narrow locale, non-0=wide locale)"
+### (param_5) - "longlong: Formatting state"
+### (param_6) - "short: Padding character"
+### (param_7) - "char: Additional flags"
+### (param_8) - "longlong*****: Digit pattern/groups and their count"
+### (param_9) - "short: Fill/overflow character"
+### Return: undefined8* - "Pointer to filled output buffer"
+### Special Notes: Uses moneypunct facet pattern chars: '$'=currency, ' '=space, '+'=sign, 'v'=value digits, 'x'=space. Uses Put()/Rep() helpers for buffer writing. Handles padding via local_b0 (sign+currency width) and uVar20 (minimum field width padding).

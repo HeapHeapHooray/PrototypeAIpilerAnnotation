@@ -1,0 +1,7 @@
+### FUN_1400218a0 | 0x1400218a0 - Size: 7
+### TAGS: [LOCALE, FACET, CONSTRUCTOR, Documented-1]
+### Overview: "Locale facet constructor — zeroes a 4-qword struct and calls FUN_140012b00 (facet placement new) for initialization."
+### (param_1: undefined8) - "Opaque parameter forwarded to constructor"
+### (param_2: undefined8*) - "Pointer to 32-byte uninitialized struct (facet buffer)"
+### Return: undefined8* - Pointer to the initialized facet buffer
+### Special Notes: Part of the locale facet construction hierarchy. Calls FUN_140012b00 which is a facet registration/initialization function. Size in binary: 44 bytes.

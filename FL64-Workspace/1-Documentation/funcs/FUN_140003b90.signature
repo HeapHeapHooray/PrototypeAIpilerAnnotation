@@ -1,0 +1,9 @@
+### FUN_140003b90 | 0x140003b90 - Size: 1096
+### TAGS: [LOCALE, TIME_GET, INPUT_PARSE, WIDE]
+### Overview: "Wide character time/money facet input processor (time_get::do_get variant). Reads characters from a byte range, classifies via vtable dispatch (offset +0x30: returns 0=skip, 1=accumulate, 3=other), and accumulates wide-character digit/pattern data into an SSO wstring buffer (SSO threshold 8). Handles overflow by throwing std::bad_cast or copying existing facet data."
+### (param_1: longlong) - "Facet state object (contains vtable at +0x8, facet data at +0x60/+0x68)"
+### (param_2: longlong*******) - "Output SSO wide string buffer for accumulated input data"
+### (param_3: byte*) - "Input byte stream start position"
+### (param_4: byte*) - "Input byte stream end position"
+### Return: longlong******* - Pointer to filled output buffer
+### Special Notes: SSO threshold = 8 wide chars. Calls FUN_140004670, FUN_1400020c0 (wstring grow append), FUN_1400326b0 (memcpy), FUN_1400044d0, FUN_1400016a0 (wstring copy ctor). Throws via FUN_1400023a0 on overflow when overflow flag is clear.

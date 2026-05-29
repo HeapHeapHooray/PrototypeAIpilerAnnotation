@@ -1,0 +1,6 @@
+### FUN_140043b8c | 0x140043b8c - Size: 8
+### TAGS: [CRT, SECURITY, GLOBAL, SETTER, NEW_HANDLER, Documented-1]
+### Overview: "Global state setter that stores param_1 into the global variable _DAT_1400749e0. This global stores the obfuscated C++ new_handler function pointer, XOR-encoded with the /GS security cookie. Part of the CRT new_handler management pipeline."
+### (param_1: undefined8) - "Value to store into _DAT_1400749e0 (typically an obfuscated new_handler pointer or related value)"
+### Return: void
+### Special Notes: Global _DAT_1400749e0 is read by _query_new_handler which XORs it with DAT_140072020 (security cookie) and rotates to decode. This setter is called during new_handler registration. Function is 8 bytes — a single store instruction.

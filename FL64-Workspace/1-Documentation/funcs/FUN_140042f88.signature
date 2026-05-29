@@ -1,0 +1,6 @@
+# FUN_140042f88 | 0x140042f88 - Size: 1727
+### TAGS: [LOCALE, LOCINFO, STRING_TABLES]
+### Overview: "_Locinfo locale string table initializer. Builds packed string data structure containing locale-specific strings: 7 short weekday names, 7 long weekday names, 12 short month names, 12 long month names, 2 AM/PM strings, locale name (narrow+wide), locale identifier strings, country/region strings (narrow+wide). Two-pass execution: pass 0 calculates total size needed, pass 1 allocates buffer via _malloc_base and copies string data via strcpy_s/wcscpy_s. Used by time_get/time_put facets."
+### (param_1) - "None (void function, operates on _LocaleUpdate context)"
+### Return: undefined1(*)[16] - pointer to allocated and filled buffer
+### Special Notes: Called from _Makexloc for time facet initialization. Uses _LocaleUpdate to access __crt_locale_pointers. Wide strings written at 2-aligned offsets. Calls _invoke_watson on strcpy_s/wcscpy_s failure.

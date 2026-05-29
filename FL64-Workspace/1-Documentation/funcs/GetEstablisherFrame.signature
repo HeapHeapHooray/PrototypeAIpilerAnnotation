@@ -1,0 +1,9 @@
+## GetEstablisherFrame | 0x14003183c - Size: 201 lines
+### TAGS: [CRT, EXCEPTION, FH3, UNWIND, ESTABLISHER, Documented-1]
+### Overview: "Library-matched __FrameHandler3::GetEstablisherFrame (VS 2019). Iterates through the try block entries of a function's FuncInfo to find the one that contains the current instruction pointer (iPrologState). For the matching try block, uses RtlLookupFunctionEntry to locate the unwind info, then adjusts the establisher frame pointer to point to the saved frame for that try block's enclosing function. This is critical for unwinding — each try block's establisher frame is the base from which catch handlers and destructors access the function's locals."
+### (param_1) - "__uint64* Establisher frame pointer from the dispatcher"
+### (param_2) - "_xDISPATCHER_CONTEXT* Dispatch context (image base, control PC, function entry)"
+### (param_3) - "_s_FuncInfo* FH3 function info descriptor containing the try block map"
+### (param_4) - "__uint64* Output pointer for the resolved establisher frame"
+### Return: __uint64* - Returns param_4 (the output pointer), now populated with the correct establisher frame address
+### Special Notes: Library-matched VS 2019 Release. Called from CatchIt<FH3> and FH3 unwinding functions. Iterates try blocks in reverse order (last-to-first) and selects the innermost matching try block. Uses the iPrologState (from FUN_140033444) to determine which try block is active.

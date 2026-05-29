@@ -1,0 +1,7 @@
+### FUN_14000f254 | 0x14000f254 - Size: 33
+### TAGS: [CRT, LOCALE, TABLE_LOOKUP, WIDE, Documented-1]
+### Overview: "Linear search through a fixed-size array of 11 wide characters (shorts). Returns the index of the matching element, or 11 (0xb) if not found."
+### (param_1: short*) - "Pointer to array of 11 wide characters to search"
+### (param_2: short) - "Target wide character to find"
+### Return: longlong - "Index (0-10) of matching element, or 11 if not found; computed as (psVar1 - param_1) / 2"
+### Special Notes: Used for locale month/weekday name lookup in time formatting facets. Fixed 11-element table corresponds to 11 month names (January..November) or similar locale table.

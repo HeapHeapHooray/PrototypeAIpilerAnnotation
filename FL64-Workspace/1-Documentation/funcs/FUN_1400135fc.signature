@@ -1,0 +1,7 @@
+## FUN_1400135fc | 0x1400135fc - Size: 234
+### TAGS: [CRT, LOCALE, CODECVT, FACET, GETCAT]
+### Overview: "codecvt<char,char,_Mbstatet>::_Getcat variant. Structurally identical to FUN_140013510 but with different vtable pointer: PTR_FUN_14005ba18 instead of PTR_FUN_14005ba70. Allocates 0x40-byte facet, initializes via _Getcvt."
+### (param_1: longlong**) - "Output facet pointer (filled if NULL)"
+### (param_2: longlong) - "Locale object (at +8 holds _Locinfo pointer)"
+### Return: undefined8 - "Always 2 (codecvt category flag)"
+### Special Notes: Twin of FUN_140013510. The vtable difference indicates a different codecvt specialization (e.g., codecvt<wchar_t,char,_Mbstatet> vs codecvt<char,char,_Mbstatet>).

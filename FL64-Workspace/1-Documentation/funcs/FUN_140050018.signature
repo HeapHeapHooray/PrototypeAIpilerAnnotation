@@ -1,0 +1,7 @@
+### FUN_140050018 | 0x140050018 - Size: 70
+### TAGS: [CRT, INIT, CLEANUP, ITERATOR, Documented-1]
+### Overview: "Backward-iterating initializer/cleanup runner. Iterates from param_2 downward to param_1 in steps of 0x10 (16 bytes), calling non-null function pointers found at param_2[-8] via CFG dispatch (PTR__guard_dispatch_icall). Returns a result with lower byte set to 1, upper bytes from the last non-null call return value."
+### (param_1: longlong) - "Lower bound address (stop when param_2 <= param_1)"
+### (param_2: longlong) - "Upper bound address (starting point, decremented by 0x10 per iteration)"
+### Return: undefined8 - Result: lower byte = 1 (success), upper bytes from the last CFG-dispatch call return value
+### Special Notes: This is likely _initterm_e or a cleanup counterpart to FUN_140044ff0 (_initterm). The reverse iteration order (decreasing addresses) suggests it is used for atexit-style cleanup or dynamic destructor tables where entries must be processed in reverse allocation order.

@@ -1,0 +1,9 @@
+### FUN_140052ee4 | 0x140052ee4 - Size: 335
+### TAGS: [CRT, STRING, WIDE, COMPARE, LOCALE]
+### Overview: "Locale-aware wide string case-insensitive comparison (__ascii_wcsnicmp / _wcsnicmp_l). Compares two wide character strings up to param_3 characters, ignoring case. Uses per-character case folding: ASCII fast path (table lookup for char<0x100 with bit 0 test for alphabetic) via ctype table, non-ASCII path via FUN_1400496e8 for locale-aware folding. Falls back to __ascii_wcsnicmp for C locale."
+### (param_1) - "WCHAR* - First wide string to compare"
+### (param_2) - "WCHAR* - Second wide string to compare"
+### (param_3) - "longlong - Maximum number of wide characters to compare"
+### (param_4) - "__crt_locale_pointers* - Locale context (NULL for current locale)"
+### Return: int - 0 if equal, negative if param_1 < param_2, positive if param_1 > param_2
+### Special Notes: Uses _LocaleUpdate for locale context setup. Fast path for C locale (no locale data at +0x138) calls __ascii_wcsnicmp directly. Uses DAT_140060a72 ctype table for ASCII character classification. Calls __doserrno on null input.

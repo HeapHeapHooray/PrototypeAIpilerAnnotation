@@ -1,0 +1,6 @@
+### FUN_140049974 | 0x140049974 - Size: 28
+### TAGS: [CRT, LOCALE, INIT, RESET]
+### Overview: "CRT locale/per-thread state initialization and reset. Zeros most fields of a 6-qword structure at param_1, sets offset +0x0c to 0xFFFFFFFF (-1), and atomically clears (LOCK/UNLOCK) a field at offset +0x14, returning its previous value. Used to reset locale/PTD state before reuse."
+### (param_1: undefined8*) - "Pointer to a 48-byte state structure (6 qwords) to initialize/reset"
+### Return: undefined4 - "Previous value of the field at offset +0x14 (before clearing)"
+### Special Notes: The atomic LOCK/UNLOCK exchange suggests this field is a reference count or busy flag that must be read-and-cleared safely. The -1 sentinel at offset +0x0c may indicate uninitialized state. Size in binary: 43 bytes.

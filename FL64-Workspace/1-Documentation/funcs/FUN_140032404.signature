@@ -1,0 +1,7 @@
+### FUN_140032404 | 0x140032404 - Size: 297
+### TAGS: [CRT, STRING, SIMD, MEMCHR, STRRCHR, SSE, DOCUMENTED_1]
+### Overview: "SIMD-optimized character search (strchr/memchr) using SSE packed byte comparison. When param_2 == 0: searches for null terminator (strlen-like) by loading 16-byte aligned chunks and comparing bytes against 0. When param_2 != 0: searches for a specific character using pcmpistri (SSE4.2 string op) for aligned 16-byte blocks. Falls back to scalar loop for platforms without SSE4.2 (DAT_140072030 < 2). Returns pointer to matched character or NULL."
+### (param_1) - "undefined1(*)[16] input byte buffer to search"
+### (param_2) - "uint character to find (0=null terminator search, non-0=character search)"
+### Return: "undefined1(*)[16]* - pointer to matched character within param_1, or NULL if not found"
+### Special Notes: Uses SSE packed compare instructions: pcmpeqb for null-byte detection, pcmpistri (SSE4.2) for character search. Builds 16-bit mask from comparison results, finds first set bit via trailing-zero-count loop. Aligns unaligned inputs by masking out bytes before the alignment boundary. /GS protected.

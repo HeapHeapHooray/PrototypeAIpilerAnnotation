@@ -1,0 +1,9 @@
+### FUN_140008370 | 0x140008370 - Size: 317
+### TAGS: [UTILITY, STRING, GROW, APPEND, SSO, NARROW]
+### Overview: "Narrow string growth and append with single character + null terminator. Grows a std::string-like SSO buffer using 1.5x growth factor (new = max(size+param_2|0xF, old_cap+old_cap/2)), then appends param_4 (a single character) followed by null terminator. Copies old data via FUN_1400326b0 (memcpy) from inline SSO buffer (capacity < 0x10) or heap buffer (capacity >= 0x10). Uses FUN_14003092c (malloc) for small allocations (<0x1000) and FUN_140002280 (aligned allocation) for larger. Throws FUN_140001310 (xbadalloc) on overflow, FUN_140039bb8 (invoke_watson) on heap sentinel corruption."
+### (param_1) - "undefined8* narrow string SSO buffer (32-byte struct with [data_ptr, size, capacity])"
+### (param_2) - "ulonglong number of additional characters to allocate space for (after current size)"
+### (param_3) - "undefined8 unused/unknown parameter"
+### (param_4) - "undefined1 single character to append after growth"
+### Return: undefined8* - "Pointer to the updated destination buffer with the new allocation"
+### Special Notes: SSO threshold is 0x10 (16) for narrow strings. The function always appends a null terminator after the parameter character. The growth check '0x7fffffffffffffff - uVar2 < param_2' detects overflow before allocation. Similar to FUN_1400020c0 (wide string grow) but for narrow strings with different SSO threshold. Uses the same allocation strategy as FUN_140001bc0 (core narrow string assign).

@@ -1,0 +1,9 @@
+FUN_14004c6d8 | 0x14004c6d8 - Size: 831
+TAGS: [CRT, CONVERT, WCHAR_TO_MBYTE, LOCALE, DBCS]
+Overview: "WideCharToMultiByte wrapper with locale-aware code page conversion. Converts wide string to multi-byte string handling GB18030, DBCS, and ASCII-only fast paths."
+(param_1) - "byte* output multi-byte buffer (NULL to query required size)"
+(param_2) - "LPCWSTR input wide character string"
+(param_3) - "ulonglong size of output buffer in bytes"
+(param_4) - "longlong* locale/errno context structure"
+Return: ulonglong - number of bytes written (0xffffffff on error)
+Special Notes: Routes GB18030 (code page 0xfde9) to FUN_1400557c0. Falls back to ASCII byte-per-char fast path when no conversion table exists at param_4[3]+0x138. Uses __acrt_WideCharToMultiByte for standard conversion. Sets errno=0x2a on conversion failure.

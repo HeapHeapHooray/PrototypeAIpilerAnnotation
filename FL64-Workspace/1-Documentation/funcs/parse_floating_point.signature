@@ -1,0 +1,8 @@
+### parse_floating_point<> | 0x14003a1ec / 0x14003a28c - Size: 158
+### TAGS: [CRT, STRTOD, FLOAT, PARSE, TEMPLATE, VS2017, VS2019, Documented-1]
+### Overview: "__crt_strtox::parse_floating_point<float> for c_string_character_source<char> (0x14003a1ec) and c_string_character_source<wchar_t> (0x14003a28c). Parses a floating-point token from a character source using FUN_14003a32c (hex float/normal float parser), then writes the result via parse_floating_point_write_result<float>. Validates parameters, sets errno=EINVAL on null pointers."
+### (param_1) - "_locale_t: locale context for digit classification"
+### (param_2) - "c_string_character_source<char/wchar_t>*: character source with position tracking (updated in-place)"
+### (param_3) - "float*: output buffer for parsed float value"
+### Return: SLD_STATUS - 0=success, 1=parameter error (INVALID)
+### Special Notes: Template instantiation for float type. Allocates floating_point_string (784 bytes) on stack. Two instantiations: one for char source (0x14003a1ec) and one for wchar_t source (0x14003a28c). /GS protected. Library-matched: VS 2017 and VS 2019 Release.

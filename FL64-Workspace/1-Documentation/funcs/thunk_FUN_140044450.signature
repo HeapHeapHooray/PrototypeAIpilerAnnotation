@@ -1,0 +1,6 @@
+### thunk_FUN_140044450 | 0x140044918 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, CRT, ENVIRONMENT, MULTIBYTE, INIT, Documented-1]
+### Overview: "Thunk to FUN_140044450 — environment block initializer. Initializes the multibyte environment block (DAT_140074b08/DAT_140074b20) on first call. Calls __acrt_initialize_multibyte() to ensure multibyte data is ready, then FUN_14004f8bc() to retrieve the environment string, and FUN_140044534() to parse it into the environment block structure. Returns 0 on success, 0xffffffff on failure."
+### Parameters: None
+### Return: ulonglong - 0 on success (already initialized or first-time success), 0xffffffff on allocation failure
+### Special Notes: Thunk at 0x140044918 jumps to FUN_140044450. Idempotent (DAT_140074b08 guard check). Calls FUN_1400473d4 for cleanup on error paths. Stores parsed environment pointers in global DAT_140074b08 and DAT_140074b20.

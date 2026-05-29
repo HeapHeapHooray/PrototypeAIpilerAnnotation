@@ -1,0 +1,14 @@
+### FUN_140055a38 | 0x140055a38 - Size: 295
+### TAGS: [CRT, MATH, FP_ERROR, MATHERR, EXCEPTION, DOCUMENTED_1]
+### Overview: "FP math error handler dispatcher. Saves FP control word via _ctrlfp(0x1f80, 0xffc0). Checks if exceptions are unmasked via _exception_enabled. If unmasked: calls _raise_exc to raise SEH-based FP exception. If param_9==2: prepares result directly without _raise_exc. Then calls FUN_140044eb4 to check if user matherr handler exists. If handler exists and param_4!=0: dispatches to FUN_140055914 (matherr handler). Else: calls _set_errno_from_matherr, restores FP control word. Returns computed result."
+### (param_1) - "undefined8 math error table reference (DAT_1400620b4)"
+### (param_2) - "uint operation type / error code selector"
+### (param_3) - "undefined8 input/result value (double bits)"
+### (param_4) - "int matherr callback parameter or handler selector"
+### (param_5) - "uint exception type flags mask"
+### (param_6) - "uint additional error flags"
+### (param_7) - "undefined8 additional error context"
+### (param_8) - "undefined8 output result storage"
+### (param_9) - "int mode: 2=direct result without _raise_exc, other=standard path with _raise_exc"
+### Return: "undefined8 - computed result after error handling"
+### Special Notes: Called from FUN_14004cb40 (math result dispatcher). /GS protected. Uses _ctrlfp, _exception_enabled, _raise_exc, _set_errno_from_matherr.

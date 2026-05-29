@@ -1,0 +1,9 @@
+### _itow_s | 0x140056af8 - Size: 32
+### TAGS: [CRT, STRING, CONVERSION, INTEGER, WIDE, SECURE]
+### Overview: "Secure integer to wide string conversion (_itow_s). Handles negative sign detection for radix 10, then delegates to common_xtox_s for the actual digit extraction and formatting."
+### (_Val: int) - "Integer value to convert"
+### (_DstBuf: wchar_t*) - "Destination wide string buffer"
+### (_SizeInWords: size_t) - "Size of destination buffer in wide characters"
+### (_Radix: int) - "Numeric base (2-36). Radix 10 enables sign handling."
+### Return: errno_t - "0 on success, error code on buffer overflow or invalid parameter"
+### Special Notes: Library-matched VS 2017/2019 Release. Secure CRT function (bounds-checked).

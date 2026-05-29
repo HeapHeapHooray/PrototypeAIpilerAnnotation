@@ -1,0 +1,7 @@
+# __acrt_lowio_ensure_fh_exists | 0x140048c5c
+## Size: 168 lines
+## Tags: [CRT, LOWIO, FILE_HANDLE, ALLOCATION, Documented-1]
+## Overview: "Ensures that a CRT lowio file descriptor entry exists in the per-process handle table. Validates that param_1 < 0x2000 (8192 max descriptors). Acquires lock 7 via __acrt_lock, then iterates to ensure the handle array for each 'bank' of 64 descriptors is allocated via __acrt_lowio_create_handle_array. Updates DAT_140075120 (the count of allocated descriptor banks). Returns 0 on success, errno code (0xc=ENOMEM) on allocation failure or invalid param."
+## (param_1) - "uint — CRT file descriptor number (must be < 0x2000)"
+## Return: longlong - 0 on success, 0xc (ENOMEM) on allocation failure, 9 (EBADF) if param_1 >= 0x2000
+## Special Notes: Library-matched VS 2019 Release. Handle array entries at DAT_140074d20[bank]. DAT_140075120 tracks the number of allocated 64-descriptor banks. Thread-safe via __acrt_lock(7)/__acrt_unlock(7). Calls __doserrno(9) for out-of-range descriptors.

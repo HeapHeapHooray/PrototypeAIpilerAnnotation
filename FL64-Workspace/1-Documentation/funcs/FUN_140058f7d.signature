@@ -1,0 +1,7 @@
+# FUN_140058f7d | 0x140058f7d - Size: 32
+### TAGS: [CRT, CLEANUP, FLAG, REENTRANCY, Documented-1]
+### Overview: "Clears bit 4 (0x10) of a uint flag at offset +0x3a8 in a struct accessed through double indirection from param_2."
+### (param_1: undefined8) - "Unused (vtable or this pointer slot)"
+### (param_2: longlong) - "Pointer to struct; first field is a pointer to a pointer table; +0x48 in the struct points to the target; +0x3a8 is the flag offset"
+### Return: void
+### Special Notes: The dereference chain is: param_2 -> [0] -> ptr -> +0x48 -> ptr + 0x3a8 = target uint. The AND with 0xffffffef clears only bit 4. This likely clears a re-entrancy or "in-use" flag on cleanup, matching a set_bit pattern elsewhere.

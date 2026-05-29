@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### <_register_onexit_function | 0x140044ce4> - Size: 72
+### TAGS: [CRT, ONEXIT, ATEXIT, CLEANUP, Documented-1]
+### Overview: "Registers a function to be called during CRT cleanup/exit via the onexit table mechanism. Creates a _onexit_table_t local and calls operator()<> to insert the function pointer into the table."
+### (param_1: undefined8) - "Function pointer or context for the cleanup handler"
+### (param_2: undefined8) - "Additional data or environment parameter"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. Uses _onexit_table_t structure with table operations. Called by atexit() and _onexit() infrastructure. Part of CRT termination pipeline, paired with _execute_onexit_table during shutdown.
+### -- Signature Body Specification End --

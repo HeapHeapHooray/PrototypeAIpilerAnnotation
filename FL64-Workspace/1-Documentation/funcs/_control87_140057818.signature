@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <_control87 | 0x140057818> - Size: 662
+### TAGS: [CRT, FPU, CONTROL_WORD, X87, FLOATING_POINT]
+### Overview: "_control87 implementation. Gets/sets the x87 floating-point control word. Translates between _control87 bit layout (MCW_EM=0x308031f mask, MCW_RC=0x300, MCW_PC=0x8040) and hardware FPSR register format. Reads via _get_fpsr, writes via FUN_140055480."
+### (param_1) - "uint _NewValue - New control word bits to set (masked by _Mask)"
+### (param_2) - "uint _Mask - Bitmask controlling which bits to modify (0x308031f: exception masks + rounding + precision)"
+### Return: uint - Previous control word value (in _control87 bit layout)
+### Special Notes: Validates DAT_140072be8 global flag for precision control availability. Exception masks (bits 0-5): INvalid, DENormal, DIVzero, OVerflow, UNderflow, INexact. Rounding (bits 8-9): NEARest, DOWN, UP, TRunc/ZERO. Precision (bits 24-25): 24/53/64 bits. Hardware register uses different bit layout; function translates between them.
+### -- Signature Body Specification End --

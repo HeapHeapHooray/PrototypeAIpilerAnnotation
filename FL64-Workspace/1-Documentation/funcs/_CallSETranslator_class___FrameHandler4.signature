@@ -1,0 +1,13 @@
+### _CallSETranslator<class___FrameHandler4> | 0x1400315a4 - Size: 81
+### TAGS: [CRT, EXCEPTION, FH4, SE_TRANSLATOR, SEH, Documented-1]
+### Overview: "Calls the per-thread SE translator callback for the FH4 (__FrameHandler4) exception model. Structurally identical to the FH3 variant at 0x140031550. Saves exception record and context, gets per-thread data, dispatches through CFG-guarded callback."
+### (param_1: EHExceptionRecord*) - "Exception record"
+### (param_2: __uint64*) - "Establisher frame pointer"
+### (param_3: _CONTEXT*) - "CPU context"
+### (param_4: _xDISPATCHER_CONTEXT*) - "Dispatch context"
+### (param_5: FuncInfo4*) - "FH4 function info structure"
+### (param_6: ulong) - "Exception flags"
+### (param_7: __uint64*) - "Handler frame pointer"
+### (param_8: int) - "Handler index"
+### Return: int - 0 (always returns 0 after translator call)
+### Special Notes: Library function VS 2019 Release. Called by FindHandlerForForeignException<FH4>. Twin of _CallSETranslator<FH3>. CFG dispatch via PTR__guard_dispatch_icall_14005a3c8.

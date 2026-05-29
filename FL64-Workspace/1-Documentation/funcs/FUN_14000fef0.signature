@@ -1,0 +1,8 @@
+## FUN_14000fef0 | 0x14000fef0 - Size: 212 lines
+### TAGS: [LOCALE, TIME, STRING_TABLES, INIT, Documented-1]
+### Overview: "Locale time data string initializer for time_put/time_get facets. Gets codecvt conversion tables via _Getcvt, builds weekday name string table via FUN_140042c70 (colon-separated weekday names), builds month name string table via FUN_140042dfc (colon-separated month names), builds AM/PM string table via FUN_14001ffd4. Stores all three string tables in output structure. Also copies Cvtvec codecvt data."
+### (param_1) - "longlong Output structure for string table pointers (+0x10=weekdays, +0x18=months, +0x20=AM/PM, +0x2c..+0x54=Cvtvec data)"
+### (param_2) - "undefined8 Unused parameter"
+### (param_3) - "longlong _Yarn<wchar_t> storage for weekday/month temporary strings (+0x28=weekdays, +0x38=months)"
+### Return: void
+### Special Notes: Default fallback strings: L":Sun:Sunday:...", L":Jan:January:...", L":AM:am:PM:pm". Part of time_put::do_put initialization.

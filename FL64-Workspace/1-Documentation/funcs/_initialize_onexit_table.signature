@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### _initialize_onexit_table | 0x140044cbc - Size: 39
+### TAGS: [CRT, INIT, ONEXIT, TABLE, Documented-1]
+### Overview: "Initializes an _onexit_table structure (begin/end/allocated pointers). If the table is empty (begin == end == NULL), fills all three fields with the security cookie value (DAT_140072020). This effectively creates an encoded-empty marker that appears valid to atexit registration code."
+### (param_1: longlong*) - "Pointer to _onexit_table structure (3 consecutive pointer fields: begin, end, allocated)"
+### Return: undefined8 - 0 on success, 0xffffffff (-1) if param_1 is NULL
+### Special Notes: Library-matched to VS 2019 Release. The security cookie encoding is used for CFG (Control Flow Guard) protection of atexit handlers. When begin==end==allocated, the table is considered empty.

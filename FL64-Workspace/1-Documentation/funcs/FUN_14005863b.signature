@@ -1,0 +1,7 @@
+### FUN_14005863b | 0x14005863b - Size: 41
+### TAGS: [CRT, LOCALE, DESTRUCTOR, FACET, STRING, CLEANUP, Documented-1]
+### Overview: "Locale facet destructor helper for bit-managed narrow string pointer at +0xb0. Checks bit 0 at struct offset +0x3c (flags field tracking heap-allocated members). If bit 0 is set, clears it and calls FUN_1400017a0 (narrow string destructor) on the pointer at offset +0xb0. Part of the bit-managed locale facet destruction system."
+### (param_1: undefined8) - "Unused (vtable or wrapper parameter)"
+### (param_2: longlong) - "Pointer to locale facet struct (flags at +0x3c, narrow string pointer at +0xb0)"
+### Return: void
+### Special Notes: Unlike FUN_140058562 which accesses a direct string object at +0xa0, this function dereferences a pointer at +0xb0 to get the string to destroy. Bit 0 at +0x3c tracks this member's allocation state. The +0x3c flags field manages bits 0-5 for 6 different members.

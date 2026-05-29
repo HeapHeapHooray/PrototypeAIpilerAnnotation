@@ -1,0 +1,7 @@
+### FUN_140057324 | 0x140057324 - Size: 20
+### TAGS: [CRT, MATH, ERROR_HANDLER, INIT, Documented-1]
+### Overview: "Math error handler structure initializer. Sets param_1[0] = 0 (null output pointer), param_2[0x30] = 1 (type/flag byte), param_2[0x2c] = 0x2a (42 decimal, likely size or code). Returns -1 (0xFFFFFFFF) as error indicator."
+### (param_1: undefined8*) - "Pointer field to zero (likely output value or result pointer)"
+### (param_2: longlong) - "Error structure to initialize; sets byte at +0x30 to 1 and dword at +0x2c to 42"
+### Return: undefined8 - "0xFFFFFFFF (-1) indicating an error or uninitialized state"
+### Special Notes: Used in math error handling pipeline. The value 0x2a at offset +0x2c may represent a structure size or type identifier. Twin or related to FUN_140057338.

@@ -1,0 +1,11 @@
+### FUN_140045750 | 0x140045750 - Size: 1147
+### TAGS: [CRT, STRING, WCHAR, LOCALE, LOWER]
+### Overview: "_wcslwr_s / wcslwr_s_l — Wide string lowercase conversion with locale-aware code page handling. Supports 'C' locale fast path, code page detection (including GB18030 0xfde9), per-thread locale data retrieval, and qualified locale downlevel conversion."
+### (param_1: wchar_t*) - "Input null-terminated wide string to convert to lowercase"
+### (param_2: __acrt_ptd*) - "Output buffer receiving the lowercased string"
+### (param_3: rsize_t) - "Size of the output buffer in wide characters"
+### (param_4: short*) - "Locale code page / conversion parameter block"
+### (param_5: ulonglong) - "Locale conversion flags and state"
+### (param_6: undefined4*) - "Output status code (0 on success)"
+### Return: __acrt_ptd* - Per-thread data pointer; NULL on error (invoke_watson on failure)
+### Special Notes: Uses __acrt_get_qualified_locale_downlevel for non-C locales. Handles code page 0xfde9 (GB18030) specially. Calls _invoke_watson on unrecoverable errors.

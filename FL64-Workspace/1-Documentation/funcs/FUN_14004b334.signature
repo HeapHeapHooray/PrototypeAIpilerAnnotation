@@ -1,0 +1,10 @@
+### FUN_14004b334 | 0x14004b334 - Size: 241 bytes
+### TAGS: [CRT, MATH, FP_EXCEPTION, ERROR_HANDLER, Documented-1]
+### Overview: "Math error handling dispatcher for floating-point operations. Wraps the rounding/exception logic: calls FUN_14004b530 to perform rounding and set exception flags, then _raise_exc_ex to raise FP exceptions, checks for user-installed math error handler via FUN_140044eb4, and dispatches to FUN_14004bbc4 (matherr) or _set_errno_from_matherr."
+### (param_1) - "uint FP exception flags/state"
+### (param_2) - "uint Error code"
+### (param_3) - "undefined8 Context for exception"
+### (param_4) - "double Input/output double value (modified in-place via local_b8)"
+### (param_5) - "ulonglong FP control word to restore"
+### Return: double - Result (possibly modified by matherr handler)
+### Special Notes: __security_check_cookie protected. Calls _raise_exc_ex, _errcode, _ctrlfp. Part of CRT math error reporting pipeline matching VS 2019.

@@ -1,0 +1,6 @@
+### initialize_inherited_file_handles_nolock | 0x1400490bc - Size: 237
+### TAGS: [CRT, STARTUP, FILE_IO, HANDLE, Documented-1]
+### Overview: "CRT startup function that inherits file handles from the parent process. Retrieves the STARTUPINFO via GetStartupInfoW, then reads the lpReserved2 block (standard Windows handle inheritance mechanism for console/applications). For each inherited handle described in the block, validates it (non-null, non-INVALID_HANDLE_VALUE, has proper flags), and stores it in the CRT's per-handle state table at DAT_140074d20. No thread locking (caller must serialize)."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Library Function - Single Match, Visual Studio 2017/2019 Release. Handles up to 0x2000 entries. Uses __acrt_lowio_ensure_fh_exists for table expansion. Handle inheritance block format: [count(4)] + [flags(4)] + [handles(8*count)].

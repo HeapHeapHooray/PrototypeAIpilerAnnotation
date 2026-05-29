@@ -1,0 +1,7 @@
+### FUN_1400466f8 | 0x1400466f8 - Size: 136 lines
+### TAGS: [CRT, LOCALE, CODEPAGE, VALIDATION]
+### Overview: "CRT locale/code page name validation and copy function. Checks if param_2[2] (a size/count field) is zero. If so, calculates the difference param_2[1] - 2, and if it is less than 2, validates the locale name via FUN_140046908. On successful validation, copies the locale name string into param_1 via FUN_14004b154 (wcsncpy_s) with sizes 0x40 and 0x55. If the copy fails, calls _invoke_watson (fatal error). Returns 0 on success, or an extended error code on failure."
+### (param_1) - "short* Output locale name buffer (two sections: first at +0x0 of size 0x40 chars, second at +0x90 of size 0x55 chars)"
+### (param_2) - "longlong* Input locale structure: [0]=source name pointer, [1]=source length/size, [2]=state/count flag"
+### Return: ulonglong - 1 (bit 0 set) on success, 0 on failure (or invoke_watson on copy error)
+### Special Notes: Uses FUN_140046908 for locale name validation and FUN_14004b154 (wcsncpy_s) for secure string copy. Calls _invoke_watson on buffer overflow, which terminates the process. The dual buffer sizes (0x40 and 0x55) correspond to locale name and sort order identifier storage.

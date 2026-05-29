@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### FUN_140048d04 | 0x140048d04 - Size: 39
+### TAGS: [CRT, LOWIO, SYNCHRONIZATION, CRITICAL_SECTION, Documented-1]
+### Overview: "LowIO handle table critical section enter wrapper. Enters the critical section for a specific file handle by indexing into the per-handle lock table at DAT_140074d20. The handle index is divided by 64 (>>6) to select the lock group, with (index & 0x3f) * 0x48 providing the per-handle offset within the group."
+### (param_1: uint) - "File descriptor/handle index, used to locate the per-handle critical section"
+### Return: void
+### Special Notes: WARNING: Could not recover jumptable at 0x140048d24. This is an EnterCriticalSection wrapper for the CRT lowio subsystem's per-handle locking. Twin of FUN_140048d2c (LeaveCriticalSection).

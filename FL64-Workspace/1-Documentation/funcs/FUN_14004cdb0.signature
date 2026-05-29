@@ -1,0 +1,10 @@
+### FUN_14004cdb0 | 0x14004cdb0 - Size: 387
+### TAGS: [CRT, LOCALE, WIDECHAR_TO_MULTIBYTE, CONVERSION]
+### Overview: "Locale-aware GetLocaleInfo / WideCharToMultiByte wrapper. Uses _LocaleUpdate to get locale context, calls FUN_140048434 (GetLocaleInfoW or similar) to retrieve locale string data for a given LCTYPE, then converts the result to multi-byte via __acrt_WideCharToMultiByte. Handles DBCS buffer sizing with stack (<=0x400) or heap allocation. Manages sentinel markers (0xcccc for stack, 0xdddd for heap) for buffer identification."
+### (param_1) - "__crt_locale_pointers*: Locale context for _LocaleUpdate"
+### (param_2) - "ushort*: Input wide string or locale data reference"
+### (param_3) - "LCTYPE: Locale type constant (e.g., LOCALE_SDECIMAL, LOCALE_STHOUSAND)"
+### (param_4) - "ulonglong: Output buffer size or max length parameter"
+### (param_5) - "int: Code page or conversion flags"
+### Return: undefined4 - Converted character count, or 0 on failure
+### Special Notes: Uses __security_check_cookie (/GS). Stack buffer: auStack_98[64]. Calls FUN_1400473d4 (free with 0xdddd sentinel check) for heap-allocated buffers.

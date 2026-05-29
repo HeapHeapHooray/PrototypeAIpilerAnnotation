@@ -1,0 +1,6 @@
+### FUN_1400469b0 | 0x1400469b0 - Size: 41
+### TAGS: [CRT, THREAD, CLEANUP, PTD, DISPATCH, Documented-1]
+### Overview: "Per-thread data (PTD) termination/cleanup dispatcher. Retrieves the current thread's PTD via FUN_140047b5c, checks if a function pointer at PTD+0x18 is non-null, and if so dispatches to it via CFG (PTR__guard_dispatch_icall). After dispatch (or if no handler registered), falls through to FUN_1400437f4 which is a noreturn fatal error handler. This is the per-thread cleanup path for thread-local storage termination."
+### Parameters: None (void)
+### Return: void (noreturn via FUN_1400437f4)
+### Special Notes: The function pointer at PTD+0x18 is a per-thread cleanup handler registered during PTD initialization. The CFG dispatch via PTR__guard_dispatch_icall ensures control-flow integrity. FUN_1400437f4 is the standard CRT 'terminate' handler (noreturn). This is the final step in per-thread data destruction, called when a thread exits.

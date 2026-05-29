@@ -1,0 +1,6 @@
+### fegetround | 0x14004c1dc - Size: 20
+### TAGS: [CRT, MATH, FP, ROUNDING, IEEE754, Documented-1]
+### Overview: "Returns the current floating-point rounding mode. Calls FUN_1400554d4() to retrieve the FP control word and extracts the rounding mode via FUN_1400554c8()."
+### () - No parameters (void)
+### Return: void - "Rounding mode value extracted from FP control word"
+### Special Notes: Library-matched VS 2019 Release. The rounding mode is encoded in bits 8-9 of the x87 FPU control word / bits 13-14 of MXCSR for SSE. Part of <fenv.h> standard interface.

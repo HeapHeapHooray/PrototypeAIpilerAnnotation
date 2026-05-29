@@ -1,0 +1,8 @@
+### FUN_14002c160 | 0x14002c160 - Size: 323
+### TAGS: [LOCALE, MONEYPUNCT, NARROW, GETVALS, FACET_INIT]
+### Overview: "moneypunct<char>::_Getvals - narrow-char moneypunct facet initialization. Twin of FUN_14001d820 but for the char (narrow) template instantiation. Reads _Cvtvec locale conversion data via _Getcvt, retrieves monetary formatting data via localeconv(), copies mon_grouping via FUN_140007f70, clamps frac_digits to 0..0x7e. Builds 4-char pos_format/neg_format pattern strings ($+xv) from the same 100-entry lookup table indexed by (sign_posn + (cs_precedes + sep_by_space*2)*5). Forces pattern to 0x76782b24 when international flag is set."
+### (param_1) - "_Mpunct<char>* pointer to the narrow moneypunct facet structure"
+### (param_2) - "undefined8 locale reference"
+### (param_3) - "char international flag: 0=national, non-0=international"
+### Return: void - "Populates the moneypunct facet in-place"
+### Special Notes: Narrow-char counterpart of FUN_14001d820 (wide). The narrow variant uses std::_Mpunct<char> instead of std::_Mpunct<unsigned_short>. All logic is identical except the template parameter. Part of the MSVC moneypunct facet triplet: FUN_14001d820 (wide), FUN_14001d964 (wide FID conflict), FUN_14002c160 (narrow).

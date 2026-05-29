@@ -1,0 +1,11 @@
+### FUN_140028444 | 0x140028444 - Size: 628
+### TAGS: [LOCALE, NUM_PUT, FORMATTING, NARROW]
+### Overview: "num_put::do_put (narrow char, variant 2) - Twin of FUN_1400278e8. Nearly identical structure: flags check at param_4+0x18, guard_dispatch_icall, use_facet<>, Rep()/Put() helpers. Differs in using FID_conflict__Tidy_deallocate for cleanup instead of FUN_1400215c0. Separate template instantiation from a different MSVC <locale> translation unit."
+### (param_1) - "longlong*: Stream/output state"
+### (param_2) - "undefined8*: Output buffer (returned)"
+### (param_3) - "undefined8*: Packed input/output SSO string buffer"
+### (param_4) - "longlong: Formatting state with locale at +0x40"
+### (param_5) - "short: Padding/fill character"
+### (param_6) - "char: Flag selector (locale path choice)"
+### Return: undefined8* - "Filled output buffer pointer"
+### Special Notes: Structurally identical to FUN_1400278e8 except cleanup call (FID_conflict__Tidy_deallocate vs FUN_1400215c0). Template instantiation duplication from MSVC locale library.

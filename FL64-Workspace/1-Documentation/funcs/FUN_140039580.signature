@@ -1,0 +1,6 @@
+### FUN_140039580 | 0x140039580 - Size: 118
+### TAGS: [CRT, LOCALE, STDIO, INIT, Documented-1]
+### Overview: "Locale/stdio data initialization function. Retrieves internal CRT per-thread data via FUN_140037650(param_1). Copies locale/encoding data pointers (offsets +0x90 and +0x88 from CRT data) into param_1 at indices [3] and [4]. Calls FUN_140048ac0 and FUN_140048b2c to initialize locale/encoding state. Sets init flag (bit 2) at CRT data +0x3a8 if not already set, and sets param_1[5] = 2."
+### (param_1: longlong*) - "Output struct: [1]=input param, [3]=locale data ptr, [4]=encoding ptr, [5]=status byte"
+### Return: void
+### Special Notes: Part of CRT stdio/locale initialization. Flag bit 2 at +0x3a8 tracks whether locale init has been performed. FUN_140037650 retrieves the CRT per-thread data structure containing global locale/encoding state.

@@ -1,0 +1,11 @@
+# FUN_14004145c | 0x14004145c - Size: 361
+### TAGS: [CRT, LOCALE, LCMAPSTRING, CONVERSION]
+### Overview: "Locale-aware string conversion wrapper (__crtLCMapStringA-like). Initializes _LocaleUpdate, converts ANSI input to wide via FUN_1400368c8, allocates wide buffer, calls FUN_140043668 for locale mapping, then FUN_14004106c for output. Handles _LocaleUpdate cleanup."
+### (param_1) - "Output ANSI string buffer"
+### (param_2) - "ulonglong output buffer size"
+### (param_3) - "LPCSTR input ANSI string"
+### (param_4) - "uint* output status flags"
+### (param_5) - "undefined** additional output pointer"
+### (param_6) - "__crt_locale_pointers* locale context"
+### Return: undefined8 - 0 on success, non-zero on error
+### Special Notes: Sets errno=0x16 on invalid parameter. Calls _malloc_base for temp buffer, FUN_1400473d4 for cleanup. Uses _LocaleUpdate RAII wrapper.

@@ -1,0 +1,6 @@
+### FUN_1400314cc | 0x1400314cc - Size: 8
+### TAGS: [GETTER, GLOBAL, POINTER, Documented-1]
+### Overview: "Returns the address of global data block DAT_1400852f0, providing access to a data section structure adjacent to FUN_1400314c4's target."
+### () - No parameters (void)
+### Return: undefined * - "Pointer to DAT_1400852f0"
+### Special Notes: The target DAT_1400852f0 is exactly 8 bytes before DAT_1400852f8 (accessed by FUN_1400314c4). These two functions form a pair of adjacent global accessors, likely providing pointer access to two related structures or a structure and its sub-object.

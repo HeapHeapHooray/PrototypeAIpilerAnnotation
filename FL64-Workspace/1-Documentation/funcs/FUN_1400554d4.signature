@@ -1,0 +1,6 @@
+### FUN_1400554d4 | 0x1400554d4 - Size: 226 lines
+### TAGS: [CRT, MATH, FPU, MXCSR, STATUS, Documented-1]
+### Overview: "SSE MXCSR register to CRT floating-point status word converter. Reads the MXCSR register and decodes precision/underflow exception flags (bits 6-7 and 15), rounding mode control (bits 13-14), denormals-are-zero mode (bit 6), and exception masks/flags. Reassembles these into the CRT _statusfp format. The decoding cascades through nested ternary operators mapping MXCSR bit patterns to status word flags (0x400, 0x800, 0xc00 for precision flags; 0x100, 0x200, 0x300 for rounding mode)."
+### Parameters: None
+### Return: uint - combined floating-point status word in CRT format
+### Special Notes: This is the SSE portion of _statusfp or _clearfp — handling the x87-compatible status reporting for the SSE unit. The MXCSR register is read inline (compiler intrinsic). The mapping follows MSVC's _FPU_status_word format for the SSE unit.

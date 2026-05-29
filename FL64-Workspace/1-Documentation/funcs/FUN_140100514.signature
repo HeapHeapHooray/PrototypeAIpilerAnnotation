@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140100514 | 0x140100514 - Size: 304
+### TAGS: [APPLICATION, DISPATCH, LOCK, UNLOCK, TBD]
+### Overview: "High-address application-level dispatch function. Saves CPU registers (RBX, RBP, RSI, RDI, R12, R10, R11, stack pointer) into param_4 at various offsets, then executes LOCK()/UNLOCK() pair. Similar pattern to FUN_140120809 and FUN_140100644."
+### (param_1: undefined8) - "Register value stored at param_4+0x6d"
+### (param_2: undefined8) - "Register value stored at param_4+0x59"
+### (param_3: undefined8) - "Register value stored at param_4+0x8d"
+### (param_4: longlong) - "State structure receiving register saves at offsets 0xc5, 0x6d, 0x59, 0xaa, 0x85, 0x4e, 0xbc, 0x8d, 0x95, 0x14, 0x24"
+### Return: void
+### Special Notes: Uses LOCK()/UNLOCK() synchronization. Register save pattern suggests callback dispatch or context switch stub. Part of the high-address dispatch family (FUN_140120809, FUN_140100644, FUN_1401004e5).

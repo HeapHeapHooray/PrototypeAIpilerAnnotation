@@ -1,0 +1,6 @@
+### FUN_14003911c | 0x14003911c - Size: 586
+### TAGS: [CRT, PRINTF, FLOAT, FORMAT]
+### Overview: "printf float format width/precision handler - Sets up floating-point conversion buffer parameters. Operates on a ulonglong state structure: sets format flags (bit 4 of param_1[5]), resolves width field (param_1[6]), handles 'g'/'G' specifier. Resolves buffer pointer (SSO inline or heap). Calls FUN_14004ab2c (printf float format dispatcher) to output the formatted float. Handles hex float exponent prefix, '-/+/space' sign handling."
+### (param_1) - "ulonglong*: Format state structure (width at [6], flags at [5], buffer at [8], count at [9])"
+### Return: undefined8 - "bit 0 set = 1 on success"
+### Special Notes: Calls FUN_140037a58 for buffer sizing, FUN_14004ab2c for float dispatch, FUN_140039580 for lconv init, FUN_1400386cc for negative sign handling. Handles %a/%A (hex float) format specifier routing.

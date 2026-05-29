@@ -1,0 +1,8 @@
+### -- Signature Body Specification Start --
+### FUN_140055610 | 0x140055610 - Size: 313
+### TAGS: [CRT, MATH, FPU, MXCSR, CONTROL, SSE, STATUS_WORD]
+### Overview: "CRT _control87 / _controlfp implementation — sets the x87/SSE MXCSR control and status register. Decodes param_1 flags: bits 22-23 (rounding control → _MCW_RC: 0x0000/0x100/0x200/0x300 → 0/0x2000/0x4000/0x6000), bits 10-11 (precision control → _MCW_PC: 0x00/0x40/0x80/0xC0 → 0x40/0x8040/0x40/0x8000), bits 24-29 (exception masks → _MCW_EM: 0x1000/0x800/0x400/0x200/0x80/0x100). Combines selected MXCSR bits via bitwise OR with preserved lower 6 bits and writes to MXCSR."
+### (param_1) - "uint control word flags (MCW_EM, MCW_RC, MCW_PC bit fields)"
+### Return: void
+### Special Notes: Writes directly to MXCSR (Streaming SIMD Extensions control/status register). Masks preserve MXCSR[5:0] (status flags: IE, DE, ZE, OE, UE, PE). Bit layout: bits 22-23 (RC), bits 10-11 (PC), bits 24-29 (EM), bits 7-8 (PC for 64-bit). Part of MSVC CRT _clear87 / _status87 / _control87 family.
+### -- Signature Body Specification End --

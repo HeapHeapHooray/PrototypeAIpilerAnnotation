@@ -1,0 +1,9 @@
+### FUN_1400499b8 | 0x1400499b8 - Size: 119
+### TAGS: [CRT, FILE_IO, HANDLE, STATUS, Documented-1]
+### Overview: "File handle I/O status check and code page selection. Acquires lock via FUN_140048d04, checks if the file handle is open (bit 0 of flags at handle_state+0x38). If closed, sets encoding to UTF-8 (value 1 at +0x30) and code page to 9, returns -1. If open, dispatches to FUN_140049af4 for actual I/O. Releases lock via FUN_140048d2c."
+### (param_1: undefined8) - "Unused parameter (reserved)"
+### (param_2: uint*) - "File descriptor index (used to look up handle state in DAT_140074d20 table)"
+### (param_3: undefined8*) - "Handle state structure pointer (first uint = fd, second qword = state buffer)"
+### (param_4: uint*) - "Lock cookie for unlock/FUN_140048d2c"
+### Return: ulonglong - "0 on success, 0xffffffff on error (handle not open)"
+### Special Notes: Uses DAT_140074d20 global handle table. Offset 0x38 bit 0 indicates handle is open/idle. Encoding byte at +0x30 set to 1 (UTF-8) on error.

@@ -1,0 +1,7 @@
+### FUN_140001ba0 | 0x140001ba0 - Size: 31
+### TAGS: [UTILITY, STRING, COPY, LENGTH]
+### Overview: "String copy wrapper that measures source length then copies. Calls FUN_140001bc0 (SSO string assign) with the computed length."
+### (param_1: longlong*) - "Destination string object (SSO string struct with capacity, size, and inline/pointer buffer)"
+### (param_2: undefined8*) - "Source null-terminated string to be copied"
+### Return: void
+### Special Notes: Uses a strlen-like loop to measure param_2 before delegating to the SSO-aware copy at FUN_140001bc0. This is an MSVC std::string assignment convenience wrapper.

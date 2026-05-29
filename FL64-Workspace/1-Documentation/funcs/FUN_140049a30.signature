@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140049a30 | 0x140049a30 - Size: 193
+### TAGS: [CRT, LOCALE, VALIDATION, Documented-1]
+### Overview: "Locale parameter validation and initialization. If param_1 == 0xfffffffe, sets default locale values in output struct. If param_1 is valid (in range [0, DAT_140075120) and flag bit 0 is set in the per-handle state at DAT_140074d20), calls FUN_1400499b8 for full locale initialization. Otherwise sets default values and calls FUN_140039ac8 (error handler). Returns 0xffffffff on error."
+### (param_1: uint) - "Locale identifier or 0xfffffffe for default locale"
+### (param_2: longlong*) - "Output locale configuration structure"
+### Return: ulonglong - "0xffffffff on error, otherwise result of FUN_1400499b8"
+### Special Notes: Uses DAT_140075120 as the maximum valid locale index. Uses per-handle state at DAT_140074d20 for flag validation.
+### -- Signature Body Specification End --

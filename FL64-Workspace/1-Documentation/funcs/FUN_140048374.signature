@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140048374 | 0x140048374 - Size: 192
+### TAGS: [CRT, LOCALE, DATE_FORMAT, Documented-1]
+### Overview: "Date formatting wrapper. Attempts to use GetDateFormatEx (resolved dynamically via FUN_140047f6c). If GetDateFormatEx is unavailable, falls back to GetDateFormatW with an LCID resolved from the locale name via FUN_140048828. This is a locale-aware date formatting function (likely __crtGetDateFormat)."
+### (param_1: ushort*) - "Locale name (wide string)"
+### (param_2: DWORD) - "Date format flags"
+### (param_3: SYSTEMTIME*) - "Date/time structure to format"
+### (param_4: LPCWSTR) - "Format string (NULL for system default)"
+### (param_5: LPWSTR) - "Output buffer for formatted date string"
+### (param_6: int) - "Output buffer size in characters"
+### (param_7: undefined8) - "Additional parameter forwarded to GetDateFormatEx"
+### Return: void
+### Special Notes: Uses CFG dispatch (PTR__guard_dispatch_icall) for GetDateFormatEx. Falls back to legacy GetDateFormatW when Ex variant is unavailable.
+### -- Signature Body Specification End --

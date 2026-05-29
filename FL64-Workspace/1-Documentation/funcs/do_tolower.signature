@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### <std::ctype<char>::do_tolower | 0x14000e61c> - Size: 72
+### TAGS: [CRT, CTYPE, LOCALE, TOLOWER, Documented-1]
+### Overview: "std::ctype<char>::do_tolower — Virtual method of the ctype<char> locale facet. Iterates a character range [param_1, param_2) and converts each character to lowercase using _Tolower() with the ctype lookup table at this+0x10."
+### (param_1: char*) - "Start of character range to convert in-place"
+### (param_2: char*) - "End of character range (exclusive)"
+### Return: char* - Pointer past the last processed character (equal to param_2 after full iteration)
+### Special Notes: Library-matched VS 2019 Release. Uses _Tolower() which accesses ctype's per-byte lookup table. SSO threshold 15 for narrow chars. Twin of do_toupper at 0x14000e674.
+### -- Signature Body Specification End --

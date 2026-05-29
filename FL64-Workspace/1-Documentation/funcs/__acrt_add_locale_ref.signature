@@ -1,0 +1,6 @@
+### __acrt_add_locale_ref | 0x1400510ec - Size: 139 lines
+### TAGS: [CRT, LOCALE, REFCOUNT]
+### Overview: "CRT locale reference counter. Increments the main reference count at +0x10 within the locale structure, then increments 4 named facet refcounts at offsets +0xe0, +0xf0, +0xe8, +0x100 if they are non-null. Then iterates 6 facet group entries (stride 32 bytes from offset +0x38), checking 2 refcount slots per entry — one for non-sentinel pointers (DAT_1400722b8) and one for all non-null entries. Finally calls __acrt_locale_add_lc_time_reference to add a reference to the locale's time data."
+### (param_1) - "LPVOID per-thread or locale data structure containing refcounted facet pointers"
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release CRT. The mirror of __acrt_release_locale_ref (0x140051378). Uses LOCK()/UNLOCK() around each atomic increment. Handles 14 individual refcount fields plus 1 time-locale reference call. The sentinel value DAT_1400722b8 indicates a shared/static locale that should not be refcounted.

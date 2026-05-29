@@ -1,0 +1,11 @@
+### FUN_14000a528 | 0x14000a528 - Size: 4246
+### TAGS: [LOCALE, NUM_PUT, HEX_FLOAT]
+### Overview: "num_put::do_put (hex float lowercase) - Writes a floating-point number as a hex string (0xh.hhhhp±dd). Handles sign prefix (+/-), 0x prefix, hex digit classification via ctype facet, decimal point via localeconv(), p exponent separator with sign and decimal exponent, and rounding."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "char*: Output string buffer"
+### (param_3) - "Input istreambuf_iterator<char>"
+### (param_4) - "End istreambuf_iterator<char>"
+### (param_5) - "Formatting state with locale at +0x40"
+### (param_6) - "int*: Output (receives exponent count)"
+### Return: undefined8 - "0 on success"
+### Special Notes: Uses FUN_140032610 for character lookup. Max digits: 0x24 (36) decimal or 0x300 (768) hex. Hex lookup table: \"0123456789ABCDEFabcdef-+XxPp\". Uses moneypunct and ctype facets from locale.

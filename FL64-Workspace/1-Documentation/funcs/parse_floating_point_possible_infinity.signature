@@ -1,0 +1,8 @@
+### parse_floating_point_possible_infinity<char,c_string_character_source<char>,char_const*_ptr64> | 0x14003a810 - Size: 345
+### TAGS: [CRT, STRTOD, FLOAT, PARSE, INFINITY]
+### Overview: "Parses 'inf' or 'infinity' string from a character input stream (case-insensitive). Uses two parallel character tables (DAT_14005e788 and DAT_14005e78c) for case-insensitive ASCII matching. On matching 'inf': continues to match 'inity' using tables 'INITY'/'inity'. Returns parse result 3 (floating_point_infinity) on success, 7 (floating_point_non_match) on failure. Backs up input stream on mismatch."
+### (param_1) - "char* current character pointer (updated as parsing advances)"
+### (param_2) - "c_string_character_source<char>* input stream source"
+### (param_3) - "char* saved backup position (restored on non-match)"
+### Return: floating_point_parse_result - 3 for infinity matched, 7 for non-match
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release (__crt_strtox::parse_floating_point_possible_infinity). Case-insensitive via paired tables: 'INFINITY'/'inity'. On success, consumes 'inf' or 'infinity' from stream. On failure, restores stream to param_3 (saved position). Calls __doserrno(0x16) on unexpected stream termination.

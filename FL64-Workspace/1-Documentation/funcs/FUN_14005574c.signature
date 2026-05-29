@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_14005574c | 0x14005574c> - Size: 116
+### TAGS: [CRT, MATH, FP_CONTROL, MXCSR, Documented-1]
+### Overview: "Translates x87 FP control word bit layout to SSE MXCSR register format. Extracts bits from param_1 byte 2 (param_1 >> 0x18) and maps them to MXCSR exception mask/control bits: denormal, invalid, divide-by-zero, overflow, underflow, precision. Called during _controlfp_s / _set_controlfp to synchronize SSE state with x87 control word."
+### (param_1: uint) - "Control word bits in positions 24-29 (bits 0-5 of byte 2). Each bit maps to a specific MXCSR mask/control field."
+### Return: void - "Result written directly to MXCSR register via assignment statement."
+### Special Notes: No library match — internal CRT FP control helper. Bit mapping: bit0→MXCSR[5] (0x20 denormals-are-zero), bit1→MXCSR[4] (0x10), bit2→MXCSR[3] (8), bit3→MXCSR[2] (4), bit4→MXCSR[0/1] (rounding), bit5→MXCSR[1] (2). Called by _control87 (FUN_140057818) and related FP control functions.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

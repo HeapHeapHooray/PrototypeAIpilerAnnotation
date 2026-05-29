@@ -1,0 +1,6 @@
+### __acrt_get_process_end_policy | 0x14004e33c - Size: 60
+### TAGS: [CRT, INIT, PROCESS, TERMINATION, Documented-1]
+### Overview: "Determines process termination policy. Reads the per-thread PEPEBASE+0x20 structure to check if atexit/onexit tables are non-empty and if the exit function has been registered. Returns 0 if the process should call exit() (managed termination), 1 if it should use _exit() (fast termination)."
+### Parameters: None
+### Return: undefined4 - 0=call exit(), 1=use _exit()
+### Special Notes: Library-matched VS 2017/2019 Release. Reads from GS:[0x60]+0x20 thread data. Calls FUN_14004812c to check if exit function was called.

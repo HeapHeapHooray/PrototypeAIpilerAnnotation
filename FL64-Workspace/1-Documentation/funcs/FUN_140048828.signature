@@ -1,0 +1,7 @@
+### FUN_140048828 | 0x140048828 - Size: 93
+### TAGS: [CRT, LOCALE, LCID, NAME_RESOLUTION, Documented-1]
+### Overview: "Converts a locale name string to LCID (Locale Identifier). Attempts to dynamically resolve LocaleNameToLCID via FUN_140047f6c; if the API is unavailable, falls back to FUN_140052c6c for locale name parsing."
+### (param_1: ushort*) - "Locale name string (wide chars, e.g. L'en-US')"
+### (param_2: undefined4) - "Flags or reserved parameter for LocaleNameToLCID"
+### Return: void (result stored via called function's output)
+### Special Notes: Part of CRT eager locale initialization (see __acrt_eagerly_load_locale_apis at 0x1400488b8). Dynamically resolves locale API to avoid hard dependency on specific Windows versions. Calls through CFG guard dispatch.

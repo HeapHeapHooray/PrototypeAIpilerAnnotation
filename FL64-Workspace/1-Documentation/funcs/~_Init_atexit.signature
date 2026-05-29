@@ -1,0 +1,6 @@
+# ~_Init_atexit | 0x140059324 - Size: 62
+### TAGS: [CRT, ATEXIT, DESTRUCTOR, CLEANUP, INIT, Documented-1]
+### Overview: "Destructor for the _Init_atexit class (MSVC CRT atexit manager). Loops up to 10 times (while DAT_140072008 < 10), iterating through entries in a table starting at DAT_140073ff0. For each entry, decodes the pointer via DecodePointer, and if non-null, calls it through CFG dispatch (PTR__guard_dispatch_icall). This runs atexit-registered cleanup callbacks during CRT termination."
+### (this: _Init_atexit*) - "The _Init_atexit object (unused in body; state is global)"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2019 Release. Uses DecodePointer for /GS (buffer security check) encoded pointers. Maximum 10 atexit callbacks. CFG dispatch for callback invocation. Called during CRT termination after main() returns.

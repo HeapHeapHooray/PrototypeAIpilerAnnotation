@@ -1,0 +1,7 @@
+### Getcat (time_put<char> variant 1) | 0x140014980 - Size: 240 bytes
+### TAGS: [CRT, LOCALE, FACET, TIME_PUT, GETCAT, Documented-1]
+### Overview: "std::time_put<char>::_Getcat — Facet category initializer for time_put<char> locale facet. Allocates a 0x18-byte facet struct, initializes vtable to PTR_FUN_14005c2f0, calls FUN_140042f88 to build locale string tables for weekday/month names, returns category constant 5. Library: Visual Studio 2019 Release."
+### (param_1) - "longlong* Output: Pointer to allocated facet (filled on success)"
+### (param_2) - "longlong Input: Locale descriptor structure (NULL = global locale)"
+### Return: undefined8 - Category constant 5 (time category facet code)
+### Special Notes: Calls std::_Locinfo::_Locinfo to initialize locale info from param_2. String tables via FUN_140042f88. Frees old table via FUN_140039c30 on re-allocation.

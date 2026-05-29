@@ -1,0 +1,9 @@
+### __CxxFrameHandler3 | 0x1400320a0 - Size: 134 lines
+### TAGS: [CRT, EXCEPTION, FH3, FRAME_HANDLER, DISPATCH, Documented-1]
+### Overview: "Top-level __FrameHandler3 exception frame handler. Stores exception information and function entry points into per-thread state via FUN_140033260. Retrieves FuncInfo from the dispatcher context and calls __InternalCxxFrameHandler<__FrameHandler3> for full exception dispatch (type matching, catch handler dispatch, or unwind)."
+### (param_1) - "EHExceptionRecord* - The exception record from the OS"
+### (param_2) - "__uint64 - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at the point of exception"
+### (param_4) - "_xDISPATCHER_CONTEXT* - Dispatch context with image base, function entry, and handler data"
+### Return: void (dispatches to handler via InternalCxxFrameHandler)
+### Special Notes: Library-matched VS 2019 Release. Stores param_4+8 into per-thread state at +0x60, param_1+0x38 into per-thread state at +0x68. Retrieves FuncInfo via dereferencing *(param_4+0x38)[0] + per_thread_state+0x60. This is the FH3 (legacy) model counterpart to __CxxFrameHandler4 (at 0x140032248, FH4 model).

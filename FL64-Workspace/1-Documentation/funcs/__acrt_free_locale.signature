@@ -1,0 +1,6 @@
+# __acrt_free_locale | 0x140051178 - Size: 374
+### TAGS: [CRT, LOCALE, MEMORY, DEALLOC]
+### Overview: "Frees a per-thread locale data structure. Checks reference counts before deallocating each locale category: monetary, numeric, ctype, lc_time, and six per-category facet pairs. Frees the main locale struct at the end."
+### (param_1) - "LPVOID pointer to the per-thread locale data structure"
+### Return: void
+### Special Notes: Refcount check pattern: each suballocation has a leading refcount integer; deallocation only proceeds when refcount == 0. Iterates 6 per-category facet pairs (each with two void* slots). Calls FUN_1400473d4 for individual frees. Handles PTR_DAT_140072070 sentinel for shared static locale data.

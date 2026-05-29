@@ -1,0 +1,6 @@
+### FUN_1400323e4 | 0x1400323e4 - Size: 18
+### TAGS: [CRT, EXCEPTION, EH, HANDLER, HandlerMap, Documented-1]
+### Overview: "Returns a pointer to the handler map table within the exception handler data structure. Calls FUN_140033260() then returns base + 0x28. The pointer at offset +0x28 in the EH handler data points to the handler map (HandlerMap or HandlerMap4)."
+### () - No parameters (void)
+### Return: longlong - "Pointer to the handler map table in EH handler data"
+### Special Notes: Part of MSVC x64 exception handling infrastructure. Offset +0x28 is the HandlerMap pointer in __CxxFrameHandler3/4 handler data. Used during catch block dispatch to locate handlers for specific exception types.

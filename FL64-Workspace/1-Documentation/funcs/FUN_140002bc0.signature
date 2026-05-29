@@ -1,0 +1,7 @@
+# FUN_140002bc0 | 0x140002bc0 - Size: 369
+### TAGS: [LOCALE, NUM_GET, MONEY_GET, WIDE, INPUT_WRAPPER]
+### Overview: "money_get::do_get or num_get::do_get wide-char input wrapper. Creates a ctype facet via FUN_140003400, calls FUN_140003b90 to parse input characters, then copies/moves the parsed result to the output SSO string buffer. Handles both heap-allocated and SSO-inline buffer cleanup."
+### (param_1) - "longlong******* output SSO string buffer"
+### (param_2) - "byte* input wide character string source"
+### Return: longlong******* - pointer to filled output buffer
+### Special Notes: Uses FUN_140003400 (ctype<char> facet constructor for 'C' locale) for character classification. FUN_140003b90 performs the actual parsing. SSO threshold 7 for output. Handles buffer ownership transfer: if destination was heap-allocated, frees old buffer after move. /GS protected.

@@ -1,0 +1,11 @@
+# FUN_140042758 | 0x140042758 - Size: 1303
+### TAGS: [LOCALE, STRFTIME, DATE_TIME, FORMAT_STRING]
+### Overview: "Locale-aware date/time format string parser and dispatcher (wcsftime-style). Takes a format string with specifiers (d/dd/ddd/dddd, M/MM/MMM/MMMM, y/yy/yyyy, h/hh, m/mm, s/ss, t/tt for AM/PM) and dispatches each specifier to FUN_14004171c (time_put::do_put). Handles literal text copying. Supports three locale mode variants (param_2=0,1,2) selecting different locale string tables. Special handling for 'a/p' and 'am/pm' format strings via _wcsicmp comparison. Allocates temporary wide-character output buffer for time_put result, then copies to output."
+### (param_1) - "undefined8 output state"
+### (param_2) - "int locale table selector (0=default, 1=alt, 2=special)"
+### (param_3) - "WORD* time struct fields [sec, min, hour, day, month, year, weekday, yearday]"
+### (param_4) - "longlong* output buffer pointer (advanced as written)"
+### (param_5) - "longlong* remaining capacity (decremented)"
+### (param_6) - "longlong locale data pointer"
+### Return: ulonglong - 1 on success, 0 on error (errno=0x16)
+### Special Notes: Handles ' (literal quote) blocks. Calls _wcsicmp for am/pm detection. Allocates temporary buffer via _malloc_base for format output. Dispatches to FUN_14004171c per specifier. Uses __doserrno to set error code on failure.

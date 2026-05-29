@@ -1,0 +1,6 @@
+### __scrt_common_main_seh | 0x140030cd0 - Size: 343
+### TAGS: [CRT, STARTUP, MAIN, SEH]
+### Overview: "CRT common main function (SEH guarded, VS 2019). Initializes CRT via __scrt_initialize_crt, acquires startup lock via __scrt_acquire_startup_lock, runs static initializers via FUN_140044ff0 (_initterm), runs dynamic initializers via FUN_140044fac, releases startup lock, checks CFG dispatch points (FUN_1400314c4/FUN_1400314cc), calls __scrt_get_show_window_mode and _get_narrow_winmain_command_line, then calls FUN_140007560 as the application entry. On return, checks for managed app via __scrt_is_managed_app for cleanup path. Gate-checks DAT_1400745b0 for startup state machine (0=init needed, 1=in progress, 2=done). Falls through to FUN_14004409c/FUN_140044050 (exit) on error."
+### Parameters: None
+### Return: int - application exit code (propagated from FUN_140007560)
+### Special Notes: Library function matched to Visual Studio 2019 Release CRT. Implements the CRT startup state machine. Calls __scrt_initialize_crt(1) for EXE mode. On initialization failure, calls FUN_140031180(7) to abort. _get_narrow_winmain_command_line is called but its return value is discarded (the command line is stored globally).

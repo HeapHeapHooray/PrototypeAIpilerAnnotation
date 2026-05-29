@@ -1,0 +1,9 @@
+### FUN_14004ed60 | 0x14004ed60 - Size: 462
+### TAGS: [CRT, LOCALE, REFCOUNT, FACET, DOCUMENTED_1]
+### Overview: "CRT locale facet data assignment with reference counting. Copies a 128-byte (16 qword) locale data block from source to destination for two separate data regions (at offsets +0x18 and +0x119 from the locale structure). Decrements the old locale data's reference count, frees it if count reaches 0 (unless it's the static locale at DAT_1400726a0), then assigns the new locale data and increments its refcount."
+### (param_1) - "undefined8 Unused context parameter"
+### (param_2) - "int* Lock identifier for __acrt_lock/__acrt_unlock"
+### (param_3) - "undefined8* Locale structure pointers: [0]=source, [1]=locale data with refcount"
+### (param_4) - "int* Unlock identifier"
+### Return: void
+### Special Notes: Uses LOCK()/UNLOCK() for refcount atomicity. Calls __doserrno on failure with errno=0x16 (EINVAL).

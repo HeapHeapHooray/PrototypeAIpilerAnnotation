@@ -1,0 +1,8 @@
+FUN_140048ac0 | 0x140048ac0 - Size: 53
+TAGS: [CRT, LOCALE, THREAD, UPDATE, Documented-1]
+Overview: "Per-thread locale data update dispatcher. Checks if the cached locale pointer at *param_2 differs from a global locale table entry at DAT_140074d18[param_3]. If different and the per-thread locale update flag (param_1+0x3a8) is not masked by DAT_1400724d4, calls __acrt_update_thread_locale_data to refresh the per-thread locale data."
+(param_1: longlong) - "Per-thread data structure pointer (contains locale flags at +0x3a8)"
+(param_2: longlong*) - "Output pointer for cached locale data pointer (updated on mismatch)"
+(param_3: longlong) - "Index into global locale table DAT_140074d18"
+Return: void
+Special Notes: Twin of FUN_140048b2c — same structure but looks up DAT_140074d18 instead of DAT_140075280. Part of the CRT per-thread locale update infrastructure.

@@ -1,0 +1,7 @@
+### FUN_140043864 | 0x140043864 - Size: 336
+### TAGS: [CRT, STRING, STRLEN, SSE, AVX2]
+### Overview: "Optimized strlen implementation with ISA feature dispatch. Checks DAT_140072030 feature level: <1=scalar byte loop, 1-4=SSE 16-byte aligned loop, >=5=AVX2 32-byte loop (vpcmpeqb_avx2). Handles alignment prelude for unaligned inputs. Used by string processing infrastructure throughout the binary."
+### (param_1) - "undefined1(*)[32] - Input character buffer (treated as byte string)"
+### (param_2) - "ulonglong - Maximum length to check (like strnlen semantics)"
+### Return: ulonglong - String length in bytes (excluding null terminator, bounded by param_2)
+### Special Notes: Three-tier dispatch based on DAT_140072030 (ISA feature level, same register used by __isa_available_init). Scalar path for <1 (shouldn't occur in practice). SSE 16-byte path for 1-4 (SSE2 baseline). AVX2 32-byte path for >=5 (Haswell+). Aligns input before main loop.

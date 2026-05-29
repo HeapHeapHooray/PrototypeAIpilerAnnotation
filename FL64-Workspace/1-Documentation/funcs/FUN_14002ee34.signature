@@ -1,0 +1,12 @@
+### FUN_14002ee34 | 0x14002ee34 - Size: 621
+### TAGS: [LOCALE, NUM_PUT, FLOAT_FORMAT, NARROW]
+### Overview: "Float formatting helper for num_put::do_put - Formats a double value for monetary/numeric output. Handles negative values (abs conversion), scale-down loop dividing by 10.0 (DAT_14005b628) for large values. Calls FUN_140001110 for printf-style formatting, gets ctype<char> facet via use_facet<>, builds SSO string buffer, then calls FUN_14002cb58 (money_put::do_put international narrow) to produce final formatted output."
+### (param_1) - "undefined8: Output locale/stream context"
+### (param_2) - "undefined8*: Output buffer"
+### (param_3) - "undefined8*: Packed input string buffer"
+### (param_4) - "char: Flag for locale type"
+### (param_5) - "longlong: Formatting state"
+### (param_6) - "undefined1: Additional flag"
+### (param_7) - "double: Value to format"
+### Return: undefined8* - "Filled output buffer"
+### Special Notes: Uses /GS security cookie. CFG dispatch via PTR__guard_dispatch_icall. Scale-down loop: divides by 10.0 up to 5000 iterations. Calls FUN_14002cb58 (money_put::do_put intl narrow).

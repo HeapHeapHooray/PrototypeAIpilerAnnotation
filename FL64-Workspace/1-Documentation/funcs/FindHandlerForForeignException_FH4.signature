@@ -1,0 +1,13 @@
+# FindHandlerForForeignException<class___FrameHandler4> | 0x1400348b0 - Size: 750
+### TAGS: [CRT, EXCEPTION, FH4, FOREIGN_HANDLER, SEH]
+### Overview: "MSVC __FrameHandler4 foreign exception handler. Called when a non-C++ exception (not 0xE06D7363) propagates through C++ code with try/catch blocks. First attempts translation via _CallSETranslator (_set_se_translator callback). If no translator or translation fails: iterates TryBlockMap4 entries via FUN_140031a6c, for each try block containing the faulting offset, unpacks compressed HandlerMap4 entries via bitfield extraction, dispatches via CatchIt. Handles nested exception unwinding and bad_exception rethrow."
+### (param_1) - "EHExceptionRecord* - Exception record (checked for non-C++ exception code)"
+### (param_2) - "__uint64* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_xDISPATCHER_CONTEXT* - Dynamic handler context (image base, function entry)"
+### (param_5) - "FuncInfo4* - FH4 function info (try block map, handler map)"
+### (param_6) - "int - Flags or handler index"
+### (param_7) - "int - Additional handler parameter"
+### (param_8) - "__uint64* - Handler frame pointer"
+### Return: void - No return; dispatches to handler or calls FUN_1400437f4 (noreturn unwind)
+### Special Notes: FH4-specific implementation. Uses EncodePointer/DecodePointer for translator check. Compressed handler map entries use bitfield packing at DAT_14005c8e0/DAT_14005c8f0 for size/offset extraction. Calls FUN_140033260 for per-thread exception state.

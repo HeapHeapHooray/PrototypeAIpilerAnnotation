@@ -1,0 +1,10 @@
+### _LStrxfrm<unsigned_short> | 0x140010038 - Size: 50
+### TAGS: [CRT, STRING, LOCALE, COLLATE, WIDE, Documented-1]
+### Overview: "Wide string transformation using locale collation rules (_LStrxfrm for unsigned_short/wchar_t). Computes the required transformed string size, copies source to destination via memcpy (FUN_1400326b0) if the destination buffer is large enough, and returns the element count. This is the 'C' locale identity-transform path."
+### (param_1: ushort*) - "Destination buffer for transformed wide string"
+### (param_2: ushort*) - "End of destination buffer (exclusive bound for size check)"
+### (param_3: ushort*) - "Source wide string to transform"
+### (param_4: ushort*) - "End of source wide string"
+### (param_5: _Collvec*) - "Collation locale data (unused in this simplified C-locale path)"
+### Return: __uint64 - "Number of wide characters (elements) in the transformed string. Equals source element count."
+### Special Notes: Library-matched VS 2017/2019 Release. Simplified identity-transform when 'C' locale is active. Element width = 2 bytes (unsigned_short/wchar_t). The actual LCMapString-based transformation is in _Strxfrm (char) variant. Twin of FUN_1400300a4 (_Strxfrm).

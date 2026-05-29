@@ -1,0 +1,7 @@
+## FUN_140049af4 | 0x140049af4 - Size: 205 lines
+### TAGS: [CRT, FILE_IO, CLOSE_HANDLE, CLEANUP, Documented-1]
+### Overview: "CRT file handle close function. Takes a file descriptor/handle index (param_1), resolves it to an OS handle via FUN_140048e10, and checks for special cases where stdin (1) and stdout (2) share the same underlying handle — in which case closing one invalidates the other. Calls CloseHandle on the resolved OS handle, then frees the handle slot via FUN_140048d54. Finally clears the per-handle state byte at DAT_140074d20[slot]+0x38."
+### (param_1) - "uint File descriptor index / handle ID to close (1=stdin, 2=stdout, etc.)"
+### (param_2) - "longlong Error context / output for GetLastError propagation"
+### Return: undefined8 - 0 on success, 0xffffffff on error (with GetLastError stored via FUN_140039cdc)
+### Special Notes: VS 2019 Release. Handles stdin/stdout sharing (when param_1==1 and bit 0 of DAT_140074d20[0x80] is set, or param_1==2 and bit 0 of DAT_140074d20[0x80] is set). Per-handle state at DAT_140074d20 with 0x48-byte stride. Calls CloseHandle, FUN_140048d54 (free slot), FUN_140039cdc (store error).

@@ -1,0 +1,6 @@
+### FUN_140056824 | 0x140056824 - Size: 23
+### TAGS: [CRT, INIT, MULTIBYTE, LOCALE]
+### Overview: "Negated multibyte initialization query. Returns true if __acrt_initialize_multibyte() fails."
+### () - No parameters
+### Return: bool - "true if multibyte initialization failed, false if succeeded"
+### Special Notes: Thin wrapper returning !(bool)__acrt_initialize_multibyte(). Used as a guard or error check during CRT locale initialization.

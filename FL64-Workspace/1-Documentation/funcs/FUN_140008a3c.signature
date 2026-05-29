@@ -1,0 +1,6 @@
+### FUN_140008a3c | 0x140008a3c - Size: 30
+### TAGS: [EXCEPTION, CRT, BAD_CAST, CONSTRUCTOR, INIT]
+### Overview: "std::bad_cast exception object constructor. Initializes an exception struct at param_1: sets the vtable pointer to PTR_FUN_14005b390, sets the what() string to 'bad cast', and zeroes the exception code field at offset +0x10."
+### (param_1: undefined8*) - "Pointer to an uninitialized exception object (24+ bytes) ready for vtable and string initialization"
+### Return: undefined8* - Returns param_1 (the initialized exception object)
+### Special Notes: This matches the standard MSVC std::bad_cast::bad_cast() constructor layout: [0]=vtable_ptr, [1]=what()_string_ptr, [2]=what()_length_or_code. The string "bad cast" is a static string literal. Used by FUN_14000cc7c which wraps this in a throw.

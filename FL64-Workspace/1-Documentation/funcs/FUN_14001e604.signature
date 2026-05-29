@@ -1,0 +1,9 @@
+### FUN_14001e604 | 0x14001e604 - Size: 3304
+### TAGS: [LOCALE, LOCIMP, FACET_BUILDER]
+### Overview: "_Locimp constructor - Builds a std::locale::_Locimp by adding locale facets for the narrow (char) locale. Creates or reuses facets for codecvt, ctype, numpunct, collate, messages, time_get/put, money_get/put, moneypunct based on param_2 bitmask."
+### (param_1) - "longlong: Category identifier"
+### (param_2) - "uint: Bitmask of facets to add (bit 1=codecvt, 2=collate, 3=ctype, 4=money, 5=messages, 6=time)"
+### (param_3) - "_Locimp*: Locale implementation object to populate"
+### (param_4) - "longlong: 0=create new facets from system locale, non-zero=clone facets from existing locale"
+### Return: void
+### Special Notes: Uses thread-safe _Lockit and atomic ID counters (DAT_140073d38). Calls _Getcvt, _Getcoll, _Getdateorder for system locale data. Each facet initialized with its own vtable and ID counter.

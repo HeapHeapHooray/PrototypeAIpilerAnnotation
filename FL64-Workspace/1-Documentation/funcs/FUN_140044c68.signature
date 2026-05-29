@@ -1,0 +1,6 @@
+### FUN_140044c68 | 0x140044c68 - Size: 15
+### TAGS: [CRT, EXIT, ONEXIT, REGISTRATION, Documented-1]
+### Overview: "Registers a function to be called during CRT exit cleanup via the onexit table."
+### (param_1: undefined8) - "Function pointer to register as exit handler"
+### Return: void
+### Special Notes: Calls _register_onexit_function with the global onexit table at DAT_140074b28. When this is the first registration, DAT_140074b28 is uninitialized (-1), triggering table initialization via the _onexit function. Part of the CRT atexit/onexit handler registration chain.

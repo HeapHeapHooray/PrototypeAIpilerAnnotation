@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <do_get_time | 0x1400258d0> - Size: 701
+### TAGS: [LOCALE, TIME_GET, STRFTIME, WIDE]
+### Overview: "time_get::do_get_time for wide char (unsigned short/wchar_t). Parses time from input stream in HH:MM:SS format. Extracts hours (0-23), minutes (0-59), seconds (0-59) via FUN_14001a6a0 with colon separator matching."
+### (param_1) - "undefined8 - Stream state context"
+### (param_2) - "longlong* - Output iterator (filled with parsed stream position)"
+### (param_3) - "longlong* - Input iterator (advanced during parse)"
+### (param_4) - "longlong* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (locale at +0x40)"
+### (param_6) - "uint* - Status flags (bit 0=eof, bit 1=error)"
+### (param_7) - "uint* - Time struct fields: [2]=hours, [1]=minutes, [0]=seconds"
+### Return: longlong* - Updated output iterator
+### Special Notes: Uses ctype<unsigned_short> facet via use_facet<>. Calls FUN_14001a6a0 for numeric extraction. CFG dispatch via PTR__guard_dispatch_icall. Sets error bit if separators don't match.
+### -- Signature Body Specification End --

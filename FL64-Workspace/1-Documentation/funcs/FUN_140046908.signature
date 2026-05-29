@@ -1,0 +1,7 @@
+## FUN_140046908 | 0x140046908 - Size: 105 lines
+### TAGS: [CRT, STRING, WIDE, VALIDATE, CTYPE, Documented-1]
+### Overview: "Validates each wchar_t in a range [param_1, param_1 + param_2*2) against ctype character class flags. Checks that each wide character is either non-ASCII (>= 0x100, passes through) or has ctype flags matching bits 0x103 (_UPPER | _LOWER | _HEX). Returns 1 if all characters pass validation, 0 if any character fails (ASCII character without hex digit class). Used for locale-aware hex digit validation in wide string processing."
+### (param_1: longlong) - "Pointer to wide character (ushort) array to validate"
+### (param_2: ulonglong) - "Number of wide characters to check"
+### Return: ulonglong - "1 if all characters pass validation, 0 if any fails"
+### Special Notes: Uses __pctype_func() to get ctype classification table. 0x103 flag = _UPPER(0x1) | _LOWER(0x2) | _HEX(0x100). Non-ASCII chars (>=0x100) bypass the check.

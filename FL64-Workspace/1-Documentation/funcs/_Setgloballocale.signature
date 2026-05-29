@@ -1,0 +1,6 @@
+### _Setgloballocale | 0x14000ec8c - Size: 50
+### TAGS: [CRT, LOCALE, GLOBAL, INIT, Documented-1]
+### Overview: "std::locale::_Setgloballocale. Sets the global locale pointer at DAT_140073d90. On first call, registers FUN_14000ecfc as an atexit cleanup handler via FUN_14002f8cc so the global locale is properly cleaned up on process exit."
+### (param_1: void*) - "New global locale pointer to install"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. Uses DAT_140073d98 as a one-shot guard flag to register atexit cleanup only on first invocation. Paired with FUN_14000ecfc (cleanup/destructor).

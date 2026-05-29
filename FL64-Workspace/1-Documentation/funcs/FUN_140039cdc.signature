@@ -1,0 +1,7 @@
+### FUN_140039cdc | 0x140039cdc - Size: 34
+### TAGS: [CRT, ERROR, ERRNO, OS_ERROR, Documented-1]
+### Overview: "CRT error-to-errno mapper. Stores an OS error code into a CRT error state structure. Sets active flags at offsets 0x38 and 0x30, converts OS error to CRT errno via __acrt_errno_from_os_error, stores at offset 0x2c."
+### (param_1: int) - "OS error code to convert and store"
+### (param_2: longlong) - "Pointer to CRT error state structure"
+### Return: void
+### Special Notes: Sets param_2+0x38=1 (active), param_2+0x30=1 (active), param_2+0x34=param_1, param_2+0x2c=__acrt_errno_from_os_error(param_1). Part of MSVC CRT error propagation.

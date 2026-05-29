@@ -1,0 +1,6 @@
+### __isa_available_init | 0x140030fc8 - Size: 417
+### TAGS: [CRT, LIBRARY, CPU, FEATURE_DETECT, ISA, VS2019]
+### Overview: "Visual Studio 2019 CRT library function. Detects CPU features via CPUID instruction and sets global ISA capability flags. Called from __scrt_initialize_crt during CRT startup."
+### () - "No parameters. Reads CPUID results from cpuid_basic_info(0) and cpuid_Version_info(1)."
+### Return: undefined8 - "Always returns 0. Side-effect: sets DAT_140072030 (ISA level 1-6) and DAT_140072034 (feature bitmask)."
+### Special Notes: Detects Intel vs AMD via CPUID leaf 0 vendor string ('GenuineIntel'). Sets DAT_140072038 to -1 for Intel. ISA levels: 1=SSE2, 2=SSE4.2, 3=AVX, 5=AVX2, 6=AVX512. Feature bitmask (DAT_140072034): 0x0e=AVX+FMA, 0x2e=AVX2+FMA+BMI, 0x6e=AVX512+AVX2+FMA+BMI. Detects MOVBE via CPUID leaf 7 (bit 9→DAT_140074600 bit 1). Checks XSAVE (XCR0) for AVX/AVX512 state enablement. Checks for five specific Intel model variants (106C0, 20660, 20670, 30650+ range). Warnings: Removing unreachable block (optimized CPUID path).

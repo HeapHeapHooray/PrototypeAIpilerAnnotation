@@ -1,0 +1,9 @@
+# BuildCatchObjectHelperInternal<class___FrameHandler4> | 0x1400337a4 - Size: 506
+### TAGS: [CRT, EXCEPTION, FH4, CATCH_OBJECT, COPY]
+### Overview: "Builds the catch object for a C++ exception being handled by __FrameHandler4. Copies the thrown exception object from the throw site to the catch site's stack location. Handles pointer adjustment (__AdjustPointer), virtual base class adjustment, __RTDynamicCast dispatch (bit 0x80 flag via CFG guard), and the reference/copy distinction (bit 8 flag: no copy for reference catches). On failure or nullptr handler type: calls FUN_1400437f4 (noreturn fatal)."
+### (param_1) - "EHExceptionRecord* - Exception record containing the thrown object at +0x28"
+### (param_2) - "void* - Destination stack location for the catch object"
+### (param_3) - "HandlerType4* - FH4 handler type descriptor (pType at +8, offset at +0xc, flags at +4, dispType at +0x10)"
+### (param_4) - "_s_CatchableType* - Type descriptor of the catchable type (copy ctor at +0x18, thisAdjust at +8, size at +0x14, flags at +0x10)"
+### Return: int - 0 on failure (no catchable type or copy ctor), non-zero on success
+### Special Notes: Library function from Visual Studio 2019 Release. FH4 counterpart to BuildCatchObjectHelperInternal<FH3> at 0x1400335a4. Key flag checks: bit 0 of *param_4 = 0 (POD/non-virtual copy via memcpy + __AdjustPointer), bit 0 = 1 (has virtual base: copy via memcpy then adjust pointer from +8 offset), bit 8 of param_3[4] = set (reference catch: direct pointer copy from param_1+0x28), bit 0x80 of param_3[4] = set (__RTDynamicCast dispatch via CFG icall). Uses FUN_1400326b0 (memcpy) for exception object copying. Uses __AdjustPointer for pointer adjustments. Uses _GetImageBase/_GetThrowImageBase for RVA-to-absolute conversions.

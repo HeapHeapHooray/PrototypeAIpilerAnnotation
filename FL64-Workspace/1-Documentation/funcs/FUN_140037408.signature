@@ -1,0 +1,8 @@
+### FUN_140037408 | 0x140037408 - Size: 295
+### TAGS: [CRT, STRING, WCHAR, WCSICMP, LOCALE, DOCUMENTED_1]
+### Overview: "_wcsicmp_l / __ascii_wcsicmp - locale-aware case-insensitive wide string comparison. First validates parameters (NULL input returns error with errno=0x16). Initializes locale via _LocaleUpdate. Fast path: if no locale-specific conversion table at local_30+0x138, delegates to __ascii_wcsicmp for simple difference comparison. Full path: iterates both strings character-by-character, folding non-ASCII chars via FUN_1400496e8 (locale-aware case folding) and ASCII chars via ctype table lookup for bit 0 (uppercase) masking. Returns negative/zero/positive based on comparison."
+### (param_1) - "WCHAR* first wide string to compare"
+### (param_2) - "WCHAR* second wide string to compare"
+### (param_3) - "__crt_locale_pointers* locale context (NULL=use current per-thread locale)"
+### Return: "int - negative if param_1 < param_2, 0 if equal, positive if param_1 > param_2 (0x7FFFFFFF on NULL input error)"
+### Special Notes: Uses _LocaleUpdate RAII wrapper. C locale fast path via __ascii_wcsicmp. Non-ASCII case folding via locale lookup table at local_30+0x110. Error: calls __doserrno(0x16), FUN_140039b98.

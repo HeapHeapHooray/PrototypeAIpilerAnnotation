@@ -1,0 +1,11 @@
+### FUN_140053f2c | 0x140053f2c - Size: 4671
+### TAGS: [CRT, ECVT, FLOAT_STRING]
+### Overview: "_ecvt_s / _fcvt_s - Converts a double to a character string representation. Handles special values (1#INF, 1#QNAN, 1#SNAN, 1#IND), normalizes denormals, converts using big integer arithmetic (division by 10^n), controls rounding, and inserts decimal point/exponent."
+### (param_1) - "ulonglong: IEEE 754 double bits (raw 64-bit representation)"
+### (param_2) - "int: Number of digits requested (param_2 + 1 = total digits)"
+### (param_3) - "int: decimal point position output"
+### (param_4) - "undefined4*: Output structure (sign at [0], decimal pos at [1])"
+### (param_5) - "char*: Output string buffer"
+### (param_6) - "rsize_t: Buffer size"
+### Return: undefined8 - "0 on success, non-zero on error"
+### Special Notes: Uses feholdexcept/fesetenv for FP environment save/restore. Calls _controlfp_s to query rounding mode. String output is null-terminated. Returns 3 for overflow/zero cases. Uses 1e9 digit grouping for bigint arithmetic.

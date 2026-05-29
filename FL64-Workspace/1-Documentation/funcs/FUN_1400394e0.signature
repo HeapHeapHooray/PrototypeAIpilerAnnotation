@@ -1,0 +1,6 @@
+### FUN_1400394e0 | 0x1400394e0 - Size: 24
+### TAGS: [CRT, PRINTF, STRING, OUTPUT, LOCALE, Documented-1]
+### Overview: "Printf-style string output handler. Retrieves a string pointer from a per-thread/context stack, handles width and precision flags, measures string length via FUN_140043864 (narrow) or FUN_1400439b4 (wide), and stores the result length. Substitutes '(null)' for null pointers."
+### (param_1) - "Output state context structure (format state, precision at +0x30, width at +0x34, char width flag at +0x39)"
+### Return: undefined8 - "bit 0 set = continuation flag (propagated from length function return)"
+### Special Notes: Dispatches to FUN_140043864 for 1-byte character strings or FUN_1400439b4 for 2-byte wide character strings based on precision/width flags. Advances stack pointer at +0x18 by 8 per call. Handles precision=0x7FFFFFFF and types 2/3/0xc/0xd via character width detection at +0x4c flag.

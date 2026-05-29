@@ -1,0 +1,12 @@
+### FUN_14000ce2c | 0x14000ce2c - Size: 125
+### TAGS: [CRT, LOCALE, NUM_GET, PARSE_NARROW, Documented-1]
+### Overview: "num_get::do_get narrow char parsing wrapper. Extracts stream state (param_3/param_4) and end iterators, calls std::num_get<char>::do_get to parse numeric input, returns parsed value via param_2 and status flags via param_7."
+### (param_1) - "undefined8 unused/dispatcher parameter"
+### (param_2) - "undefined8* output buffer for parsed numeric value (2 qwords)"
+### (param_3) - "undefined4* stream state / input iterator state"
+### (param_4) - "undefined8* end iterator state"
+### (param_5) - "undefined8 formatting state (locale at offset)"
+### (param_6) - "undefined8 additional facet parameters"
+### (param_7) - "undefined4* output status flags"
+### Return: undefined8* - pointer to filled output buffer (param_2)
+### Special Notes: Template instantiation from MSVC `<locale>`. Part of num_get::do_get family (6+ documented variants).

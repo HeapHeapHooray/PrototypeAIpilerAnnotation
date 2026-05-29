@@ -1,0 +1,6 @@
+### FUN_14000cc7c | 0x14000cc7c - Size: 31
+### TAGS: [EXCEPTION, THROW, CRT, BAD_CAST]
+### Overview: "Constructs and throws a C++ exception of type std::bad_cast. Calls FUN_140008a3c to build the bad_cast object, then _CxxThrowException to raise it."
+### () - No parameters
+### Return: void
+### Special Notes: The exception object is initialized with the "bad cast" message string and vtable PTR_FUN_14005b390. ThrowInfo at DAT_140070460 identifies the type. This is a template-generated duplicate of the std::bad_cast throw path, instantiated from a different translation unit.

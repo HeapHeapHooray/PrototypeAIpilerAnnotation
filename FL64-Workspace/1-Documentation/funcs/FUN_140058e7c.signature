@@ -1,0 +1,6 @@
+### FUN_140058e7c | 0x140058e7c - Size: 21
+### TAGS: [CRT, CLEANUP, DEALLOCATE, ATEXIT, HANDLER]
+### Overview: "Atexit cleanup handler that delegates to FUN_140032368 for resource deallocation."
+### (param_1: undefined8*) - "Pointer to a resource or structure to clean up, forwarded to FUN_140032368"
+### Return: void
+### Special Notes: Thin wrapper around FUN_140032368 (a deallocation function). Has an identical twin at FUN_140058eb5 (21 lines, same body). Both are registered as atexit cleanup handlers for different resource instances.

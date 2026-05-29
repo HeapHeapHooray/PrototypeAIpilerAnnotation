@@ -1,0 +1,11 @@
+# FUN_140019e50 | 0x140019e50 - Size: 2123
+### TAGS: [LOCALE, NUM_GET, PARSE_INT]
+### Overview: "num_get::do_get for integer input (narrow char, variant 4). Twin of FUN_140019600 with different ctype classification table reference (&DAT_14005c43b vs FUN_140019600's &DAT_14005c3fb). Identical logic structure: sign detection, base detection via 0x/0/leading-zero, digit extraction with grouping, hex/octal fallback detection."
+### (param_1) - "undefined8 unused"
+### (param_2) - "char* output buffer for parsed digits"
+### (param_3) - "longlong* input iterator (istreambuf_iterator)"
+### (param_4) - "longlong* end iterator"
+### (param_5) - "uint formatting flags (bits 9-11: base mask 0xe00)"
+### (param_6) - "longlong facet parameters"
+### Return: uint - detected base (8, 10, or 16)
+### Special Notes: Structurally identical to FUN_140019600. Differs in vtable/facet type (different ctype table pointer). Likely instantiated from different locale facet template.

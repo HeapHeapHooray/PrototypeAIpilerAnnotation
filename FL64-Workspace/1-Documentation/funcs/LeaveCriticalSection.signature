@@ -1,0 +1,6 @@
+### LeaveCriticalSection | 0x14000ee64 - Size: 7 bytes
+### TAGS: [CRT, SYNCHRONIZATION, CRITICAL_SECTION, THUNK, WINAPI, Documented-1]
+### Overview: "IAT thunk to kernel32!LeaveCriticalSection. Releases ownership of a critical section object."
+### (lpCriticalSection: LPCRITICAL_SECTION) - "Pointer to the CRITICAL_SECTION object to release"
+### Return: void
+### Special Notes: Direct import thunk. Must be called from the thread that owns the section. Used alongside EnterCriticalSection throughout CRT synchronization primitives.

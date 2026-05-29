@@ -1,0 +1,6 @@
+### thunk_FUN_1400215c0 | 0x1400125ac - Size: 5 bytes (thunk)
+### TAGS: [THUNK, STRING, WIDE, DESTRUCTOR, SSO, Documented-1]
+### Overview: "Thunk to FUN_1400215c0 — wide string (wstring) destructor with SSO. Frees heap-allocated buffer if capacity > 7 (SSO threshold), validates heap sentinel for large allocs (>0x1000), calls thunk_FUN_140039c30 for deallocation. Resets to empty SSO state (capacity=7, size=0, null-terminated). Twin of FID_conflict:_Tidy_deallocate."
+### (param_1: longlong*) - "Wide string SSO buffer struct [0]=data ptr, [3]=capacity. If capacity > 7, heap-allocated and freed."
+### Return: void
+### Special Notes: Thunk at 0x1400125ac (5 bytes) jumps to FUN_1400215c0. Sentinel validation checks pointer difference at -8 from allocation. Calls thunk_FUN_140039c30 (free wrapper) for deallocation. Calls FUN_140039bb8 (invoke_watson) on sentinel corruption.

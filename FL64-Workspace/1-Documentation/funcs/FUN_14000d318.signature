@@ -1,0 +1,12 @@
+### FUN_14000d318 | 0x14000d318 - Size: 129
+### TAGS: [CRT, LOCALE, NUM_GET, WRAPPER, NARROW]
+### Overview: "Narrow char num_get::do_get wrapper with istreambuf_iterator. Extracts input stream state and format flags from param_3/param_4, calls std::num_get<char>::do_get, and stores the parsed value in param_7."
+### (param_1) - "undefined8 Not used directly"
+### (param_2) - "Output longlong* result buffer"
+### (param_3) - "uint* Formatting state flags"
+### (param_4) - "undefined8* Input stream state (istreambuf_iterator)"
+### (param_5) - "longlong Formatting state"
+### (param_6) - "uint* Status flags"
+### (param_7) - "undefined8* Output value storage"
+### Return: undefined8* - "Updated output buffer pointer"
+### Special Notes: Thin wrapper that unpacks iterator state from param_4 and format flags from param_3 before calling do_get. Template variant of num_get<char, istreambuf_iterator<char>>.

@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_14004bc94 | 0x14004bc94 - Size: 302
+### TAGS: [MATH, IEEE754, DOUBLE, EXPONENT, NORMALIZATION]
+### Overview: "IEEE 754 double exponent extraction and normalization. Extracts unbiased exponent from a double. Handles: zero (exp=0), denormals (shifts mantissa left until high bit set, exp=-0x3fd initially), normals (exp = ((bits>>0x34)&0x7ff) - 0x3fe). Returns value normalized to [0.5, 1.0) range."
+### (param_1: double) - "Input IEEE 754 double value"
+### (param_2: int*) - "Output: extracted exponent (bias removed)"
+### Return: double - "Normalized mantissa in [0.5, 1.0) range with sign preserved"
+### Special Notes: Used by FUN_14004b530 (float rounding) and _control87 for exponent manipulation. Denormal normalization uses iterative doubling until mantissa bit 20 (0x100000) is set.

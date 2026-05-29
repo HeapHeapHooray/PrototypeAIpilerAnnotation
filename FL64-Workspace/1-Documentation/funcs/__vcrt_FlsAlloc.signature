@@ -1,0 +1,6 @@
+### __vcrt_FlsAlloc | 0x14003662c - Size: 69
+### TAGS: [CRT, TLS, FIBER, FLS, WINAPI, Documented-1]
+### Overview: "CRT wrapper for FlsAlloc (Fiber Local Storage allocation). Uses FUN_1400364dc for dynamic API resolution of FlsAlloc from kernel32. If available, calls via CFG dispatch (PTR__guard_dispatch_icall). Falls back to TlsAlloc when FlsAlloc is unavailable (pre-Vista)."
+### (param_1: undefined8) - "Callback function pointer or context passed through to FlsAlloc/TlsAlloc"
+### Return: void
+### Special Notes: Library function matched to VS 2019 Release. Part of the __vcrt_Fls* family (FlsAlloc, FlsFree, FlsGetValue, FlsSetValue) sharing the same dynamic API resolution pattern. All four follow the identical wrapper structure: resolve via FUN_1400364dc, call via CFG dispatch, fall back to Tls* equivalent.

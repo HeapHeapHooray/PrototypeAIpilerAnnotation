@@ -1,0 +1,6 @@
+### FUN_140031ff4 | 0x140031ff4 - Size: 82
+### TAGS: [CRT, EXCEPTION, HANDLER_LIST, UNLINK, Documented-1]
+### Overview: "Removes a node from the per-thread exception handler linked list. Searches the list at per-thread data +0x58 for param_1, unlinking it by updating the previous node's 'next' pointer. Calls FUN_1400437f4 (abort/termination) if param_1 is not found in the list."
+### (param_1: longlong) - "Pointer to the exception handler node to remove from the linked list"
+### Return: void (noreturn on failure via FUN_1400437f4)
+### Special Notes: Uses FUN_140033260 for per-thread data. List is singly-linked with 3-field nodes: [0]=data, [8]=next pointer. Aborts if node not found (corrupted list).

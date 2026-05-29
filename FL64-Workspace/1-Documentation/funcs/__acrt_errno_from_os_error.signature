@@ -1,0 +1,6 @@
+### __acrt_errno_from_os_error | 0x140039c4c - Size: 69
+### TAGS: [CRT, ERROR, ERRNO, OS_ERROR, MAPPING, Documented-1]
+### Overview: "Maps OS error codes (from GetLastError) to CRT errno values. Uses a 45-entry lookup table at DAT_14005dad0 mapping OS error codes to CRT errno values. For unmapped codes in range 0x13-0x2A returns 0xd (EACCES), range 0xBC-0xCA returns 8 (EBADF/EINVAL-like), otherwise 0x16 (EINVAL)."
+### (param_1: int) - "OS error code from GetLastError() or similar"
+### Return: undefined4 - CRT errno value corresponding to the OS error code
+### Special Notes: Library function matched to VS 2015/2017/2019 Release. Called by __acrt_errno_from_os_error -> used by set_doserrno (FUN_140039c94) and other CRT error propagation functions. The table at DAT_14005dad0 has 45 entries of (os_error, errno) pairs with 8-byte stride.

@@ -1,0 +1,9 @@
+### FUN_14000e6f0 | 0x14000e6f0 - Size: 29
+### TAGS: [CRT, STRING, MEMORY, MEMCPY, Documented-1]
+### Overview: "Memory copy helper that computes length from the difference between two pointers. Calls FUN_1400326b0 (memcpy/memmove) with param_4 as destination, param_2 as source, and length = param_3 - param_2. Returns param_3 (the end pointer)."
+### (param_1: undefined8) - "Unused or reserved parameter"
+### (param_2: undefined8*) - "Source pointer (start of data to copy)"
+### (param_3: longlong) - "End pointer (end of data to copy); also the return value"
+### (param_4: undefined8*) - "Destination pointer for copied data"
+### Return: longlong - param_3 (the end pointer), for chaining
+### Special Notes: Convenience wrapper around FUN_1400326b0 that computes length as the difference between two pointers. Used by SSO string assignment functions for measured copying of inline buffers.

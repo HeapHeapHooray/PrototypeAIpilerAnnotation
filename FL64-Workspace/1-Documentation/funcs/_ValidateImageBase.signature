@@ -1,0 +1,6 @@
+### _ValidateImageBase | 0x140057c40 - Size: 12
+### TAGS: [CRT, PE, VALIDATION, SECURITY, Documented-1]
+### Overview: "Validates that a memory region contains a valid PE32+ image by checking DOS signature (MZ), PE signature (PE\0\0), and optional header magic (0x20b for PE32+)."
+### (pImageBase: PBYTE) - "Pointer to the base address of the image to validate"
+### Return: BOOL - 1 if valid PE32+ image, 0 otherwise
+### Special Notes: Library-matched to VS 2017/2019 Release CRT. Used during CRT startup to validate the module image before initialization. Size in binary: 45 bytes.

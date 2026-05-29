@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### __vcrt_FlsSetValue | 0x140036704 - Size: 81
+### TAGS: [CRT, TLS, FIBER, WINAPI, Documented-1]
+### Overview: "CRT wrapper for FlsSetValue (fiber-local storage). Resolves FlsSetValue via GetProcAddress-style dynamic API lookup. Falls back to TlsSetValue when FlsSetValue is unavailable (e.g., pre-Vista)."
+### (param_1: DWORD) - "Fls index to set value for"
+### (param_2: LPVOID) - "Value to store in fiber-local storage slot"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release CRT. Dynamic API resolution for backward compatibility with older Windows versions lacking fiber API.
+### -- Signature Body Specification End --

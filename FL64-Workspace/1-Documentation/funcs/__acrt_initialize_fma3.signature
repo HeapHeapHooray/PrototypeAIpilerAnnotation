@@ -1,0 +1,6 @@
+### __acrt_initialize_fma3 | 0x14004cad0 - Size: 112
+### TAGS: [CRT, INIT, FMA3, CPU_DETECT, Documented-1]
+### Overview: "Detects FMA3 hardware support via CPUID. Checks CPUID.1.ECX for FMA (bit 12), AVX (bit 28), and SSE3 (bit 0) flags, then verifies OSXSAVE via XCR0 bits 1-2 to confirm OS saves YMM state. Sets global DAT_140075158/DAT_14007515c to indicate FMA3 availability."
+### (param_1) - "None (void function)"
+### Return: undefined8 - Always returns 0 (success)
+### Special Notes: Library function matched to VS 2015/2017/2019 Release. Global flags at DAT_140075158 and DAT_14007515c gate FMA3-optimized math paths (e.g., FUN_14003e120 pow()).

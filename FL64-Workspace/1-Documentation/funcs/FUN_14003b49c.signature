@@ -1,0 +1,7 @@
+### FUN_14003b49c | 0x14003b49c - Size: 7781
+### TAGS: [STRTOD, BIGINT, ARITHMETIC]
+### Overview: "Arbitrary-precision big integer multiplication and division used for decimal-to-binary float conversion in _strtod. Operates on arrays of up to 115 uint32 limbs (3680 bits). Multiplies by powers of 10, shifts, and handles carries."
+### (param_1) - "Input decimal buffer as uint32* with size metadata"
+### (param_2) - "Output buffer descriptor (undefined8*) for the binary result"
+### Return: undefined8 - "Status code: 0 = success, 2 = underflow/zero, 3 = overflow/inf"
+### Special Notes: Called from _strtod. Uses 1e9 (1000000000) as base for digit grouping. Implements O(n^2) multiplication with carry propagation. Uses precomputed tables at DAT_14005dc50 for powers of 10. Calls FUN_14003d3b0 for division with remainder by 10. Security cookie present (/GS).

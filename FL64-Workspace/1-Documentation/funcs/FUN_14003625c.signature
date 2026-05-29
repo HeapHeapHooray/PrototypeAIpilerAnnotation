@@ -1,0 +1,10 @@
+## FUN_14003625c | 0x14003625c - Size: 206 lines
+### TAGS: [CRT, EXCEPTION, FH4, UWMAP, UNWIND, Documented-1]
+### Overview: "FH4 UWMap4 (Unwind Map 4) reader that iterates through compressed unwind map entries. Walks entries from the UWMap4 structure at param_1, tracking the byte position for two specific indices (param_2 and param_3). Once both positions are found, copies the full UWMap4 metadata (5 qwords of state data) to output structures at param_4 and param_5 for further processing."
+### (param_1) - "UWMap4* Compressed unwind map structure: [0]=entry count (int), [8]=current byte pointer, [0x10-0x1f]=state data"
+### (param_2) - "int First target index to track in the iteration"
+### (param_3) - "int Second target index to track in the iteration"
+### (param_4) - "longlong* Output structure: [0]=ptr to byte position for param_2, [1]=saved position"
+### (param_5) - "longlong* Output structure: [0]=ptr to byte position for param_3, [1]=saved position"
+### Return: void
+### Special Notes: Called from FH4 unwind/state management functions (FUN_140035ca8). Uses FH4::UWMap4::ReadEntry to decompress each entry. The position tracking discovers where specific try-block entries begin in the compressed map, enabling iterative unwind navigation. Part of MSVC x64 exception handling infrastructure.

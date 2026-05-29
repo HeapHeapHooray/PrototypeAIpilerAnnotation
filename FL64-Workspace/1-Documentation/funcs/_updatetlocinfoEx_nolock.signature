@@ -1,0 +1,7 @@
+## _updatetlocinfoEx_nolock | 0x140051490 - Size: 101 lines
+### TAGS: [CRT, LOCALE, PER_THREAD, REFCOUNT, UPDATE, VS2017, VS2019]
+### Overview: "Updates per-thread locale info pointer without locking. Atomically swaps the locale pointer at *param_1 to param_2. Calls __acrt_add_locale_ref on the new pointer. If the old pointer was non-null, calls __acrt_release_locale_ref; if the old refcount drops to 0 and it's not the sentinel (PTR_DAT_140072150), frees it via __acrt_free_locale. Returns the new locale pointer."
+### (param_1: undefined8*) - "Pointer to current locale pointer slot (to be updated)"
+### (param_2: undefined**) - "New locale data pointer to install"
+### Return: undefined** - "The installed locale pointer (param_2), or NULL if params were invalid"
+### Special Notes: Library-matched VS 2017/2019 Release. No-lock version; caller must hold the locale lock. Sentinel check prevents freeing the static C locale data.

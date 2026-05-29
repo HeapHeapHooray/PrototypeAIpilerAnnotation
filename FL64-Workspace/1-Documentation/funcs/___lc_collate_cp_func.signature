@@ -1,0 +1,6 @@
+### ___lc_collate_cp_func | 0x1400406b8 - Size: 47
+### TAGS: [CRT, LOCALE, COLLATE, CODE_PAGE, DOCUMENTED]
+### Overview: "Returns the current per-thread locale's collation code page identifier. Retrieves the per-thread data (PTD) via FUN_140047b5c(), reads the locale data pointer at PTD+0x90, calls __acrt_update_locale_info, then returns the collation code page (UINT) at offset +0x14 in the locale data structure. Library function matched to VS 2015/2017/2019 Release."
+### Parameters: None
+### Return: UINT - "Current thread's collation code page"
+### Special Notes: Library-matched VS 2015/2017/2019 Release CRT. The collation code page differs from the locale code page (___lc_codepage_func returns the ANSI code page used for multi-byte encoding, while this returns the code page used for string collation/comparison).

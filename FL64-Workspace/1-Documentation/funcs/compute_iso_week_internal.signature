@@ -1,0 +1,8 @@
+### compute_iso_week_internal | 0x140041628 - Size: 242 bytes
+### TAGS: [CRT, TIME, DATE, ISO_WEEK, Documented-1]
+### Overview: "Computes the ISO 8601 week number for a given (year, month, day). Uses __crt_time_is_leap_year<int> for leap year detection. Implements the standard ISO week algorithm: day-of-year calculation, weekday adjustment, first-week-of-year boundary rules. Returns -1 for dates in the last few days of the year that belong to week 1 of the next year. Library: Visual Studio 2019 Release."
+### (param_1) - "int Year"
+### (param_2) - "int Day of year (0-based)"
+### (param_3) - "int Weekday (0=Sunday, 1=Monday, ..., 6=Saturday)"
+### Return: int - ISO week number (1-53), or -1 for overflow dates (belonging to next year's week 1)
+### Special Notes: Called by time_put::do_put for %V format specifier. Uses __crt_time_is_leap_year template. Boundary condition: last 3 days of year can belong to next year's week 1, first 3 days of January can belong to previous year's week 52/53.

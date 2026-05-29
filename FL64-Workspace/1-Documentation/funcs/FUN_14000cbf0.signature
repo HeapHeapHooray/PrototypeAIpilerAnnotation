@@ -1,0 +1,9 @@
+### FUN_14000cbf0 | 0x14000cbf0 - Size: 137 lines
+### TAGS: [CRT, STRTOD, FLOAT, CONVERSION]
+### Overview: "Single-precision (float) counterpart to FUN_14000cb64. Saves and restores doserrno around the conversion operation. Calls FUN_14003d944 to convert a character string (via param_1/param_2) into a float value. If param_3 is non-zero, multiplies the result by pow(param_3) using FUN_14003f7c0 (the AVX2 pow variant). Stores the restored doserrno in param_4."
+### (param_1) - "longlong Input string or string descriptor for conversion"
+### (param_2) - "longlong* Output buffer or end pointer for conversion result"
+### (param_3) - "int Optional power/multiplier parameter (0 = no multiplication)"
+### (param_4) - "ulong* Output: doserrno state after conversion"
+### Return: float - Converted (and optionally multiplied) float value
+### Special Notes: Float twin of FUN_14000cb64 (double version). Uses FUN_14003d944 (float conversion) instead of FUN_14003d93c (double conversion), and FUN_14003f7c0 (AVX2 pow) instead of FUN_14003e120 (SSE2 pow). The doserrno save/restore pattern prevents errno corruption.

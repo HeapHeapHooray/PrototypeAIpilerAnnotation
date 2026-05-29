@@ -1,0 +1,7 @@
+### FUN_140037530 | 0x140037530 - Size: 121
+### TAGS: [CRT, LOCALE, CODECVT, FACET, DOCUMENTED_1]
+### Overview: "Locale codecvt facet initialization helper. Handles null param_1 by setting default parameters and calling FUN_140039ac8 (locale init). Otherwise checks param_1[5] bit 12 flag: if clear, acquires lock, calls FUN_1400375ac, releases lock; if set, calls FUN_140049974 (facet error handling)."
+### (param_1: int*) - "Locale/codecvt facet data structure (may be NULL)"
+### (param_2: longlong*) - "Output parameter buffer for initialized facet data"
+### Return: ulonglong - "0xFFFFFFFF on error, initialized facet value on success"
+### Special Notes: Wraps critical section with FUN_14004995c/FUN_140049968 for thread safety. Library-matched to VS 2019 Release.

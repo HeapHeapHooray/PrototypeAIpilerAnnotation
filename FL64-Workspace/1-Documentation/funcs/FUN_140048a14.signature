@@ -1,0 +1,6 @@
+### FUN_140048a14 | 0x140048a14 - Size: 49
+### TAGS: [CRT, INIT, ONEXIT, TABLE, Documented-1]
+### Overview: "Initializes the atexit/onexit function table with the security cookie. Fills 30 slots (0x1e) at DAT_140074c20 with DAT_140072020 (security cookie). Returns 1 with the cookie's high byte concatenated."
+### () - No parameters
+### Return: undefined8 - 1 concatenated with the high byte of the security cookie (DAT_140072020 >> 8)
+### Special Notes: Part of CRT onexit/atexit table initialization. The 30-slot table at DAT_140074c20 stores registered atexit handlers as cookie-encoded pointers.

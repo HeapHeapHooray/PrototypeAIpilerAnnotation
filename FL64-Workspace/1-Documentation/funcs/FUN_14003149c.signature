@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_14003149c | 0x14003149c> - Size: 27
+### TAGS: [CRT, STATE, FLAGS, INIT]
+### Overview: "Sets global state flag bits via two flag-setting operations. Gets a global pointer from FUN_140001100() and sets bit flags 0x24 (binary 00100100 = bits 2 and 5). Then calls FUN_140031494() to set bit flag 2 on another global. Used for CRT initialization state tracking."
+### Parameters: None (void)
+### Return: void
+### Special Notes: FUN_140001100() returns a pointer to global data DAT_1400752e0. The OR-with-mask pattern sets control/status flags. Bit 2 (0x4) and bit 5 (0x20) are set in the first call; bit 1 (0x2) is set in the second call via FUN_140031494.

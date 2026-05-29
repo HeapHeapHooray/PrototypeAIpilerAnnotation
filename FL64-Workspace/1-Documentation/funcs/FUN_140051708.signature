@@ -1,0 +1,6 @@
+# FUN_140051708 | 0x140051708 - Size: 745
+### TAGS: [CRT, LOCALE, NAME_RESOLUTION, CACHING]
+### Overview: "Locale name resolution and caching function. Retrieves per-thread locale data via FUN_140047b5c. Resolves qualified locale name components via FUN_140048434 (two calls: first for locale name, second for sort order). Compares against cached locale data using _wcsicmp. Manages locale state flags (bit 0=default country via TestDefaultCountry, bit 1=matched locale name, bits 8-9=qualified sort/language match). Falls back to TestDefaultCountry for default locale detection. Caches unresolved locale names via FUN_14004b154 into per-thread buffer."
+### (param_1) - "wchar_t* - Locale name string to resolve and cache"
+### Return: uint - 0 if locale needs further resolution (flags not set), 1 if fully resolved and cached
+### Special Notes: Uses per-thread data structure at __acrt_ptd +0x98 (locale name cache fields). Cache fields: +0xa0=locale name ptr, +0xa8=flags, +0xac=name length, +0xb0=sort order ptr, +0xb4=sort order length, +0x2f0=fallback locale name buffer (0x55 chars). Calls _invoke_watson on allocation failure.

@@ -1,0 +1,7 @@
+### FUN_140058562 | 0x140058562 - Size: 41
+### TAGS: [CRT, LOCALE, DESTRUCTOR, FACET, STRING, CLEANUP, Documented-1]
+### Overview: "Locale facet destructor helper for bit-managed narrow string member at +0xa0. Checks bit 0 at struct offset +0x20 (flags field tracking heap-allocated members). If bit 0 is set, clears it and calls FUN_1400017a0 (narrow string destructor) on the string object at offset +0xa0. Part of the locale facet destruction system where each member has a flag bit tracking whether it was heap-allocated and needs freeing."
+### (param_1: undefined8) - "Unused (probably this pointer wrapper or vtable parameter)"
+### (param_2: longlong) - "Pointer to locale facet struct with bit-managed members (flags at +0x20 and +0x3c, string members at +0xa0, +0xb0, +0xb8, +0xd8)"
+### Return: void
+### Special Notes: Part of a family of 8 bit-managed destructor helpers in the 0x140058xxx range (FUN_140058562-FUN_14005876d). Each handles a specific flag bit and member offset pair. Bit 0 at +0x20 specifically tracks whether the narrow string at +0xa0 is heap-allocated. FUN_1400017a0 is the narrow string SSO destructor.

@@ -1,0 +1,13 @@
+# FUN_14002a3ec | 0x14002a3ec - Size: 756
+### TAGS: [LOCALE, TIME_PUT, RECURSIVE_FORMAT, PARSER]
+### Overview: "time_put::do_put recursive format string parser for narrow (char) output. Iterates over format string characters using istreambuf_iterator<char> for stream I/O. '%' prefix: calls time_put do_put recursively for the specifier character. ' ' (space): skips whitespace via ctype isspace classification. Other characters: matches literal via ctype::tolower/narrow comparison. Returns updated output buffer with consumed stream state. Handles end-of-stream detection via istreambuf_iterator::equal."
+### (param_1) - "longlong* - Stream state/context for formatting"
+### (param_2) - "undefined8* - Output buffer pointer (updated with formatted output)"
+### (param_3) - "istreambuf_iterator<char>* - Input stream position (mutable, advanced during parse)"
+### (param_4) - "istreambuf_iterator<char>* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (locale at +0x40 for facet retrieval)"
+### (param_6) - "uint* - Status flags (bit 0=eof, bit 1=error)"
+### (param_7) - "undefined8 - Time struct fields for sub-format dispatch"
+### (param_8) - "char* - Format string to parse"
+### Return: undefined8* - Updated output buffer pointer
+### Special Notes: Called from FUN_14002d81c (narrow time_put::do_put) for composite specifier handling (c/D/F/r/R/T). Uses CFG dispatch via PTR__guard_dispatch_icall for facet calls. ctype<char> retrieved via use_facet<>.

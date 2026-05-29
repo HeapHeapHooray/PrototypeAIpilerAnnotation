@@ -1,0 +1,7 @@
+### FUN_140058bf8 | 0x140058bf8 - Size: 158
+### TAGS: [CRT, EH, FH4, EXCEPTION, DISPATCH, Documented-1]
+### Overview: "FH4 exception handler dispatcher. Sets up the FH4 frame context (store exception record at +0x50/+0x48, image base at +0x70, vtable at +0x68, ESTABLISHER frame at +0x78) then calls __InternalCxxFrameHandler<__FrameHandler4> to dispatch the exception. Sets state to 1 (handled) on return."
+### (param_1) - "undefined8: exception record pointer (stored in frame context)"
+### (param_2) - "longlong: frame handler context structure (dispatcher context, FuncInfo4, etc.)"
+### Return: undefined8 - 1 (handled)
+### Special Notes: Uses FUN_140033260 to allocate per-thread handler state. Calls __InternalCxxFrameHandler<class __FrameHandler4> with EH exception record, try block map, context, and dispatcher context. Sets handler state to 1 on completion. Part of MSVC x64 EH dispatch chain.

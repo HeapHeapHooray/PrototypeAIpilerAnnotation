@@ -1,0 +1,6 @@
+### FUN_140039c30 | 0x140039c30 - Size: 17 bytes
+### TAGS: [CRT, MEMORY, FREE, DEALLOCATION, Documented-1]
+### Overview: "Memory deallocation wrapper (free). Takes a heap pointer and delegates directly to FUN_1400473d4 (_free_base), the CRT base heap deallocation routine."
+### (param_1: LPVOID) - "Pointer to memory block to free (may be NULL)"
+### Return: void
+### Special Notes: Library function. This is a thin wrapper that always calls _free_base (FUN_1400473d4). Unlike FUN_14003092c (malloc wrapper) which has retry/abort logic, this function has no error handling — it trusts the caller to provide a valid allocated pointer. Called extensively throughout the binary for SSO string heap deallocation, locale facet cleanup, and CRT memory management.

@@ -1,0 +1,6 @@
+### FUN_140059009 | 0x140059009 - Size: 43
+### TAGS: [CRT, EXCEPTION, FILTER, SEH, Documented-1]
+### Overview: "SEH exception code filter. Checks if exception code is ACCESS_VIOLATION (0xC0000005) or ILLEGAL_INSTRUCTION (0xC000001D)."
+### (param_1) - "Pointer to an EXCEPTION_RECORD or exception info structure (first field is exception code)"
+### Return: undefined8 - "1 if exception code matches, 0 otherwise"
+### Special Notes: Library function likely used as an SEH filter expression. The exception codes 0xC0000005 and 0xC000001D correspond to STATUS_ACCESS_VIOLATION and STATUS_ILLEGAL_INSTRUCTION in the NT status code namespace.

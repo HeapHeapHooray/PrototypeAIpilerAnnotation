@@ -1,0 +1,16 @@
+FUN_140031cd8 | 0x140031cd8 - Size: 287
+TAGS: [CRT, EXCEPTION, FH4, UNWIND]
+Overview: "__FrameHandler4 unwind-and-catch-block-call helper. Sets up an EXCEPTION_RECORD with EH_EXCEPTION_NUMBER (0x19930520) and calls RtlUnwindEx to unwind the stack to a target frame, then dispatches to CxxCallCatchBlock via ExceptionInformation[0]. Part of the FH4 C++ exception unwinding machinery."
+(param_1) - "undefined8* pointer to target return address (used as TargetPc for RtlUnwindEx)"
+(param_2) - "ULONG_PTR frame unwind information / TargetFrame"
+(param_3) - "ULONG_PTR handler data or context pointer"
+(param_4) - "ULONG_PTR additional exception information"
+(param_5) - "ULONG_PTR target stack pointer or frame offset"
+(param_6) - "undefined8 unused or internal parameter"
+(param_7) - "int try block index or handler index"
+(param_8) - "int additional index"
+(param_9) - "longlong FuncInfo4 structure pointer"
+(param_10) - "undefined8* dispatcher context or unwind history table"
+(param_11) - "byte flags or catch block type indicator"
+Return: void (unwind does not return normally)
+Special Notes: Part of the __FrameHandler4 exception handling model (FH4). ExceptionInformation[0] is set to CxxCallCatchBlock address. ExceptionInformation[8] is set to 0x19930520 (EH_EXCEPTION_NUMBER). Uses data tables at 0x14005c900-0x14005c990 for EXCEPTION_RECORD initialization. See QUESTIONS.md Q20 for FH3/FH4 dual-model discussion.

@@ -1,0 +1,9 @@
+# FUN_14004c314 | 0x14004c314 - Size: 508
+### TAGS: [CRT, MBWC, CONVERSION, CODEPAGE, MULTIBYTE]
+### Overview: "MultiByte to WideChar conversion wrapper (__acrt_MultiByteToWideChar or internal MB→WC helper). Converts multibyte/ANSI string input to wide (UTF-16) output. Handles three paths: (1) GB18030 code page (0xfde9): calls FUN_140055254 for 4-byte sequence decoding. (2) No conversion table (param_4[3]+0x138 == NULL): ASCII-only fast path with direct byte-to-wchar_t copy loop. (3) Standard __acrt_MultiByteToWideChar via OS API for ANSI/DBCS code pages. On buffer-too-small (GetLastError=0x7a): iterates lead-byte-by-lead-byte with fallback conversion."
+### (param_1) - "LPWSTR - Output wide string buffer (can be NULL for length calculation)"
+### (param_2) - "byte* - Input multibyte string to convert"
+### (param_3) - "ulonglong - Output buffer capacity in wide chars"
+### (param_4) - "longlong* - Per-handle/locale state (code page at [3]+0xc, conversion table at [3]+0x138)"
+### Return: ulonglong - Number of wide chars written (excluding NUL), 0 if param_3=0, 0xFFFFFFFF on error (errno=0x16 or 0x2a)
+### Special Notes: Protected by __security_check_cookie. When param_1 is NULL and no conversion table: returns string length via NUL-byte scan loop. On NUL input byte in ASCII path: returns immediately. DBCS lead byte detection via ctype flag check (*(short*)(*table + byte*2) < 0). Error handling: sets *(param_4+6)=1 and *(param_4+0x2c)=errno_code. Calls FUN_140039580 for locale state initialization if param_4[5]==0.

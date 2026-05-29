@@ -1,0 +1,6 @@
+# FUN_14004f048 | 0x14004f048 - Size: 487
+### TAGS: [LOCALE, CTYPE, TABLE_INIT, CODEPAGE]
+### Overview: "Ctype character type and case-mapping table filler. Fills two per-ctype tables: character type flags at param_1+0x19 (256 bytes, bitmask: bit 4 _DIGIT, bit 5 _UPPER) and case-mapping at param_1+0x119 (256 bytes, upper/lower transformation). Two code paths: (1) GB18030 (0xfde9) path: sets type flags for ASCII alpha ranges (0x41-0x5A lowercase, 0x61-0x7A uppercase) with direct case mapping; (2) Standard DBCS path: uses GetCPInfo lead byte ranges, FUN_14004d0fc (ctype flags via __acrt_LCMapStringA), and __acrt_LCMapStringA for upper/lower case mapping tables."
+### (param_1) - "longlong - Ctype facet object: code page at +0x4, type flags at +0x19, case mapping at +0x119, locale pointer at +0x220"
+### Return: void
+### Special Notes: For standard path: initializes 0..255 identity array (local_718), marks DBCS lead byte positions as spaces, calls FUN_14004d0fc for type flag generation (0x200 locale flags: bit 1=digit L1, bit 2=space L2, etc.), then __acrt_LCMapStringA twice (0x100=LCMAP_UPPER, 0x200=LCMAP_LOWER) for case mapping. /GS protected. This is a helper called from FUN_14004074c (_Getctype code page initialization).

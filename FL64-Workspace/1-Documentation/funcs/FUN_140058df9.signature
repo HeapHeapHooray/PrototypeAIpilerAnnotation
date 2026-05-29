@@ -1,0 +1,7 @@
+### FUN_140058df9 | 0x140058df9 - Size: 130
+### TAGS: [CRT, EXCEPTION, FH3, CLEANUP]
+### Overview: "C++ exception handler cleanup function (FH3). Checks if an exception object is to be destroyed, destructs it if needed, and updates per-thread exception state from the dispatcher context."
+### (param_1) - "undefined8 Not used directly"
+### (param_2) - "Exception handler context/state block"
+### Return: void
+### Special Notes: Verified C++ exception code 0xE06D7363 ('msc'|0xE0000000). Checks exception number == 4 and unwind state index < 3 before destructing. Calls FUN_140031ff4 for unwind callback, FUN_140033260 for per-thread state.

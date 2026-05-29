@@ -1,0 +1,6 @@
+### free_environment<> | 0x140044760 - Size: 65
+### TAGS: [CRT, ENVIRONMENT, MEMORY, CLEANUP, Documented-1]
+### Overview: "CRT free_environment template — frees a NULL-terminated array of environment string pointers (char* or wchar_t*). Iterates the array freeing each non-null string, then frees the array itself."
+### (param_1: undefined8*) - "Pointer to NULL-terminated array of environment string pointers"
+### Return: void
+### Special Notes: Library function matched to VS 2015/2017/2019. Supports both free_environment<char> and free_environment<wchar_t> variants. Calls FUN_1400473d4 (free wrapper) for deallocation. Called during CRT cleanup/termination to release the environment block.

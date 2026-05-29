@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### __scrt_release_startup_lock | 0x140030b48 - Size: 36
+### TAGS: [CRT, STARTUP, LOCK, STARTUP_LOCK, Documented-1]
+### Overview: "Releases the CRT startup lock by setting DAT_1400745b8 to 0. Only performs the unlock if __scrt_is_ucrt_dll_in_use() returns true and param_1 is zero (non-ucrt or non-DLL startup)."
+### (param_1: char) - "Flag: 0 = release lock normally; non-zero = skip release (DLL initialization path)"
+### Return: void
+### Special Notes: Library-matched to VS 2019 Release. Counterpart to __scrt_acquire_startup_lock (0x14003099c). Called during __scrt_common_main_seh after static/dynamic initializers complete. The __scrt_is_ucrt_dll_in_use gate check prevents double-unlocking when the UCRT is not in DLL form.
+### -- Signature Body Specification End --

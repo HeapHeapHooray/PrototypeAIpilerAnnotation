@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_140035ca8 | 0x140035ca8> - Size: 717
+### TAGS: [CRT, EXCEPTION, FH4, UNWIND, FRAME_HANDLER]
+### Overview: "FH4 unwind/state management. Iterates try block unwind map (UWMap4), dispatches to catch handlers via _CallSettingFrameEncoded/_CallSettingFrame. Manages per-thread exception state nesting (counter at +0x30)."
+### (param_1) - "longlong* - Establisher frame pointer"
+### (param_2) - "_xDISPATCHER_CONTEXT* - Dispatch context with image base and function entry"
+### (param_3) - "FuncInfo4* - FH4 function info structure (try block map, handler map)"
+### (param_4) - "int - State index or handler cookie"
+### Return: void
+### Special Notes: Called from __InternalCxxFrameHandler<class___FrameHandler4> (0x14003505c). Uses FH4::UWMap4::ReadEntry and FH4::UWMap4::getStateFromIterators. Handles unwind map iteration with compressed entry format via DAT_14005c8e0/DAT_14005c8f0 tables.
+### -- Signature Body Specification End --

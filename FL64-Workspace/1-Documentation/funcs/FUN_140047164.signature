@@ -1,0 +1,9 @@
+### FUN_140047164 | 0x140047164 - Size: 176
+### TAGS: [CRT, LOCALE, WSTRING, CONVERT, WCTOUL, Documented-1]
+### Overview: "Locale-aware wide string to unsigned long conversion wrapper. Calls FUN_1400469dc (wcstoul) with base 10 to parse a wide string. Manages locale context and GB18030 code page flags. On GB18030 locale, clears bit 1 at +0x3a8 in the locale data structure. Handles per-thread locale data fields at +0x20/+0x24 if the locale is non-'C'."
+### (param_1) - "longlong Input wide string pointer"
+### (param_2) - "undefined8 Locale/state parameter"
+### (param_3) - "undefined8 End pointer parameter"
+### (param_4) - "undefined4 Flags (upper byte: base override?)"
+### Return: uint - Parsed unsigned long value (from FUN_1400469dc)
+### Special Notes: Checks DAT_140074b6c for locale type. Calls FUN_1400469dc internally. Part of the CRT locale-aware string conversion infrastructure (wcstoul wrapper).

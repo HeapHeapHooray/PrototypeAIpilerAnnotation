@@ -1,0 +1,6 @@
+### __scrt_is_managed_app | 0x140031310 - Size: 82
+### TAGS: [CRT, STARTUP, MANAGED, DOTNET, Documented-1]
+### Overview: "CRT startup check for managed (.NET) application. Validates the PE header of the current process image: checks DOS signature (0x5A4D MZ), PE signature (0x4550), machine type (0x20B x64), optional header size (>= 0xF), and CLR header directory (param_3[0x3e] != 0). Returns 0x201 if managed, 0x0B or 0x00 if native."
+### Parameters: None
+### Return: ulonglong - 0x201 if managed app (CLR header present), otherwise 0x0B/0x00
+### Special Notes: Library function VS 2019 Release. Called by __scrt_common_main_seh during startup to determine if _cexit or cleanup should run. Checks IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR at piVar3[0x3e].

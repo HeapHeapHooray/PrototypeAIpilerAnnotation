@@ -1,0 +1,6 @@
+### FUN_140049990 | 0x140049990 - Size: 38
+### TAGS: [CRT, ACCESSOR, VALIDATION, ERRNO]
+### Overview: "Field accessor with NULL validation. Returns a 32-bit value from offset 0x18 of a struct. If pointer is NULL, sets doserrno to EINVAL (0x16) and calls invoke_watson before returning -1."
+### (param_1: longlong) - "Pointer to struct containing the field to read. NULL triggers error path."
+### Return: undefined4 - "32-bit value at offset 0x18, or 0xffffffff on NULL input."
+### Special Notes: Calls __doserrno() and FUN_140039b98 (invoke_watson) on NULL. Likely reads an error code or status field from a CRT or locale struct.

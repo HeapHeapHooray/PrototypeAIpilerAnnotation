@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### FUN_140048d2c | 0x140048d2c - Size: 39
+### TAGS: [CRT, LOWIO, SYNCHRONIZATION, CRITICAL_SECTION, Documented-1]
+### Overview: "LowIO handle table critical section leave wrapper. Leaves the critical section for a specific file handle by indexing into the per-handle lock table at DAT_140074d20. Complement of FUN_140048d04 (EnterCriticalSection). Uses the same handle indexing scheme: (index>>6) for group selection, (index & 0x3f) * 0x48 for per-handle offset."
+### (param_1: uint) - "File descriptor/handle index, used to locate the per-handle critical section"
+### Return: void
+### Special Notes: WARNING: Could not recover jumptable at 0x140048d4c. Twin of FUN_140048d04. Part of CRT lowio per-handle synchronization layer.

@@ -1,0 +1,8 @@
+### FUN_14003848c | 0x14003848c - Size: 140
+### TAGS: [CRT, PRINTF, HEX_CONVERSION, LOWERCASE, Documented-1]
+### Overview: "Integer to lowercase hexadecimal string conversion (printf helper). Converts an unsigned integer to hex digits with lowercase a-f. Writes digits right-to-left into a buffer determined by param_1+0x458 (heap buffer or inline at param_1+0x50). Stores digit count at param_1+0x48. Uses (bVar3 & 0xf) + 0x30 for digit conversion with lowercase letter handling."
+### (param_1) - "longlong: Format state structure (buffer pointer at +0x458 or +0x50, digit count at +0x30)"
+### (param_2) - "uint: Unsigned integer value to convert to hex"
+### (param_3) - "byte: Case flag (0=lowercase for FUN_14003848c)"
+### Return: void
+### Special Notes: Twin of FUN_140038640 (uppercase). Part of printf integer formatting for %x specifier. Uses right-to-left digit writing (least significant digit first). Buffer selection: if param_1+0x458 is non-NULL uses heap buffer, otherwise uses inline buffer size 0x200 at param_1+0x50.

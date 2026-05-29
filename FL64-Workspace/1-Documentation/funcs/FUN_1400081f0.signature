@@ -1,0 +1,11 @@
+### FUN_1400081f0 | 0x1400081f0 - Size: 382
+### TAGS: [UTILITY, STRING, NARROW, INSERT]
+### Overview: "Narrow string insert/replace at position. Inserts data at a specific byte offset (param_4) within a narrow SSO string, shifting existing data right. Similar to FUN_140001f30 (append with growth) but inserts at an arbitrary position instead of appending at the end. Moves trailing portion of old data after the inserted fill region. Handles SSO->heap transition and heap growth. Growth: max(needed|0xf, cap + cap/2)."
+### (param_1) - "undefined8*: Destination narrow string buffer struct"
+### (param_2) - "ulonglong: Extra byte count needed (insertion size)"
+### (param_3) - "undefined8: Source data to insert"
+### (param_4) - "ulonglong: Insertion offset within the current string"
+### (param_5) - "ulonglong: Fill/pad count after insert position"
+### (param_6) - "byte: Fill character for the new region"
+### Return: undefined8* - Updated buffer pointer
+### Special Notes: Uses FUN_140032d60 (memset) for fill, FUN_1400326b0 (memcpy) for data movement. FUN_140002280 for aligned large allocations. Throws FUN_140001310 or FUN_140039bb8 on overflow/error.

@@ -1,0 +1,7 @@
+### FUN_140058f36 | 0x140058f36 - Size: 9
+### TAGS: [CRT, EXCEPTION, FILTER, EH, Documented-1]
+### Overview: "C++ exception filter — stores an exception info pointer at param_2+0x28, reads the exception code from *param_1, and checks if it equals 0xE06D7363 (MSVC C++ exception code). Returns 1 if it is a C++ exception, 0 otherwise."
+### (param_1: undefined8*) - "Pointer to exception record or exception code"
+### (param_2: longlong) - "Filter state/output struct — stores pointer at +0x28, code at +0x24, result at +0x20"
+### Return: undefined4 - 1 if exception code == 0xE06D7363 (C++ exception), 0 otherwise
+### Special Notes: The magic value 0xE06D7363 is the MSVC C++ exception code (E06D7363 = "msc" | 0xE0000000). Used as an exception filter for distinguishing C++ exceptions from SEH. Size in binary: 44 bytes.

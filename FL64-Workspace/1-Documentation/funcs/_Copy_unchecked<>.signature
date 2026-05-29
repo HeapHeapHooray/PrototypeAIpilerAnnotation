@@ -1,0 +1,9 @@
+### _Copy_unchecked<> | 0x14000f19c - Size: 181
+### TAGS: [CRT, ALGORITHM, COPY, OSTREAMBUF, Documented-1]
+### Overview: "std::_Copy_unchecked<wchar_t*, ostreambuf_iterator> — MSVC 2019 algorithm. Copies a range of wchar_t elements [param_2, param_3) to an ostreambuf_iterator output. Handles buffer full detection by setting a failure flag on the iterator. Uses CFG dispatch (PTR__guard_dispatch_icall) for character output through the streambuf."
+### (param_1) - "undefined8* - Output iterator result (copy of param_4 state)"
+### (param_2) - "short* - Start of source wchar_t range"
+### (param_3) - "short* - End (exclusive) of source wchar_t range"
+### (param_4) - "undefined8* - ostreambuf_iterator state: [0]=stream buffer ptr, [1]=count/overflow flag"
+### Return: undefined8* - Updated iterator (param_1 filled with [param_4[0], param_4[1]])
+### Special Notes: Library: Visual Studio 2019 Release. Template instantiation for wchar_t. Uses streambuf overflow mechanism for output. When count reaches 0, sets failure flag (sets byte at param_4 to 1).

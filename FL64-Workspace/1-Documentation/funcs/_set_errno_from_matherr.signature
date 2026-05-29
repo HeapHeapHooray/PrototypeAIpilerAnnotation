@@ -1,0 +1,6 @@
+### _set_errno_from_matherr | 0x14004bb94 - Size: 46
+### TAGS: [CRT, MATH, ERRNO, ERROR]
+### Overview: "Sets the CRT errno based on the matherr return value. Called after a math error handler (matherr) processes a floating-point exception. If param_1 == 1, sets errno to 0x21 (EDOM — domain error). If param_1 == 2 or 3, sets errno to 0x22 (ERANGE — range error). Otherwise, no errno change."
+### (param_1: int) - "matherr return value: 1=EDOM, 2=ERANGE, 3=ERANGE"
+### Return: void
+### Special Notes: Library function matched to VS 2012/2015/2017/2019 Release. Part of the math error reporting pipeline. Called from FUN_14004b428 (math error handler wrapper).

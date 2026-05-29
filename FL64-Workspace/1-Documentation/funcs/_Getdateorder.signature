@@ -1,0 +1,6 @@
+### _Getdateorder | 0x14002fd0c - Size: 87
+### TAGS: [CRT, LOCALE, DATE, ORDER, Documented-1]
+### Overview: "Queries Windows locale date format order via GetLocaleInfoEx. Returns integer mapping: 0=MDY, 1=DMY, 2=YMD, 3=YDM. Part of MSVC CRT _Getdateorder library function."
+### Parameters: None
+### Return: int - 0=MDY (month/day/year), 1=DMY, 2=YMD, 3=YDM
+### Special Notes: Library function VS 2019 Release. Uses ___lc_locale_name_func for locale name, queries LOCALE_IDATE (0x22). Called by _Locimp constructors for locale facet initialization.

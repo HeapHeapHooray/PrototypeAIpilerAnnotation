@@ -1,0 +1,6 @@
+### __vcrt_FlsGetValue | 0x1400366bc - Size: 70
+### TAGS: [CRT, TLS, FIBER, FLS, WINAPI, Documented-1]
+### Overview: "CRT wrapper for FlsGetValue (Fiber Local Storage get). Uses FUN_1400364dc for dynamic API resolution of FlsGetValue. If available, calls via CFG dispatch. Falls back to TlsGetValue for backward compatibility on older Windows."
+### (param_1: undefined4) - "FLS index to query"
+### Return: void (value returned in RAX via FlsGetValue / TlsGetValue return)
+### Special Notes: Library function matched to VS 2019 Release. Twin of __vcrt_FlsFree (same pattern at 0x140036674). Together with __vcrt_FlsSetValue (0x140036704) and __vcrt_FlsFree, forms the complete FLS API wrapper set.

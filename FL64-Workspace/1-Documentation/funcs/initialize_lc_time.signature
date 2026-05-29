@@ -1,0 +1,7 @@
+initialize_lc_time | 0x140050ac4 - Size: 830
+TAGS: [CRT, LOCALE, TIME, INIT, LC_TIME]
+Overview: "Initializes __crt_lc_time_data structure with locale-specific weekday/month/AM-PM names and locale identifiers from the system locale. Called during locale facet construction."
+(param_1) - "__crt_lc_time_data* output time data structure to populate"
+(param_2) - "__crt_locale_data* source locale data with string table pointer"
+Return: bool - true on success, false if any FUN_14004cf34 call failed
+Special Notes: Ghidra library match: 'initialize_lc_time' from VS 2017/2019. Populates 7 short/long weekday names, 12 short/long month names, AM/PM strings (LCTYPE 0x28/0x29), and locale identifiers via FUN_14004cf34. Calls FUN_140045358 for string allocation. Data structure is 0x2b8+ bytes.

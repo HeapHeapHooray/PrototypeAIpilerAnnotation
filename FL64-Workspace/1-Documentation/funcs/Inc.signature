@@ -1,0 +1,6 @@
+## Inc | 0x14001d7b8 - Size: 103 lines
+### TAGS: [CRT, ITERATOR, ISTREAMBUF, WIDE, STREAM, Documented-1]
+### Overview: "std::istreambuf_iterator<unsigned_short/wchar_t>::_Inc() — Advances the wide-char istreambuf_iterator to the next character. If the stream buffer has data (sbumpc/sgetc not at EOF), decrements the buffer's read count and advances the read pointer. Reads the next character via the streambuf virtual function via CFG dispatch (PTR__guard_dispatch_icall). If EOF (-1) is reached, sets the iterator to null (param_1=0) and sets EOF flag byte (param_1+1=1)."
+### (this: longlong*) - "istreambuf_iterator state: [0]=streambuf_ptr, [1]=eof_flag (byte)"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release with two candidate types (wchar_t and unsigned_short). Uses PTR__guard_dispatch_icall for CFG-protected streambuf dispatch (sgetc/sbumpc). The streambuf structure has vtable at offset 0 with read pointer at +0x38 and buffer count at +0x50.

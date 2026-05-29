@@ -1,0 +1,8 @@
+### FUN_1400262d0 | 0x1400262d0 - Size: 82
+### TAGS: [CRT, CODECVT, WCHAR_TO_MBYTE, CONVERSION, Documented-1]
+### Overview: "Converts a single wide character (wchar_t) to multi-byte representation via _Wcrtomb. If the conversion does not produce exactly 1 byte, falls back to param_3 replacement character. Returns the byte followed by the _Wcrtomb return value. Part of std::codecvt<wchar_t,char,_Mbstatet>::do_out or similar facet."
+### (param_1: longlong) - "Codecvt _Cvtvec* passed to _Wcrtomb (at param_1+0x30)"
+### (param_2: wchar_t) - "Source wide character to convert"
+### (param_3: char) - "Replacement character used when _Wcrtomb returns != 1"
+### Return: undefined8 - Packed result: low byte = output char, upper bytes = _Wcrtomb return value
+### Special Notes: GS cookie protected. Calls _Wcrtomb with mbstate_t. When conversion fails (iVar1 != 1), uses param_3 as fallback byte.

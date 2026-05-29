@@ -1,0 +1,10 @@
+### do_narrow | 0x140026324 - Size: 17
+### TAGS: [CRT, LOCALE, CTYPE, NARROW, VS2019, Documented-1]
+### Overview: "std::ctype<unsigned_short>::do_narrow. Converts a range of wide characters to narrow (char) representation using _Wcrtomb. If conversion produces more than 1 byte, uses the default char param_4 as fallback."
+### (param_1) - "ctype facet object (this); locale conversion data at +0x30"
+### (param_2) - "Pointer to start of input wide character range"
+### (param_3) - "Pointer to end of input wide character range (exclusive)"
+### (param_4) - "Default narrow char to use when _Wcrtomb result != 1 byte"
+### (param_5) - "Output buffer for narrow characters (advanced as output is written)"
+### Return: wchar_t* - "Returns param_2 (advanced to param_3 on completion)"
+### Special Notes: Library match: Visual Studio 2019 Release. Uses mbstate_t and _Cvtvec for conversion state. Single-char-at-a-time conversion loop. /GS protected.

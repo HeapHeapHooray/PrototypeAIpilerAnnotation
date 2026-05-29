@@ -1,0 +1,7 @@
+### FUN_14003d93c | 0x14003d93c - Size: 8
+### TAGS: [CRT, STRTOD, WRAPPER, LOCALE, Documented-1]
+### Overview: "Thin wrapper around common_strtod_l<> with null locale (C locale). Parses a decimal string to double using only the 'C' locale, ignoring any locale-specific decimal separators. Parameterized with locale=0x0 which corresponds to the C locale (no thousand separators, '.' as decimal point)."
+### (param_1: longlong) - "Input string to parse (null-terminated decimal string)"
+### (param_2: longlong*) - "Output pointer for end-of-parse position (stored by common_strtod_l)"
+### Return: void - "Result is a void wrapper; actual parsed double value is handled through common_strtod_l internals"
+### Special Notes: Twin of FUN_14003d944 (identical template instantiation). Calls common_strtod_l<>(param_1, param_2, (__crt_locale_pointers *)0x0). Part of MSVC CRT string-to-double conversion pipeline. 8 bytes — one of the smallest functions in the binary.

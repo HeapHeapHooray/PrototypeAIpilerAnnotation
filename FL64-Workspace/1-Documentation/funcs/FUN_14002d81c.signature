@@ -1,0 +1,13 @@
+# FUN_14002d81c | 0x14002d81c - Size: 1384
+### TAGS: [LOCALE, TIME_PUT, STRFTIME, NARROW]
+### Overview: "time_put::do_put for narrow (char) characters. Same strftime-compatible format specifier handling as the wide variants (FUN_140023890/FUN_140023df8) but for byte-level character output. Uses ctype<char> facet for character classification. Calls FUN_14002a6e0 for numeric field extraction and FUN_14002a3ec for recursive composite format handling. Uses std::istreambuf_iterator<char>::equal for stream comparison."
+### (param_1) - "longlong* stream state"
+### (param_2) - "undefined8* output string buffer pointer"
+### (param_3) - "istreambuf_iterator<char>* input stream position"
+### (param_4) - "istreambuf_iterator<char>* end-of-stream sentinel"
+### (param_5) - "longlong formatting state (locale at +0x40)"
+### (param_6) - "uint* status flags"
+### (param_7) - "uint* time struct fields"
+### (param_8) - "char format specifier"
+### Return: undefined8* - pointer to filled output buffer
+### Special Notes: Narrow counterpart to FUN_140023890/FUN_140023df8 (wide) and FUN_14004171c (wide wstring). Completes the time_put::do_put triad: narrow char, wide ushort variant 1, wide ushort variant 2.

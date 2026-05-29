@@ -1,0 +1,8 @@
+# FUN_140032d60 | 0x140032d60 - Size: 360
+### TAGS: [CRT, MEMORY, MEMSET, AVX, OPTIMIZED]
+### Overview: "Optimized memset implementation. Fills memory with a byte pattern. Switch table for 0-16 byte fills, 128-byte aligned loop for larger fills, AVX non-temporal store path (vmovntdq) for very large copies with 256-byte loop. Two code paths: baseline and AVX (gate DAT_140074600 bit 1)."
+### (param_1) - "Destination buffer (undefined1(*)[16])"
+### (param_2) - "Fill byte value"
+### (param_3) - "Number of bytes to fill"
+### Return: undefined1(*)[16] - pointer to destination buffer
+### Special Notes: DAT_140074600 feature check gates AVX path. Two-tier implementation: AVX non-temporal for large, 16-byte aligned rep stosb for medium. Switch table for 0-16 bytes. __security_check_cookie protected.

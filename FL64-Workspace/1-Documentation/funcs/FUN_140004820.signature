@@ -1,0 +1,10 @@
+### FUN_140004820 | 0x140004820 - Size: 388
+### TAGS: [UTILITY, STRING, WIDE, FILL_INIT]
+### Overview: "Wide string fill/init with reallocation. Similar to FUN_1400020c0 but fills new space with a specific byte character via FUN_140032d60 (memset-like). Used for initializing wide string buffers with a fill character before appending data."
+### (param_1) - "SSO wide string struct (first qword = data pointer, [2] = size, [3] = capacity)"
+### (param_2) - "ulonglong: Extra space needed beyond current size"
+### (param_3) - "undefined8: Source data pointer (unused in this variant, always NULL)"
+### (param_4) - "ulonglong: Count of elements to fill with fill char"
+### (param_5) - "byte: Fill character to write into the new space"
+### Return: undefined8* - Updated buffer pointer
+### Special Notes: SSO threshold 7. Calls FUN_140001310 (xbadalloc on overflow), FUN_14003092c (malloc), FUN_1400326b0 (memcpy), FUN_140032d60 (memset fill), FUN_140039bb8 (invoke_watson on free alignment error), thunk_FUN_140039c30 (free old buffer).

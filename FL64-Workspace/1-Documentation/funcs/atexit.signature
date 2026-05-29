@@ -1,0 +1,6 @@
+### atexit | 0x140030bd4 - Size: 23
+### TAGS: [CRT, ATEXIT, ONEIXT, STARTUP, SHUTDOWN]
+### Overview: "Registers a function to be called at program exit (via _onexit). Library-matched VS 2019 Release."
+### (param_1: _func_5014*) - "Function pointer to register as atexit handler"
+### Return: int - "0 on success, -1 on failure (no table slots available)"
+### Special Notes: Wraps _onexit(). Returns (p_Var1 != 0) - 1: 0=success, -1=failure. The atexit table has a fixed number of slots tracked by DAT_140072008.

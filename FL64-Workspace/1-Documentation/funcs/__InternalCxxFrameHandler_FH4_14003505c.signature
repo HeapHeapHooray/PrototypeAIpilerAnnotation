@@ -1,0 +1,17 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <__InternalCxxFrameHandler<class___FrameHandler4> | 0x14003505c> - Size: 659
+### TAGS: [CRT, EXCEPTION, FH4, FRAME_HANDLER, DISPATCH]
+### Overview: "Top-level FH4 exception frame handler (__InternalCxxFrameHandler template instantiation). Validates exception record codes (C++ EH 0x19930520, collided unwind 0x19930522), dispatches to state management (FUN_140035ca8 for unwind), and returns ExceptionContinueSearch."
+### (param_1) - "EHExceptionRecord* - Exception record (code, flags, params)"
+### (param_2) - "__uint64* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_xDISPATCHER_CONTEXT* - Dispatch context (image base, function entry)"
+### (param_5) - "FuncInfo4* - FH4 function info structure (try block map, handler map)"
+### (param_6) - "int - Handler index or cookie"
+### (param_7) - "__uint64* - Handler frame pointer"
+### (param_8) - "uchar - Flags (bit 5=collided unwind)"
+### Return: _EXCEPTION_DISPOSITION - Always ExceptionContinueSearch (1) after dispatch
+### Special Notes: Library function from Visual Studio 2019 Release. Validates context record via __except_validate_context_record. Three exception code paths: C++ exception (0x19930520), collided unwind (0x19930522), and unwind (0x19930524). For collided unwinds, calls __FrameHandler4::StateFromIp and FrameUnwindToEmptyState. For normal unwinds, delegates to FUN_140035ca8. When param_5 byte 0 bit 5 (no-unwind flag) set and not a C++ EH code, returns ExceptionContinueSearch immediately.
+### -- Signature Body Specification End --

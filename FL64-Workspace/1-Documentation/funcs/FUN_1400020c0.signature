@@ -1,0 +1,10 @@
+### FUN_1400020c0 | 0x1400020c0 - Size: 100
+### TAGS: [UTILITY, STRING, APPEND_WIDE_GROW]
+### Overview: "Wide string append-with-growth. Reallocates the wide string buffer and appends data when capacity is insufficient."
+### (param_1) - "Destination wide string buffer"
+### (param_2) - "Extra space needed (beyond current size)"
+### (param_3) - "Capacity parameter for growth"
+### (param_4) - "Source wide character array to append"
+### (param_5) - "Number of wide chars to append"
+### Return: undefined8* - "Pointer to the updated destination buffer"
+### Special Notes: Wide string variant with growth factor 1.5x. Uses FUN_14003092c for allocation. New capacity is max(needed|7, old_cap*1.5).

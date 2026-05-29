@@ -1,0 +1,6 @@
+### FUN_1400591a0 | 0x1400591a0 - Size: 107
+### TAGS: [STATIC_INIT, CLEANUP, ENGINE, Documented-1]
+### Overview: "atexit handler for FLEngine_x64.dll. Frees the wide string buffer holding the DLL path at DAT_140072c10 if heap-allocated, validates sentinel, resets to empty SSO state."
+### () - No parameters
+### Return: void
+### Special Notes: Registered by FUN_140001030. Same pattern as FUN_140059130 (FLReWire) and FUN_140059210 (ILTools).

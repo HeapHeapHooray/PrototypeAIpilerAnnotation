@@ -1,0 +1,10 @@
+### Rep | 0x140021510 - Size: 176
+### TAGS: [LOCALE, NUM_PUT, REPEAT, OUTPUT, WIDE, Documented-1]
+### Overview: "std::num_put<unsigned_short>::_Rep — Fills an ostreambuf_iterator with a repeated wide character (unsigned short) a given number of times. Loops param_5 times writing param_4 into the output iterator. If the stream buffer has space (internal count > 0), writes directly and decrements count; otherwise dispatches through the virtual overflow method via CFG dispatch (PTR__guard_dispatch_icall). Returns the updated iterator state."
+### (this) - "num_put<unsigned_short>* facet context (unused in _Rep)"
+### (param_2) - "ostreambuf_iterator<unsigned_short>* output iterator (state struct: [0]=stream_ptr, [1]=sbuf_ptr)"
+### (param_3) - "ostreambuf_iterator<unsigned_short>* destination for iterator copy (returned as result)"
+### (param_4) - "ushort Fill character to repeat"
+### (param_5) - "longlong Repeat count"
+### Return: undefined8* - Updated copy of the output iterator (from param_3)
+### Special Notes: Identical structure to Rep at 0x140021460 (money_put variant) and _Rep at 0x14000cab8 (narrow char variant). All three use the same CFG dispatch pattern and overflow handling.

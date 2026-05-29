@@ -1,0 +1,9 @@
+### FUN_14000cb64 | 0x14000cb64 - Size: 138 lines
+### TAGS: [CRT, STRTOD, FLOAT, DOUBLE, CONVERSION]
+### Overview: "Double-precision string-to-float conversion wrapper with optional power multiplication. Saves and restores doserrno around the conversion call. Calls FUN_14003d93c to convert a character string (via param_1/param_2) into a double value. If param_3 is non-zero, multiplies the result by pow(param_3) using FUN_14003e120 (pow, 5351 lines). Stores the restored doserrno in param_4. Used as a thread-safe errno-preserving wrapper for locale string-to-double conversion."
+### (param_1) - "longlong Input string or string descriptor for conversion"
+### (param_2) - "longlong* Output buffer or end pointer for conversion result"
+### (param_3) - "int Optional power/multiplier parameter (0 = no multiplication)"
+### (param_4) - "ulong* Output: doserrno state after conversion"
+### Return: double - Converted (and optionally multiplied) double value
+### Special Notes: Decompilation pattern matches CRT _strtod family wrapper. The doserrno save/restore pattern ensures the caller's errno state is not corrupted by the conversion operation. The param_3 multiplier path calls FUN_14003e120 (pow) which uses AVX2/FMA3 hardware acceleration.

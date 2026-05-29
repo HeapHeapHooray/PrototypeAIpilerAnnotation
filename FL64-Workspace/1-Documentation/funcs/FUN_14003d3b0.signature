@@ -1,0 +1,7 @@
+### FUN_14003d3b0 | 0x14003d3b0 - Size: 1161
+### TAGS: [CRT, STRTOD, BIGINT, DIVISION, ARITHMETIC]
+### Overview: "Big integer division (schoolbook O(n^2)) for _strtod's arbitrary precision engine. Divides a multi-limb uint32 big integer by another, returning quotient. Handles single-limb fast path, normalization via leading zero bit shift, trial quotient estimation with overflow correction, and remainder propagation."
+### (param_1) - "uint* - Dividend big integer: [0]=limb count, [1..N]=limbs (little-endian). Modified in-place to store remainder."
+### (param_2) - "uint* - Divisor big integer: [0]=limb count, [1..M]=limbs (little-endian)"
+### Return: ulonglong - Quotient (as multi-limb integer returned via param_1 remainder and ulonglong return value; returns quotient value when divisor has 1 limb)
+### Special Notes: Core arithmetic engine for _strtod decimal-to-binary conversion. Uses uint32 limbs. Normalization shifts dividend/divisor by leading zeros of divisor. Trial quotient = top 2 limbs of dividend / top limb of divisor. Correction loop when trial quotient is too large. memcpy_s to zero remainder. Works with up to 115-limb (3680-bit) numbers.

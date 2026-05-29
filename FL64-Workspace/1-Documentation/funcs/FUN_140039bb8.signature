@@ -1,0 +1,6 @@
+### FUN_140039bb8 | FUN_140039bb8 - Size: 46
+### TAGS: [CRT, ERROR, WATSON, FATAL]
+### Overview: "Thin wrapper around _invoke_watson (FUN_140039be8) for fatal error reporting. Calls FUN_140039a2c with all NULL parameters, then _invoke_watson(NULL, NULL, NULL, 0, 0). This is the invoke_watson trampoline registered as the invalid parameter handler or used for immediate fatal error reports."
+### Parameters: None
+### Return: void (noreturn)
+### Special Notes: Identified as invoke_watson in the architectural diagram. Wrapped by _invoke_watson at 0x140039be8 (71 lines) which provides additional __fastfail capability. Already referenced in ARCHITECTURE.md section 4.

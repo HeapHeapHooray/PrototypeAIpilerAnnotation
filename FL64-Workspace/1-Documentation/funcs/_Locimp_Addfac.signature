@@ -1,0 +1,8 @@
+## _Locimp_Addfac | 0x14000c330 - Size: 234
+### TAGS: [CRT, LOCALE, FACET, LOCIMP]
+### Overview: "std::locale::_Locimp::_Locimp_Addfac. Adds a facet to a _Locimp locale implementation. Grows the facet array (realloc with 0x28 min capacity, min growth 0x28), initializes new slots to zero. Handles refcounting: if an existing facet at the target ID is non-null and its refcount > 0, decrements it. Stores the new facet pointer."
+### (param_1: _Locimp*) - "Locale implementation object with facet array at +0x10, count at +0x18"
+### (param_2: facet*) - "Facet to add (refcount incremented via guard dispatch)"
+### (param_3: __uint64) - "Facet ID (index into facet array)"
+### Return: void
+### Special Notes: Library function matched to VS 2019. Uses _Lockit for thread safety. Calls FUN_140007928 (noreturn) on realloc failure. CFG dispatch for facet refcount operations.

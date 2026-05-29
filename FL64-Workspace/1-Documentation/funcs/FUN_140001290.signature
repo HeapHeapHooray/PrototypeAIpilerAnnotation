@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### <FUN_140001290 | 0x140001290> - Size: 10
+### TAGS: [CRT, EXCEPTION, COPY_CTOR, BAD_ARRAY_NEW_LENGTH, Documented-1]
+### Overview: "std::bad_array_new_length copy constructor. Sets vtable to base std::exception (PTR_FUN_14005a4c8), zeroes fields [1] and [2], copies exception message data via __std_exception_copy from source+8 to dest+8, then updates vtable to derived type PTR_FUN_14005b378. Returns constructed object pointer."
+### (param_1: undefined8*) - "Destination exception object buffer"
+### (param_2: longlong) - "Source exception object to copy from"
+### Return: undefined8* - "Pointer to the constructed exception object (param_1)"
+### Special Notes: Uses vtable-switching pattern: base vtable during construction (so __std_exception_copy can safely throw), derived vtable after. Vtable PTR_FUN_14005b378 matches bad_array_new_length.
+### -- Signature Body Specification End --

@@ -1,0 +1,11 @@
+### FUN_1400484c4 | 0x1400484c4 - Size: 179
+### TAGS: [CRT, LOCALE, TIME, FORMAT, API_WRAPPER, Documented-1]
+### Overview: "Windows GetTimeFormat wrapper — dynamically resolves GetTimeFormatEx via FUN_140047f6c. If GetTimeFormatEx is available (Vista+), calls it directly via CFG dispatch. Otherwise, converts locale via FUN_140048828 to LCID and calls GetTimeFormatW (legacy). Formats a SYSTEMTIME according to locale and format flags."
+### (param_1) - "ushort* - Locale name (wide string) for formatting"
+### (param_2) - "DWORD - Time format flags (LOCALE_NOUSEROVERRIDE, etc.)"
+### (param_3) - "SYSTEMTIME* - Time value to format"
+### (param_4) - "LPCWSTR - Format picture string (NULL for system default)"
+### (param_5) - "LPWSTR - Output buffer for formatted time string"
+### (param_6) - "int - Output buffer size in characters"
+### Return: void - Result is in param_5 buffer (caller must check return via GetLastError or buffer contents)
+### Special Notes: Uses delayed loading pattern — tries modern API first, falls back to legacy. Calls FUN_140047f6c(10, \"GetTimeFormatEx\", ...) for dynamic resolution. CFG dispatch via PTR__guard_dispatch_icall_14005a3d0.

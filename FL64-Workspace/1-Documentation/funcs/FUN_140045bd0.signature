@@ -1,0 +1,9 @@
+## FUN_140045bd0 | 0x140045bd0 - Size: 100 lines
+### TAGS: [CRT, LOCALE, VALIDATION, STRING, ARRAY]
+### Overview: "Locale validation function that iterates a parameter array and validates each entry via FUN_140050060. Takes a locale string (param_1), a parameter block (param_2), a count of entries (param_3), and an array of callbacks/validators (param_4). Calls FUN_140050060 for each entry; if any validation fails, invokes _invoke_watson (noreturn)."
+### (param_1: short*) - "Locale/wide string data to validate"
+### (param_2: longlong) - "Locale parameter block/data pointer"
+### (param_3: int) - "Number of validation entries to process"
+### (param_4: undefined8) - "Array of validation callbacks or facet identifiers"
+### Return: void
+### Special Notes: Called from locale initialization chain. On validation failure, calls _invoke_watson which never returns. Likely part of locale facet validation.

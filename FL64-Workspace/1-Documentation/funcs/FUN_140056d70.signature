@@ -1,0 +1,6 @@
+# FUN_140056d70 | 0x140056d70 - Size: 1386
+### TAGS: [MATH, SQRT, FP_TRANSCENDENTAL, AVX2]
+### Overview: "sqrt(x) implementation with AVX2/FMA3 acceleration. Gate-checked via DAT_14007515c to select optimized vs baseline path. Extracts exponent via shift-right-0x34, performs range reduction, polynomial approximation with FMA instructions. Handles special values: NaN, Inf, zero, negative input."
+### (in_ZMM0) - "double input value (x) via SSE register"
+### Return: double - "square root result via in_ZMM0"
+### Special Notes: Uses vpsrlq/vpsubq/vcvtdq2pd/vpand/vpor/vfmadd213sd/vfmadd231sd/vfnmadd231sd/vfmsub213sd. Global gate DAT_14007515c selects baseline vs AVX2 path. Calls FUN_140057ae0 for error handling on invalid inputs. Identical gate-check pattern to FUN_14003e120 (pow) and FUN_14003f7c0 (pow variant), confirming /arch:AVX2 compilation. Polynomial tables at DAT_1400637f0 and DAT_140068680/DAT_140068e90.

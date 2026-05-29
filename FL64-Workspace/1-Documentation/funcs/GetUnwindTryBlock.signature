@@ -1,0 +1,8 @@
+### GetUnwindTryBlock | 0x1400333d0 - Size: 41
+### TAGS: [CRT, EXCEPTION, FH3, UNWIND, Documented-1]
+### Overview: "__FrameHandler3::GetUnwindTryBlock. Gets the establisher frame and returns the unwind try block index from the function info."
+### (param_1) - "__uint64*: Register frame/establisher context"
+### (param_2) - "_xDISPATCHER_CONTEXT*: Dispatcher context for the current frame"
+### (param_3) - "_s_FuncInfo*: Function information descriptor"
+### Return: int - "Unwind try block index from the function info structure"
+### Special Notes: Library-matched to Visual Studio 2017/2019 Release. Calls GetEstablisherFrame to resolve the frame pointer, then reads the try block index from param_3+0x1c (FuncInfo unwind data). Part of the FH3 (__FrameHandler3) C++ exception handling model.

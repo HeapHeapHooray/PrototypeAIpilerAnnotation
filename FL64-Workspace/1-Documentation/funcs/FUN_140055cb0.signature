@@ -1,0 +1,6 @@
+### FUN_140055cb0 | 0x140055cb0 - Size: 15
+### TAGS: [CRT, FP, CONTROL_WORD, BITMASK, Documented-1]
+### Overview: "Sets bit 22 (0x400000) on the input parameter. Likely a floating-point control word mask setter for the MCW_EM (exception mask) field."
+### (param_1: uint) - "Input value (likely current FP control word or mask)"
+### Return: uint - "Input value with bit 22 forced to 1"
+### Special Notes: Bit 22 (0x400000) in the FP control word corresponds to the DENORMAL exception mask bit in the MCW_EM field of _control87/_controlfp. Setting this bit masks (disables) denormal floating-point exceptions. This is a minimal inline-style helper used by the CRT math infrastructure.

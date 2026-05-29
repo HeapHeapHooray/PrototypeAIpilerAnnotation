@@ -1,0 +1,6 @@
+### _clearfp | 0x1400577a8 - Size: 110
+### TAGS: [CRT, FPU, MATH, STATUS, Documented-1]
+### Overview: "Clears the floating-point status register and returns the previous exception flags. Calls _get_fpsr() to read MXCSR/FP status, then _fclrf() to clear all sticky exception bits. Maps MXCSR exception bits (bits 0-5: IE, DE, ZE, OE, UE, PE) to _clearfp return format: bit 0 = precision, bit 1 = underflow, bit 2 = overflow, bit 3 = zero-divide, bit 4 = denormal, bit 0x80000 = denormal operand (bit 1 of MXCSR)."
+### (param_1) - "None (void function)"
+### Return: uint - Bitmask of cleared exception flags in _clearfp format
+### Special Notes: Library function matched to VS 2017/2019 Release. The bit mapping between MXCSR and _clearfp is: MXCSR bit 1 -> 0x80000, bit 0 -> 0x10, bit 2 -> 0x8, bit 3 -> 0x4, bit 4 -> 0x2, bit 5 -> 0x1.

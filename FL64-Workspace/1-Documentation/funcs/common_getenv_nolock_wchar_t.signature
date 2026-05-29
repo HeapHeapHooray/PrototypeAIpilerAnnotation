@@ -1,0 +1,6 @@
+### common_getenv_nolock<wchar_t> | 0x140055d74 - Size: 152 lines
+### TAGS: [CRT, ENV, WIDE, STRING, SEARCH, LIBRARY, Documented-1]
+### Overview: "MSVC CRT wide character getenv (no lock). Retrieves a wide environment variable by name. Gets the wide environment block via __dcrt_get_or_create_wide_environment_nolock(), then searches for 'name=value' pattern using _wcsnicoll case-insensitive comparison."
+### (param_1) - "wchar_t* - Name of the environment variable to look up"
+### Return: wchar_t* - Pointer to the value portion of the environment string (after '='), or NULL if not found
+### Special Notes: Library function matched to Visual Studio 2019 Release. No locking — caller must hold environment lock.

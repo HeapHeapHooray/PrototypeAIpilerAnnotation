@@ -1,0 +1,8 @@
+### FID_conflict__Getvals (std::_Mpunct<wchar_t>::_Getvals) | 0x14001d730 - Size: 135 lines
+### TAGS: [CRT, LOCALE, MONEYPUNCT, FACET_INIT, GETVALS]
+### Overview: "std::_Mpunct<wchar_t>::_Getvals — Initializes the monetary punctuation facet values for a locale. Reads the formatting flag at param_1 + 0x44 to select between positive (0) and negative (non-0) format. From the locale's lconv data (param_3): copies the decimal point, thousands separator, and digit grouping pattern into the moneypunct facet fields at +0x20, +0x28, and +0x30 respectively. Uses FUN_14001ffd4 for deep copy of each string. If the locale's grouping data is invalid (field at +0x56 >= 5), defaults to global DAT_1400696e8. Same fallback logic for thousands_sep and sign patterns."
+### (param_1) - "longlong _Mpunct<wchar_t>* Output moneypunct facet (fields: +0x18=decimal, +0x1a=thousands, +0x20=decimal ptr, +0x28=thousands ptr, +0x30=grouping, +0x44=pos/neg flag)"
+### (param_2) - "undefined8 Unused parameter"
+### (param_3) - "longlong lconv* C locale's lconv structure data (offsets: +0x68=neg format, +0x70=decimal, +0x78=decimal2, +0x80=grouping, +0x88=thousands, +0x90=sign)"
+### Return: void
+### Special Notes: Library function with multiple matches: VS 2015/2017/2019 _Mpunct<wchar_t>::_Getvals. Ghidra FID conflict due to different base names in different VS versions (with/without explicit <wchar_t> template parameter). Default values at DAT_1400696e8 (grouping) and DAT_14005c50c (negative sign) are used as fallbacks when locale data is missing. Called from moneypunct facet constructors during locale initialization.

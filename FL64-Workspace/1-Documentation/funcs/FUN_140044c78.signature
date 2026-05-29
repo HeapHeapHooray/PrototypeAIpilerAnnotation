@@ -1,0 +1,6 @@
+### FUN_140044c78 | 0x140044c78 - Size: 67
+### TAGS: [CRT, INIT, CLEANUP, CALLBACK, ITERATOR, Documented-1]
+### Overview: "CRT cleanup callback invoker (possibly __onexit/atexit internal). Sets up a local callback state structure with param_1 as the context argument. Configures local_res20=[2] as state/record count and local_res18=[2] as additional parameters. Calls operator()<>() on the prepared structure to invoke the registered cleanup function."
+### (param_1: undefined8) - "Context argument passed through to the cleanup callback via operator()<>"
+### Return: void
+### Special Notes: Likely part of the __onexit/atexit processing chain, invoked during CRT shutdown. The operator()<> template likely iterates a linked list or array of registered atexit/onexit function pointers and calls each one. The [2] values in local_res20 and local_res18 suggest a count of 2 remaining entries or a two-element record structure. Related to FUN_1400448d4 (environment cleanup) and FUN_140044998 (other teardown).

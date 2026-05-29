@@ -1,0 +1,8 @@
+### FUN_140032610 | 0x140032610 - Size: 110
+### TAGS: [CRT, STRING, MEMCHR, SSE, SIMD, Documented-1]
+### Overview: "Optimized memory scan function (memchr-like). Searches for a specific 4-byte pattern (param_2, treated as 4 repeated bytes) in a buffer of length param_3. Uses 16-byte SIMD-style unrolled comparison with parallel byte matching. Returns pointer to the first occurrence or NULL. The inner loop processes 16 bytes per iteration with byte-wise comparison and bitfield extraction to locate matches."
+### (param_1) - "char* Buffer to search"
+### (param_2) - "uint Byte pattern to find (repeated across 4 bytes)"
+### (param_3) - "ulonglong Length of buffer in bytes"
+### Return: char* - Pointer to first occurrence of pattern byte, or NULL if not found
+### Special Notes: Inner loop unrolled 16-wide with bitfield extraction via uVar2. Falls back to scalar byte-by-byte search for remaining <16 bytes after the SIMD loop. No SSE/AVX intrinsics visible — uses manual unrolling.

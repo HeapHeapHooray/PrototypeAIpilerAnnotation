@@ -1,0 +1,6 @@
+### __acrt_locale_free_time | 0x140050e04 - Size: 264
+### TAGS: [CRT, LOCALE, CLEANUP, TIME, Documented-1]
+### Overview: "Frees time locale data structure. Calls FUN_140050a90 for string table arrays (5 narrow groups: 7 short weekday, 7 long weekday, 12 short month, 12 long month, 2 AM/PM) and FUN_1400473d4 for individual pointers at +0x28..+0x57. Mirror of __acrt_locale_free_monetary for time data."
+### (param_1) - "Pointer to time locale data structure (__crt_locale_time_data or similar)"
+### Return: void
+### Special Notes: Library function matched to VS 2017/2019 Release CRT. Pairs with initialize_lc_time which populates these fields. The wide string tables at +0x2c..+0x57 are freed via FUN_140050a90.

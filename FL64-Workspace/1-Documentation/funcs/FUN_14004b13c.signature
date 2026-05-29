@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_14004b13c | 0x14004b13c> - Size: 24
+### TAGS: [CRT, SECURITY, CFG, GS, INTEGRITY_CHECK]
+### Overview: "Control Flow Guard / GS integrity check. Returns a boolean indicating whether a global state variable (DAT_140075140) equals the security cookie (DAT_140072020) OR-ed with 1. This verifies that the security cookie has been properly initialized and a specific state flag is set."
+### Parameters: None (void)
+### Return: bool - true if DAT_140075140 == (DAT_140072020 | 1), false otherwise
+### Special Notes: Used as a gate check by the math error reporting pipeline (FUN_14004b428) and possibly other CRT functions. The `| 1` ensures the check passes only when the cookie is initialized AND the lowest bit of the state variable is set, suggesting a two-condition verification.

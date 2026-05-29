@@ -1,0 +1,6 @@
+# FUN_140001270 | 0x140001270 - Size: 31
+### TAGS: [CRT, EXCEPTION, THROW, BAD_ARRAY_NEW_LENGTH, Documented-1]
+### Overview: "Throws std::bad_array_new_length by constructing the exception object via FUN_140001240 and calling _CxxThrowException with DAT_1400705b8 ThrowInfo."
+### (void) - "No parameters. The exception object is stack-allocated (local_28[5]) and thrown immediately."
+### Return: void (noreturn)
+### Special Notes: noreturn function. Calls FUN_140001240 (bad_array_new_length constructor) then _CxxThrowException. The ThrowInfo at DAT_1400705b8 contains the type descriptor and catch handler info for bad_array_new_length. Already documented previously; size corrected from 8 to 31 lines.

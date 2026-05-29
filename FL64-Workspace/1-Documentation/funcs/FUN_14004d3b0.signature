@@ -1,0 +1,5 @@
+### FUN_14004d3b0 | 0x14004d3b0 - Size: 8
+### TAGS: [CRT, GLOBAL, GETTER, VALUE, Documented-1]
+### Overview: "Returns the value of the global variable DAT_140075170 directly. Unlike the address-returning functions (FUN_14004d398, FUN_14004d3a0, FUN_14004d3a8) that return pointers, this function loads and returns the actual value stored at DAT_140075170."
+### Return: undefined8 - "Direct value of the global variable DAT_140075170"
+### Special Notes: No parameters. Unique among the 8-byte getters in that it returns the value (via MOV/LOAD instruction) rather than the address (via LEA). DAT_140075170 is adjacent to the timezone/error globals (DAT_140075160-0x140075168) and likely stores another CRT state value. 8 bytes — a single MOV instruction.

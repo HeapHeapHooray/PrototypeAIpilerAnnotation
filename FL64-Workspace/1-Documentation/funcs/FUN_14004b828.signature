@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <FUN_14004b828 | 14004b828> - Size: 5
+### TAGS: [CRT, MATH, FP, ADDITION, Documented-1]
+### Overview: "Floating-point addition helper. Returns the sum of two double values."
+### (param_1: double) - "First addend"
+### (param_2: double) - "Second addend"
+### Return: double - "Sum of param_1 + param_2"
+### Special Notes: Minimal 5-line wrapper. Used by the math error handling or float formatting pipeline. Likely a CRT helper for controlled double addition with predictable calling convention.
+### -- Signature Body Specification Start --

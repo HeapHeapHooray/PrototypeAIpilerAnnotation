@@ -1,0 +1,6 @@
+### FUN_1400023a0 | 0x1400023a0 - Size: 31
+### TAGS: [EXCEPTION, THROW, CRT, BAD_CAST]
+### Overview: "Constructs and throws a C++ exception of type std::bad_cast (or similar exception with 'bad conversion' message). Calls FUN_140002350 to initialize the exception object, then _CxxThrowException."
+### () - No parameters
+### Return: void
+### Special Notes: FUN_140002350 builds an exception object with vtable PTR_FUN_14005a4c8, the message string "bad conversion", and zero-initialized what() storage via __std_exception_copy. The ThrowInfo at DAT_140070600 identifies the exception type for the MSVC exception handling machinery.

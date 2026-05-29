@@ -1,0 +1,14 @@
+# __crtLCMapStringA | 0x14002f908 - Size: 765
+### TAGS: [CRT, LOCALE, STRING_MAPPING, LCMAPSTRING]
+### Overview: "Locale-aware ANSI string mapping via LCMapStringEx. Converts ANSI source to wide chars via MultiByteToWideChar, applies locale mapping via LCMapStringEx, converts back to ANSI via WideCharToMultiByte. Used by ctype code page initialization (FUN_14004074c) for upper/lower case mapping table population. Handles heap vs stack allocation based on buffer size (>0x400 threshold)."
+### (_Plocinfo) - "_locale_t - Locale info pointer for the mapping operation"
+### (_LocaleName) - "LPCWSTR - Locale name for LCMapStringEx"
+### (_DwMapFlag) - "DWORD - LCMapString mapping flags (e.g., LCMAP_UPPERCASE, LCMAP_LOWERCASE)"
+### (_LpSrcStr) - "LPCSTR - Source ANSI string to map"
+### (_CchSrc) - "int - Source string length in chars"
+### (_LpDestStr) - "LPSTR - Destination ANSI string buffer"
+### (_CchDest) - "int - Destination buffer capacity in chars"
+### (_Code_page) - "int - Code page for MB→WC conversion (0=use locale default)"
+### (_BError) - "BOOL - Error handling flag"
+### Return: int - Number of chars written to destination, or 0 on error
+### Special Notes: Called from FUN_14004074c for _Getctype code page table initialization. Uses stack allocation (alloca_probe) for buffers ≤ 0x400 bytes, malloc for larger. Part of __acrt_LCMapStringA wrapper.

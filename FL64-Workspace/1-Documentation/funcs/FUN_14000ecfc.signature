@@ -1,0 +1,6 @@
+### FUN_14000ecfc | 0x14000ecfc - Size: 51
+### TAGS: [CRT, LOCALE, GLOBAL, DESTRUCTOR, CLEANUP, Documented-1]
+### Overview: "Destructor/setter for the global locale. Acquires the locale lock (via _Lockit), deletes the current global locale at DAT_140073d90 via _Deletegloballocale, sets the global to NULL, then releases the lock. Registered as an atexit cleanup handler by _Setgloballocale."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Registered via FUN_14002f8cc by _Setgloballocale on first invocation. Paired with _Setgloballocale (setter) and FUN_140001090/FUN_1400010c8 (_Init_locks locale lock init).

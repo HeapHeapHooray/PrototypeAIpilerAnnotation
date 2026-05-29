@@ -1,0 +1,6 @@
+### FUN_140058eb5 | 0x140058eb5 - Size: 21
+### TAGS: [CRT, CLEANUP, DEALLOCATE, ATEXIT, HANDLER, TWIN]
+### Overview: "Atexit cleanup handler that delegates to FUN_140032368. Identical twin of FUN_140058e7c."
+### (param_1: undefined8*) - "Pointer to a resource or structure to clean up, forwarded to FUN_140032368"
+### Return: void
+### Special Notes: Identical to FUN_140058e7c (same function body FUN_140032368(param_1)). Both are separate atexit registrations for different resource instances. The twin pair represents template instantiation duplication from different CRT translation units.

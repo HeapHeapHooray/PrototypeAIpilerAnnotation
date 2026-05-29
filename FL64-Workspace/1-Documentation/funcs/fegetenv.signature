@@ -1,0 +1,6 @@
+### fegetenv | 0x140056bf0 - Size: 32
+### TAGS: [CRT, MATH, FP, ENVIRONMENT, IEEE754]
+### Overview: "Saves the current floating-point environment. Stores the FP control word (via FUN_1400554d4) and status word (via FUN_1400555b8) into a 2-element output buffer. Returns 0."
+### (param_1: uint*) - "2-element output buffer: [0]=control word, [1]=status word"
+### Return: undefined8 - "0 on success (always returns 0)"
+### Special Notes: Library-matched VS 2019 Release. Used by feholdexcept (0x140056c5c) in the _ecvt_s pipeline.

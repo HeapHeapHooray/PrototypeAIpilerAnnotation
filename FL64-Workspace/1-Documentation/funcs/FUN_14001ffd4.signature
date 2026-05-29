@@ -1,0 +1,6 @@
+### FUN_14001ffd4 | 0x14001ffd4 - Size: 106
+### TAGS: [UTILITY, STRING, WIDE, COPY]
+### Overview: "Wide string duplication (wcsdup equivalent). Measures wide string length of param_1, allocates (len+1)*2 bytes via _calloc_base, copies data via FUN_1400326b0 (memcpy), and returns new pointer. On OOM, calls FUN_140007928 (xalloc, noreturn)."
+### (param_1) - "Source null-terminated wide string"
+### Return: undefined8* - pointer to newly allocated copy
+### Special Notes: _calloc_base ensures zero-initialized memory. strlen loop measures null-terminated wide char count. xalloc on failure.

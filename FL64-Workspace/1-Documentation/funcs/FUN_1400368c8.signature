@@ -1,0 +1,9 @@
+### FUN_1400368c8 | 0x1400368c8 - Size: 377
+### TAGS: [CRT, STRING, ANSI_TO_WIDE, CONVERSION, CACHE]
+### Overview: "ANSI string to wide string conversion with result caching. Converts an ANSI/multi-byte string (param_1) to a wide character string using __acrt_MultiByteToWideChar, storing the result in a managed buffer at param_2. If the buffer is large enough, reuses it; otherwise frees old buffer, allocates a new one via _malloc_base, and stores the converted result. Handles empty input strings by allocating a minimal 2-byte buffer or setting the existing buffer to empty string. The cache at param_2 tracks: +0x10 (data pointer), +0x18 (capacity in wide chars), +0x20 (used length - 1), +0x28 (owns flag)."
+### (param_1) - "LPCSTR: Input ANSI/multi-byte null-terminated string"
+### (param_2) - "longlong: Output cache structure pointer (buffer metadata at +0x10,+0x18,+0x20,+0x28)"
+### (param_3) - "undefined8: Unused/reserved parameter"
+### (param_4) - "UINT: Code page identifier for MultiByteToWideChar conversion"
+### Return: uint - 0 on success, 0xc (ENOMEM) on allocation failure, or OS error code
+### Special Notes: Calls FUN_1400473d4 to free old buffers. Uses __acrt_MultiByteToWideChar for conversion. Sets errno via __doserrno on failure. Called by FUN_14004e8e4 (directory search) for path conversion.

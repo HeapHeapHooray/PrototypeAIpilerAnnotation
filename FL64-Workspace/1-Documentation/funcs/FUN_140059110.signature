@@ -1,0 +1,6 @@
+### FUN_140059110 | 0x140059110 - Size: 31
+### TAGS: [CRT, EXCEPTION, SEH, FILTER, CHECK]
+### Overview: "Exception code filter helper. Checks if the integer pointed to by the first qword of param_1 equals -0x3ffffffb (0xC0000005 = STATUS_ACCESS_VIOLATION). Returns true if the exception code is an access violation."
+### (param_1: undefined8*) - "Pointer to an exception record or EXCEPTION_POINTERS struct. The first qword is expected to be the exception code."
+### Return: bool - true if exception code == STATUS_ACCESS_VIOLATION (0xC0000005), false otherwise
+### Special Notes: This is an SEH filter function used by __try/__except blocks to determine if a crash was caused by a null pointer dereference or other access violation. -0x3ffffffb in two's complement 32-bit (truncated) equals 0xC0000005, the NTSTATUS code for STATUS_ACCESS_VIOLATION. The indirection (*param_1) suggests param_1 points to an EXCEPTION_POINTERS or exception record pointer.

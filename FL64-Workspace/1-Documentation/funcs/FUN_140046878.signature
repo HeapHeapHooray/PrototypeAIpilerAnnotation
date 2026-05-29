@@ -1,0 +1,7 @@
+### FUN_140046878 | 0x140046878 - Size: 142
+### TAGS: [CRT, STRING, WIDE, COPY, SECURE, Documented-1]
+### Overview: "Secure wide string copy into a fixed buffer. Validates source string metadata (size must be 4, auxiliary field must be 0), then copies via FUN_140050fa8 (wcsncpy_s) into param_1+0x120 with capacity 0x55. Calls _invoke_watson on failure."
+### (param_1) - "longlong: Destination structure with wide string buffer at +0x120"
+### (param_2) - "longlong*: Source wide string descriptor ([0]=pointer, [1]=length, [2]=flags)"
+### Return: ulonglong - "Non-zero on success, noreturn (_invoke_watson) on failure"
+### Special Notes: Safe wrapper around wcsncpy_s. Requires source length to be exactly 4 and auxiliary field to be 0. Calls _invoke_watson on buffer overflow or null pointer. First copies a known-safe string (DAT_14005c50c) before copying the actual source for defensive initialization.

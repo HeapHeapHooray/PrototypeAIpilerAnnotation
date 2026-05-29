@@ -1,0 +1,9 @@
+# FUN_140037a58 | 0x140037a58
+## Size: 168 lines
+## Tags: [CRT, MEMORY, BUFFER, RESIZE, Documented-1]
+## Overview: "Buffer resize helper for CRT internal structures. Checks if the current buffer size (param_1+0x400) can accommodate 2*param_2 bytes (with a minimum threshold of 0x401 bytes for zero-buffer case). If resize is needed, allocates a new buffer via _malloc_base, copies data via FUN_1400473d4, and updates the buffer pointer and size fields. Returns false with errno=0xc if param_2 >= 0x8000000000000000 (overflow guard)."
+## (param_1) - "longlong — Structure with buffer metadata: +0x400=current capacity, +0x408=current buffer pointer"
+## (param_2) - "ulonglong — Number of elements to accommodate (bytes = elements * 2, since elements are ushort/wchar_t sized)"
+## (param_3) - "longlong — Error state structure pointer (offset +0x30 stores error flag, +0x2c stores error code)"
+## Return: bool - true on success (buffer already sufficient or reallocated), false on overflow/error
+## Special Notes: Uses _malloc_base directly (not the malloc_wrapper at FUN_14003092c). Minimum allocation size is 0x402 bytes. The param_2*2 overflow guard at 0x8000000000000000 prevents wraparound. Resets the old buffer reference via FUN_1400473d4 after reallocation.

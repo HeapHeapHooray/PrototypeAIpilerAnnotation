@@ -1,0 +1,6 @@
+FUN_140044644 | 0x140044644 - Size: 282
+TAGS: [CRT, ENVIRONMENT, INIT, WCHAR]
+Overview: "CRT environment block parser. Parses a double-null-terminated wide string environment block (from GetEnvironmentStringsW format) into an array of string pointers. Skips entries starting with '=' (internal Windows current-directory entries). Allocates and copies each non-skip entry via wcscpy_s into individually malloced buffers. Returns a _calloc_base-allocated NULL-terminated array of pointers."
+(param_1) - "wchar_t* input environment block (VAR1=val1\\0VAR2=val2\\0\\0 double-null format)"
+Return: undefined8* - pointer to NULL-terminated array of environment string pointers, or NULL on allocation failure
+Special Notes: Calls _calloc_base for main array and per-entry buffers. Calls _invoke_watson on wcscpy_s failure (noreturn). Uses free_environment<> template for cleanup on allocation failure. Called during CRT initialization to populate _wenviron global. Part of the __acrt_initialize_environment pipeline.

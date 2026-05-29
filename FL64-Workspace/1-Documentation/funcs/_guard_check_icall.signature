@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <_guard_check_icall | 140007530> - Size: 3
+### TAGS: [CRT, SECURITY, CFG, GUARD, Documented-1]
+### Overview: "Control Flow Guard (CFG) call target validation. Verifies that an indirect call target is a valid code address. If valid, returns without side effects. If invalid, triggers a security failure. This specific instance is the ICALL check — validates function pointers at call time using CFG bitmap."
+### Parameters: None (void) - "The actual target address is passed implicitly via the CFG check instruction in the caller"
+### Return: void
+### Special Notes: MSVC /guard:cf compiled function. Library-matched VS 2017/2019 Release. Used by PTR__guard_dispatch_icall which checks every indirect call target against the valid-call-target bitmap.
+### -- Signature Body Specification Start --

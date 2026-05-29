@@ -1,0 +1,7 @@
+### ReadEntry | 0x1400361a0 - Size: 158
+### TAGS: [CRT, EH, FH4, UWMAP4, EXCEPTION, COMPRESSED, Documented-1]
+### Overview: "FH4::UWMap4::ReadEntry — Reads a compressed try-block mapping entry from FH4 exception handling data. Decompresses bitfield-packed entries using tables DAT_14005c8e0/DAT_14005c8f0. Extracts type index (0-3), handler count, and optional catch block information from the packed UWMap4 structure."
+### (this) - "UWMap4*: pointer to structured exception handling data (stores results at +0x10, +0x14, +0x18, +0x1c)"
+### (param_1) - "uchar**: pointer to current position in compressed byte stream (updated in-place)"
+### Return: void (results stored in this fields)
+### Special Notes: Type index at this+0x14 (0=no handler, 1/2=has catch block, 3=cleanup). Handler count at this+0x10. Catch block address at this+0x18 for types 1/2. Additional offset at this+0x1c for types 1/2. Library-matched: VS 2019 Release, FH4 exception handler.

@@ -1,0 +1,9 @@
+### __GSHandlerCheck | 0x140030e58 - Size: 29
+### TAGS: [CRT, SECURITY, GS, SEH, EXCEPTION, Documented-1]
+### Overview: "/GS handler check for SEH exception handling (VS 2017/2019 Release). Calls __GSHandlerCheckCommon(param_2, param_4) to validate the security cookie during stack unwinding, then returns 1 (success). Registered in the exception handler table for functions protected by /GS."
+### (param_1: undefined8) - "Exception record pointer (unused)"
+### (param_2: undefined8) - "Establisher frame pointer (forwarded to __GSHandlerCheckCommon)"
+### (param_3: undefined8) - "Context record pointer (unused)"
+### (param_4: longlong) - "Cookie/linkage value (forwarded to __GSHandlerCheckCommon)"
+### Return: undefined8 - 1 (indicates the exception was handled / GS check passed)
+### Special Notes: Library function matched to Visual Studio 2017 and 2019 Release. Ensures the /GS security cookie has not been corrupted during exception unwinding. Registered as the exception handler for /GS-protected functions.

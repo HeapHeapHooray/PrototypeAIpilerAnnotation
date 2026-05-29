@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <_onexit | 140030b98> - Size: 58
+### TAGS: [CRT, ATEXIT, CLEANUP, REGISTRATION, Documented-1]
+### Overview: "Registers a function to be called at program exit (MSVC _onexit). Uses _register_onexit_function or fallback initialization path."
+### (_Func: _onexit_t) - "Function pointer to register as exit handler"
+### Return: _onexit_t - "Returns _Func on success, NULL on failure"
+### Special Notes: Library-matched VS 2019 Release. If DAT_1400745c8 == -1 (uninitialized), calls FUN_140044c68 to initialize first. Otherwise delegates to _register_onexit_function.
+### -- Signature Body Specification End --

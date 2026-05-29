@@ -1,0 +1,6 @@
+### FUN_140043fb8 | 0x140043fb8 - Size: 111
+### TAGS: [CRT, MANAGED, SHUTDOWN, MSCOREE, Documented-1]
+### Overview: "Managed application exit handler. Loads mscoree.dll (.NET runtime) via GetModuleHandleExW and resolves CorExitProcess. If CorExitProcess is available, calls it with param_1 as the exit code. Frees mscoree.dll reference afterward. Implements clean shutdown for managed (C++/CLI) applications linked with this CRT."
+### (param_1) - "Exit code to pass to CorExitProcess"
+### Return: void
+### Special Notes: Library function. Uses CFG dispatch (PTR__guard_dispatch_icall_14005a3d0) for calling CorExitProcess. Called from __scrt_common_main_seh during managed app detection path.

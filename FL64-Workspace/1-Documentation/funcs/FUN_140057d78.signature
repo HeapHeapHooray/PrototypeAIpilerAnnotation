@@ -1,0 +1,7 @@
+### FUN_140057d78 | 0x140057d78 - Size: 173
+### TAGS: [CRT, STRING, WIDE, SEARCH, SSE42, Documented-1]
+### Overview: "Wide string character search with SSE4.2 acceleration. Searches for a ushort character in a wide string using pcmpistri (SSE4.2 packed compare implicit length string). Three paths: (1) Fast SIMD path when DAT_140072030 > 1 — uses pcmpistri with 0x41 (equal each, implicit length) and 0x15 (ranges detect) flags to find character matches in 16-byte chunks. (2) Alignment fallback — handles misaligned pointers by scanning byte-by-byte until alignment. (3) Slow path — byte-by-byte fallback when SIMD is unavailable. Returns pointer to matching character or NULL."
+### (param_1) - "undefined1 (*) [16] Input wide string (as 16-byte aligned or unaligned pointer)"
+### (param_2) - "ushort Character to search for"
+### Return: undefined1 (*) [16] - Pointer to matching character, or NULL if not found
+### Special Notes: Uses SSE4.2 pcmpistri instruction. DAT_140072030 gates SIMD path (> 1 enables SIMD). Has three distinct code paths: SIMD (fast), alignment fallback (medium), byte-by-byte (slow). The pcmpistri with flag 0x41 does equal-each comparison with implicit length (null-terminated), and flag 0x15 does ranges detect for null terminator.

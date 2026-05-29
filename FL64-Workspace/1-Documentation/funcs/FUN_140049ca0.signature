@@ -1,0 +1,9 @@
+### FUN_140049ca0 | 0x140049ca0 - Size: 224 lines
+### TAGS: [CRT, LOCK, ITERATOR, GLOBAL, INIT, Documented-1]
+### Overview: "CRT global data iterator with locking. Acquires a lock (via __acrt_lock using param_2 as lock ID). Iterates over a global pointer array from DAT_140075130 to DAT_140075130 + DAT_140075128 (array length). For each non-null entry, checks flags at offset +0x14: if ((flags >> 0xd & 1) != 0) and ((flags & 3) == 2 && (flags & 0xc0) != 0) or ((flags >> 0xb & 1) != 0), calls FUN_140049c04 with context data. Otherwise increments a counter stored at *param_3[0]. Releases lock via __acrt_unlock."
+### (param_1) - "undefined8 — unused context parameter (placeholder)"
+### (param_2) - "int* — lock ID for __acrt_lock/__acrt_unlock"
+### (param_3) - "undefined8* — [0]=counter_ptr, [1]=data_param1, [2]=data_param2 passed to FUN_140049c04"
+### (param_4) - "int* — secondary lock identifier (passed to __acrt_unlock)"
+### Return: void
+### Special Notes: This appears to be a CRT cleanup/purge function that iterates over per-thread or global locale/cache data structures, calling an action function (FUN_140049c04) on entries matching specific flag patterns. The counter tracks how many entries were skipped (non-matching). Part of CRT termination sequence.

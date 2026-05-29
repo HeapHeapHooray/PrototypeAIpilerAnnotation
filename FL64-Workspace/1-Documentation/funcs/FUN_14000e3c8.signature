@@ -1,0 +1,11 @@
+### FUN_14000e3c8 | 0x14000e3c8 - Size: 572
+### TAGS: [LOCALE, NUM_PUT, FORMATTING, NARROW]
+### Overview: "num_put::do_put (narrow char via ostreambuf_iterator) - Named namespace-qualified num_put::do_put variant. Type signature: std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char>>>. Checks (flags & 0x4000) path: direct iterator write vs locale facet formatting. Uses use_facet<> for ctype retrieval, std::num_put::_Rep for padding, std::num_put::_Put for character output. Handles field width at param_4+0x28."
+### (param_1) - "num_put<char,ostreambuf_iterator<char,char_traits<char>>>*: Stream/output state"
+### (param_2) - "undefined8: Output buffer"
+### (param_3) - "undefined8*: Packed input/output SSO string buffer (4 ints)"
+### (param_4) - "longlong: Formatting state with locale at +0x40"
+### (param_5) - "undefined1: Padding character"
+### (param_6) - "byte: Flag selector (locale path choice)"
+### Return: undefined8 - "param_2 (output buffer reference)"
+### Special Notes: Namespace-qualified calls: std::num_put<...>::_Rep and ::_Put. CFG dispatch via PTR__guard_dispatch_icall. Security cookie (/GS) protected. Most explicitly named num_put::do_put in the binary.

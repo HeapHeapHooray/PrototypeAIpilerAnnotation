@@ -1,0 +1,7 @@
+### FUN_140002940 | 0x140002940 - Size: 337
+### TAGS: [CRT, STRING, WSTRING, ASSIGN, COPY]
+### Overview: "Wide string (wstring-like) assignment from narrow character source. Copies wide characters from a source string into a SSO-capable wide string buffer. Uses FUN_140003400 for string initialization and FUN_1400037b0 for narrow-to-wide conversion. SSO threshold 15 (0xf). Handles heap cleanup with sentinel verification via thunk_FUN_140039c30 (free). /GS protected."
+### (param_1) - "longlong******* - Destination wide string SSO buffer (32-byte struct)"
+### (param_2) - "undefined8* - Source string descriptor/struct to copy from"
+### Return: longlong******* - pointer to filled destination buffer
+### Special Notes: SSO threshold 15. Calls FUN_140003400 (wide string ctor) and FUN_1400037b0 (narrow input processor). Heap sentinel check before free (0xfff+1U check). Locks/unlocks via FUN_140003310 on exit. Part of MSVC wstring construction utility layer.

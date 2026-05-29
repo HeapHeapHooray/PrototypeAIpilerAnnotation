@@ -1,0 +1,11 @@
+### FUN_1400278e8 | 0x1400278e8 - Size: 628
+### TAGS: [LOCALE, NUM_PUT, FORMATTING, NARROW]
+### Overview: "num_put::do_put (narrow char, variant 1) - Formats numeric output to SSO string buffer. Checks formatting flags at param_4+0x18, dispatches via guard_dispatch_icall. Uses use_facet<> for locale ctype retrieval, Rep() for output padding, Put() for character placement. Has two paths based on (flags & 0x4000) == 0 check — direct iterator write or full locale-aware facet formatting."
+### (param_1) - "longlong*: Stream/output state"
+### (param_2) - "undefined8*: Output buffer (returned)"
+### (param_3) - "undefined8*: Packed input/output SSO string buffer"
+### (param_4) - "longlong: Formatting state with locale at +0x40"
+### (param_5) - "short: Padding/fill character"
+### (param_6) - "char: Flag selector (locale path choice)"
+### Return: undefined8* - "Filled output buffer pointer"
+### Special Notes: Uses security_check_cookie (/GS). CFG dispatch via PTR__guard_dispatch_icall_14005a3c8. SSO string buffer managed inline. Calls FUN_1400215c0 for cleanup. Twin variant of FUN_140028444.

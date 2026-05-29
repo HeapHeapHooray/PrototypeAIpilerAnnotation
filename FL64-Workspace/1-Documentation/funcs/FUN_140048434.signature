@@ -1,0 +1,9 @@
+### FUN_140048434 | 0x140048434 - Size: 143
+### TAGS: [CRT, LOCALE, API_BRIDGE, GetLocaleInfoEx, Documented-1]
+### Overview: "Locale information query bridge. Attempts to use GetLocaleInfoEx via dynamic API resolution (FUN_140047f6c); falls back to GetLocaleInfoW with LCID conversion via FUN_140048828 when the modern API is unavailable."
+### (param_1) - "ushort*: Wide-char locale name string (e.g., L'en-US')"
+### (param_2) - "LCTYPE: Locale information type constant (e.g., LOCALE_SLANGUAGE, LOCALE_SENGCOUNTRY)"
+### (param_3) - "LPWSTR: Output buffer for locale information string"
+### (param_4) - "int: Output buffer size in wide characters"
+### Return: void - "Results written to param_3 output buffer"
+### Special Notes: Uses FUN_140047f6c(7, 'GetLocaleInfoEx', ...) for dynamic API resolution. CFG dispatch via PTR__guard_dispatch_icall_14005a3d0 for the GetLocaleInfoEx call path. Part of __acrt_eagerly_load_locale_apis bridge layer.

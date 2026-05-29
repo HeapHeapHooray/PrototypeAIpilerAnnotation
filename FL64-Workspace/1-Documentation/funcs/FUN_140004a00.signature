@@ -1,0 +1,6 @@
+### FUN_140004a00 | 0x140004a00 - Size: 341
+### TAGS: [UTILITY, STRING, DESTRUCTOR, CLEANUP, SSO]
+### Overview: "Destructor/cleanup function for a struct containing 4 wide string SSO members. Frees heap-allocated buffers for 4 wide string fields at offsets 0, 4, 8, 12 (in 16-byte qword units = +0x00, +0x40, +0x80, +0xc0 bytes from param_1). For each field: if capacity > 7 (heap-allocated), calls thunk_FUN_140039c30 (free) with sentinel corruption check via FUN_140039bb8. Resets each field to empty SSO state: capacity=7, size=0, null-terminates inline buffer."
+### (param_1) - "longlong* pointer to struct containing 4 wide SSO strings"
+### Return: void
+### Special Notes: Cleanup pattern matches locale facet or locale name cache structure with 4 wstring members. Invoke_watson on heap sentinel corruption for each field independently. Calls thunk_FUN_140039c30 for heap deallocation.

@@ -1,0 +1,7 @@
+## equal | 0x140028dd4 - Size: 230
+### TAGS: [CRT, ITERATOR, STREAM, COMPARISON]
+### Overview: "std::istreambuf_iterator<unsigned_short>::equal/std::istreambuf_iterator<wchar_t>::equal. Compares two istreambuf_iterators for equality. Lazily reads a character from each iterator if not yet cached. Two iterators are equal if both are at end (null internal pointer) or both have valid internal pointers."
+### (param_1: longlong*) - "First iterator (internal buffer at [0], cached char at [10], cached flag at [9])"
+### (param_2: longlong*) - "Second iterator to compare against"
+### Return: undefined1 - "1 (true) if equal, 0 (false) if not"
+### Special Notes: Library function matched to VS 2019 (2 matches: unsigned_short and wchar_t variants). Lazy character read from internal buffer at *(*ptr + 0x38). EOF (-1) sets internal pointer to null. CFG dispatch for _Getc() call.

@@ -1,0 +1,8 @@
+# FUN_140005480 | 0x140005480 - Size: 2276
+### TAGS: [APPLICATION, PATH, REGISTRY, DLL]
+### Overview: "Image-Line shared DLL path resolver. Uses GetModuleFileNameW to get FL64.exe path, reads HKCU/HKLM Software\\Image-Line\\Shared\\Paths\\Shared DLLs from registry via RegOpenKeyExW/RegQueryValueExW. Constructs full path to shared DLL directory by merging registry value with static DLL name (e.g. ILTools_x64.dll). Changes current working directory to resolved path. Returns resolved path string in output buffer."
+### (param_1) - "undefined8* output SSO wide string buffer for resolved path"
+### (param_2) - "undefined8 unused"
+### (param_3) - "undefined8 unused"
+### Return: undefined8* - pointer to filled output buffer with shared DLL path
+### Special Notes: Calls GetFileAttributesW to verify path existence. Calls RegOpenKeyExW/RegQueryValueExW/RegCloseKey. Calls SetCurrentDirectoryW. Uses FUN_1400014f0 (GetModulePath) and FUN_1400020c0 (wstring assign grow).

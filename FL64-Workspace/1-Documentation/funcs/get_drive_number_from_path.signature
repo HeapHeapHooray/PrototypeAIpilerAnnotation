@@ -1,0 +1,7 @@
+## get_drive_number_from_path | 0x140037000 - Size: 99 lines
+### TAGS: [CRT, PATH, DRIVE, FILESYSTEM, VS2019]
+### Overview: "Extracts drive number from a path string (1=A:, 2=B:, ..., 26=Z:). If the path starts with a drive letter (A-Z/a-z) followed by ':', converts to drive number (lowercase offset from 'a'). If path is just a drive letter without trailing content (e.g., 'C:'), calls FUN_140039c94(2) and returns false. Otherwise, calls _getdrive() for the current drive. Returns true on success with *param_2 set to the drive number."
+### (param_1: wchar_t*) - "Path string to check for drive letter prefix"
+### (param_2: int*) - "Output: drive number (1=A, 2=B, ..., 26=Z)"
+### Return: bool - "true if drive number resolved, false on invalid path"
+### Special Notes: Library-matched Visual Studio 2019 Release. Handles both uppercase and lowercase drive letters. Falls back to _getdrive() for paths without a drive prefix (e.g., UNC paths or relative paths).

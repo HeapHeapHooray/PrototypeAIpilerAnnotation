@@ -1,0 +1,6 @@
+### is_root_unc_name | 0x140037064 - Size: 163
+### TAGS: [CRT, FILE_IO, UNC, PATH, VALIDATION, Documented-1]
+### Overview: "Checks if a wide-character string represents a root UNC (Universal Naming Convention) path, i.e., \\\\server\\share\\ or //server/share/. Validates that the path has more than 4 characters, starts with double separator (\\\\ or //), the server name has at least 1 character, the share name exists, and there are no path components after the share name (the path ends at the share or has exactly one trailing separator)."
+### (param_1) - "wchar_t* Null-terminated wide string path to validate"
+### Return: bool - true if the path is a root UNC name (\\server\share\), false otherwise
+### Special Notes: Library-matched Visual Studio 2017/2019 Release. Handles both backslash (\\ and forward slash (/) variants. Used by path validation logic in the CRT to distinguish root UNC paths from absolute drive paths (C:\) and other path types.

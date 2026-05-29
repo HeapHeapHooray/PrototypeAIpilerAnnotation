@@ -1,0 +1,6 @@
+### __acrt_get_sigabrt_handler | 0x14004e06c - Size: 46
+### TAGS: [CRT, SIGNAL, ABORT, SEH]
+### Overview: "Retrieves the SIGABRT signal handler via an SEH-guarded call. Sets up lambda parameters with value 3, initializes SEH guard, then executes the signal handler retrieval within the SEH frame. Library function matched to VS 2015/2017/2019 Release."
+### Parameters: None
+### Return: void (result likely stored in global signal handler table)
+### Special Notes: Part of MSVC signal handling infrastructure. SIGABRT (signal value 6) is raised when the process calls abort() or when a fatal CRT error occurs. The handler is registered via signal(SIGABRT, handler).

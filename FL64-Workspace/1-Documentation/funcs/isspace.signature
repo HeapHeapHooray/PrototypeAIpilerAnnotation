@@ -1,0 +1,6 @@
+### isspace | 0x140040e90 - Size: 166
+### TAGS: [CRT, CTYPE, CHARACTER, CLASSIFICATION, Documented-1]
+### Overview: "MSVC CRT character classification function. Checks if a character is whitespace by testing bit 0x8 of the ctype table entry. Uses locale-aware ctype tables when locale has been initialized, otherwise uses the static ctype table at PTR_DAT_140072150. For characters above 0xFF with multi-byte locale, delegates to _isctype_l()."
+### (_C) - "Integer value of the character to classify"
+### Return: int - Non-zero (bit 0x8 set) if character is whitespace, 0 otherwise
+### Special Notes: Library-matched Visual Studio 2019 Release. Structurally identical to islower/isupper with different bitmask (0x8 vs 0x1/0x2). Bit 0x8 corresponds to _SPACE in MSVC ctype flag enumeration.

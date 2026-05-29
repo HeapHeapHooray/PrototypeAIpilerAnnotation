@@ -1,0 +1,6 @@
+### _Deletegloballocale | 0x14000ecc0 - Size: 58
+### TAGS: [CRT, LOCALE, CLEANUP, DESTRUCTOR, Documented-1]
+### Overview: "Deletes the global locale object. If *param_1 is non-null, calls a CFG-dispatched destructor function on the locale pointer, then if the return value is non-null, calls a second CFG-dispatched function (operator delete) with flag 1 to free the memory."
+### (param_1: longlong*) - "Pointer to global locale pointer (indirect, *param_1 is the locale object)"
+### Return: void
+### Special Notes: Library-matched VS 2017/2019 Release. Uses CFG dispatch (PTR__guard_dispatch_icall) for both the destructor and the deallocation call. Called during CRT uninitialize to clean up the global locale singleton.

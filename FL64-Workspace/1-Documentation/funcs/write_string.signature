@@ -1,0 +1,10 @@
+### write_string | 0x1400395f8 - Size: 163
+### TAGS: [CRT, STDLIB, PRINTF, STRING_OUTPUT, Documented-1]
+### Overview: "__crt_stdio_output::string_output_adapter<char>::write_string — Writes a string to a printf-style string output adapter buffer. Copies up to available space from input to buffer, updates position tracking, and handles overflow/error states by setting the output count to -1 when the buffer is full or disabled."
+### (this) - "string_output_adapter<char>* adapter object with state fields: [0]=buffer ptr, [1]=current position, [2]=end position, [3]=flags byte (non-zero=accept overflow)"
+### (param_1) - "char* input string to write"
+### (param_2) - "int number of characters to write"
+### (param_3) - "int* output count (incremented by chars written, set to -1 on overflow)"
+### (param_4) - "__crt_deferred_errno_cache* error state reference"
+### Return: void
+### Special Notes: Library-matched to VS 2017/2019 Release. Called by printf/fprintf/sprintf internal formatting. Calls FUN_1400326b0 (memcpy) for data copy.

@@ -1,0 +1,8 @@
+## FUN_140052b84 | 0x140052b84 - Size: 228
+### TAGS: [CRT, LOCALE, LCID, NAME_RESOLUTION]
+### Overview: "Locale ID to locale name resolver. Binary searches a table at DAT_140065060 for a given LCID. Table entries are 0x10 bytes: LCID uint at +0x0, locale name string pointer at +0x8. Copies the matched name via wcscpy_s. Returns the name length + 1 (including null terminator)."
+### (param_1: uint) - "LCID to resolve"
+### (param_2: wchar_t*) - "Output buffer for locale name string"
+### (param_3: int) - "Output buffer size in wide chars"
+### Return: int - "Length of name + 1 on success, 0 on not found"
+### Special Notes: Binary search with bounds checks. param_1 must have bits 10-11 clear (0xfffff3ff mask), and cannot be 0xc00. Calls _invoke_watson on wcscpy_s overflow. Uses FUN_1400439b4 for string length calculation.

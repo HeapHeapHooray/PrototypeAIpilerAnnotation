@@ -1,0 +1,10 @@
+## common_xtox_s<unsigned_long,wchar_t> | 0x140056a8c - Size: 105 lines
+### TAGS: [CRT, STRING, CONVERT, WIDE, XTOX, SECURE, Documented-1]
+### Overview: "Secure (bounds-checked) variant of common_xtox<unsigned_long,wchar_t>. Validates parameters: ensures param_2 (output buffer) is non-NULL, param_3 (buffer size) > 0, buffer large enough for sign+one digit (param_3 > param_5 + 1), and base param_4 is in range 2-36 (param_4 - 2 < 0x23). On validation failure, sets errno 0x16 (EINVAL) or 0x22 (ERANGE), calls FUN_140039b98 (invoke_watson), returns error code. On success, delegates to common_xtox<unsigned_long,wchar_t> for actual conversion."
+### (param_1: ulong) - "Unsigned long value to convert"
+### (param_2: wchar_t*) - "Output wide string buffer"
+### (param_3: __uint64) - "Buffer capacity in wide chars"
+### (param_4: uint) - "Numerical base (2-36)"
+### (param_5: bool) - "If true, negate param_1 and prepend L'-' sign"
+### Return: int - "0 on success, 0x16 (EINVAL) on null buffer/invalid base, 0x22 (ERANGE) on buffer too small"
+### Special Notes: Library-matched VS 2017/2019 Release. Secure _s variant wrapping common_xtox<unsigned_long,wchar_t> (at 0x1400569b8, 212 lines). Part of MSVC CRT xtox family for integer-to-string conversion.

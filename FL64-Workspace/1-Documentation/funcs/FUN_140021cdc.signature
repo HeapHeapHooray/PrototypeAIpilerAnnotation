@@ -1,0 +1,13 @@
+# FUN_140021cdc | 0x140021cdc - Size: 371
+### TAGS: [LOCALE, MONEY_PUT, WIDE, OUTPUT_WRAPPER, INTERNATIONAL]
+### Overview: "money_put::do_put wide-char output wrapper (international variant). Twin of FUN_140021a30 but calls FUN_14001c190 (international money_put). Copies formatted result to output buffer with sign handling."
+### (param_1) - "undefined8 unused formatting parameter"
+### (param_2) - "longlong* output iterator position (updated)"
+### (param_3) - "longlong* input iterator position"
+### (param_4) - "longlong* end iterator sentinel"
+### (param_5) - "char international flag (1 = international)"
+### (param_6) - "longlong formatting state (locale at +0x40)"
+### (param_7) - "uint* status flags (bit 0=eof, bit 1=fail)"
+### (param_8) - "longlong* output wide string buffer (SSO wstring)"
+### Return: longlong* - pointer to updated output iterator (param_2)
+### Special Notes: Structurally identical to FUN_140021a30. Calls FUN_140003fe0 for buffer growth instead of FUN_1400216a0 (different template instantiation). /GS protected.

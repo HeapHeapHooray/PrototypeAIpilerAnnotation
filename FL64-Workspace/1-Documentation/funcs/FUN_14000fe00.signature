@@ -1,0 +1,8 @@
+### FUN_14000fe00 | 0x14000fe00 - Size: 239
+### TAGS: [LOCALE, TIME_PUT, FACET, INIT, WIDE, Documented-1]
+### Overview: "Wide-char time_put facet initialization. Retrieves codecvt conversion data via _Getcvt, then populates the time facet's weekday names (Sun/Mon/.../Saturday), month names (Jan/.../December), and AM/PM strings by converting colon-separated English strings to wide character arrays via FUN_14001006c. Frees any previously allocated string data via FUN_1400036e0/FUN_140039c30."
+### (param_1) - "time_put facet structure to initialize (wide char variant)"
+### (param_2) - "Unused parameter"
+### (param_3) - "Pointer to fallback/default string table storage (weekday/month string sources)"
+### Return: void
+### Special Notes: Wide counterpart to FUN_1400291f4 (narrow variant). Uses _Cvtvec from _Getcvd for multi-byte to wide conversion. Strings are colon-separated: ":Sun:Sunday:Mon:Monday:...:Sat:Saturday".

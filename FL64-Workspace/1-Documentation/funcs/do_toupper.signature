@@ -1,0 +1,9 @@
+### -- Signature Body Specification Start --
+### <std::ctype<char>::do_toupper | 0x14000e674> - Size: 72
+### TAGS: [CRT, CTYPE, LOCALE, TOUPPER, Documented-1]
+### Overview: "std::ctype<char>::do_toupper — Virtual method of the ctype<char> locale facet. Iterates a character range [param_1, param_2) and converts each character to uppercase using _Toupper() with the ctype lookup table at this+0x10."
+### (param_1: char*) - "Start of character range to convert in-place"
+### (param_2: char*) - "End of character range (exclusive)"
+### Return: char* - Pointer past the last processed character (equal to param_2 after full iteration)
+### Special Notes: Library-matched VS 2019 Release. Uses _Toupper() which accesses ctype's per-byte lookup table. Twin of do_tolower at 0x14000e61c. Mirror of do_tolower with uppercase conversion.
+### -- Signature Body Specification End --

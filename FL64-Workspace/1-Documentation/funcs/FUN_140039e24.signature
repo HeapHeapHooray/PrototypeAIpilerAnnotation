@@ -1,0 +1,7 @@
+### FUN_140039e24 | 0x140039e24 - Size: 248
+### TAGS: [CRT, MATH, FLOAT, CLASSIFY, Documented-1]
+### Overview: "Floating-point special value handler and denormal normalizer. Classifies double via _sptype, handles NaN/Inf (returns -1 in param_2), handles zero (returns 0), normalizes denormals via FUN_14004bc94, and calls FUN_14004b334 for rounding/dispatch. Likely _dclass or _dpcomp family."
+### (param_1) - "double Input double value to classify and normalize"
+### (param_2) - "int* Output classification: -1=NaN/Inf, 0=zero, >0=normalized exponent"
+### Return: double - "Normalized double value (or 0.0 on null param_2)"
+### Special Notes: Calls _ctrlfp for FP control word save/restore, _sptype for classification, FUN_14004bc94 for denormal normalization, FUN_14004b334 for rounding. Handles _sptype return values 1, 2, 3 as special NaN/Inf cases. Reference constant DAT_14005dc40 used for NaN propagation.

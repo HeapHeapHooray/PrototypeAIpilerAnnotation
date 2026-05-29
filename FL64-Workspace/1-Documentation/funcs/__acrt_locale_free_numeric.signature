@@ -1,0 +1,6 @@
+### __acrt_locale_free_numeric | 0x140050740 - Size: 108
+### TAGS: [CRT, LOCALE, NUMERIC, FREE, CLEANUP, Documented-1]
+### Overview: "Frees numeric locale data structures. Takes a pointer to a numeric locale data block (param_1) and conditionally frees 5 pointers within it (at offsets +0x00, +0x08, +0x10, +0x58, +0x60) if they do not match sentinel/global default values (PTR_DAT_140072070, PTR_DAT_140072078, PTR_DAT_140072080, PTR_DAT_1400720c8, PTR_DAT_1400720d0). Uses FUN_1400473d4 (likely _aligned_free or _free_base wrapper) for deallocation."
+### (param_1) - "undefined8* Pointer to numeric locale block (nullable)"
+### Return: void
+### Special Notes: Library function matched to VS 2015/2017/2019 Release. The sentinel pointers represent global default locale data that should not be freed. Called during locale cleanup or when replacing numeric locale facet data.

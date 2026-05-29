@@ -1,0 +1,12 @@
+# FUN_140023594 | 0x140023594 - Size: 760
+### TAGS: [LOCALE, TIME_PUT, RECURSIVE_PARSER, NARROW]
+### Overview: "time_put::do_put recursive format specifier handler for narrow (char) output (variant 2). Twin of FUN_140022874. Non-hex path: extracts integer via FUN_140019e50 (num_get::do_get variant 4), converts via _Stolx. Hex path: uses ctype facet, builds wide string accumulator via FUN_140001e90 (wstring append), calls FUN_14000f920 (wide collate compare variant 2) for pattern matching. Returns status via param_6/param_7."
+### (param_1) - "undefined8 - Stream state context"
+### (param_2) - "longlong* - Output stream iterator (updated with consumed input)"
+### (param_3) - "longlong* - Input stream position"
+### (param_4) - "longlong* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (locale at +0x40, flags at +0x18)"
+### (param_6) - "uint* - Status flags output (bit 0=eof, bit 1=error)"
+### (param_7) - "undefined1* - Parsed value/conversion status output"
+### Return: longlong* - Updated output stream iterator pointer
+### Special Notes: Twin of FUN_140022874. Uses FUN_140019e50 (instead of FUN_140019600) and FUN_14000f920 (instead of FUN_14000f5bc). Different template instantiation from MSVC <locale> static library. Part of narrow time_put::do_put composite format handling.

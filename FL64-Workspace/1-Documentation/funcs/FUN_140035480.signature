@@ -1,0 +1,6 @@
+### FUN_140035480 | 0x140035480 - Size: 30
+### TAGS: [CRT, EXCEPTION, BAD_EXCEPTION, Documented-1]
+### Overview: "Constructs a std::bad_exception object. Sets param_1[2] = 0, param_1[1] = 'bad exception', param_1[0] = &PTR_FUN_14005ca48 (vtable pointer). Returns the constructed object."
+### (param_1: undefined8*) - "Uninitialized exception object buffer to construct into"
+### Return: undefined8* - Pointer to the constructed bad_exception object
+### Special Notes: Part of the C++ exception hierarchy for std::bad_exception, thrown when a function-try-block's exception specification is violated in the MSVC CRT.

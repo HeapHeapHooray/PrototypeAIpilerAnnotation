@@ -1,0 +1,7 @@
+### FUN_140058898 | 0x140058898 - Size: 29
+### TAGS: [CRT, MEMORY, FREE, CLEANUP, DESTRUCTOR, TWIN]
+### Overview: "Frees a heap pointer at offset 0x20 within a structure via thunk_FUN_140039c30 (free wrapper). Structurally identical to FUN_14005885e — template duplication twin from a different CRT translation unit."
+### (param_1: undefined8) - "Context/this pointer (unused in function body)"
+### (param_2: longlong) - "Pointer to structure containing a freeable pointer at offset +0x20"
+### Return: void
+### Special Notes: Twin of FUN_14005885e and FUN_14005887b. Size in binary: 44 bytes.

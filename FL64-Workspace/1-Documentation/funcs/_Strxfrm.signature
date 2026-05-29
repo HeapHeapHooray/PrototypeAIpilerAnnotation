@@ -1,0 +1,10 @@
+### _Strxfrm | 0x1400300a4 - Size: 253
+### TAGS: [CRT, STRING, LOCALE, COLLATE, Documented-1]
+### Overview: "strxfrm - String transformation using locale collation rules. Transforms source string using __crtLCMapStringA with LCMAP_SORTKEY (0x400). For the 'C' locale (null locale pointer), falls back to memcpy as identity transform. Returns required buffer size."
+### (_String1) - "char* Destination buffer for transformed string"
+### (_End1) - "char* End of destination buffer (used for size check)"
+### (param_3) - "char* Source string to transform"
+### (param_4) - "char* End of source string (used for length calculation)"
+### (param_5) - "_Collvec* Collation locale data (NULL = 'C' locale, identity transform)"
+### Return: size_t - "Required buffer size for transformation, or -1 (0xFFFFFFFF) on error"
+### Special Notes: Library-matched to VS 2019 Release. Calls ___lc_locale_name_func() and ___lc_collate_cp_func() for locale retrieval. Uses FUN_1400326b0 (memcpy) for C locale path.

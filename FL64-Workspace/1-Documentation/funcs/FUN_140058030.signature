@@ -1,0 +1,7 @@
+### FUN_140058030 | 0x140058030 - Size: 38
+### TAGS: [CRT, DESTRUCTOR, STRING, CLEANUP, LOCALE]
+### Overview: "Struct cleanup/destructor. Checks the 'needs cleanup' flag (bit 0 at offset 0x20). If set, clears it and calls FUN_1400017a0 (narrow string destructor) on the string at offset 0x40."
+### (param_1: undefined8) - "Unused parameter"
+### (param_2: longlong) - "Pointer to struct containing a narrow SSO string at offset 0x40 and a cleanup flag at offset 0x20."
+### Return: void
+### Special Notes: Twin of FUN_140057fb0 but cleans up string at offset 0x40 instead of 0x28. Different offset suggests a different struct layout or a different member in the same struct.

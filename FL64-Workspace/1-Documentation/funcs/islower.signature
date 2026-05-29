@@ -1,0 +1,6 @@
+### islower | 0x140040de0 - Size: 166
+### TAGS: [CRT, CTYPE, CHARACTER, CLASSIFICATION, Documented-1]
+### Overview: "MSVC CRT character classification function. Checks if a character is a lowercase letter by testing bit 2 of the ctype table entry. Uses locale-aware ctype tables when locale has been initialized, otherwise uses the static ctype table at PTR_DAT_140072150. For characters above 0xFF with multi-byte locale, delegates to _isctype_l()."
+### (_C) - "Integer value of the character to classify (cast to int with sign extension)"
+### Return: int - Non-zero (bit 2 set) if character is lowercase, 0 otherwise
+### Special Notes: Library-matched Visual Studio 2019 Release. Checks DAT_140074b6c as locale-initialized flag. First checks if _C+1 < 0x101 (single-byte range) for fast table lookup, then falls through to _isctype_l for wide characters. Static ctype table at PTR_DAT_140072150.

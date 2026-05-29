@@ -1,0 +1,6 @@
+### FUN_1400314c4 | 0x1400314c4 - Size: 8
+### TAGS: [GETTER, GLOBAL, POINTER, Documented-1]
+### Overview: "Returns the address of global data block DAT_1400852f8, providing access to a data section structure."
+### () - No parameters (void)
+### Return: undefined * - "Pointer to DAT_1400852f8"
+### Special Notes: Unlike the other getters in the 0x140074xxx range, this target is at 0x1400852f8 (higher address, likely .data or .bss). Paired with neighboring FUN_1400314cc (DAT_1400852f0), suggesting these two getters access adjacent global structures.

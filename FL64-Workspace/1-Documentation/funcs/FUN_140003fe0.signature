@@ -1,0 +1,8 @@
+### FUN_140003fe0 | 0x140003fe0 - Size: 106
+### TAGS: [UTILITY, STRING, WIDE, APPEND]
+### Overview: "Wide string append with fill character. Appends param_2 copies of (short)param_3 to the wide string at param_1. If remaining capacity >= param_2, copies inline; otherwise delegates to FUN_140004670 for buffer growth. Always null-terminates."
+### (param_1) - "Destination wide string SSO buffer"
+### (param_2) - "Number of wide chars to append (fill count)"
+### (param_3) - "Fill character (cast to short via param_3 low word)"
+### Return: undefined8* - pointer to destination buffer (may change if grown)
+### Special Notes: SSO threshold 7. Calls FUN_140004670 for reallocation. memcpy-style append without escape sequences.

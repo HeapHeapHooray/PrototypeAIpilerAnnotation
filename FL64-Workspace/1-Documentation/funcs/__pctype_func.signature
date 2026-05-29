@@ -1,0 +1,6 @@
+### __pctype_func | 0x140040db0 - Size: 47
+### TAGS: [CRT, LOCALE, CTYPE, PER_THREAD, DOCUMENTED]
+### Overview: "Returns a pointer to the current per-thread locale's ctype character classification table. Retrieves PTD via FUN_140047b5c(), reads locale data pointer at PTD+0x90, calls __acrt_update_locale_info, then dereferences the locale data pointer to return the ushort* array. This array of 256+ entries indexed by unsigned char value provides bitmask classification flags (upper, lower, digit, space, punct, control, etc.). Library function matched to VS 2019 Release."
+### Parameters: None
+### Return: ushort* - "Pointer to the ctype[257] classification table (ushort flags indexed by unsigned char value)"
+### Special Notes: Library-matched VS 2019 Release CRT. The returned pointer is equivalent to the C standard `_pctype` global, used by isalpha/isdigit/isspace/ispunct macros. The table is populated by FUN_14004074c (_Getctype code page initialization).

@@ -1,0 +1,7 @@
+### FUN_140058b67 | 0x140058b67 - Size: 144
+### TAGS: [CRT, EXCEPTION, FH3, FRAME_HANDLER, Documented-1]
+### Overview: "FH3 exception handler frame dispatcher. Sets up handler context pointers, calls __InternalCxxFrameHandler<class___FrameHandler3> for exception dispatch, then clears handler state and returns 1 (handled)."
+### (param_1) - "Undefined8: Exception record or context data stored at param_2+0x50"
+### (param_2) - "longlong: Handler frame context structure (stored/restored from per-thread data via FUN_140033260)"
+### Return: undefined8 - "Always returns 1 (handled)"
+### Special Notes: Part of MSVC FH3 exception handling infrastructure. Saves/restores handler state from per-thread data at FUN_140033260+0x70. Calls __InternalCxxFrameHandler<class___FrameHandler3> with specific FH3 parameters. Library-matched to VS 2019 Release CRT.

@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be read as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <FUN_140043b94 | 140043b94> - Size: 57
+### TAGS: [CRT, MEMORY, NEW_HANDLER, CALLBACK, Documented-1]
+### Overview: "Queries and invokes the C++ new_handler callback. Called by the malloc wrapper (FUN_14003092c) when _malloc_base fails."
+### (param_1: undefined8) - "Allocation size forwarded to new_handler callback"
+### Return: undefined8 - "1 if new_handler handled the allocation, 0 if no handler or handler returned 0"
+### Special Notes: Uses _query_new_handler to get the handler function pointer. Dispatches via PTR__guard_dispatch_icall (CFG). The handler is expected to free memory and return non-zero for retry.
+### -- Signature Body Specification End --

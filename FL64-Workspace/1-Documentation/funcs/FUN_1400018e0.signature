@@ -1,0 +1,7 @@
+### FUN_1400018e0 | 0x1400018e0 - Size: 32
+### TAGS: [UTILITY, STRING, ASSIGN, WIDE]
+### Overview: "Wide string assign from null-terminated literal. Calculates length via null-terminator scan then delegates to FUN_140001900 for SSO assignment."
+### (param_1: longlong*) - "Destination wide string SSO buffer"
+### (param_2: undefined8*) - "Source null-terminated wide string"
+### Return: void
+### Special Notes: Listed as FUN_1400018e0 in Key Addresses Reference (Section 3). Commonly called as std::wstring operator=(const wchar_t*).

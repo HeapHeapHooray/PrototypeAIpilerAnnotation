@@ -1,0 +1,13 @@
+# FUN_1400286bc | 0x1400286bc - Size: 359
+### TAGS: [LOCALE, MONEY_PUT, WIDE, OUTPUT_WRAPPER]
+### Overview: "Wide-char locale facet output wrapper (money_put::do_put variant). Builds an SSO wide string buffer with initial capacity, calls FUN_140003fe0 for buffer growth, FUN_140043648 for locale-aware formatting, then copies result to output via _Copy_unchecked<>. Double growth on failure."
+### (param_1) - "longlong locale/formatting context"
+### (param_2) - "undefined8* output string buffer"
+### (param_3) - "undefined8* input stream / format state"
+### (param_4) - "undefined8 formatting flags"
+### (param_5) - "undefined8 additional parameter"
+### (param_6) - "uint* status flags"
+### (param_7) - "char additional formatting flag 1"
+### (param_8) - "char additional formatting flag 2"
+### Return: undefined8* - pointer to filled output buffer
+### Special Notes: __security_check_cookie (/GS) protected. SSO threshold 7. Calls FUN_140003fe0 (wide buffer growth), FUN_140043648, _Copy_unchecked<>. /GS protected.

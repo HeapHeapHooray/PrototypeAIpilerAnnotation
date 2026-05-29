@@ -1,0 +1,6 @@
+### __acrt_eagerly_load_locale_apis | 0x1400488b8 - Size: 346
+### TAGS: [CRT, LOCALE, API, LOADER]
+### Overview: "Eagerly loads Windows locale API function pointers via GetProcAddress. Called during CRT initialization to resolve 11 locale-related Windows API functions: AreFileApisANSI, CompareStringEx, EnumSystemLocalesEx, GetDateFormatEx, GetLocaleInfoEx, GetTimeFormatEx, GetUserDefaultLocaleName, IsValidLocaleName, LCMapStringEx, LCIDToLocaleName, LocaleNameToLCID. Each API is resolved once and cached for later use by the locale subsystem."
+### Parameters: None
+### Return: void
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release CRT. All function pointers stored in DAT_140061618..DAT_140061738 range. Called from __acrt_initialize_locale during CRT startup. Uses FUN_140047f6c as GetProcAddress wrapper with ordinal-based slot assignment.

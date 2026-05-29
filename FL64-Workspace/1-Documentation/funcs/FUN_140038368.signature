@@ -1,0 +1,7 @@
+### FUN_140038368 | 0x140038368 - Size: 121
+### TAGS: [CRT, FORMATTING, INTEGER, OCTAL, DOCUMENTED_1]
+### Overview: "Integer to octal string conversion helper for formatting. Converts param_2 to octal digits stored at param_1+0x40 (string pointer). Uses inline buffer at param_1+0x50 (0x200 bytes) or dynamically allocated buffer at *(param_1+0x458). Handles leading zero padding via *(param_1+0x30) counter. Stores digit count at param_1+0x48."
+### (param_1: longlong) - "Formatting state structure pointer"
+### (param_2: uint) - "Integer value to convert to octal"
+### Return: void
+### Special Notes: Converts from LSB to MSB (digits stored right-to-left). Twin of FUN_140038518 from a different translation unit.

@@ -1,0 +1,8 @@
+### FUN_14003a32c | 0x14003a32c - Size: 1250
+### TAGS: [CRT, STRTOD, HEX_FLOAT, PARSER, LOCALE]
+### Overview: "Hex float exponent parser for _strtod infrastructure. Parses hexadecimal floating-point format: sign, '0x'/'0X', hex digits, decimal point, 'p'/'P' exponent with sign/digits. Detects infinity/NaN via c_string_character_source<char>. Returns digit count, exponent value, and hex mode flag."
+### (param_1) - "_locale_t - Locale for ctype classification (isxdigit, etc.)"
+### (param_2) - "c_string_character_source<char>* - Input character source (mutable, advanced during parse)"
+### (param_3) - "int* - Output parameter array: [0]=exponent value, [1]=significant digit count, [2]=sign flag"
+### Return: ulonglong - Status code: 0=valid hex float, 2=infinity, 7=parse error/NaN, 8=exponent underflow, 9=exponent overflow
+### Special Notes: Part of __crt_strtox namespace. Uses FUN_14003d83c for character classification. Calls parse_floating_point_possible_infinity and FUN_14003a96c (NaN handler). Handles base 8/10/16 via hex prefix detection.

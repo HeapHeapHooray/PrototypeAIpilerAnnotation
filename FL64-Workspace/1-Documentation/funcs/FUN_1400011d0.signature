@@ -1,0 +1,7 @@
+### FUN_1400011d0 | 0x1400011d0 - Size: 66
+### TAGS: [CRT, EXCEPTION, DESTRUCTOR, DOCUMENTED-1, Documented-1]
+### Overview: "std::exception destructor or deallocation function. Destroys exception data and optionally frees memory."
+### (param_1) - "Exception object to destroy"
+### (param_2) - "Flag: if bit 0 is set, free the memory via thunk_FUN_140039c30"
+### Return: undefined8* - "Pointer to the destroyed object"
+### Special Notes: Calls __std_exception_destroy to free the message string.

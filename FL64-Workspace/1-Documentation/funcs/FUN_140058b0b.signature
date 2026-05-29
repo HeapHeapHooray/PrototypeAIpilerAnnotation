@@ -1,0 +1,7 @@
+### FUN_140058b0b | 0x140058b0b - Size: 38
+### TAGS: [CRT, DESTRUCTOR, STRING, CLEANUP, LOCALE]
+### Overview: "Struct cleanup/destructor. Checks the 'needs cleanup' flag (bit 0 at offset 0x30). If set, clears it and calls FUN_1400017a0 (narrow string destructor) on the string at offset 0x58."
+### (param_1: undefined8) - "Unused parameter"
+### (param_2: longlong) - "Pointer to struct containing a narrow SSO string at offset 0x58 and a cleanup flag at offset 0x30."
+### Return: void
+### Special Notes: Uses FUN_1400017a0 (narrow string dtor) directly. Flag at 0x30, data at 0x58 — different data offset than the other 0x30-flag variants (0x68), indicating yet another struct layout.

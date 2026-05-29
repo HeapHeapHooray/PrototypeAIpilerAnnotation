@@ -1,0 +1,8 @@
+### GetHandlerSearchState | 0x140035f90 - Size: 150 lines
+### TAGS: [CRT, EXCEPTION, FH3, SEH, DISPATCH, LIBRARY, Documented-1]
+### Overview: "__FrameHandler3::GetHandlerSearchState — Returns the current try block index for exception handler search. Calls FUN_140033444 to get the enclosing try block for the current IP, GetEstablisherFrame to get the frame pointer, GetUnwindTryBlock to get the unwind state. Adjusts unwind state to match the handler search state."
+### (param_1) - "__uint64* - Handler search state output"
+### (param_2) - "_xDISPATCHER_CONTEXT* - Dispatcher context for the exception"
+### (param_3) - "_s_FuncInfo* - Function info block for the current function"
+### Return: int - Current try block index for handler search
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. Part of __FrameHandler3 (FH3) exception dispatch. Complement to FH4 variant.

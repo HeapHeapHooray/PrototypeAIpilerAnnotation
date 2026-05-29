@@ -1,0 +1,6 @@
+### _statfp | 0x14004bf2c - Size: 17 bytes
+### TAGS: [CRT, MATH, FP, STATUS, Documented-1]
+### Overview: "Reads the floating-point status register and returns the lower 6 exception flags. Calls _get_fpsr() (MXCSR read) and masks with 0x3f to extract INEXACT, UNDERFLOW, OVERFLOW, DIVZERO, DENORMAL, and INVALID flags."
+### () - No parameters
+### Return: uint - FP status exception flags (low 6 bits of MXCSR)
+### Special Notes: Library function matched to VS 2017/2019 Release. The 0x3f mask extracts bits 0-5 (exception flags). Twin of similar FP status queries.

@@ -1,0 +1,6 @@
+### FUN_14000ee4c | 0x14000ee4c - Size: 15
+### TAGS: [CRT, SYNCHRONIZATION, CRITICAL_SECTION, Documented-1]
+### Overview: "Initializes a critical section with spin count 4000. Wrapper around InitializeCriticalSectionEx."
+### (param_1: undefined8) - "Pointer to CRITICAL_SECTION structure to initialize"
+### Return: void
+### Special Notes: Uses spin count 4000 (0xFA0) which is typical for CRT-internal critical sections that are expected to have short contention windows. InitializeCriticalSectionEx was introduced in Windows Vista/Server 2008. The third parameter 0 indicates no additional creation flags.

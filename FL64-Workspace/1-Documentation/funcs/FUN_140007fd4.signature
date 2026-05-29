@@ -1,0 +1,9 @@
+### FUN_140007fd4 | 0x140007fd4 - Size: 266
+### TAGS: [CRT, STRING, SSO, GROW, COPY, REALLOC, NARROW, Documented-1]
+### Overview: "Narrow string growth/copy helper (std::string::_Copy or assign variant). Calculates new capacity using 1.5x growth factor (same formula as FUN_1400080e0), allocates new buffer (small via FUN_14003092c or large via FUN_140002280), copies data from param_4 via FUN_1400326b0 (memcpy), null-terminates, frees old buffer if heap-allocated (capacity > 15), updates string struct. Differs from FUN_1400080e0 by copying existing source data rather than filling with a byte."
+### (param_1) - "longlong* Pointer to narrow string SSO struct (32 bytes)"
+### (param_2) - "ulonglong Minimum requested new size"
+### (param_3) - "undefined8 Unused/ignored"
+### (param_4) - "undefined8* Source data to copy into the new buffer"
+### Return: longlong* - Pointer to the updated string struct
+### Special Notes: Throws FUN_140001310 (xbadalloc) if param_2 > 0x7fffffffffffffff. Throws FUN_140039bb8 (invoke_watson) on heap sentinel corruption. Twin pair with FUN_1400080e0 (which fills with a byte instead of copying). Part of the std::string SSO implementation alongside FUN_140001bc0 (core assign), FUN_140001f30 (append with growth), and FUN_1400017a0 (destructor).

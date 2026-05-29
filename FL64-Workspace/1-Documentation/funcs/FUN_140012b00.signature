@@ -1,0 +1,7 @@
+## FUN_140012b00 | 0x140012b00 - Size: 197 lines
+### TAGS: [CRT, STRING, SSO, WSTRING, REALLOC, Documented-1]
+### Overview: "MSVC std::wstring SSO-aware buffer reallocation function. Given a source string (param_2, in SSO format with size and capacity), allocates a new buffer and copies the string data into it, storing the result in param_1. If the source string uses SSO (size < 8 with capacity 7), copies inline directly. Otherwise, allocates a new heap buffer with capacity = ((size | 7) + 1) * 2, clamped to 0x7ffffffffffffffe, copies the old data via FUN_1400326b0 (memmove), and sets capacity to the new size. Timeout on overflow via FUN_140001270 (FATAL). Uses FUN_14003092c (malloc) for small allocations and FUN_140002280 (HeapAlloc) for large ones."
+### (param_1) - "undefined8* Output string (will receive the reallocated SSO structure)"
+### (param_2) - "undefined8* Source string (in SSO format: pointer/data, size, capacity, flags)"
+### Return: void
+### Special Notes: Part of MSVC SSO string family. SSO threshold is 7 characters (capacity 7 = inline storage of 8 wchar_t including null). The capacity calculation rounds up to multiple of 8, doubles, then subtracts 2 for null terminator space. Uses separate allocators based on size threshold (0x1000 = 4KB page boundary).

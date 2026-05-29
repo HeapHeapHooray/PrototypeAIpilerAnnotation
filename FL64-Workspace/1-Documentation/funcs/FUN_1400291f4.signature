@@ -1,0 +1,8 @@
+### FUN_1400291f4 | 0x1400291f4 - Size: 239
+### TAGS: [LOCALE, TIME_PUT, FACET, INIT, NARROW, Documented-1]
+### Overview: "Narrow-char time_put facet initialization. Retrieves codecvt data via _Getcvt, then populates the time facet's weekday names, month names, and AM/PM strings by splitting colon-separated English strings via FUN_140007f70 (narrow string parser). Frees previously allocated data via FUN_1400036e0/FUN_140039c30."
+### (param_1) - "time_put facet structure to initialize (narrow char variant)"
+### (param_2) - "Unused parameter"
+### (param_3) - "Pointer to fallback/default string table storage"
+### Return: void
+### Special Notes: Narrow counterpart to FUN_14000fe00 (wide variant). Uses FUN_140007f70 (narrow string splitter) instead of FUN_14001006c (wide string converter). Same colon-separated string format for weekday/month/AM-PM data.

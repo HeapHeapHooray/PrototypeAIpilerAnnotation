@@ -1,0 +1,6 @@
+## FUN_140039368 | 0x140039368 - Size: 193 lines
+### TAGS: [CRT, PRINTF, FORMATTING, OUTPUT, WCHAR, Documented-1]
+### Overview: "CRT printf/formatting character output and state management function. Part of the __crt_stdio_output formatting pipeline. Handles character type dispatch based on the format state at param_1+0x34 (which encodes character width/type). If the character type is narrow (2), UTF-8 (3), or wide (0xC/0xD/0x39 check), stores the output character at the current write position and advances the pointer. Otherwise, calls FUN_14004ae14 for multi-byte/wide character conversion with capacity management via param_1+0x450 (half-capacity for new allocation) and param_1+0x458 (buffer pointer, falls back to inline buffer at +0x50). Updates output position at param_1+0x18 and param_1+0x40, sets state flag at param_1+0x48."
+### (param_1) - "longlong Pointer to printf output state structure (includes buffer ptrs, position, type flags)"
+### Return: undefined8 - Returns 1 in the high byte (success indicator in extended register format)
+### Special Notes: Part of the CRT printf/formatting family. The state structure is large (param_1+0x458 for buffer pointer, +0x450 for capacity, +0x50 for inline buffer). The character type at +0x34 determines encoding path. FUN_14004ae14 handles multibyte-to-wide conversion. Uses CFG dispatch internally.

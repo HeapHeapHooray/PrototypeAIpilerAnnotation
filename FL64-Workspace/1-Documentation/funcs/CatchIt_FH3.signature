@@ -1,0 +1,17 @@
+## CatchIt<class___FrameHandler3> | 0x140033b2c - Size: 209 lines
+### TAGS: [CRT, EXCEPTION, FH3, CATCHIT, CATCH, Documented-1]
+### Overview: "FH3 CatchIt function for C++ exception dispatch. Gets the establisher frame via __FrameHandler3::GetEstablisherFrame. If a catchable type exists (param_7 != NULL), builds catch object via BuildCatchObjectInternal<class___FrameHandler3>. Then calls FUN_140031bd4 (CxxCallCatchBlock) to transfer control to the catch handler via RtlUnwindEx with the handler's image-relative address and try block entry info."
+### (param_1) - "EHExceptionRecord* Exception record being caught"
+### (param_2) - "__uint64* Establisher frame pointer (caller's frame)"
+### (param_3) - "_CONTEXT* CPU context at exception point"
+### (param_4) - "_xDISPATCHER_CONTEXT* Dispatch context (image base, function entry)"
+### (param_5) - "_s_FuncInfo* FH3 function info (try block map)"
+### (param_6) - "_s_HandlerType* Matched handler type descriptor"
+### (param_7) - "_s_CatchableType* Catchable type info (NULL for catch(...))"
+### (param_8) - "_s_TryBlockMapEntry* Parent try block entry"
+### (param_9) - "int Handler index / try block index"
+### (param_10) - "__uint64* Additional context"
+### (param_11) - "uchar Cleanup/state flags"
+### (param_12) - "uchar Additional flags forwarded to CxxCallCatchBlock"
+### Return: void - No return (transfers control via RtlUnwindEx)
+### Special Notes: Library-matched VS 2019 Release. Called from FUN_140033cd4 (FH3 dispatcher). Counterpart to CatchIt<FH4> which uses different data structures.

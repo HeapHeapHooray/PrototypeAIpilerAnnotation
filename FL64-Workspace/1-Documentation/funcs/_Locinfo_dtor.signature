@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <_Locinfo_dtor | 0x14000ec0c> - Size: 25
+### TAGS: [CRT, LOCALE, DESTRUCTOR, LOCINFO]
+### Overview: "std::_Locinfo::_Locinfo_dtor - Destructor for the _Locinfo locale helper class. If the stored locale name at param_1+0x48 is non-null, calls setlocale(0, name) to restore the locale category that was changed during _Locinfo construction. Reverts locale changes made during locale facet construction."
+### (param_1: _Locinfo*) - "The _Locinfo object being destroyed; locale name pointer at offset 0x48"
+### Return: void
+### Special Notes: Library function matched to VS 2017/2019 Release. The _Locinfo class is a RAII helper that temporarily changes the global locale during facet construction. The destructor reverts this change by calling setlocale(LC_ALL, saved_name) or the appropriate category.

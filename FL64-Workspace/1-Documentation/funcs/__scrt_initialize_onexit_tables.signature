@@ -1,0 +1,6 @@
+### __scrt_initialize_onexit_tables | 0x140030a24 - Size: 139
+### TAGS: [CRT, STARTUP, ONEXIT, ATEXIT, VS2019, Documented-1]
+### Overview: "Initializes the per-module onexit/atexit function tables during CRT startup. If the UCRT DLL is in use and param_1 is 0 (DLL/non-main), calls _initialize_onexit_table for each of two table slots. Otherwise copies pre-initialized table data from .rdata constants (DAT_14005c8d0/DAT_14005c8d8). Sets DAT_1400745c1 = 1 on completion."
+### (param_1) - "uint: 0=DLL init (needs _initialize_onexit_table), >0=EXE or UCRT-static (copy from .rdata)"
+### Return: undefined8 - "1 on success, error code on failure"
+### Special Notes: Library-matched to Visual Studio 2019 Release. Two onexit table slots at DAT_1400745c8 and DAT_1400745e0 (each with 3 fields: begin, end, last). Called from __scrt_initialize_crt during CRT startup. Calls FUN_140031180(5) on invalid param_1 > 1.

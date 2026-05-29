@@ -1,0 +1,12 @@
+### do_get_year | 0x140025f08 - Size: 274
+### TAGS: [LOCALE, TIME_GET, YEAR_PARSE, WIDE]
+### Overview: "time_get::do_get_year for wide char (unsigned short). Parses a year (0-9999) from input stream via FUN_14001a6a0. Handles 2-digit year adjustment: values < 0x45 (69) are treated as 2000s (+100), values 0x46-99 remain 1900s, values > 99 are subtracted by 1900 (0x76c). Writes result to tm_year at param_7+0x14."
+### (param_1) - "undefined8 - Stream state context"
+### (param_2) - "longlong* - Output iterator (updated with stream position)"
+### (param_3) - "longlong* - Input iterator (advanced during parse)"
+### (param_4) - "longlong* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (locale at +0x40)"
+### (param_6) - "uint* - Status flags (bit 0=eof, bit 1=error)"
+### (param_7) - "longlong - tm struct pointer (year written to +0x14)"
+### Return: longlong* - Updated output iterator
+### Special Notes: Wide char variant using FUN_14001a6a0. Uses use_facet<ctype<unsigned_short>> for digit classification. CFG dispatch via PTR__guard_dispatch_icall_14005a3c8.

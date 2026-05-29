@@ -1,0 +1,11 @@
+# FUN_14004c510 | 0x14004c510
+## Size: 168 lines
+## Tags: [CRT, ENCODING, CONVERSION, LOCALE, Documented-1]
+## Overview: "Wrapper around FUN_14004c1f0 (string conversion function) that initializes locale/encoding context and manages state cleanup. Creates a local variable block with locale pointers (from DAT_140074b6c, PTR_PTR_1400722a8, PTR_DAT_1400722b0), calls FUN_14004c1f0 for the actual conversion, then selectively restores state flags (bit 1 clear at +0x3a8) and conditionally updates thread-local storage fields at +0x20 and +0x24 via FUN_140037650 if the corresponding local flags were set."
+## (param_1) - "ulonglong* — Conversion state/context structure passed to FUN_14004c1f0"
+## (param_2) - "LPWSTR — Input wide string to convert"
+## (param_3) - "ulonglong — Input string length or size parameter"
+## (param_4) - "byte* — Output buffer"
+## (param_5) - "ulonglong — Output buffer size"
+## Return: undefined4 - Result from FUN_14004c1f0 (error/success code)
+## Special Notes: Part of CRT encoding/wchar conversion layer. Uses locale pointers from global data. Conditional state restores based on local flag tracking (DAT_140074b6c checks for locale initialization state).

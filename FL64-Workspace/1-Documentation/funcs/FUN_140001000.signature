@@ -1,0 +1,6 @@
+### FUN_140001000 | FUN_140001000 - Size: 45
+### TAGS: [STATIC_INIT, DLL_LOAD, REWIRE, Documented-1]
+### Overview: "C++ static initializer that stores the FLReWire_x64.dll path string into global buffer DAT_140072bf0 via FUN_140001900 (wstring assign), then registers FUN_140059130 as an atexit cleanup handler. This is part of the static initialization table called by _initterm before the application entry."
+### Parameters: None
+### Return: void
+### Special Notes: DLL path: L\"System\\Plugin\\ReWire\\FLReWire_x64.dll\" (0x25 wide chars). Already documented in ARCHITECTURE.md section 2. Atexit handler FUN_140059130 frees the string buffer on shutdown.

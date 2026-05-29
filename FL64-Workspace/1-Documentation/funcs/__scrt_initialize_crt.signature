@@ -1,0 +1,8 @@
+### -- Signature Body Specification Start --
+### <__scrt_initialize_crt | 0x1400309d8> - Size: 73
+### TAGS: [CRT, INIT, STARTUP, Documented-1]
+### Overview: "CRT initialization entry point. Initializes ISA feature detection via __isa_available_init(), then initializes the VCRT via __vcrt_initialize(). For EXE init (param_1 == 0), sets DAT_1400745c0 = 1 (CRT initialized flag). On success, calls FUN_140044e58() (configure_narrow_argv) for command-line setup."
+### (param_1: int) - "0 for DLL init, 1 for EXE init. Determines CRT initialization mode."
+### Return: ulonglong - non-zero on success (bit 0 set). On failure, returns result of __vcrt_uninitialize(0) with lower byte cleared.
+### Special Notes: Called from __scrt_common_main_seh. Sets global state DAT_1400745c0. Falls back to __vcrt_uninitialize on failure.
+### -- Signature Body Specification End --

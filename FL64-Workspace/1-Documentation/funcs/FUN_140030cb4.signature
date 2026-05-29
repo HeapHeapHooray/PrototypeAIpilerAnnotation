@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_140030cb4 | 0x140030cb4> - Size: 25
+### TAGS: [CRT, STATE, INIT, FLAGS]
+### Overview: "CRT initialization helper that calls three functions in sequence: FUN_140031364() to perform some init, FUN_140002e90() to get a state value, and FUN_14004697c() to process that value. Likely a CRT startup/feature detection function that initializes a global state and then validates or acts on it."
+### Parameters: None (void)
+### Return: void
+### Special Notes: The value from FUN_140002e90() is cast to uint before being passed to FUN_14004697c. This function is called from __scrt_common_main_seh (0x140030cd0) during CRT startup, specifically in the __scrt_initialize_crt path, likely as part of __isa_available_init or __vcrt_initialize.

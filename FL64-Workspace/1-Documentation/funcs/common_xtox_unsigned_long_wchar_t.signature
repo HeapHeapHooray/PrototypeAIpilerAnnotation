@@ -1,0 +1,10 @@
+## common_xtox<unsigned_long,wchar_t> | 0x1400569b8 - Size: 212 lines
+### TAGS: [CRT, STRING, CONVERT, WIDE, XTOX, Documented-1]
+### Overview: "Converts an unsigned long integer to a wide string in a specified base (2-36). Generates digit characters from least significant to most significant, then reverses the string in place. Handles optional negative sign (param_5=true negates the value). On buffer overflow, sets errno=0x22 (ERANGE) and calls FUN_140039b98 (invoke_watson). Returns 0 on success, 0x22 on overflow."
+### (param_1) - "ulong Unsigned long value to convert (negated if param_5 is true)"
+### (param_2) - "wchar_t* Output wide string buffer"
+### (param_3) - "__uint64 Buffer capacity in wide chars"
+### (param_4) - "uint Numerical base (2-36) for conversion"
+### (param_5) - "bool If true, negate param_1 and prepend L'-' sign character"
+### Return: int - 0 on success, 0x22 (ERANGE) on buffer overflow
+### Special Notes: Library-matched VS 2017/2019 Release. Digit conversion: 0-9 uses 0x30 offset, 10+ uses 0x57 offset ('a'-'W'). In-place character reversal after generation.

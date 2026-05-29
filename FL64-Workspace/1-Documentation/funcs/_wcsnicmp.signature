@@ -1,0 +1,8 @@
+### _wcsnicmp | 0x140052e9c - Size: 70
+### TAGS: [CRT, STRING, WIDE, COMPARE, CASE_INSENSITIVE, Documented-1]
+### Overview: "Case-insensitive wide string comparison with maximum count (_wcsnicmp). If locale is initialized (DAT_140074b6c != 0), delegates to locale-aware FUN_140052ee4. Otherwise uses __ascii_wcsnicmp for ASCII-only fast path. Returns 0x7FFFFFFF with EINVAL (0x16) errno on null pointer. The _MaxCount parameter limits comparison to at most that many characters."
+### (_Str1: wchar_t*) - "First wide string to compare"
+### (_Str2: wchar_t*) - "Second wide string to compare"
+### (_MaxCount: size_t) - "Maximum number of wide characters to compare"
+### Return: int - 0 if equal, positive if _Str1 > _Str2, negative if _Str1 < _Str2, 0x7FFFFFFF on error
+### Special Notes: Library function matched to VS 2019 Release. Structurally identical to _wcsicmp (0x1400373c0) with the addition of the _MaxCount parameter. The __ascii_wcsnicmp fast path handles ASCII case folding only. Both functions share the same locale check via DAT_140074b6c.

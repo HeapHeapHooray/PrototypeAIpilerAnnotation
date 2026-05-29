@@ -1,0 +1,6 @@
+### FUN_140044534 | 0x140044534 - Size: 270
+### TAGS: [CRT, ENVIRONMENT, PARSE, MEMORY, Documented-1]
+### Overview: "CRT environment variable table parser. Parses a multi-string environment block (double-null-terminated char array), filtering out entries starting with '=' (Windows OS-specific hidden variables). Counts valid entries, allocates an array of pointers via _calloc_base, then for each valid entry allocates a copy via _calloc_base and copies via strcpy_s. Returns null-terminated array of pointers to the surviving entries."
+### (param_1) - "char* Input multi-string environment block (null-separated, double-null terminated)"
+### Return: undefined8* - Heap-allocated null-terminated array of char* pointers to copied environment entries, or NULL on allocation failure
+### Special Notes: Filters out entries starting with '=' using a simple prefix check. Uses strcpy_s for safe copying. Calls _invoke_watson on strcpy_s failure. Uses FUN_1400473d4 as deallocation callback. Part of the CRT environment variable initialization pipeline — likely _crt_get_environment_block or __acrt_get_environment_block helper.

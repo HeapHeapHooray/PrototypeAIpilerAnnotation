@@ -1,0 +1,9 @@
+# BuildCatchObjectHelperInternal<class___FrameHandler3> | 0x1400335a4 - Size: 503
+### TAGS: [CRT, EXCEPTION, FH3, CATCH_OBJECT, COPY]
+### Overview: "Builds the catch object for a C++ exception being handled by __FrameHandler3. FH3 counterpart to BuildCatchObjectHelperInternal<FH4> at 0x1400337a4. Copies the thrown exception object from the throw site to the catch site's stack. Handles pointer adjustment (__AdjustPointer), virtual base class via copy constructor, __RTDynamicCast dispatch (bit 0x80 flag via CFG guard), and reference catches (bit 8 flag: direct pointer copy). Near-identical logic to FH4 variant but uses _s_HandlerType (FH3) instead of HandlerType4 (FH4)."
+### (param_1) - "EHExceptionRecord* - Exception record containing the thrown object at +0x28"
+### (param_2) - "void* - Destination stack location for the catch object"
+### (param_3) - "_s_HandlerType* - FH3 handler type descriptor (pType at +4, offset at +8, dispType at +0xc)"
+### (param_4) - "_s_CatchableType* - Type descriptor (copy ctor at +0x18, thisAdjust at +8, size at +0x14, flags at +0x10)"
+### Return: int - 0 on failure (no catchable type or copy ctor), non-zero on success
+### Special Notes: Library function from Visual Studio 2019 Release. Same logic as FH4 variant (0x1400337a4) but with FH3-specific field offsets. Key differences from FH4: uses _s_HandlerType.pType at +4 (vs HandlerType4.pType at +8). Structure is otherwise identical. Flag checks: bit 0 of *param_4 (POD vs virtual base copy), bit 8 of *param_3 (reference catch), bit 0x80 of *param_3 (__RTDynamicCast via PTR__guard_dispatch_icall). Copies via FUN_1400326b0 (memcpy). Calls FUN_1400437f4 on failure (noreturn fatal). Uses _GetImageBase/_GetThrowImageBase.

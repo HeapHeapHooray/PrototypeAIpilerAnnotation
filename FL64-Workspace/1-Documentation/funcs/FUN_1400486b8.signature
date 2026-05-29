@@ -1,0 +1,9 @@
+### FUN_1400486b8 | 0x1400486b8 - Size: 130 lines
+### TAGS: [CRT, LOCALE, LCID, LOCALE_NAME, RESOLVER, API_BRIDGE, Documented-1]
+### Overview: "LCID (Locale Identifier) to locale name resolver. If the LCMapStringEx API is available (LCIDToLocaleName resolved via FUN_140047f6c using ordinal 0x11), calls it directly via CFG dispatch (PTR__guard_dispatch_icall). Otherwise falls back to FUN_140052b84 (downlevel locale name resolution) for pre-Vista Windows compatibility."
+### (param_1) - "uint - LCID (Locale Identifier) to convert"
+### (param_2) - "wchar_t* - Output buffer for the resolved locale name string"
+### (param_3) - "int - Size of the output buffer in characters"
+### (param_4) - "undefined4 - Flags for locale name conversion (LCIDToLocaleName dwFlags)"
+### Return: void (resolved locale name written to param_2)
+### Special Notes: Part of the CRT's eager locale API loading infrastructure (__acrt_eagerly_load_locale_apis). Uses FUN_140047f6c to check if LCIDToLocaleName was resolved via GetProcAddress during CRT init. The function pointer is stored at DAT_140061718. CFG dispatch via PTR__guard_dispatch_icall_14005a3d0.

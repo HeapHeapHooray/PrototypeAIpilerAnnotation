@@ -1,0 +1,8 @@
+### strcpy_s | 0x1400397b0 - Size: 95
+### TAGS: [CRT, STRING, SECURE, COPY, Documented-1]
+### Overview: "Secure string copy from MSVC CRT. Copies _Src to _Dst up to _SizeInBytes, null-terminates the result. Returns 0 on success, ERANGE (0x22) on truncation (source longer than destination), EINVAL (0x16) on null pointer input. Calls FUN_140039b98 (invoke_watson) on error via __doserrno."
+### (_Dst: char*) - "Destination buffer to receive the copied string"
+### (_SizeInBytes: rsize_t) - "Size of the destination buffer in bytes"
+### (_Src: char*) - "Source string to copy"
+### Return: errno_t - "0 on success, 0x16 (EINVAL) on null ptr/zero size, 0x22 (ERANGE) on truncation"
+### Special Notes: Library-matched to Visual Studio 2015/2017/2019 Release. Null-terminates destination on both success and truncation paths. Uses per-byte copy loop (not memcpy).

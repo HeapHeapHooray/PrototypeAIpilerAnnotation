@@ -1,0 +1,6 @@
+# FUN_14005020c | 0x14005020c - Size: 1330
+### TAGS: [LOCALE, MONEYPUNCT, FACET_INIT]
+### Overview: "moneypunct facet initialization/construction. Allocates and populates a monetary formatting facet structure with locale-specific data: currency symbol, decimal point, thousands separator, digit grouping patterns, positive/negative sign strings. Handles two modes: (1) fresh construction from system locale data using FUN_14004cf34 for string lookups by locale ID, (2) cloning from existing facet data. Processes digit group patterns by stripping semicolons and converting digit characters '0'-'9' to numeric ranges 0-9. Allocates refcount objects via _calloc_base. LOCK/UNLOCK for refcount management."
+### (param_1) - "longlong locale info structure (facet at f8, fields at e0/e8/f0/f8)"
+### Return: undefined8 - 0 on success, 1 on allocation failure
+### Special Notes: Uses _calloc_base for allocating moneypunct structure (0x98 bytes) and refcount (4 bytes). Calls __acrt_locale_free_monetary on failure. Populates 19 vtable/buffer pointer slots for various monetary fields. The digit group processing loop converts '0'-'9' characters to their numeric values in-place and strips semicolons.

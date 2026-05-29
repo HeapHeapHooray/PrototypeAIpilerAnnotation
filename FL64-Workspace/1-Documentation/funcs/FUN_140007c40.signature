@@ -1,0 +1,10 @@
+FUN_140007c40 | 0x140007c40 - Size: 815
+TAGS: [LOCALE, COLLATE, PATTERN_MATCH, ISTREAMBUF, CTYPE]
+Overview: "Pattern matcher for collate/time_get facets. Matches input stream characters against a delimiter pattern using ctype<char> facet. Supports direct comparison and ctype-mediated comparison modes. Tracks match position with SSO string for progress."
+(param_1) - "istreambuf_iterator<char>* input stream position (advanced during matching)"
+(param_2) - "istreambuf_iterator<char>* end-of-stream sentinel"
+(param_3) - "ulonglong pattern length"
+(param_4) - "char* pattern string (first char is delimiter marking group boundaries)"
+(param_5) - "char mode: 1=direct comparison, other=ctype-mediated (tolower/toupper)"
+Return: undefined4 - match result
+Special Notes: Used by time_get/collate delimited pattern parsing. Uses SSO string buffer (threshold 15) to track progress through pattern. Invokes ctype<char> facet for classification and istreambuf_iterator::equal for stream comparison. CFG dispatch via PTR__guard_dispatch_icall.

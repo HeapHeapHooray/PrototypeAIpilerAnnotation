@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md entry for FUN_14004e38c
+## Derived from decompilation analysis
+
+### FUN_14004e38c | 0x14004e38c - Size: 395 lines
+### TAGS: [CRT, CONVERSION, WIDE_TO_MULTIBYTE]
+### Overview: "WideCharToMultiByte wrapper with managed buffer. Converts a wide string (param_1) to multi-byte representation using a reusable buffer structure (param_2). Handles buffer lifecycle: allocates on demand, reuses if existing buffer is large enough, frees if NULL input. Returns error codes via __doserrno on failure."
+### (param_1) - "LPCWSTR input wide string to convert. If NULL, frees existing buffer and resets structure."
+### (param_2) - "longlong* output buffer structure (+0x10=data ptr, +0x18=capacity, +0x20=used size, +0x28=owns_buffer flag)"
+### (param_3) - "undefined8 unused/reserved"
+### (param_4) - "uint code page identifier for MultiByteToWideChar conversion"
+### Return: uint - 0 on success, errno code on failure (0xc=ENOMEM, etc.)
+### Special Notes: Calls __acrt_WideCharToMultiByte, _malloc_base, FUN_1400473d4 (free), FUN_140039c94, __doserrno. Allocates at least 1 byte for empty string case.

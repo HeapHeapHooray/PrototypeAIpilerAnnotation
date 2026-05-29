@@ -1,0 +1,6 @@
+### FUN_140043f88 | 0x140043f88 - Size: 48
+### TAGS: [CRT, PROCESS, EXIT, POLICY, Documented-1]
+### Overview: "Gets the process end policy. Calls __acrt_get_process_end_policy(). If policy is 1 (fast exit) or the CRT termination flag at TEB+0x60+0xbc bit 8 is set, returns (policy >> 8) << 8 (clears low byte). Otherwise returns the policy with bit 0 set (clean exit with normal termination)."
+### () - No parameters
+### Return: int - Process end policy: 0x1xx = fast/terminate path, 0x1 = clean exit path
+### Special Notes: Called by FUN_140043f54 to decide between TerminateProcess and ExitProcess. References TEB+0x60 (thread-local storage) and __acrt_get_process_end_policy().

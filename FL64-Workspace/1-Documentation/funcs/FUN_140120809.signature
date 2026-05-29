@@ -1,0 +1,6 @@
+FUN_140120809 | 0x140120809 - Size: 284
+TAGS: [APPLICATION, MAIN, TBD]
+Overview: "Application core dispatch. Decompiles to three LOCK()/UNLOCK() pairs with no visible application logic. Decompilation artifact or optimized code that Ghidra cannot properly analyze. Likely the entry point called by FUN_140007560, but the actual behavior is obscured in the decompiled output."
+() - No parameters
+Return: void
+Special Notes: Decompilation shows only LOCK()/UNLOCK() primitives and a return. This may be VM-protected, obfuscated, or optimized in a way Ghidra cannot decompile. See QUESTIONS.md Q2 and Q4 for discussion. The actual application logic likely resides in FLEngine_x64.dll.

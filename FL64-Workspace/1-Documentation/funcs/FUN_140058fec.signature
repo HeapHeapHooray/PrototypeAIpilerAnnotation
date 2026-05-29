@@ -1,0 +1,8 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_140058fec | 0x140058fec> - Size: 28
+### TAGS: [CRT, CLEANUP, LOCK, UNLOCK, ATEXIT]
+### Overview: "CRT cleanup function that releases a lock via __acrt_unlock. Extracts a lock ID from a structure at param_2+0x98 and calls __acrt_unlock to release it. Likely registered as an atexit/uninit handler for CRT lock cleanup."
+### (param_1: undefined8) - "Unused context/this pointer"
+### (param_2: longlong) - "Structure containing lock metadata; lock ID extracted at offset 0x98"
+### Return: void
+### Special Notes: The structure at param_2 contains CRT initialization state. The lock ID at +0x98 was previously acquired during initialization. This function reverses that acquisition. Part of the CRT uninit chain.

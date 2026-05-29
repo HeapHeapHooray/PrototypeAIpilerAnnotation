@@ -1,0 +1,12 @@
+### FUN_140008c3c | 0x140008c3c - Size: 1158
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, NARROW, OSTREAMBUF]
+### Overview: "num_put<char, ostreambuf_iterator>::do_put for narrow character integer formatting. Formats numeric output as narrow (byte-level) characters. Handles sign (+/-), hex prefix ('0x'/'0X' when (flags & 0x3000)==0x3000), digit grouping via ctype<char> facet, field width alignment via _Put()/_Rep(). Locale-aware decimal point from localeconv()."
+### (param_1) - "num_put<char,ostreambuf_iterator<char>>* - The num_put facet object (state at +0x28 for field width)"
+### (param_2) - "undefined8 - Output buffer reference (ostreambuf_iterator)"
+### (param_3) - "ulonglong* - Output state/position tracking"
+### (param_4) - "longlong - Formatting state (flags at +0x18, field width at +0x28, locale at +0x40)"
+### (param_5) - "undefined1 - Padding/fill character"
+### (param_6) - "byte* - Input digit string to format"
+### (param_7) - "ulonglong - Input string length"
+### Return: undefined8 - Output buffer reference (same as param_2)
+### Special Notes: Narrow variant of FUN_140012bc8/FUN_14001306c. Uses std::use_facet<std::ctype<char>> for character classification. SSO buffer (16-byte inline). Three padding modes: left (0x40), right (0x100), internal (default). Uses FUN_14003d9f0 for string search and FUN_14000e7e0 for digit group positioning.

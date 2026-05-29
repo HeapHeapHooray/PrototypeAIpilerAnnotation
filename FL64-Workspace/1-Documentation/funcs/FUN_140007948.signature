@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140007948 | 0x140007948 - Size: 34
+### TAGS: [CRT, EXCEPTION, THROW, CXX, Documented-1]
+### Overview: "Constructs an exception object via FUN_140007820 and throws it using _CxxThrowException with ThrowInfo at DAT_140070358."
+### (param_1: longlong) - "The exception value or error code to wrap and throw."
+### Return: void (noreturn)
+### Special Notes: Throws via _CxxThrowException which never returns. The ThrowInfo structure (DAT_140070358) describes the exception type's destructor, handler, and attributes. FUN_140007820 creates the exception copy in the EH heap. This pattern is typical for C++ exception throw wrappers in MSVC CRT code where a SEH __except filter needs to translate an OS error into a C++ exception.
+### -- Signature Body Specification End --

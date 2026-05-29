@@ -1,0 +1,5 @@
+## FUN_140047b5c | 0x140047b5c - Size: 210 lines
+### TAGS: [CRT, THREAD, PERTHREAD, FLS, Documented-1]
+### Overview: "Gets per-thread data (__acrt_ptd) via FlsGetValue. If no per-thread data exists for the current thread, allocates a 0x3c8-byte structure via _calloc_base, initializes it via construct_ptd_array, and stores via FlsSetValue. On allocation failure, calls FUN_1400437f4 (abort). Saves/restores GetLastError to preserve error state. Also handles FLS index (DAT_140072140) validation."
+### Return: __acrt_ptd* - Pointer to per-thread data structure (0x3c8 bytes), never returns NULL (aborts on failure)
+### Special Notes: Called throughout CRT locale/encoding functions for per-thread locale state. Uses FLS (Fiber Local Storage) for thread safety. Allocated structure: 0x3c8 bytes = 968 bytes.

@@ -1,0 +1,13 @@
+### __crtCompareStringA | 0x1400301a4 - Size: 884
+### TAGS: [CRT, LOCALE, STRING, COMPARE, UCRT]
+### Overview: "Locale-aware ANSI string comparison (Ghidra-recognized CRT function). Converts narrow strings to wide via MultiByteToWideChar, calls CompareStringEx for linguistic comparison. Uses __strncnt for null-terminated length detection, handles empty/null strings, DBCS lead byte edge cases, and stack/heap allocation for wide buffers."
+### (param_1) - "LPCSTR _LpString1: First ANSI string to compare"
+### (param_2) - "int _CchCount1: Length of first string (-1=null-terminated)"
+### (param_3) - "LPCSTR _LpString2: Second ANSI string to compare"
+### (param_4) - "int _CchCount2: Length of second string (-1=null-terminated)"
+### (param_5) - "int _Code_page: ANSI code page for MultiByteToWideChar"
+### (param_6) - "DWORD _DwCmpFlags: Compare flags (NORM_IGNORECASE, etc.)"
+### (param_7) - "LPCWSTR _LocaleName: Locale name for CompareStringEx"
+### (param_8) - "_locale_t _Plocinfo: Per-thread locale info"
+### Return: int - 1=string1<string2, 2=equal, 3=string1>string2
+### Special Notes: Signature expands to 8 params via Ghidra's known function signature. Uses _malloc_base for buffers >0x400 bytes. DBCS lead byte check via GetCPInfo. __security_check_cookie (/GS) present.

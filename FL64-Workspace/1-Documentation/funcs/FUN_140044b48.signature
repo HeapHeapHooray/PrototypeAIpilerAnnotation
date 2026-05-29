@@ -1,0 +1,6 @@
+### FUN_140044b48 | 0x140044b48 - Size: 288
+### TAGS: [CRT, MEMORY, DEALLOC, XOR, OBFUSCATION, GS, DOCUMENTED_1]
+### Overview: "Memory deallocation with security cookie XOR obfuscation. Reads obfuscated pointer from *param_1, decodes via XOR with DAT_140072020 (GS security cookie) using rotate-right by (cookie & 0x3f) bits. Iterates from end to start of the decoded range, XOR-encoding each qword entry with the security cookie and calling (code*)PTR__guard_dispatch_icall_14005a3d0 for each. Calls FUN_1400473d4 to free the deobfuscated pointer range (if not the 0xFFFFFFFFFFFFFFFF sentinel). Resets *param_1[0]=cookie, param_1[1]=cookie, param_1[2]=cookie. Returns 0 on success, 0xFFFFFFFF on NULL input."
+### (param_1) - "undefined8* pointer to obfuscated array descriptor: [0]=start pointer (XOR'd), [1]=end pointer (XOR'd), [2]=capacity (XOR'd)"
+### Return: "undefined8 - 0 on success, 0xFFFFFFFF if *param_1 is NULL"
+### Special Notes: Uses GS security cookie DAT_140072020 for XOR obfuscation. Rotation direction: >> (cookie & 0x3f) | << (64 - (cookie & 0x3f)). Calls PTR__guard_dispatch_icall_14005a3d0 for CFG-protected dispatch per element. Uses FUN_1400473d4 for free. Likely part of CRT obfuscated pointer array management (locale or function pointer cache).

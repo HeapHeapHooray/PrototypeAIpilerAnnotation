@@ -1,0 +1,8 @@
+# FUN_14004b530 | 0x14004b530 - Size: 757
+### TAGS: [CRT, MATH, FLOAT_ROUNDING, IEEE754]
+### Overview: "Floating-point rounding and normalization implementing IEEE 754 rounding modes (FE_TONEAREST, FE_UPWARD, FE_DOWNWARD, FE_TOWARDZERO). Handles denormalized numbers via gradual underflow (right-shift mantissa, adjust exponent). For NaN/Inf: produces constant results using precomputed tables (DAT_140062180, DAT_14005dc38, DAT_140062188). Calls _set_statfp to record which FP exceptions occurred. Part of the CRT floating-point output formatting pipeline."
+### (param_1) - "uint - Rounding mode bitmask (bits 0-4): 1=inexact, 2=underflow, 4=overflow, 8=div-by-zero, 0x10=invalid, bit 4=sticky status"
+### (param_2) - "double* - Input/output double value to be rounded and normalized"
+### (param_3) - "ulonglong - FP status flags from the computation (exception bits at positions 8-12, precision loss)"
+### Return: bool - true if all unmasked exceptions are clear, false if any remain
+### Special Notes: Uses fegetround() to determine current rounding direction. Implements IEEE 754-2008 rounding rules with round-to-nearest-even tie-breaking. Denormal handling via arithmetic right-shift of mantissa with exponent adjustment. Calls FUN_14004bc94 for double analysis.

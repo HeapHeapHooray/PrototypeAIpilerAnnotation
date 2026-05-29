@@ -1,0 +1,6 @@
+### FUN_1400010c8 | 0x1400010c8 - Size: 32
+### TAGS: [STATIC_INIT, LOCKS, LOCALE]
+### Overview: "Static initializer for std::_Init_locks at DAT_140073fe0. Registers atexit cleanup via FUN_140059364."
+### (void)
+### Return: void
+### Special Notes: Twin of FUN_140001090 (which initializes DAT_140073ba0). Part of MSVC CRT locale/iostream lock initialization. See Q5 in QUESTIONS.md.

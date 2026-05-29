@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### GetCurrentState | 0x1400333a8 - Size: 39
+### TAGS: [CRT, EXCEPTION, FH3, EH_STATE, Documented-1]
+### Overview: "__FrameHandler3::GetCurrentState - Returns the current exception handling state for a given function and dispatcher context. Reads the state from the _s_FuncInfo struct at offset 0x1c (try block state array). If the state is -2 (unwind sentinel), delegates to FUN_140033454 for state resolution."
+### (param_1: __uint64*) - "Pointer to image base (used to relocate relative offsets in FuncInfo)"
+### (param_2: _xDISPATCHER_CONTEXT*) - "Dispatcher context from the OS unwind/exception dispatch"
+### (param_3: _s_FuncInfo*) - "Function information structure describing the function's EH data"
+### Return: int - The current EH state index (>=0 for a valid state, -2 indicates unwind needed)
+### Special Notes: Library-matched to VS 2019 Release. Part of the __FrameHandler3 (FH3) exception handling model. The state value at *(int*)(param_3 + 0x1c) is a relative virtual address to the state array.

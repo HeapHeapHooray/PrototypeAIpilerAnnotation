@@ -1,0 +1,9 @@
+### _CallMemberFunction2 | 0x14003624c - Size: 15
+### TAGS: [CRT, EXCEPTION, FH, CALL_MEMBER, Documented-1]
+### Overview: "Thunk that calls a member function through a pointer with two arguments. Part of MSVC C++ exception handling infrastructure for calling catch handler member functions."
+### (param_1: void*) - "This pointer for the member function call"
+### (param_2: void*) - "Function pointer to invoke"
+### (param_3: void*) - "First argument to the member function"
+### (param_4: int) - "Second argument to the member function"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2019 Release. Used by the C++ exception handling frame handler (__FrameHandler3/4) to dispatch catch handler code. The '2' suffix indicates it passes 2 arguments to the member function (param_3 and param_4).

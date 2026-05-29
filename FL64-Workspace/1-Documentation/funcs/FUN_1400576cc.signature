@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_1400576cc | 0x1400576cc> - Size: 28
+### TAGS: [CRT, CLEANUP, HANDLE, CLOSE]
+### Overview: "Closes a global handle (DAT_140072be0) if it is valid (not 0xFFFFFFFFFFFFFFFF). Standard CRT cleanup for an OS handle during process termination or DLL unload."
+### Parameters: None (void)
+### Return: void
+### Special Notes: The sentinel check `DAT_140072be0 < (HANDLE)0xfffffffffffffffe` ensures CloseHandle is only called on valid handles. INVALID_HANDLE_VALUE (-1) and NULL (0) are both ignored. Part of the CRT atexit/uninit cleanup chain.

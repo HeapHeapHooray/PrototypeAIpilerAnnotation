@@ -1,0 +1,7 @@
+### FUN_14003f7c0 | 0x14003f7c0 - Size: 3476
+### TAGS: [MATH, POW, FP_TRANSCENDENTAL]
+### Overview: "pow(x, y) variant - AVX2-based double-precision exponentiation. Handles special cases: 0^y, 1^y, x^0, x^NaN, y^NaN, x^+/-Inf, (-1)^+/-Inf. Range reduction via exponent splitting, polynomial approximation, table lookup, FMA fusion for IEEE 754 result."
+### (param_1 via ZMM0) - "double: Base (x)"
+### (param_2 via ZMM1) - "double: Exponent (y)"
+### Return: ulonglong - "IEEE 754 double result in lower 32 bits (or full 64-bit when loaded via ZMM0)"
+### Special Notes: Uses AVX2 FMA3 (vfmadd213sd, vfmadd231sd, vfnmadd231sd). Global gate check (DAT_14007515c) controls which code path is taken. Uses FUN_14004cc64 for NaN propagation and edge cases. Lookup tables at DAT_14005fb74-14005fc50, DAT_1400635f0.

@@ -1,0 +1,6 @@
+### FUN_1400323d0 | 0x1400323d0 - Size: 18
+### TAGS: [CRT, EXCEPTION, EH, HANDLER, FUNCTION_ENTRY, Documented-1]
+### Overview: "Returns a pointer to the function entry table within the exception handler data structure. Calls FUN_140033260() then returns base + 0x20. The pointer at offset +0x20 in the EH handler data points to the function entry table (FuncInfo or FuncInfo4)."
+### () - No parameters (void)
+### Return: longlong - "Pointer to the function entry table in EH handler data"
+### Special Notes: Part of MSVC x64 exception handling infrastructure. Offset +0x20 is the FuncInfo pointer in __CxxFrameHandler3/4 handler data. Used during catch block dispatch and stack unwinding.

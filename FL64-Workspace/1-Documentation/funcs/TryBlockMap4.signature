@@ -1,0 +1,8 @@
+## TryBlockMap4 | 0x14003536c - Size: 213 lines
+### TAGS: [CRT, EXCEPTION, FH4, TRYBLOCK, DECOMPRESS, Documented-1]
+### Overview: "FH4::TryBlockMap4::TryBlockMap4. Decompresses the compressed FH4 try block map header from FuncInfo4. Reads 5 fields from a compressed nibble-encoded entry: try block count, tryLow, tryHigh, handler index count, and handler map offset. Uses DAT_14005c8e0 (entry size table) and DAT_14005c8f0 (shift value table) for nibble-based decompression."
+### (this) - "TryBlockMap4* Output structure: +0x00=try_count, +0x08=stream_ptr, +0x10=base_ptr, +0x18=tryLow, +0x1c=tryHigh, +0x20=handler_count, +0x24=handler_map_offset"
+### (param_1) - "FuncInfo4* FH4 function info (try block count at +0x0c determines if map exists)"
+### (param_2) - "__uint64 Image base address for relative offset resolution"
+### Return: TryBlockMap4* - Pointer to constructed this
+### Special Notes: Library-matched VS 2019 Release. Compressed nibble format: each 4-bit nibble indexes into DAT_14005c8e0 (byte to rewind) and DAT_14005c8f0 (bits to shift). Called from FUN_14003419c (FH4 dispatcher).

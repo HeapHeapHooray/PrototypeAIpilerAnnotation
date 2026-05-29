@@ -1,0 +1,11 @@
+# FUN_140027f78 | 0x140027f78 - Size: 492
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE, DUPLICATE]
+### Overview: "Wide char num_put::do_put integer formatter (variant 4, FUN_14001306c target with 'L' format). Twin of FUN_140027d88 but calls Ffmt with 'L' (wide/long) format specifier. Identical structure including FUN_14001306c dispatch. Completes the 4-wide num_put::do_put integer formatting set."
+### (param_1) - "undefined8 - Format specifier/stream state context"
+### (param_2) - "undefined8* - Output ostreambuf_iterator for wide char output"
+### (param_3) - "ulonglong* - Input numeric value (packed as ulonglong)"
+### (param_4) - "longlong - Formatting state structure (flags at +0x18, precision at +0x20)"
+### (param_5) - "short - Padding/fill character"
+### (param_6) - "double - Input numeric value (IEEE 754 double representation)"
+### Return: undefined8* - Updated output iterator pointer
+### Special Notes: Calls FUN_14001306c with Ffmt 'L' modifier. Part of 8-function num_put::do_put integer formatting family and completes the 4 wide variants (FUN_14002722c, FUN_14002741c, FUN_140027d88, FUN_140027f78).

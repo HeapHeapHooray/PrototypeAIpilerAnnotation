@@ -1,0 +1,6 @@
+### FUN_14004de24 | 0x14004de24 - Size: 269
+### TAGS: [CRT, TIMEZONE, TZ, ENVIRONMENT, INIT, Documented-1]
+### Overview: "CRT timezone initialization function (__tzset or similar). Reads the 'TZ' environment variable via thunk_FUN_140055e0c (_wgetenv_s wrapper). If TZ is set, calls FUN_14004da20 to parse and initialize timezone globals. If TZ is not set, calls FUN_14004dc9c to initialize default timezone. Resets global timezone state (DAT_140072690, DAT_140075190, DAT_140072680) before processing. /GS protected."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Uses local_218 as 256-wide-char stack buffer for the TZ value, falling back to _malloc_base heap allocation for longer values (errno 0x22 = STRUNCATE). Resets DAT_140072690 = -1, DAT_140075190 = 0, DAT_140072680 = -1 on each call. /GS protected via __security_check_cookie. Part of CRT __tzset initialization called during locale and time functions setup.

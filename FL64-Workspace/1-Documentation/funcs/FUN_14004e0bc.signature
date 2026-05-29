@@ -1,0 +1,6 @@
+### FUN_14004e0bc | 0x14004e0bc - Size: 636
+### TAGS: [CRT, LOCALE, CATEGORY, LOCK, INITIALIZATION]
+### Overview: "Locale category acquire/initialize function. Given a locale category ID (2=ctype, 4=numeric, 6=monetary, 8=time, 0xb=messages, 0xf=all, 0x15=name, 0x16=collate), acquires the global locale lock (__acrt_lock(3)), increments or initializes the category refcount, and dispatches category-specific initialization via CFG dispatch table (PTR__guard_dispatch_icall_14005a3d0). Returns 0 on success."
+### (param_1) - "uint - Locale category ID: 2=ctype, 4=numeric, 6=monetary, 8=time, 0xb=messages, 0xf=all, 0x15=name, 0x16=collate"
+### Return: undefined8 - 0 on success, 0xffffffff on error (e.g., invalid category)
+### Special Notes: Categories 4/8/0xb use per-thread data (FUN_140047cd4) with linked list search. Categories 2/6/0xf/0x15/0x16 use global lock and global data pointers (DAT_140075250/258/260/268). Category 8 (time) saves/restores per-thread category state. Calls __doserrno() on invalid category with EINVAL (0x16). Calls FUN_140044050 (noreturn) if refcount is already at maximum.

@@ -1,0 +1,6 @@
+### FUN_1401209ce | 0x1401209ce - Size: 272
+### TAGS: [APPLICATION, DISPATCH, HIGH_ADDRESS, Documented-1]
+### Overview: "Application-level dispatch function in the high-address region. Calls FUN_1401066d2, then stores register values (R11, R12, R13, R14, R15, stack) into a structure at unaff_R15 + various offsets. Ends with a LOCK()/UNLOCK() pair. Part of the same application dispatch layer as FUN_140120809."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Decompilation is an artifact — register saves and LOCK/UNLOCK are likely the decompiler's representation of optimized/obfuscated code. Same pattern as FUN_140120809. Located in the 0x1401xxxxx high-address region.

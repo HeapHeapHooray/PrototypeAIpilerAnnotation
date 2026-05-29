@@ -1,0 +1,6 @@
+### FUN_140048d54 | 0x140048d54 - Size: 186
+### TAGS: [CRT, IO, HANDLE, CLOSE, FILE]
+### Overview: "Closes/frees a CRT file descriptor slot in the handle table. Validates param_1 against max handles (DAT_140075120). If the slot is valid (bit 0 set) and handle != -1: optionally clears Win32 std handles (0xfffffff6/0xfffffff5/0xfffffff4 for stdin/stdout/stderr) via SetStdHandle, then sets the CRT handle to -1 (invalid). On invalid input: sets errno to 9 (EBADF). Returns 0 on success, 0xffffffff on error. Per-handle state stored in DAT_140074d20 array with 0x48-byte stride."
+### (param_1: uint) - "File descriptor index to close"
+### Return: undefined8 - "0 on success, 0xffffffff on error (invalid handle)"
+### Special Notes: Part of the CRT file handle management subsystem. Called from file close functions after CloseHandle to mark the slot as free. Handles stdin/stdout/stderr special case where closing one invalidates the shared handle.

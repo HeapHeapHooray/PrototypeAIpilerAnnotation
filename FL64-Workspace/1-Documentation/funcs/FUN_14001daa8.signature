@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md entry for FUN_14001daa8
+## Derived from decompilation analysis
+
+### FUN_14001daa8 | 0x14001daa8 - Size: 395 lines
+### TAGS: [LOCALE, NUMPUNCT, FACET_INIT, WIDE]
+### Overview: "numpunct<unsigned_short> facet initialization. Retrieves locale data via localeconv() and _Getcvt(), populates grouping, decimal point (L'.'), thousands separator (L','), and boolean string representations (true/false). When param_3 is zero, delegates to std::numpunct<unsigned_short>::_Getvals<> for full locale-aware initialization. When param_3 is non-zero ('C' locale), directly sets '.' and ',' via _Mbrtowc."
+### (param_1) - "numpunct<unsigned_short>* facet object to initialize"
+### (param_2) - "Unused/placeholder parameter"
+### (param_3) - "char flag: 0=full locale-aware init via _Getvals, non-0='C' locale quick init"
+### Return: void
+### Special Notes: __security_check_cookie protected. Calls localeconv(), _Getcvt(), _Mbrtowc(), FUN_140007f70 (grouping parser), FUN_14001006c (string allocator). Part of MSVC <locale> facet family.

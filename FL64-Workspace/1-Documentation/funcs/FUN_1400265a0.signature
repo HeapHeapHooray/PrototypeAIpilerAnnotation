@@ -1,0 +1,7 @@
+### <FUN_1400265a0 | 0x1400265a0> - Size: 50
+### TAGS: [CRT, STRING, WIDE, GETTER, SSO, Documented-1]
+### Overview: "Retrieves a wide string pointer from a struct field at offset +0x28 and copies it into an output SSO buffer via FUN_1400018e0 (wstring assign from null-terminated). Zero-initializes output (capacity=7 for wide SSO)."
+### (param_1: longlong) - "Pointer to source struct containing the wide string pointer at +0x28"
+### (param_2: longlong*) - "Output SSO wide string buffer to receive the copy"
+### Return: longlong* - Pointer to the filled output buffer
+### Special Notes: Wide SSO threshold = 7 chars. Twin of FUN_14002656c but uses FUN_1400018e0 instead of the template assign() function.

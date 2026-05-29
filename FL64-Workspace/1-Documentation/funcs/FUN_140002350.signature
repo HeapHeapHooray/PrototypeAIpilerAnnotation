@@ -1,0 +1,6 @@
+### FUN_140002350 | 0x140002350 - Size: 75
+### TAGS: [CRT, EXCEPTION, BAD_CONVERSION, CONSTRUCTOR, Documented-1]
+### Overview: "Constructs a 'bad conversion' exception object (likely std::bad_cast or std::__non_rtti_object). Sets vtable to std::exception base (PTR_FUN_14005a4c8), zeroes param_1[1] and param_1[2], copies the message 'bad conversion' via __std_exception_copy from a local variable, then switches vtable to PTR_FUN_140069968 (the derived exception type)."
+### (param_1: undefined8*) - "Uninitialized exception object buffer"
+### Return: undefined8* - "Pointer to the constructed exception object"
+### Special Notes: Vtable transitions from std::exception base (0x14005a4c8) during construction to the final vtable PTR_FUN_140069968. The 'bad conversion' message is the standard string for std::bad_cast or a similar type-conversion failure exception in MSVC CRT.

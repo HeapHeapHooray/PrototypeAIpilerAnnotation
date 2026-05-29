@@ -1,0 +1,6 @@
+### FUN_140039c94 | 0x140039c94 - Size: 71
+### TAGS: [CRT, ERROR, ERRNO, DOSERRNO, Documented-1]
+### Overview: "Sets doserrno and errno from an OS error code. Retrieves per-thread data (ptd) via FUN_140047cd4(), writes param_1 (OS error code) to ptd+0x24 (doserrno slot), converts via __acrt_errno_from_os_error, and writes the CRT errno to ptd+0x20 (errno slot). Falls back to global DAT_140072064/DAT_140072060 if no per-thread data."
+### (param_1: int) - "OS error code to store (e.g., from GetLastError())"
+### Return: void
+### Special Notes: This is the __acrt_errno_map_os_error or similar CRT function. Part of the per-thread errno infrastructure. The per-thread data (__acrt_ptd) structure has errno at offset +0x20 and doserrno at offset +0x24.

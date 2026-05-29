@@ -1,0 +1,6 @@
+### FUN_140044028 | 0x140044028 - Size: 8
+### TAGS: [CRT, SECURITY, GLOBAL, SETTER, COOKIE, Documented-1]
+### Overview: "Global state setter that stores param_1 into the global variable DAT_1400749f0. This global is a secondary /GS security cookie storage used for XOR-obfuscated value storage in the CRT cookie protection infrastructure."
+### (param_1: undefined8) - "Value to store into DAT_1400749f0 (typically the raw security cookie or an encoded value)"
+### Return: void
+### Special Notes: DAT_1400749f0 is used by FUN_14004405c (security cookie update) as the secondary cookie storage. The global is checked for corruption: if it doesn't match the expected cookie value, FUN_1400469b0 triggers invoke_watson (fatal). 8 bytes — a single store instruction.

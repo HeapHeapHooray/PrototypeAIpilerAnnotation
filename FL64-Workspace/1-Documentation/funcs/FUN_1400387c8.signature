@@ -1,0 +1,9 @@
+### FUN_1400387c8 | 0x1400387c8 - Size: 912
+### TAGS: [CRT, PRINTF, FORMAT_PARSER, STATE_MACHINE]
+### Overview: "printf format string parser inner loop. Iterates format string characters through a state machine (states 0-7). Recognizes flags (#, +, -, 0, space), reads field width and precision (including '*' from varargs), and dispatches to format specifier handlers via FUN_140038cdc. Manages per-character output to an output adapter."
+### (param_1) - "ulonglong*: Output state structure (format buffer, flags, width, precision, stream state)"
+### (param_2) - "undefined8: Unused/stack parameter"
+### (param_3) - "undefined8: Packed current format char + remaining string"
+### (param_4) - "undefined8: Packed char metadata"
+### Return: undefined4 - 0xFFFFFFFF on error, output characters count on success
+### Special Notes: State machine: 0=match char, 1=percent, 2=flags, 3=width, 4=precision dot, 5=precision, 6=size prefix, 7=specifier. Uses FUN_140038738 for numeric argument parsing. Uses DAT_14005d9b0/DAT_14005d9b1 as state transition table.

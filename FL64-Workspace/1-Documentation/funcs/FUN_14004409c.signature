@@ -1,0 +1,6 @@
+### FUN_14004409c | 0x14004409c - Size: 10
+### TAGS: [CRT, EXIT, PROCESS, CLEANUP, Documented-1]
+### Overview: "CRT process termination wrapper. Calls FUN_140043e8c(param_1, 0, 0) which triggers process exit with mode=0. Mode 0 corresponds to exit() (full cleanup with atexit handler execution, iostream flushing, etc.). Called during normal CRT shutdown path from __scrt_common_main_seh."
+### (param_1: UINT) - "Exit code to return to the OS"
+### Return: void (noreturn)
+### Special Notes: Twin of FUN_140044050 which uses mode=2 (_exit, no cleanup). Referenced in the ARCHITECTURE.md startup chain diagram as the function called after the application returns. Part of the CRT termination pipeline.

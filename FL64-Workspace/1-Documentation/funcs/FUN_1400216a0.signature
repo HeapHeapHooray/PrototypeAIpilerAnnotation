@@ -1,0 +1,8 @@
+### FUN_1400216a0 | 0x1400216a0 - Size: 117
+### TAGS: [CRT, STRING, WIDE, FILL, SSO, Documented-1]
+### Overview: "Wide string fill/append with repeated character. Appends param_2 copies of wide char param_3 to a wide SSO string buffer. If remaining capacity (param_1[3] - param_1[2]) < param_2, grows via FUN_140010560. Otherwise fills directly: computes target pointer (via SSO inline or heap ptr), stores param_3 in a loop for param_2 iterations, null-terminates, and advances param_1[2]."
+### (param_1: undefined8*) - "Wide SSO string struct: [0]=data ptr or inline[0..1], [2]=size, [3]=capacity"
+### (param_2: ulonglong) - "Number of wide chars to append"
+### (param_3: undefined8) - "Wide char to repeat (stored as (short)param_3 in each slot)"
+### Return: undefined8* - "Pointer to the string struct (may be updated if reallocation occurred)"
+### Special Notes: SSO threshold 7. Growth via 1.5x factor. Works for both inline (capacity <= 7) and heap-allocated strings (capacity > 7). Twin of narrow fill function FUN_1400044d0.

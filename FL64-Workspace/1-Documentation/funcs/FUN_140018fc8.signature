@@ -1,0 +1,13 @@
+FUN_140018fc8 | 0x140018fc8 - Size: 795
+TAGS: [LOCALE, TIME_PUT, STRFTIME, RECURSIVE, FORMAT_PARSER]
+Overview: "Recursive format specifier parser helper for time_put::do_put wide-char variant. Parses format string, handles '%' specifiers by dispatching to sub-handler, whitespace skipping, and literal character matching against input stream. Used by FUN_140023890."
+(param_1) - "longlong* facet context"
+(param_2) - "longlong* output buffer pointer"
+(param_3) - "longlong* input stream position (advanced during parse)"
+(param_4) - "longlong* end-of-stream sentinel"
+(param_5) - "longlong formatting state (locale at +0x40)"
+(param_6) - "uint* status flags (bit 0=eof, bit 1=error)"
+(param_7) - "undefined8 additional parameter forwarded to sub-handlers"
+(param_8) - "char* format specifier string to parse"
+Return: longlong* - pointer to filled output buffer
+Special Notes: One of two twin recursive handlers (twin is FUN_1400192e4). Uses use_facet<> for facet retrieval, CFG dispatch via PTR__guard_dispatch_icall. Handles '%' specifier dispatch, ' ' whitespace skipping, literal matching via ctype comparison. Sets error status on mismatch.

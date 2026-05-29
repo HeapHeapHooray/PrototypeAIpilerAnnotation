@@ -1,0 +1,8 @@
+### FUN_140050060 | 0x140050060 - Size: 130
+### TAGS: [CRT, STRING, WIDE, SECURE]
+### Overview: "Secure wide string copy with truncation (wcsncpy_s). Copies at most param_2 wide chars from source to dest. Returns 0 on success, EINVAL (0x16) on null pointer, ERANGE (0x22) on truncation."
+### (param_1) - "Destination wide string buffer"
+### (param_2) - "Destination buffer size (wide chars)"
+### (param_3) - "Source wide string (0 = null-terminate dest)"
+### Return: ulong - "0 success, 0x16 EINVAL, 0x22 ERANGE"
+### Special Notes: On null pointer or truncation, sets errno and calls FUN_140039b98 (invoke_watson). If param_3 == 0, null-terminates dest and returns success.

@@ -1,0 +1,6 @@
+### FUN_14000ea24 | 0x14000ea24 - Size: 8
+### TAGS: [GETTER, GLOBAL, VALUE, Documented-1]
+### Overview: "Returns the 64-bit value stored in global DAT_140073d90 as a scalar, acting as a global value accessor."
+### () - No parameters (void)
+### Return: undefined8 - "The raw 64-bit value of DAT_140073d90"
+### Special Notes: Unlike FUN_140001100 which returns a pointer, this returns the value itself. The address 0x140073d90 falls within the .data section. The function is a read-only primitive for accessing a pre-initialized global constant or state variable.

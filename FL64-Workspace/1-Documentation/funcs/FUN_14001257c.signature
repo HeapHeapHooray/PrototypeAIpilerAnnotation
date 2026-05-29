@@ -1,0 +1,6 @@
+### FUN_14001257c | 0x14001257c - Size: 47
+### TAGS: [CRT, DESTRUCTOR, CLEANUP, Documented-1]
+### Overview: "Cleanup/destructor for a struct with 3 heap-allocated member pointers. If the first field (*param_1) is non-null, frees three heap pointers at offsets +0x10, +0x18, and +0x20 from that struct via FUN_140039c30 (free wrapper). Otherwise returns without action."
+### (param_1: longlong*) - "Pointer to a struct whose first field is a non-null owner pointer, with 3 heap-allocated sub-objects at +0x10, +0x18, +0x20"
+### Return: void
+### Special Notes: Twin of FUN_140008a5c with different freed offsets (+0x18, +0x20 instead of +0x20, +0x28), suggesting a differently laid-out struct type. Both are CRT generic cleanup callbacks.

@@ -1,0 +1,7 @@
+### _realloc_base | 0x14003a094 - Size: 122
+### TAGS: [CRT, MEMORY, REALLOC, HEAP, DOCUMENTED_1]
+### Overview: "MSVC CRT _realloc_base. Wraps HeapReAlloc with retry logic. Delegates to _malloc_base for NULL ptr (malloc behavior), to FUN_1400473d4 for size 0 (free behavior). Calls HeapReAlloc(DAT_1400752c0, 0, param_1, param_2) and retries via FUN_140046974 / FUN_140043b94 on failure. Sets __doserrno to 0xc (ERROR_INVALID_ACCESS) when HeapReAlloc fails."
+### (param_1: LPVOID) - "Pointer to existing memory block to reallocate"
+### (param_2: ulonglong) - "New requested size in bytes"
+### Return: LPVOID - "Pointer to reallocated block, or NULL on failure"
+### Special Notes: Includes overflow guard (param_2 < 0xffffffffffffffe1). Calls __doserrno() on failure to set errno.

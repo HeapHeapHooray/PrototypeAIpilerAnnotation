@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### _wcsnicoll | 0x14005683c - Size: 79
+### TAGS: [CRT, STRING, WIDE, COLLATE, Documented-1]
+### Overview: "Wide string case-insensitive collation comparison. If locale initialized (DAT_140074b6c non-zero), delegates to _wcsnicoll_l for locale-aware collation. Otherwise performs ASCII case-insensitive comparison via __ascii_wcsnicmp. Validates non-null and max_count < 0x80000000, else sets doserrno=0x16 and calls invoke_watson."
+### (_Str1: wchar_t*) - "First wide string to compare"
+### (_Str2: wchar_t*) - "Second wide string to compare"
+### (_MaxCount: size_t) - "Maximum number of characters to compare"
+### Return: int - 0 if equal, <0 if _Str1<_Str2, >0 if _Str1>_Str2, or 0x7FFFFFFF on error
+### Special Notes: Library-matched VS 2019 Release CRT. Dual path: locale-aware or ASCII-only fallback.
+### -- Signature Body Specification End --

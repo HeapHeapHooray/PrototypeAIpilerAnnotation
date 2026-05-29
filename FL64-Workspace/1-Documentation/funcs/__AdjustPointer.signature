@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### __AdjustPointer | 0x140032344 - Size: 35
+### TAGS: [CRT, EXCEPTION, VTABLE, POINTER_ADJUSTMENT, Documented-1]
+### Overview: "Adjusts a pointer using a vtable-based or displacement table offset, used for C++ multiple inheritance / virtual base class this-pointer adjustment during exception handling type matching."
+### (param_1: longlong) - "Base pointer (usually the thrown object's address)"
+### (param_2: int*) - "Adjustment descriptor: [0] = primary displacement, [1] = vtable offset or secondary index, [2] = member pointer or vcall offset table index"
+### Return: longlong - Adjusted pointer value
+### Special Notes: Library-matched to VS 2019 Release. When param_2[1] >= 0, performs secondary adjustment by reading a vcall offset from param_2[2]'s table indexed by a value at (param_2[1] + param_1), adding it to the base adjustment. Used by __CxxFrameHandler during type matching for catching derived-to-base pointer conversions in complex inheritance hierarchies.
+### -- Signature Body Specification End --

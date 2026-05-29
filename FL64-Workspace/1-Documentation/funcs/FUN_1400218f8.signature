@@ -1,0 +1,15 @@
+### -- Signature Body Specification End --
+### FUN_1400218f8 | 0x1400218f8 - Size: 311
+### TAGS: [CRT, FILE, PATH, STRING, CONVERT, ERRNO, WIDE]
+### Overview: "CRT wide-string path resolution helper for file I/O (likely wfopen / _wfopen or _wfindfirst path normalization). Delegates to FUN_14001abf0 for path processing, then checks path equality via equal() helper. On error, saves/restores errno via __doserrno() and calls FUN_14003d93c (likely _wcstok or path canonicalization). Sets error flags in param_7 status word on failure."
+### (param_1) - "undefined8 source path string / first argument"
+### (param_2) - "longlong* output path string struct"
+### (param_3) - "longlong* input path string struct (param_2 gets copy of this)"
+### (param_4) - "longlong* additional path component or mode string"
+### (param_5) - "char flags byte (e.g., open mode or character set)"
+### (param_6) - "longlong size/count parameter"
+### (param_7) - "uint* output status flags word (bit 0=equal, bit 1=error path taken)"
+### (param_8) - "undefined8* conversion result pointer (set on error path)"
+### Return: longlong* - "Output path string struct (param_2), copied from param_3"
+### Special Notes: Uses __security_check_cookie. SSO buffer at local_80 (default capacity 0xF). Uses FUN_14001abf0 (likely _wcsupr / _wcslwr path normalization). Calls equal() for string comparison. errno save/restore pattern via __doserrno(). Sets status flags: bit 0 input paths equal, bit 1 conversion error.
+### -- Signature Body Specification End --

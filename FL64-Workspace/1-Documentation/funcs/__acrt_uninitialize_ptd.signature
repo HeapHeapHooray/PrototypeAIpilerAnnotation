@@ -1,0 +1,6 @@
+### __acrt_uninitialize_ptd | 0x140047e98 - Size: 34
+### TAGS: [CRT, TLS, FIBER, CLEANUP, Documented-1]
+### Overview: "ACRT per-thread data cleanup (twin of __vcrt_uninitialize_ptd). Frees the Fls slot for CRT per-thread data via FlsFree, resets the slot to 0xffffffff. Unlike __vcrt_uninitialize_ptd, calls FlsFree directly instead of the __vcrt_FlsFree wrapper."
+### () - No parameters
+### Return: undefined4 - 1 (success indicator, with high byte from FlsFree result)
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. Uses DAT_140072140 as the Fls slot key. Twin of __vcrt_uninitialize_ptd at 0x140033384.

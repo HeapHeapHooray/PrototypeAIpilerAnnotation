@@ -1,0 +1,6 @@
+### FUN_140059130 | 0x140059130 - Size: 107
+### TAGS: [STATIC_INIT, CLEANUP, REWIRE, Documented-1]
+### Overview: "atexit handler for FLReWire_x64.dll. Frees the wide string buffer holding the DLL path at DAT_140072bf0 if heap-allocated (capacity > 7), validates free sentinel, then resets to empty SSO state."
+### () - No parameters
+### Return: void
+### Special Notes: Registered by FUN_140001000. Uses thunk_FUN_140039c30 for heap deallocation. Resets to capacity=7, size=0. Sentinel check via FUN_140039bb8 on corruption.

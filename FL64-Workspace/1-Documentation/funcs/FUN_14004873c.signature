@@ -1,0 +1,12 @@
+## FUN_14004873c | 0x14004873c - Size: 236
+### TAGS: [CRT, LOCALE, STRING_MAPPING, LCMAPSTRING]
+### Overview: "Wraps LCMapStringEx / LCMapStringW locale-aware string mapping. Tries to resolve LCMapStringEx dynamically via FUN_140047f6c; if unavailable, falls back to LCMapStringW with LCID from FUN_140048828."
+### (param_1: ushort*) - "Locale name (used for LCMapStringEx path)"
+### (param_2: DWORD) - "Mapping flags (LCMAP_UPPERCASE, LCMAP_LOWERCASE, etc.)"
+### (param_3: LPCWSTR) - "Source wide string to map"
+### (param_4: int) - "Source string length (-1 for null-terminated)"
+### (param_5: LPWSTR) - "Destination buffer for mapped output"
+### (param_6: int) - "Destination buffer size in wide chars"
+### (param_7-9: undefined8) - "Additional LCMapStringEx parameters (ignored for fallback)"
+### Return: void - "Output written to param_5"
+### Special Notes: Uses PTR__guard_dispatch_icall for dynamic LCMapStringEx dispatch. Falls back to LCMapStringW for downlevel systems. Part of __acrt_LCMapStringW CRT helper.

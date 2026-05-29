@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+
+### -- Signature Body Specification Start --
+### FUN_1400049b0 | 0x1400049b0 - Size: 80
+### TAGS: [UTILITY, STRING, APPEND_CHAR, Documented-1]
+### Overview: "Narrow string append single character (std::string::push_back or operator+=). Appends a char to the string. If space exists within the SSO buffer or heap allocation, writes inline. Otherwise delegates to FUN_140004360 for reallocation and append."
+### (param_1: longlong*) - "Destination narrow string SSO buffer (32-byte struct)"
+### (param_2: undefined8) - "Character to append (truncated to char)"
+### Return: longlong* - pointer to destination buffer
+### Special Notes: Thin wrapper — when capacity is sufficient, does inline write; otherwise calls FUN_140004360 for growth.
+### -- Signature Body Specification End --

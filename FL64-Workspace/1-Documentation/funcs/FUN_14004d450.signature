@@ -1,0 +1,6 @@
+# FUN_14004d450 | 0x14004d450 - Size: 753
+### TAGS: [CRT, TIME, DST, TIMEZONE]
+### Overview: "Daylight Saving Time (DST) validation function. Initializes time zone data via FUN_14004d3c0. Calls FUN_14004d744 twice for DST start and end date computation. Compares given date/time components against global time zone transition variables (DAT_140072680 - DST start timestamp, DAT_140072690 - DST end timestamp). Handles year-over-year DST rule changes via __crt_time_is_leap_year for month-day adjustment. Determines if a given time falls within DST range."
+### (param_1) - "int* - Time struct: [0]=seconds, [1]=minutes, [2]=hours, [5]=year, [7]=day-of-year"
+### Return: bool - true if the given time falls within DST (daylight saving time) range
+### Special Notes: Uses global DST transition data at DAT_140072680-140072698. DAT_140072684 holds DST start, DAT_140072694 holds DST end. DAT_140072688/140072698 hold corresponding timestamps. Handles northern/southern hemisphere DST patterns via range boundary comparison.

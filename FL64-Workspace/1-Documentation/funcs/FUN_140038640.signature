@@ -1,0 +1,8 @@
+### FUN_140038640 | 0x140038640 - Size: 140
+### TAGS: [CRT, PRINTF, HEX_CONVERSION, UPPERCASE, Documented-1]
+### Overview: "Integer to uppercase hexadecimal string conversion (printf helper). Converts unsigned integer to hex digits with uppercase A-F. Structurally identical to FUN_14003848c except param_3 determines uppercase vs lowercase via the formula (param_3 ^ 1) * ' ' + '\a' + bVar3. When param_3=0, produces uppercase letters; when param_3=1 (as in FUN_14003848c), produces lowercase."
+### (param_1) - "longlong: Format state structure (buffer pointer at +0x458 or +0x50, digit count at +0x30)"
+### (param_2) - "ulonglong: Unsigned integer value to convert to hex"
+### (param_3) - "byte: Case flag (0=uppercase for FUN_140038640)"
+### Return: void
+### Special Notes: Twin of FUN_14003848c (lowercase). Part of printf integer formatting for %X specifier. Uses formula: if digit > 9, apply case adjustment: (param_3 ^ 1) * ' ' (0x20) + '\a' (0x7). When param_3=0: 0x20 + 0x7 = 0x27 = 39 = 'A'-'0'. When param_3=1: 0 + 0x7 = 7 = 'a'-'0' (but this formula is wrong for lowercase - FUN_14003848c likely uses a different formula structure).

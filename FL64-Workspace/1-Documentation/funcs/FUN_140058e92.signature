@@ -1,0 +1,6 @@
+### FUN_140058e92 | 0x140058e92 - Size: 34
+### TAGS: [CRT, REFCOUNT, CLEANUP, PTD, Documented-1]
+### Overview: "Per-thread data reference count decrement. Gets the per-thread data pointer via FUN_140033260, decrements the refcount at [ptd+0x30] if it is > 0."
+### () - No parameters
+### Return: void
+### Special Notes: Twin of FUN_140058ecb (identical code at different address). Used for CRT per-thread data lifetime management. Called during CRT uninitialize.

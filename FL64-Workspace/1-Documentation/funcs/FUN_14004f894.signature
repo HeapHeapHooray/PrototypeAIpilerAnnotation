@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_14004f894 | 0x14004f894 - Size: 37
+### TAGS: [CRT, STARTUP, COMMAND_LINE, Documented-1]
+### Overview: "Captures both ANSI and wide command line strings into global variables during CRT initialization."
+### Parameters: None
+### Return: undefined1 - Always returns 1
+### Special Notes: Stores GetCommandLineA() into DAT_1400752b0 and GetCommandLineW() into _DAT_1400752b8. Called during CRT startup to cache the raw command line strings for later use by _get_narrow/_get_wide_winmain_command_line.
+### -- Signature Body Specification End --

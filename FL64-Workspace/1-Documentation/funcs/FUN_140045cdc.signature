@@ -1,0 +1,6 @@
+# FUN_140045cdc | 0x140045cdc - Size: 489
+### TAGS: [LOCALE, CTYPE, COLLATE, TABLES_INIT]
+### Overview: "Locale collate/ctype tables initializer. Allocates 0x6a6-byte buffer via _malloc_base, initializes LC_COLLATE string tables by iterating locale category string pointers (7 groups of 3 pointers each via PTR_u_LC_COLLATE_140060fe8 table). Calls FUN_140045bd0 to set locale strings, FUN_140050060 for locale data lookup with _invoke_watson on failure. Manages refcounted facet objects at param_1+0x30/+0x38 with LOCK/UNLOCK. On success, installs new table pointers at param_1+0x28/+0x38; on failure, decrements existing refcounts."
+### (param_1) - "longlong - Locale implementation object with facet pointers at +0x20/+0x28/+0x30/+0x38/+0x68"
+### Return: short* - Pointer to installed ctype/LC_COLLATE table buffer, NULL on allocation failure
+### Special Notes: Iterates a table of 7 locale category string pointer groups at PTR_u_LC_COLLATE_140060fe8 (ranges to 0x140061048). Compares category strings stored in param_1+0x48's indirectly-referenced data to determine if full collate matching succeeded. Uses _malloc_base(0x6a6) for the 0x351-short-element table (2 bytes each, total 0x6a2 plus 4-byte header). Each of the 7 groups has 4 pointer entries (3 string pointers + padding). CFG dispatch via LOCK/UNLOCK for refcount safety.

@@ -1,0 +1,6 @@
+### use_facet<> | 0x1400088f0 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, NUMPUNCT, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<std::numpunct<char/ushort/wchar_t>> — MSVC 2019 template instantiation. Lazily retrieves or creates the numpunct (numeric punctuation) locale facet. Thread-safe via _Lockit. Allocates atomic facet ID from DAT_140073d38 counter if uninitialized, searches locale facet array, falls back to global locale. Caches result in DAT_140073d28. Facet ID: DAT_140073d00."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: _Facet_base* - Pointer to the numpunct facet, or noreturn on failure
+### Special Notes: Library function comment lists numpunct<char>, numpunct<unsigned short>, numpunct<wchar_t> as candidates. Cached at: DAT_140073d28. Facet ID: DAT_140073d00.

@@ -1,0 +1,6 @@
+### __scrt_is_ucrt_dll_in_use | 0x14003116c - Size: 12
+### TAGS: [CRT, STARTUP, UCRT, DLL, Documented-1]
+### Overview: "Returns whether the Universal C Runtime (UCRT) is being used as a DLL rather than statically linked."
+### Parameters: None
+### Return: bool - "true if DAT_140085300 is non-zero (UCRT DLL in use), false if UCRT is statically linked"
+### Special Notes: Library-matched to Visual Studio 2019 Release. The global flag DAT_140085300 is set by the CRT startup code. When UCRT is a DLL (appcompat scenario), the CRT must use locking and other DLL-aware patterns during initialization. When UCRT is statically linked, certain startup lock operations can be bypassed. This function is called by __scrt_acquire_startup_lock and __scrt_release_startup_lock.

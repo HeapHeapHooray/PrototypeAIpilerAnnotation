@@ -1,0 +1,8 @@
+# TestDefaultLanguage | 0x1400525b4
+## Size: 171 lines
+## Tags: [CRT, LOCALE, LANGUAGE, TEST, Documented-1]
+## Overview: "Tests whether a given locale/language identifier is the system default language. Calls GetLocaleInfoW with LCTYPE 0x20000001 (LOCALE_ILANGUAGE) to get the default language for the locale category, compares with the input identifier. If mismatch and param_2 is non-zero, performs additional validation by comparing the per-thread locale name string length against an ASCII-letter prefix count. Returns 1 if the language matches the default (or if fallback validation passes), 0 otherwise."
+## (param_1) - "uint — Locale identifier to test (masked to 0x3ff, then OR'd with 0x400 for LOCALE_SYSTEM_DEFAULT)"
+## (param_2) - "int — Flag: if non-zero, triggers additional fallback validation when locale doesn't match; if the per-thread locale name (from p_Var4+0x98) consists entirely of ASCII letters from start, compares its length against the letter prefix count — if they match, returns 0 (not default)"
+## Return: undefined8 - 0 if the locale IS the default language (or fallback indicates default), 1 if it is NOT the default
+## Special Notes: Library-matched VS 2017/2019 Release. Uses per-thread locale data from FUN_140047b5c. The LOCAL_SYSTEM_DEFAULT mask (0x400|0x3ff = 0x5ff) selects the system's default locale for the category.

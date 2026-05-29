@@ -1,0 +1,6 @@
+### _putwch_nolock | 0x140056b50 - Size: 59
+### TAGS: [CRT, CONSOLE, WIDE_CHAR, OUTPUT, NOLOCK, Documented-1]
+### Overview: "Writes a single wide character to the console without locking. Calls __dcrt_lowio_ensure_console_output_initialized() to ensure console output is set up, then __dcrt_write_console() to write the character. Returns the written character or 0xFFFF on failure."
+### (_WCh: wchar_t) - "Wide character to write to the console"
+### Return: wint_t - "The written character on success, 0xFFFF on failure"
+### Special Notes: Library-matched VS 2017/2019 Release. No locking — caller must hold the console lock. Used by putwch family (wide-character console output).

@@ -1,0 +1,6 @@
+### FUN_1400437f4 | 0x1400437f4 - Size: 85
+### TAGS: [CRT, ABORT, TERMINATION, WER, Documented-1]
+### Overview: "CRT abort/termination handler. Checks SIGABRT handler via __acrt_get_sigabrt_handler, calls __acrt_call_reportfault(3, 0x40000015, 1) for Windows Error Reporting, then terminates with exit code 3 via FUN_140044050."
+### Parameters: None
+### Return: void (noreturn)
+### Special Notes: Gates on DAT_140072130 bit 1 (2). Uses IsProcessorFeaturePresent(0x17) for __fastfail(7). Called from exception unwinding failure paths (FUN_140031ff4, FUN_140033cd4, FUN_14003419c).

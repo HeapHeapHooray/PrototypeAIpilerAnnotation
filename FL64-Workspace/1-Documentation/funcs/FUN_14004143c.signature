@@ -1,0 +1,10 @@
+### FUN_14004143c | 0x14004143c - Size: 30
+### TAGS: [CRT, LOCALE, STRING, WRAPPER, Documented-1]
+### Overview: "Locale string processing wrapper that forwards to FUN_14004145c with a null locale pointer (default locale). Five parameters (input buffer, size, source string, output pointer, additional output) are passed through unchanged."
+### (param_1: undefined1*) - "Input buffer/string to process"
+### (param_2: ulonglong) - "Size parameter for the operation"
+### (param_3: LPCSTR) - "Source string or locale-dependent data"
+### (param_4: uint*) - "Output pointer or result code"
+### (param_5: undefined**) - "Additional output or state pointer"
+### Return: void
+### Special Notes: Thin wrapper that supplies a null __crt_locale_pointers (default locale) to FUN_14004145c. Part of the MSVC locale string conversion API family.

@@ -1,0 +1,6 @@
+# FUN_14004405c | 0x14004405c - Size: 61
+### TAGS: [CRT, SECURITY, COOKIE, GS, XOR, Documented-1]
+### Overview: "Security cookie update function (part of /GS cookie mechanism). Checks if DAT_1400749f0 (a global cookie storage) matches the security cookie DAT_140072020. If match: performs a rotation-based XOR transformation — extracts a rotation amount from DAT_140072020 (0x40 - (cookie & 0x3f) & 0x3f), rotates param_1 by that amount (right-shift by bVar1 | left-shift by 0x40-bVar1), XORs with the security cookie DAT_140072020, and stores at DAT_1400749f0. If no match: calls FUN_1400469b0 which triggers invoke_watson (fatal error, does not return)."
+### (param_1: ulonglong) - "Value to XOR-encode with the security cookie (typically an exit code or status value)"
+### Return: void
+### Special Notes: Part of MSVC /GS (buffer security check) infrastructure. The cookie rotation obfuscates the stored value. DAT_1400749f0 appears to be a secondary cookie or cookie-protected variable. FUN_1400469b0 does not return (calls invoke_watson).

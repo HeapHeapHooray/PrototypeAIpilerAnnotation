@@ -1,0 +1,6 @@
+### isupper | 0x140040f40 - Size: 166
+### TAGS: [CRT, CTYPE, CHARACTER, CLASSIFICATION, Documented-1]
+### Overview: "MSVC CRT character classification function. Checks if a character is an uppercase letter by testing bit 1 of the ctype table entry. Uses locale-aware ctype tables when locale has been initialized, otherwise uses the static ctype table at PTR_DAT_140072150. For characters above 0xFF with multi-byte locale, delegates to _isctype_l()."
+### (_C) - "Integer value of the character to classify"
+### Return: int - Non-zero (bit 1 set) if character is uppercase, 0 otherwise
+### Special Notes: Library-matched Visual Studio 2019 Release. Bit 1 corresponds to _UPPER in MSVC ctype flag enumeration. Part of the isupper/islower/isspace ctype triad in this binary.

@@ -1,0 +1,6 @@
+### __doserrno | 0x140039d00 - Size: 32
+### TAGS: [CRT, ERROR, ERRNO, DOS]
+### Overview: "Returns pointer to per-thread doserrno value (OS error code). Gets PTD via FUN_140047cd4(), returns &PTD->doserrno (+0x24 offset). Falls back to global DAT_140072064 if PTD is NULL."
+### (void)
+### Return: ulong* - "Pointer to per-thread (or global) doserrno value"
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Twin at 0x140039d20. See Q:n in QUESTIONS.md.

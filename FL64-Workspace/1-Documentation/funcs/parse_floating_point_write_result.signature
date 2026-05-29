@@ -1,0 +1,8 @@
+### parse_floating_point_write_result<double> | 0x14003ad4c - Size: 478
+### TAGS: [CRT, STRTOD, FLOAT_PARSE, DOCUMENTED_1]
+### Overview: "Result writer for _strtod floating-point parsing pipeline. Takes a floating_point_parse_result enum and converts it to an IEEE 754 double value. Dispatches to big integer conversion (FUN_14003b49c) for normal decimal, hex string conversion for hex floats, and directly constructs ±0.0, ±infinity, ±NaN (quiet/signaling) for special cases."
+### (param_1) - "floating_point_parse_result enum: 0=decimal_bigint, 1=hex_float, 2=zero, 3=infinity, 4=NaN_quiet, 5=NaN_signaling, 6=negative_NaN, 7=zero_alt, 8=underflow, 9=overflow"
+### (param_2) - "floating_point_string* Parse state (sign flag at offset +0x308 used for sign determination)"
+### (param_3) - "double* Output buffer for the final double value"
+### Return: SLD_STATUS - 0=success, 1=general_error, 2=underflow, 3=overflow
+### Special Notes: Matched to Visual Studio 2017/2019 Release CRT libraries. Called from _strtod pipeline after big integer arithmetic or hex string parsing.

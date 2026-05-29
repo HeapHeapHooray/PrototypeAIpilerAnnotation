@@ -1,0 +1,9 @@
+### __GSHandlerCheck_EH | 0x140057cf8 - Size: 127
+### TAGS: [CRT, SECURITY, GS, EH, HANDLER, Documented-1]
+### Overview: "GS security check handler for exception handling. Calls __GSHandlerCheckCommon to validate the GS security cookie, then conditionally calls __CxxFrameHandler3 if exception flags (mask 0x66) indicate a non-continuable or collided unwind exception."
+### (param_1) - "EHExceptionRecord* exception record"
+### (param_2) - "__uint64 target frame pointer / establisher frame"
+### (param_3) - "_CONTEXT* processor context"
+### (param_4) - "_xDISPATCHER_CONTEXT* dispatcher context (includes function entry at +0x38)"
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. The flag check at param_1[4] & 0x66 tests for EH_EXCEPTION_NUMBER (0x19930520) unwind semantics.

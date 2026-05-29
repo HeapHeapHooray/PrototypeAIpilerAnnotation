@@ -1,0 +1,6 @@
+### __DestructExceptionObject | 0x1400322a0 - Size: 107
+### TAGS: [CRT, EXCEPTION, DESTRUCTOR, EH]
+### Overview: "MSVC CRT exception object destructor. Destructs C++ exception objects during unwinding. Checks for valid exception header (sentinel 0xE06D7363), validates state fields (type must be 4, code in range), then calls destructor callback or cleanup via FUN_140032310."
+### (param_1) - "Pointer to exception object header (int*). [0]=sentinel (-0x1f928c9d), [6]=type (must be 4), [8]=code, [0xc]=destructor metadata"
+### Return: void
+### Special Notes: Library function matched to VS 2019 Release. Sentinel check prevents double-destruction. Calls destructor via CFG dispatch (PTR__guard_dispatch_icall) or FUN_140032310 for nested exception cleanup.

@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_14003253c | 0x14003253c> - Size: 25
+### TAGS: [CRT, EXCEPTION, CFG, DISPATCH, NORETURN]
+### Overview: "Calls FUN_140032530() to get a function pointer. If non-null, dispatches through it via CFG dispatch (PTR__guard_dispatch_icall). Then unconditionally calls FUN_1400437f4() which does not return. This is an SEH/C++ exception dispatch helper where the CFG-checked call is an optional handler, followed by a mandatory fallthrough to an unwind/terminate function."
+### Parameters: None (void)
+### Return: void (noreturn)
+### Special Notes: FUN_1400437f4() is a noreturn function (likely __CxxFrameHandler3/4 unwind or terminate). The pattern is: if a handler is registered (non-null pointer from FUN_140032530), call it via CFG; then fall through to the default handler/terminate. This is characteristic of exception filter dispatch or SEH handler invocation.

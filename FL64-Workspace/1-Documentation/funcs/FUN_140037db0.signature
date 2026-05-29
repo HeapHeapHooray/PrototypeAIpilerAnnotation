@@ -1,0 +1,6 @@
+### FUN_140037db0 | 0x140037db0 - Size: 485
+### TAGS: [CRT, PRINTF, INTEGER_FORMAT, DOCUMENTED_1]
+### Overview: "Integer value extraction and formatting helper for printf-style output pipeline. Reads a vararg/integer argument from an argument stack based on size type (1=char, 2=short, 4=int, 8=long long), handles signed/unsigned conversion, sign extension, and dispatches to FUN_140038518 or FUN_140038368 for formatted output."
+### (param_1) - "Formatting state structure at +0x34: size selector (0=4byte, 1=1byte, 2=2byte, 5=error, 6/7/9+=8byte); at +0x28: flags (bit4=signed, bit5=sign, bit7=pad zero)"
+### Return: ulonglong - status code (bit 15+1 always set on success)
+### Special Notes: Part of __stdio_common_vfprintf argument processing family. Structurally identical to FUN_140037f98 and FUN_140038180 but without param_2 byte.

@@ -1,0 +1,7 @@
+### FUN_140036028 | 0x140036028 - Size: 236
+### TAGS: [CRT, EXCEPTION, FH3, TYPE_MATCH, Documented-1]
+### Overview: "FH3 (__FrameHandler3) exception type matching iterator. Iterates an array of handler type descriptors (from the try block's handler map), using TypeMatchHelper<class___FrameHandler3> to check each handler against the thrown exception's _s_ThrowInfo. Returns 1 if any matching handler type is found, 0 otherwise. Uses _GetThrowImageBase for image-relative address resolution."
+### (param_1) - "Exception object/context (contains _s_ThrowInfo at +0x30)"
+### (param_2) - "Handler type descriptor array (first int = count, followed by handler entries)"
+### Return: undefined1 - 1 if a matching type handler is found, 0 if no match
+### Special Notes: Part of FH3 exception dispatch. Called after the main dispatcher (FUN_140033cd4) identifies potential try blocks. Uses _GetThrowImageBase / _GetImageBase for RVA-to-VA conversion of handler entries.

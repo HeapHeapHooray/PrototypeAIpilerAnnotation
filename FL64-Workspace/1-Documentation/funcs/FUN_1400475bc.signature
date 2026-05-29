@@ -1,0 +1,6 @@
+### FUN_1400475bc | 0x1400475bc - Size: 225 lines
+### TAGS: [CRT, LOCALE, MEMORY, DATA_MANAGEMENT, Documented-1]
+### Overview: "Locale data structure conversion/expansion function. Takes a locale data structure (param_1) and creates a new buffer for its data field. If the data pointer (offset +0x10, param_1[2]) is NULL or size (offset +0x20, param_1[4]) is 0, returns NULL immediately. Allocates a buffer of 2 * size bytes via _malloc_base. Copies up to param_1[3] bytes (offset +0x18) from old data pointer to new buffer via FUN_1400326b0 (memcpy), or zeroes new buffer if no old data. Swaps pointers: stores old data pointer at param_1[2], old size at param_1[3], then zeroes param_1[4]. Returns the new buffer. On allocation failure, sets errno=0x16 (EINVAL) and calls FUN_140039b98 (invoke_watson)."
+### (param_1) - "undefined8* Locale data structure: [0]=data_ptr, [1]=data_size, [2]=old_ptr, [3]=old_size, [4]=out_size, [5]=flags_byte"
+### Return: undefined1(*)[16] - pointer to newly allocated buffer
+### Special Notes: The flag at (param_1 + 5) byte (offset +0x28) controls whether the conversion has already been performed. The double-size allocation (2x) suggests this is converting between narrow and wide representations, or expanding a buffer for locale string table data. Throws invoke_watson on allocation or size mismatch errors.

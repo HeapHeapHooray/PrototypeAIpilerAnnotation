@@ -1,0 +1,7 @@
+### update_thread_multibyte_data_internal | 0x14004f4a0 - Size: 183
+### TAGS: [CRT, LOCALE, THREAD, MULTIBYTE, REFCOUNT]
+### Overview: "Updates per-thread multibyte/locale data when the system code page changes. Checks if locale data needs refresh via per-thread flag at param_1+0x3a8 and cached pointer at param_1+0x90. If update is needed: acquires lock (__acrt_lock(5)), replaces old locale data pointer with new one from *param_2, handles reference counting (decrements old refcount, increments new refcount via LOCK/UNLOCK), and frees old data via FUN_1400473d4 if refcount reaches zero. Returns pointer to the multibyte data structure. Falls through to FUN_1400437f4 (abort/assert) on NULL return."
+### (param_1: __acrt_ptd*) - "Per-thread data structure with locale info at +0x88, cached pointer at +0x90, flags at +0x3a8"
+### (param_2: __crt_multibyte_data**) - "Pointer to the current system multibyte data structure (source of truth)"
+### Return: __crt_multibyte_data* - "Pointer to the (possibly updated) per-thread multibyte data, or noreturn on failure"
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release. Uses refcounted multibyte data sharing across threads. DAT_1400726a0 is a static sentinel instance (default code page data).

@@ -1,0 +1,6 @@
+### _Getcvt | 0x14000ed30 - Size: 152
+### TAGS: [CRT, LOCALE, CODECVT, FACET]
+### Overview: "CRT _Getcvt function. Initializes a _Cvtvec structure with code page conversion data. Zeroes the 0x20-byte _Cvtvec output (code page, max byte count, C locale flag, 32 lead byte indicators). Gets system code page via ___lc_codepage_func() and max multibyte character length via ___mb_cur_max_func(). Checks if locale is 'C' (null locale name). For non-C locales, iterates byte values 0-255, populates lead byte bitmask array from __pctype_func() type flags (bit 15 = lead byte indicator)."
+### (__return_storage_ptr__) - "_Cvtvec* Output structure receiving: _Page (code page), _Mbcurmax (max bytes per char), _Isclocale (C locale flag), _Isleadbyte[32] (256-bit lead byte mask)"
+### Return: _Cvtvec* - Pointer to populated _Cvtvec structure
+### Special Notes: Library function matched to VS 2019 Release. Called from _Locimp constructors and codecvt facet initialization. The lead byte bitmask uses bit position (byte_value & 7) at array index (byte_value >> 3). For C locale, lead byte array remains all zeros.

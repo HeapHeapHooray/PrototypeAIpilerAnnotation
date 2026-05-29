@@ -1,0 +1,10 @@
+## _Strcoll | 0x14002fc3c - Size: 205 lines
+### TAGS: [CRT, STRING, COLLATE, LOCALE, COMPARE, Documented-1]
+### Overview: "VS 2019 Release library function for locale-aware string collation (strcoll). Compares two byte strings [param_1, param_2) and [param_3, param_4) using locale collation rules. For the 'C' locale (null _Collvec or null locale name): performs direct memcmp with byte-count fallback. For non-C locales: calls __crtCompareStringA with NORM_LINGUISTIC_CASING (0x1000) flag. Returns -1/0/1 comparison result or 0x7fffffff on error."
+### (param_1) - "char* Start of first string to compare"
+### (param_2) - "char* End (exclusive) of first string"
+### (param_3) - "char* Start of second string to compare"
+### (param_4) - "char* End (exclusive) of second string"
+### (param_5) - "_Collvec* Collation locale vector (NULL = use thread locale / C locale)"
+### Return: int - -1 (first < second), 0 (equal), 1 (first > second), 0x7fffffff (error, errno=0x16)
+### Special Notes: Library-matched VS 2019 Release. Uses ___lc_locale_name_func() and ___lc_collate_cp_func() for per-thread locale/code page. On __crtCompareStringA failure: sets errno=0x16 via __doserrno. The 0x1000 flag is NORM_LINGUISTIC_CASING for linguistically appropriate casing comparison.

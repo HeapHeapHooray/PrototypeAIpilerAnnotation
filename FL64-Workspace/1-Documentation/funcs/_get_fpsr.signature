@@ -1,0 +1,6 @@
+### _get_fpsr | 0x140055470 - Size: 16 bytes
+### TAGS: [CRT, MATH, FP, MXCSR, REGISTER, Documented-1]
+### Overview: "Returns the current MXCSR (SSE status and control register) value. This is a compiler intrinsic wrapped as a library function in the MSVC CRT."
+### () - No parameters
+### Return: undefined4 - The full MXCSR register value (32-bit)
+### Special Notes: Library function matched to VS 2017/2019 Release. MXCSR contains both FP status flags (bits 0-5), exception masks (bits 7-12), rounding control (bits 13-14), and flush-to-zero/denormals-are-zero flags. Called by _statfp, _clearfp, _clrfp, _ctrlfp, _control87, and controlfp_s.

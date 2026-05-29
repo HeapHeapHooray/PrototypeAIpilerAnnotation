@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <FUN_140032310 | 140032310> - Size: 3
+### TAGS: [CRT, DISPATCH, JUMPTABLE, CFG, Documented-1]
+### Overview: "Indirect dispatch through an unrecovered jumptable. Takes a function pointer as param_2 and calls it via indirect jump. Ghidra could not recover the jumptable at this address due to excessive branching."
+### (param_1: undefined8) - "First argument forwarded to the dispatched function (context/state)"
+### (param_2: undefined* UNRECOVERED_JUMPTABLE) - "Function pointer or jump target to dispatch to"
+### Return: void (depends on dispatched function)
+### Special Notes: 3-line minimal function. The UNRECOVERED_JUMPTABLE warning indicates Ghidra could not statically determine all jump targets. Located in the C++ exception handling zone (0x140032000-0x140033000). May be related to __CxxFrameHandler3/4 dispatch or a CFG call wrapper.
+### -- Signature Body Specification Start --

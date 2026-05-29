@@ -1,0 +1,9 @@
+# _Stoullx | 0x14002f6d4 - Size: 504
+### TAGS: [CRT, STRTOL, STRTULL, INTEGER, PARSE]
+### Overview: "String to unsigned long long conversion (CRT _Stoullx internal). Parses a byte string to an unsigned 64-bit integer. Handles whitespace skipping, optional sign (+/-), base detection (0=auto, 2-36), 0x/0X hex prefix, 0 octal prefix. Uses FUN_140032610 digit lookup table for base-N conversion. Overflow detection via multiplication rollover check."
+### (param_1) - "byte* - Input null-terminated string to parse"
+### (param_2) - "undefined8* - Optional output pointer for end-of-parse position (can be NULL)"
+### (param_3) - "uint - Requested base: 0=auto-detect from prefix, 2-36=explicit"
+### (param_4) - "undefined4* - Optional error status output: 0=success, 1=overflow"
+### Return: ulonglong - Parsed value, 0 if no digits parsed, 0xFFFFFFFFFFFFFFFF on overflow with errno=0x22 (ERANGE)
+### Special Notes: Library function from Visual Studio 2019 Release. Three base detection paths: (1) param_3==0: auto-detect via 0x prefix=hex(16), 0 prefix=octal(8), else decimal(10). (2) param_3 between 1 and 32: checks 0x prefix if hex(16). (3) param_3 beyond range: returns 0. Digit lookup via FUN_140032610('0123456789abcdefghijklmnopqrstuvwxyz', digit_char, base). Uses isspace/tolower CRT for whitespace/case handling. Per-digit overflow check: if (accum - digit) / base != prev_accum -> ERANGE. Uses __doserrno for error reporting. Uses DAT_14005c888 table for digit width/limits per base.

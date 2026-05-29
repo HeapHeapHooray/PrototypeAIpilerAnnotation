@@ -1,0 +1,9 @@
+### _Stollx | 0x14002f5e4 - Size: 240
+### TAGS: [CRT, STRING, CONVERT, INTEGER, LOCALE, Documented-1]
+### Overview: "Signed long-long string-to-integer conversion with locale support. Skips whitespace via isspace, handles optional sign (+/-), delegates to _Stoullx for base detection and digit extraction. On overflow, sets errno=0x22 (ERANGE) and returns 0x8000000000000000 with the appropriate sign."
+### (param_1) - "Input byte string to convert"
+### (param_2) - "Output end pointer (updated to point past the last parsed character); if NULL, uses a local placeholder"
+### (param_3) - "Numeric base (0=auto-detect, 2-36=explicit)"
+### (param_4) - "Output status code (0=success, 1=overflow); may be NULL"
+### Return: ulonglong - Converted value; on overflow returns 0x8000000000000000 or 0x7FFFFFFFFFFFFFFF for negative values
+### Special Notes: Library Function - Single Match, Visual Studio 2019 Release. Calls _Stoullx for core conversion. Uses __doserrno for error reporting.

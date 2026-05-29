@@ -1,0 +1,10 @@
+# FUN_14000e7e0 | 0x14000e7e0
+## Size: 169 lines
+## Tags: [CRT, STRING, INSERT, SSO, Documented-1]
+## Overview: "Inserts content into a wide string (SSO wstring) at a specified position. Shifts existing content from the insertion point forward by param_3 wide chars using FUN_1400326b0 (memmove), then fills the vacated region with param_4 byte values via FUN_140032d60 (memset). If the insertion would exceed capacity, calls FUN_1400081f0 to grow the buffer first. Throws xout_of_range via FUN_140001f10 if the insertion position (param_2) exceeds current size (param_1[2])."
+## (param_1) - "longlong* — SSO wide string buffer (32-byte struct, field +0x10=size, +0x18=capacity)"
+## (param_2) - "ulonglong — Insertion position (byte offset from start, must be <= current size)"
+## (param_3) - "ulonglong — Number of bytes to insert"
+## (param_4) - "byte — Fill byte value to write into the inserted gap"
+## Return: longlong* - Pointer to the updated destination buffer (may be reallocated)
+## Special Notes: Uses memmove for overlapping shift. If SSO (capacity<=15), uses inline buffer at param_1; if heap-allocated, uses *param_1 as pointer. Part of MSVC wstring SSO manipulation family.

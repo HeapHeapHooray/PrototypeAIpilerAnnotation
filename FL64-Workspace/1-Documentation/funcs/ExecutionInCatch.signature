@@ -1,0 +1,7 @@
+### ExecutionInCatch | 0x140031770 - Size: 42
+### TAGS: [CRT, EXCEPTION, FH3, CATCH, Documented-1]
+### Overview: "__FrameHandler3::ExecutionInCatch. Determines if execution is currently inside a catch block by finding the current try block and checking for an active catch."
+### (param_1) - "_xDISPATCHER_CONTEXT*: Dispatcher context for the current frame"
+### (param_2) - "_s_FuncInfo*: Function information descriptor"
+### Return: bool - "true if currently executing inside a catch block, false otherwise"
+### Special Notes: Library-matched to Visual Studio 2019 Release. Calls FUN_140033444 (StateFromIp-like lookup) and CatchTryBlock to resolve the current try block.

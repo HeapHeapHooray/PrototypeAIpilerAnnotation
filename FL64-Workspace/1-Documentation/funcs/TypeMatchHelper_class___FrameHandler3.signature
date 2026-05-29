@@ -1,0 +1,10 @@
+### -- Signature Body Specification Start --
+### TypeMatchHelper<class ___FrameHandler3> | 0x140034ba0 - Size: 317
+### TAGS: [CRT, EH, FH3, TYPE_MATCH, EXCEPTION]
+### Overview: "FH3-specific TypeMatchHelper for C++ exception handling. Determines whether a catch handler's type (HandlerType) matches a thrown exception's type (_s_CatchableType with _s_ThrowInfo). Compares decorated type names at RVA offsets resolved through _GetImageBase/_GetThrowImageBase. Checks const/volatile/reference qualifier compatibility via bit flags. FH3 variant (cf. FH4 at 0x140034ce0)."
+### (param_1) - "struct _s_HandlerType const* catch handler type descriptor (from TryBlockMap)"
+### (param_2) - "struct _s_CatchableType const* thrown exception's catchable type descriptor"
+### (param_3) - "struct _s_ThrowInfo const* thrown exception's throw info metadata"
+### Return: int - "1 if types match (handler can catch the exception), 0 if incompatible"
+### Special Notes: Library: Visual Studio 2019 Release. Twin of TypeMatchHelper<class___FrameHandler4> (0x140034ce0). Uses _GetImageBase for local module RVA, _GetThrowImageBase for throw-site module RVA. Byte-by-byte type name comparison with cross-module offset subtraction. Returns 1 (match) when HandlerType has no type descriptor.
+### -- Signature Body Specification End --

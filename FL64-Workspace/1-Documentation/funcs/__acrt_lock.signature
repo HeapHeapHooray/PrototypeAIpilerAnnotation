@@ -1,0 +1,7 @@
+# __acrt_lock | 0x140039d88
+### Size: 25 bytes
+### TAGS: [CRT, SYNCHRONIZATION, LOCK, Documented-1]
+### Overview: "Acquires a CRT internal lock by calling EnterCriticalSection on a lock structure computed as &DAT_1400747a0 + param_1 * 0x28 (0x28 = sizeof(CRITICAL_SECTION)). The 12 locks at DAT_1400747a0 protect various CRT subsystems."
+### (param_1: int) - "Lock index (0-11, selects which of the 12 CRT critical sections to enter)"
+### Return: void
+### Special Notes: Library function — Multiple Matches With Different Base Names (VS 2017/2019 Release). Twin of __acrt_unlock.

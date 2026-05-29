@@ -1,0 +1,6 @@
+### Is_bad_exception_allowed | 0x140036118 - Size: 136 lines
+### TAGS: [CRT, EXCEPTION, EH, TYPE_MATCH, BAD_EXCEPTION]
+### Overview: "MSVC C++ exception handling helper that checks whether std::bad_exception is allowed in the current catch block's type list (_s_ESTypeList). Iterates over the type list entries at param_1->nthType (count at offset 0, entries at param_1+4 with 0x14-byte stride). For each entry, resolves the RVA-based type descriptor via _GetImageBase, then calls __std_type_info_compare to compare it against the known std::bad_exception type info at DAT_140072cf8. Returns 1 (allowed) if any entry matches, 0 otherwise."
+### (param_1) - "_s_ESTypeList* Pointer to exception type list structure (count at offset 0, RVAs at offset 4 with 0x14 stride)"
+### Return: uchar - 1 if std::bad_exception is allowed in this catch block, 0 otherwise
+### Special Notes: Library function matched to Visual Studio 2019 Release CRT. Part of the C++ exception handling type matching infrastructure. Used by FH3/FH4 exception dispatchers to determine whether a catch(...) block or specific catch handler should catch bad_exception during foreign exception (SE→C++ EH) translation. The DAT_140072cf8 address stores the std::type_info for std::bad_exception.

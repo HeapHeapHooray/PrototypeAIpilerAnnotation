@@ -1,0 +1,12 @@
+### FUN_14002dd84 | 0x14002dd84 - Size: 2432
+### TAGS: [LOCALE, NUM_GET, PARSE_NARROW]
+### Overview: "num_get::do_get (narrow char) - Parses numeric input from a byte (char) input stream. Classifies characters via ctype<char> isdigit/ispace/isspace checks. Processes sign, digit groups, decimal point, thousands separator. Multi-stage parser with state machine."
+### (param_1) - "longlong*: Input stream state"
+### (param_2) - "undefined8*: Output buffer for extracted value"
+### (param_3) - "istreambuf_iterator<char>*: Input iterator"
+### (param_4) - "istreambuf_iterator<char>*: End iterator"
+### (param_5) - "longlong: Formatting state with locale at +0x40"
+### (param_6) - "uint*: Status flags (bit 0=EOF, bit 1=invalid)"
+### (param_7) - "longlong: Facet/category parameters"
+### Return: void (output in param_2)
+### Special Notes: Uses ctype<char> facet (std::use_facet). Character classification via ctype table at +0x18. Checks bits 0x48 (digit|space) and bit 2 (digit) for parsing decisions. Calls FUN_14002a6e0 for overflow handling. Shorter than wide variants due to simpler char processing.

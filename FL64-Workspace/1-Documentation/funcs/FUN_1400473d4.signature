@@ -1,0 +1,6 @@
+### FUN_1400473d4 | 0x1400473d4 - Size: 60
+### TAGS: [CRT, MEMORY, FREE, HEAP, Documented-1]
+### Overview: "HeapFree wrapper (likely _free_base). Calls HeapFree(process_heap, 0, ptr) to free heap-allocated memory. On failure, maps GetLastError to errno via __acrt_errno_from_os_error and sets doserrno."
+### (param_1: LPVOID) - "Pointer to heap block to free. May be NULL (no-op)."
+### Return: void
+### Special Notes: Uses global process heap handle DAT_1400752c0. Sets errno on HeapFree failure via __doserrno(). Library-matched to VS 2017/2019 Release CRT.

@@ -1,0 +1,6 @@
+### FUN_1400523ac | 0x1400523ac - Size: 264
+### TAGS: [CRT, LOCALE, RESOLUTION, NAME_LOOKUP, Documented-1]
+### Overview: "Resolves locale name string against Windows locale data. Gets locale ID from locale name via FUN_1400524b4, queries GetLocaleInfoW for language/region name, compares with cached per-thread locale/sort names, sets resolution status flags in per-thread locale data."
+### (param_1) - "ushort* locale name string (wide char) to resolve"
+### Return: uint - 1 if locale is unresolved/resolution needed, 0 if resolved/cached
+### Special Notes: Part of CRT locale resolution subsystem. Uses per-thread data via FUN_140047b5c. Calls TestDefaultLanguage for secondary resolution. Sets flags bit 2 (0x4) on successful resolution.

@@ -1,0 +1,15 @@
+### FUN_14004a3b0 | 0x14004a3b0 - Size: 252
+### TAGS: [CRT, PRINTF, FLOAT, SCIENTIFIC, Documented-1]
+### Overview: "Printf %e/%E scientific notation output helper. Calls FUN_140053f2c (_ecvt_s) to convert double to decimal digits, then FUN_140053da8 to format the exponent, and FUN_14004a4ac to write the final formatted output (sign, mantissa, 'e'/'E', exponent)."
+### (param_1) - "ulonglong* Pointer to raw IEEE 754 double bits"
+### (param_2) - "undefined1* Output buffer for formatted string"
+### (param_3) - "ulonglong Available output space"
+### (param_4) - "char* Additional output parameter (sign/character output)"
+### (param_5) - "rsize_t Buffer size/capacity parameter"
+### (param_6) - "int Number of significant digits to display"
+### (param_7) - "char Format character ('e' lowercase vs 'E' uppercase)"
+### (param_8) - "int Format flags"
+### (param_9) - "int Additional format flags"
+### (param_10) - "longlong* Output state/exponent tracking"
+### Return: void - "Output written to param_2 buffer"
+### Special Notes: Part of the printf float formatting pipeline. Called from FUN_14004ab2c (printf float dispatcher). Handles sign, exponent sign, and delegates NaN/Inf to the _ecvt_s path.

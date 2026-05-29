@@ -1,0 +1,8 @@
+## FUN_140043e8c | 0x140043e8c - Size: 197 lines
+### TAGS: [CRT, EXCEPTION, SIGNAL, LOCALE, PE_CHECK, Documented-1]
+### Overview: "CRT locale/CRT initialization exception handler and crash guard. Checks the module handle of the current process: if the PE is a valid x64 executable (MZ header 'ZM', PE signature 'PE\\0\\0', PE32+ format, machine 0x20b = AMD64, with valid exception directory), calls FUN_140043fb8 to raise the appropriate exception when param_3 == 0. Then sets up a signal/exception handler context via operator() on local_38 (structure with callback pointers), passing local_20/local_18/local_res20 as the context. On exception (local_res18 != 0), calls FUN_140043f54 to handle the error and triggers an interrupt via swi(3) (SIGTRAP/int3)."
+### (param_1) - "UINT Exception/error code to report"
+### (param_2) - "undefined4 Secondary error parameter"
+### (param_3) - "int Crash flag — 0 = raise exception, non-zero = use signal handler"
+### Return: void
+### Special Notes: The PE validation ensures the handler only activates for valid x64 PE images. The swi(3) at the end generates a debug breakpoint interrupt. Local structure local_38 is a signal handler context with function pointers for operator(). Uses GetModuleHandleW(NULL) to get the base of the current process image.

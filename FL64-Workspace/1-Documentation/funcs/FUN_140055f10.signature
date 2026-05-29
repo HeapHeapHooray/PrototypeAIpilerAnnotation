@@ -1,0 +1,9 @@
+### FUN_140055f10 | 0x140055f10 - Size: 1034
+### TAGS: [CRT, SORT, QSORT, ALGORITHM]
+### Overview: "qsort — Generic quicksort implementation. Uses CFG dispatch for element comparison. Divides array into partitions around a median-of-three pivot, sorts recursively with an explicit stack. Switches to insertion sort for partitions <= 8 elements. Supports arbitrary element size via byte-by-byte swap."
+### (param_1: undefined1*) - "Pointer to the array to sort"
+### (param_2: ulonglong) - "Number of elements in the array"
+### (param_3: ulonglong) - "Size of each element in bytes"
+### (param_4: undefined*) - "Comparison function pointer (dispatched via CFG, returns <0/0/>0)"
+### Return: void
+### Special Notes: Explicit stack (auStack_438/auStack_248) with 62 entries for deferred partition sorting. Insertion sort for small partitions (<= 8 elements). Generic byte-by-byte element swap. Sets errno=0x16 (EINVAL) on invalid parameters via __doserrno.

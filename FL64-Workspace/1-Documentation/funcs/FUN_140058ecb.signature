@@ -1,0 +1,6 @@
+### FUN_140058ecb | 0x140058ecb - Size: 34
+### TAGS: [CRT, REFCOUNT, CLEANUP, PTD, Documented-1]
+### Overview: "Per-thread data reference count decrement (twin of FUN_140058e92). Gets per-thread data via FUN_140033260, decrements refcount at [ptd+0x30] if > 0."
+### () - No parameters
+### Return: void
+### Special Notes: Identical code to FUN_140058e92 at a different address (0x140058ecb vs 0x140058e92). Template instantiation twin from separate TU. Used for CRT per-thread data cleanup.

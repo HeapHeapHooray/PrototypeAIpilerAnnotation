@@ -1,0 +1,7 @@
+### FUN_140058c97 | 0x140058c97 - Size: 18
+### TAGS: [CRT, EXCEPTION, EH, DISPATCH, FH4, Documented-1]
+### Overview: "C++ exception handler dispatcher setup. Validates exception record fields: checks for magic values 0x19930520/0x19930521/0x19930522 (C++ EH codes), sets up per-thread exception state, then calls FUN_1400469b0 (noreturn) to initiate unwind."
+### (param_1) - "Exception record pointer or context identifier"
+### (param_2) - "Handler context structure with exception pointers at +0x30/+0x38"
+### Return: undefined4 - "0 (success) when no exception dispatch is needed; does not return when dispatch occurs"
+### Special Notes: Checks param_2+0x58 (flag byte), dereferences exception pointers at param_2+0x30. Validates magic code at exception record +0x18 == 4 (params count) and +0x20 in {0x19930520, 0x19930521, 0x19930522}. Uses FUN_140033260 for per-thread exception state. Noreturn path via FUN_1400469b0.

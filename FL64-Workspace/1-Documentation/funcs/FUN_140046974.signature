@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURE: FUN_140046974 | 0x140046974
+## -- Signature Body Specification Start --
+## <FUN_140046974 | 0x140046974> - Size: 3 lines
+## TAGS: [ACCESSOR, GLOBAL_DATA, Documented-1]
+## Overview: "Returns the global DWORD value at DAT_140074b70. Simple global data accessor."
+### (void) - "No parameters"
+### Return: undefined4 - DWORD value from DAT_140074b70
+### Special Notes: Micro-function (3 decompiled lines, 7 bytes). DAT_140074b70 is a global variable in the .data section. The calling convention appears to be __fastcall with no arguments.
+## -- Signature Body Specification End --

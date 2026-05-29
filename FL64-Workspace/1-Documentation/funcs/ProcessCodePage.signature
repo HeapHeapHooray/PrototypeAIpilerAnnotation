@@ -1,0 +1,9 @@
+## ProcessCodePage | 0x140051ae0 - Size: 201 lines
+### TAGS: [CRT, LOCALE, CODEPAGE, Documented-1]
+### Overview: "Library-matched ProcessCodePage (VS 2019). Resolves a code page name string to a numeric code page identifier. Handles special names: 'ACP' (ANSI code page via LOCALE_IDEFAULTANSICODEPAGE), 'UTF8'/'utf-8' (returns 0xfde9 = 65001 = CP_UTF8), 'OCP' (OEM code page via LOCALE_IDEFAULTCODEPAGE). For other code page names, delegates to FUN_140047164 for numeric parsing/conversion. Uses FUN_140048434 as a GetLocaleInfoW wrapper to query system locale info."
+### (param_1) - "wchar_t* Code page name string (e.g., L\"ACP\", L\"UTF-8\", L\"1252\")"
+### (param_2) - "longlong Pointer to locale structure (base + 600 = locale info buffer)"
+### (param_3) - "undefined8 Additional parameter forwarded to FUN_140047164"
+### (param_4) - "undefined4 Additional parameter forwarded to FUN_140047164"
+### Return: uint - Numeric code page identifier (0 on failure, 0xfde9 for UTF-8, or the resolved code page number)
+### Special Notes: Library-matched VS 2019 Release. The 0xfde9 constant is CP_UTF8 (65001). The locale structure's +600 offset is the locale info buffer used by GetLocaleInfoW. Uses _wcsicmp for case-insensitive UTF-8 comparison.

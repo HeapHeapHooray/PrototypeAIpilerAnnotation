@@ -1,0 +1,9 @@
+### _wcsnicoll_l | 0x14005688c - Size: 240
+### TAGS: [CRT, STRING, WIDE, COLLATE, LOCALE, Documented-1]
+### Overview: "Locale-aware case-insensitive wide string comparison (wcsnicoll with explicit locale). Compares up to _MaxCount wide characters from _Str1 and _Str2 using locale collation rules. For C locale (null collation data), falls back to __ascii_wcsnicmp. Otherwise uses __acrt_CompareStringW with NORM_IGNORECASE (0x1001). Returns negative/0/positive for less/equal/greater."
+### (_Str1) - "First wide string to compare"
+### (_Str2) - "Second wide string to compare"
+### (_MaxCount) - "Maximum number of wide characters to compare"
+### (_Locale) - "Locale pointer for collation rules (may be NULL for current locale)"
+### Return: int - Negative if _Str1 < _Str2, 0 if equal, positive if _Str1 > _Str2; 0x7FFFFFFF on error
+### Special Notes: Library Function - Single Match, Visual Studio 2019 Release. Null pointer triggers __doserrno(0x16) + invoke_watson. Overflow guard at _MaxCount < 0x80000000. Uses _LocaleUpdate RAII wrapper.

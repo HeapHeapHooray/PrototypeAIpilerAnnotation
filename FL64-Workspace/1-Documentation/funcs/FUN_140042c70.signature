@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md entry for FUN_140042c70
+## Derived from decompilation analysis
+
+### FUN_140042c70 | 0x140042c70 - Size: 394 lines
+### TAGS: [LOCALE, LOCINFO, WEEKDAY_STRINGS]
+### Overview: "Locale weekday name string table builder. Iterates 7 weekdays, calculates total buffer size needed for short+long weekday name pairs (colon-separated, e.g. 'Sun:Sunday:Mon:Monday:...'), allocates buffer via _malloc_base, and copies each weekday name pair separated by colons using wcscpy_s. Uses _LocaleUpdate for locale context and accesses locale data at +0x160 for day names."
+### Parameters: None (void)
+### Return: wchar_t* - allocated packed string buffer of weekday pairs, NULL on allocation failure
+### Special Notes: Calls _LocaleUpdate::_LocaleUpdate, _malloc_base, wcscpy_s, FUN_1400473d4. Colons separate short and long forms. _invoke_watson on wcscpy_s error. Twin of FUN_140042dfc (month builder).

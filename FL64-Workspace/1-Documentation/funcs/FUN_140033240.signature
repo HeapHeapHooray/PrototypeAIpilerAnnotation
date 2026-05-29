@@ -1,0 +1,6 @@
+### FUN_140033240 | 0x140033240 - Size: 31
+### TAGS: [CRT, DEALLOCATION, FREE, CONDITIONAL, GUARD]
+### Overview: "Conditional memory deallocation wrapper. Frees a pointer via FUN_140039c30 if it is non-null and not equal to the global sentinel address DAT_140074630."
+### (param_1: undefined*) - "Pointer to memory block to free"
+### Return: void
+### Special Notes: The DAT_140074630 guard prevents double-free or freeing of a statically-allocated object. DAT_140074630 is likely a CRT-internal global or a static sentinel that some MSVC string/allocator implementations use as a marker for the internally-owned buffer (e.g., the always-non-null dummy buffer for empty SSO strings).

@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <__acrt_initialize_ptd | 140047e5c> - Size: 57
+### TAGS: [CRT, THREAD, TLS, INITIALIZATION, PTD, Documented-1]
+### Overview: "Initializes per-thread data (PTD) for the CRT by allocating a fiber-local storage (Fls) slot and creating the initial PTD structure."
+### Return: ulonglong - "1 on success, 0 on failure"
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Calls FlsAlloc with FUN_1400479dc as destructor callback. Calls FUN_140047cd4 to create the PTD structure. On failure, calls __acrt_uninitialize_ptd for cleanup.
+### -- Signature Body Specification End --

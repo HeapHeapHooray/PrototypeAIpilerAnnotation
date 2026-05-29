@@ -1,0 +1,6 @@
+### use_facet<time_put<char,ostreambuf_iterator<char>>> | 0x140029a88 - Size: 271
+### TAGS: [CRT, LOCALE, FACET, TIME_PUT, TEMPLATE, Documented-1]
+### Overview: "std::use_facet<std::time_put<char, ostreambuf_iterator<char>>> — MSVC 2019 template instantiation for the time output facet. Lazily retrieves or creates the time_put<char> facet. Thread-safe via _Lockit. Allocates atomic facet ID from DAT_140073d38 counter if uninitialized, searches locale facet array, falls back to global locale, creates facet via Getcat if not found. Caches result in DAT_140073f98."
+### (param_1) - "const locale& — reference to the locale object"
+### Return: time_put<char,ostreambuf_iterator<char>>* - Pointer to the time_put facet, or noreturn on failure
+### Special Notes: Facet ID: DAT_140073f58. Cached at: DAT_140073f98. Uses ::Getcat (not ::time_put::_Getcat) for facet creation. Provides the time formatting facet used by time_put::do_put functions (FUN_14004171c, FUN_14002d81c).

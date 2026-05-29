@@ -1,0 +1,6 @@
+### FID_conflict:_Tidy_deallocate | 0x140001590 - Size: 96
+### TAGS: [CRT, STRING, WIDE, DESTRUCTOR, SSO, Documented-1]
+### Overview: "std::basic_string<unsigned short>::_Tidy_deallocate (wstring destructor). Frees heap-allocated wide string buffer if capacity > 7 (SSO threshold). Validates heap allocation integrity via sentinel check: for large allocations (>0xFFF bytes width), reads the 8-byte sentinel at -8 offset from the aligned allocation base; if alignment offset > 0x1F, calls invoke_watson (heap corruption). Resets to empty SSO state (capacity=7, size=0, null terminator)."
+### (param_1: longlong*) - "Wide string SSO buffer struct (32 bytes)"
+### Return: void
+### Special Notes: Library function VS 2017 Release. Multiple base-name match (unsigned_short/wchar_t). Sentinel corruption triggers FUN_140039bb8 (invoke_watson). Frees via thunk_FUN_140039c30.

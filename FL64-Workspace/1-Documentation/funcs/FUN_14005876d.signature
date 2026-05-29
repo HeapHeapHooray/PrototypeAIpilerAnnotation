@@ -1,0 +1,7 @@
+### FUN_14005876d | 0x14005876d - Size: 41
+### TAGS: [CRT, LOCALE, DESTRUCTOR, FACET, STRING, CLEANUP, FID_CONFLICT, Documented-1]
+### Overview: "Locale facet destructor helper for bit-managed wide string member at +0xb8 (FID conflict variant). Checks bit 1 at struct offset +0x3c. If set, clears bit 1 and calls FID_conflict__Tidy_deallocate on the wide string at offset +0xb8. This is an FID (Function ID) conflict variant of FUN_140058670 — structurally identical but uses FID_conflict__Tidy_deallocate instead of thunk_FUN_1400215c0."
+### (param_1: undefined8) - "Unused (vtable or wrapper parameter)"
+### (param_2: longlong) - "Pointer to locale facet struct (flags at +0x3c, wide string at +0xb8)"
+### Return: void
+### Special Notes: FID_conflict__Tidy_deallocate is the Ghidra-assigned name for a function that could not be uniquely resolved (multiple functions share the same identifying hash). This variant is likely a template instantiation twin from a different compilation context where the deallocate function was inlined or resolved differently by the linker. Both FUN_140058670 and FUN_14005876d handle bit 1 at +0x3c and free the member at +0xb8.

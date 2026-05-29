@@ -1,0 +1,6 @@
+# __acrt_uninitialize_lowio | 0x1400492f0 - Size: 64
+### TAGS: [CRT, LOWIO, CLEANUP, UNINIT, Documented-1]
+### Overview: "CRT low-level I/O uninitialization. Iterates an array of 128 critical section pointers at DAT_140074d20 (0x400 bytes, stride 8). For each non-null entry, calls __acrt_lowio_destroy_handle_array to destroy it and zeros the pointer. Returns 1 on success."
+### Parameters: None
+### Return: undefined1 - Always returns 1 (success indicator)
+### Special Notes: Library-matched to Visual Studio 2019 Release. Called during CRT termination to clean up lowio handle synchronization objects. The 128-slot array maps to the maximum number of CRT file descriptors (0-127).

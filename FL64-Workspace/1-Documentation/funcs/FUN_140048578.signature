@@ -1,0 +1,7 @@
+### FUN_140048578 | 0x140048578 - Size: 107
+### TAGS: [CRT, LOCALE, NAME, RESOLUTION]
+### Overview: "Gets the user default locale name. Tries GetUserDefaultLocaleName API if available (dynamic resolution via FUN_140047f6c), otherwise falls back to GetUserDefaultLCID() + FUN_1400486b8 (LCID-to-name conversion)."
+### (param_1) - "wchar_t* output buffer for locale name string"
+### (param_2) - "int buffer size in wide characters"
+### Return: void (output written to param_1)
+### Special Notes: Part of CRT locale initialization. GetUserDefaultLocaleName is loaded dynamically and not present on Windows Vista/2008.

@@ -1,0 +1,6 @@
+### FUN_1400514f8 | 0x1400514f8 - Size: 164
+### TAGS: [CRT, LOCALE, INIT, NAME, Documented-1]
+### Overview: "Locale name initialization helper. Sets flag bits 0x104 at param_1+0x10 (locale state flags), retrieves the locale name from the system via FUN_140048578 into a wide string buffer, then copies it into a target buffer at param_1+600 (0x258) using FUN_14004b154 (wcsncpy_s). On copy failure, invokes _invoke_watson to trigger Windows Error Reporting."
+### (param_1) - "longlong Pointer to locale data structure (target buffer at +0x258, state flags at +0x10)"
+### Return: void
+### Special Notes: GS cookie protected (/GS). Buffer size: 0x55 wide chars (85). Uses FUN_14004b154 (documented wcsncpy_s variant) for secure copy. _invoke_watson is noreturn on failure.

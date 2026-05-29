@@ -1,0 +1,6 @@
+### FUN_1400017a0 | 0x1400017a0 - Size: 93
+### TAGS: [UTILITY, STRING, DESTRUCTOR, SSO, NARROW, Documented-1]
+### Overview: "Narrow string (std::string) destructor with heap sentinel validation. If capacity > 15 (SSO threshold), frees the heap-allocated buffer. Validates heap sentinel for large allocations (>0x1000 bytes) by checking the allocation header at ptr[-8] for proper alignment (must be > 0x1f bytes from the true allocation base). If sentinel invalid, calls FUN_140039bb8 (invoke_watson) which does not return. Resets to empty SSO state: size=0, capacity=15, null terminator at byte 0."
+### (param_1: longlong*) - "Pointer to narrow string SSO buffer (32-byte struct: [0]=data ptr, [1]=inline[2..5]+size, [2]=size(high), [3]=capacity)"
+### Return: void
+### Special Notes: Previously documented as 24 lines; re-decompilation shows 93 lines with full sentinel validation logic. Part of the MSVC SSO std::string implementation. Calls thunk_FUN_140039c30 for heap deallocation.

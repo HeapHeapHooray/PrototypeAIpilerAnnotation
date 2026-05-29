@@ -1,0 +1,12 @@
+### FUN_140012640 | 0x140012640 - Size: 133 lines
+### TAGS: [UTILITY, STRING, WIDE, INSERT, FORMAT, Documented-1]
+### Overview: "Wide string insert/formatting utility. Copies param_5 wide characters from param_3 to param_2. Then fills param_6 positions with param_7 fill character. Finally copies remaining (param_4 - param_5) wide characters plus null terminator from param_3 to end of output. Implements a wide-string splice operation with padding."
+### (param_1) - "undefined8 - Unused/context parameter"
+### (param_2) - "undefined8* - Destination buffer for the constructed wide string"
+### (param_3) - "undefined8* - Source wide character array"
+### (param_4) - "longlong - Total length of source data to potentially copy"
+### (param_5) - "longlong - Number of leading wide characters from source to copy directly"
+### (param_6) - "longlong - Number of fill characters to insert between parts"
+### (param_7) - "undefined2 - Fill character (ushort) to repeat in the inserted section"
+### Return: void (output written to param_2)
+### Special Notes: Uses FUN_1400326b0 (memcpy) for all copy operations. Called by FUN_1400106e0 (wide string growth with format) and other wide string formatting functions. Parameter layout suggests it's used for formatted wide string construction with insertions.

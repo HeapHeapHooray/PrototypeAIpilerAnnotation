@@ -1,0 +1,6 @@
+### FUN_140001310 | 0x140001310 - Size: 17 bytes
+### TAGS: [CRT, EXCEPTION, XBADALLOC, THROW, Documented-1]
+### Overview: "Throws a std::bad_array_new_length (xbadalloc variant). Calls FUN_140007948 with the throw info at 0x1400696c8 to set up the exception state, then triggers int 3 (swi) to dispatch the C++ exception via the SEH handler chain."
+### () - No parameters (noreturn)
+### Return: void (does not return)
+### Special Notes: Decompiled code shows `swi(3)` (software interrupt 3 = debug breakpoint), which the MSVC CRT uses to trigger the C++ exception dispatcher. The throw info at DAT_1400696c8 identifies the exception type as std::bad_array_new_length. See FUNCTION_SIGNATURES.md for context.

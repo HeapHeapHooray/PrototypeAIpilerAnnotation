@@ -1,0 +1,6 @@
+### _getdrive | 0x1400472dc - Size: 246 bytes
+### TAGS: [CRT, FILE_IO, DRIVE, Documented-1]
+### Overview: "Returns the current drive number (1=A, 2=B, etc.) using GetCurrentDirectoryW. Handles long paths via _calloc_base fallback. Library: Visual Studio 2019 Release."
+### Parameters: None (void)
+### Return: int - Drive number (1=A), or 0 on failure
+### Special Notes: Uses __security_check_cookie. Calls _calloc_base for paths > 0x104 chars. Sets doserrno=0xc on allocation failure.

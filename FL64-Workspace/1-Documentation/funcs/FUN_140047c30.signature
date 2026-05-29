@@ -1,0 +1,5 @@
+### FUN_140047c30 | 0x140047c30 - Size: 161
+### TAGS: [CRT, THREAD, PTD, FLS, ALLOCATION, Documented-1]
+### Overview: "__acrt_ptd (per-thread data) allocator/retriever. Uses FlsGetValue/FlsSetValue (Fiber Local Storage) to manage per-thread CRT data. Falls back to _calloc_base(1, 0x3c8) for new PTD allocation if FLS slot is uninitialized or empty. Calls construct_ptd_array and FUN_1400473d4 for initialization. Calls FUN_1400437f4 (noreturn) on unrecoverable FLS failure."
+### Return: __acrt_ptd* - pointer to per-thread data structure (0x3c8 bytes), or NULL on allocation failure
+### Special Notes: Uses DAT_140072140 as FLS index (initialized to -1). The 0x3c8-byte PTD structure holds all per-thread CRT state: locale, errno, floating-point state, etc. Calls construct_ptd_array after successful calloc.

@@ -1,0 +1,10 @@
+### FUN_14000f278 | 0x14000f278 - Size: 834
+### TAGS: [LOCALE, COLLATE, COMPARE, NARROW, PATTERN_MATCH]
+### Overview: "Narrow (char) collate comparison helper. Counterpart to FUN_14000f5bc/FUN_14000f920 (wide variants). Uses std::use_facet<std::ctype<char>> for character transformation. Same SSO string state machine for tracking match progress. param_5 selects direct comparison (1) vs ctype-mediated comparison (non-1). Handles narrow char pattern matching with ctype classification."
+### (param_1) - "longlong*: Input stream/iterator state (mutable)"
+### (param_2) - "longlong*: End-of-stream sentinel"
+### (param_3) - "ulonglong: Input character count"
+### (param_4) - "char*: Pattern narrow string to match against"
+### (param_5) - "char: 1=direct comparison, non-1=ctype-mediated comparison"
+### Return: undefined4 - Match position index (0xFFFFFFFE=no match, 0xFFFFFFFF=continue, other=matched)
+### Special Notes: Narrow counterpart to FUN_14000f5bc/FUN_14000f920. Uses ctype<char>::is() for character classification. equal()/Inc() helpers for stream iteration. SSO buffer (32-byte inline) for match progress tracking.

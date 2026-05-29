@@ -1,0 +1,9 @@
+### FUN_140051cac | 0x140051cac - Size: 610
+### TAGS: [LOCALE, CODEPAGE, RESOLUTION, CRT]
+### Overview: "Qualified locale name to code page resolver - Resolves a locale name to its numeric Windows code page. Uses per-thread locale data via FUN_140047b5c. Translates locale names via GetLocaleNameFromLanguage/GetLocaleNameFromLangCountry. Uses GetACP for default ANSI code page, IsValidCodePage for validation, ProcessCodePage for user-specified code page. Caches resolved code page via _itow_s in per-thread buffer."
+### (param_1) - "short*: Locale name string (wide chars) with metadata at +0x80"
+### (param_2) - "uint*: Output code page ID (can be NULL)"
+### (param_3) - "__acrt_ptd*: Per-thread data (can be NULL)"
+### (param_4) - "undefined4: Locale flags"
+### Return: undefined8 - "1=success (code page valid), 0=failure"
+### Special Notes: Calls FUN_140047b5c for per-thread data, FUN_140048434 for locale info queries, FUN_14004b154 for string copy, _invoke_watson on fatal error. Rejects code page 65000 (UTF-7). Validates via IsValidCodePage.

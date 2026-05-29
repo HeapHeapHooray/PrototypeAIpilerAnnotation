@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURE: FlsGetValue | 0x140048364
+## -- Signature Body Specification Start --
+## <FlsGetValue | 0x140048364> - Size: 4 lines
+## TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+## Overview: "Fiber Local Storage (FLS) value retrieval forwarder. Wraps kernel32!FlsGetValue. Returns the per-thread data pointer associated with an FLS slot."
+### (dwFlsIndex: DWORD) - "FLS index to query. Must be a valid allocated index."
+### Return: PVOID - Per-thread data pointer stored in the FLS slot. NULL if the slot has no associated data or is invalid.
+### Special Notes: Forwarding function (IAT thunk) to kernel32.FlsGetValue. 7 bytes. Used by the MSVC CRT's per-thread data (PTD) infrastructure to retrieve thread-local state across module boundaries. See also: FUN_140047cd4 (__vcrt_getptd_noexit), __acrt_initialize_ptd, __vcrt_initialize_ptd.
+## -- Signature Body Specification End --

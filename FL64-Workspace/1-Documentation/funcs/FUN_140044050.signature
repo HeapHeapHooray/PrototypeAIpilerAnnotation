@@ -1,0 +1,6 @@
+### FUN_140044050 | 0x140044050 - Size: 12
+### TAGS: [CRT, EXIT, PROCESS, SHUTDOWN, Documented-1]
+### Overview: "CRT process termination wrapper. Calls FUN_140043e8c(param_1, 2, 0) which triggers process exit with mode=2. Mode 2 corresponds to _exit() (quick termination without atexit handler execution), as opposed to mode 0 (exit with cleanup) used by FUN_14004409c."
+### (param_1: UINT) - "Exit code passed to the underlying process termination function"
+### Return: void (noreturn)
+### Special Notes: Part of the CRT _exit() chain. Twin of FUN_14004409c which uses mode=0 for exit(). Used in the error/abort path of CRT startup.

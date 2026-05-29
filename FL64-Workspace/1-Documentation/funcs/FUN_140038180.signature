@@ -1,0 +1,7 @@
+### FUN_140038180 | 0x140038180 - Size: 485
+### TAGS: [CRT, PRINTF, INTEGER_FORMAT, DOCUMENTED_1]
+### Overview: "Integer value extraction and formatting helper for printf-style output pipeline. Identical to FUN_140037f98 with byte param_2, but dispatches to FUN_140038640 or FUN_14003848c for formatted output. Third of three nearly identical printf integer formatting helpers, each targeting different output formatting subroutines."
+### (param_1) - "Formatting state structure (size selector at +0x34, flags at +0x28)"
+### (param_2) - "Byte parameter forwarded to formatting sub-function"
+### Return: ulonglong - status code
+### Special Notes: Part of __stdio_common_vfprintf pipeline. Forms a triplet with FUN_140037db0 and FUN_140037f98, each calling different output formatters for different format specifier types.

@@ -1,0 +1,10 @@
+### _Wcscoll | 0x14002fd64 - Size: 226 lines
+### TAGS: [CRT, LOCALE, STRING, COLLATE, COMPARE, WIDE, Documented-1]
+### Overview: "wcscoll — Locale-aware wide string comparison (MSVC VS 2019 Release). Compares two wide character string ranges using locale collation rules. For null locale ('C' locale, param_5 == NULL -> use thread locale, locale name == NULL): performs simple byte-by-byte lexical comparison. For non-null locale: calls __crtCompareStringW with NORM_LINGUISTIC_CASING (0x1000) flag. Returns -1 (less), 0 (equal), 1 (greater). Sets errno=0x16 (EINVAL) on CompareStringW failure and returns 0x7fffffff."
+### (param_1) - "wchar_t* Start of first wide string range"
+### (param_2) - "wchar_t* End (exclusive) of first wide string range"
+### (param_3) - "wchar_t* Start of second wide string range"
+### (param_4) - "wchar_t* End (exclusive) of second wide string range"
+### (param_5) - "_Collvec* Collation locale vector (NULL = use thread locale / 'C' locale)"
+### Return: int - negative (less), 0 (equal), positive (greater), or 0x7fffffff on error
+### Special Notes: Library function matched to VS 2019 Release. Character count derived from pointer difference >> 1 (divide by 2 for wchar_t). The byte-by-byte fallback for 'C' locale uses direct wchar_t comparison with sign extraction via unsigned comparison.

@@ -1,0 +1,6 @@
+## __vcrt_uninitialize_locks | 0x140036428 - Size: 55
+### TAGS: [CRT, VCRT, LOCKS, CLEANUP, SHUTDOWN, Documented-1]
+### Overview: "__vcrt_uninitialize_locks — Destroys all VCRT (Visual C++ Runtime) critical sections during CRT shutdown. Iterates the lock count at DAT_1400746e0, calling DeleteCriticalSection on each lock at DAT_1400746b8 + i*0x28. Decrements count as it goes. Returns 1."
+### Parameters: None
+### Return: undefined8 - "Always returns 1 (success)"
+### Special Notes: Library-matched to VS 2019 Release. Twin of __acrt_uninitialize_locks — this handles the VCRT-specific lock array while __acrt_uninitialize_locks handles the UCRT-specific lock array. Called during CRT uninitialization in reverse order of initialization.

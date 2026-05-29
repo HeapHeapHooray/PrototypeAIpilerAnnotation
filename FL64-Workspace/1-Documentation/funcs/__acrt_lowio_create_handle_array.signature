@@ -1,0 +1,6 @@
+### __acrt_lowio_create_handle_array | 0x140048b64 - Size: 165
+### TAGS: [CRT, LOWIO, FILE_HANDLE, ARRAY, INIT, Documented-1]
+### Overview: "CRT lowio handle array initialization. Allocates an array of 64 file handle structures (0x48 bytes each = 0x240 bytes total) via _calloc_base. Each entry is initialized with a critical section object (FUN_1400485e4), handle value set to -1 (INVALID_HANDLE_VALUE), default text mode (0xa0a0000), buffer size of 10, and zeroed 5-byte reserved area. Returns pointer to allocated array or NULL on allocation failure."
+### Parameters: None
+### Return: undefined8* - Pointer to allocated handle array (64 * 0x48 bytes), or NULL on failure
+### Special Notes: Library-matched Visual Studio 2019 Release. Each entry layout: +0x00 critical section, +0x28 handle (-1), +0x2c-0x30 flags/mode, +0x38 reserved, +0x3e-0x42 5-byte zeroed area, +0x0c buffer size (10). Calls FUN_1400473d4 on completion.

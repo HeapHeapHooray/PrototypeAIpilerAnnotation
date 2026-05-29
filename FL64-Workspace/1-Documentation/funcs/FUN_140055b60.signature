@@ -1,0 +1,17 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### FUN_140055b60 | 0x140055b60 - Size: 307
+### TAGS: [MATH, FP_EXCEPTION, FLOATING_POINT, ERROR_HANDLING]
+### Overview: "Floating-point math exception handler wrapper. Saves FP control word via _ctrlfp(0x1f80, 0xffc0), checks _exception_enabled, conditionally calls _raise_excf or FUN_140055914 for error handling. Calls _set_errno_from_matherr on failure."
+### (param_1: undefined8) - "Math function context identifier"
+### (param_2: uint) - "Exception flag selector"
+### (param_3: float) - "Input argument (x)"
+### (param_4: int) - "Error type code for matherr dispatch"
+### (param_5: uint) - "Exception enable mask"
+### (param_6: uint) - "Additional flags"
+### (param_7: float) - "Result value or secondary operand"
+### (param_8: float) - "Additional operand"
+### (param_9: int) - "Mode selector (2 triggers local_88 path)"
+### Return: float - "Computed result or error-handled value"
+### Special Notes: /GS protected. Calls _ctrlfp to save/restore control word. Uses _raise_excf for SEH FP exceptions. FUN_140055914 for matherr-based error handling.

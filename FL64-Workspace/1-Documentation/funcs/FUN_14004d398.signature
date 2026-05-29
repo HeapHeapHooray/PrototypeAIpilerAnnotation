@@ -1,0 +1,5 @@
+### FUN_14004d398 | 0x14004d398 - Size: 8
+### TAGS: [CRT, TIMEZONE, GLOBAL, POINTER, GETTER, Documented-1]
+### Overview: "Returns the address of the global variable DAT_140075164 which stores the UTC bias value (minutes offset from UTC). This is a pointer-returning accessor for time zone data, complementing the output-parameter-based accessor FUN_14004d3c0."
+### Return: undefined4* - "Pointer to the global DAT_140075164 (UTC bias in minutes, stored as int32)"
+### Special Notes: No parameters. Contrast with FUN_14004d3c0 which writes the value through an output parameter rather than returning a pointer. DAT_140075164 is populated during _tzset initialization from GetTimeZoneInformation().Bias. 8 bytes — a single LEA instruction.

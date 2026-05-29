@@ -1,0 +1,6 @@
+### FUN_140036490 | 0x140036490 - Size: 1
+### TAGS: [CRT, SEH, FRAME, UTILITY, Documented-1]
+### Overview: "Minimal NOP/stub function called by SEH frame setting functions _CallSettingFrame and _CallSettingFrameEncoded. Performs no operation — simply returns immediately. Serves as a frame state management placeholder in the MSVC SEH unwinding pipeline."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Called by _CallSettingFrame (0x1400367d0) and _CallSettingFrameEncoded (0x140036880) as a frame state management / cleanup step during exception handling. The function exists at its own address to serve as a call target for the SEH dispatch mechanism, similar to how no-op thunks are used in CRT initialization chains.

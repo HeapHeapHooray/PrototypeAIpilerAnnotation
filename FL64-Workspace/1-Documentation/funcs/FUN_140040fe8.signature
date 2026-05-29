@@ -1,0 +1,6 @@
+### FUN_140040fe8 | 0x140040fe8 - Size: 129
+### TAGS: [CRT, STRING, WIDE, ALLOC, DUPLICATE]
+### Overview: "Wide string duplication (_wcsdup). Allocates a new wide char buffer via _malloc_base, copies the input wide string via wcscpy_s, and returns the copy. Returns NULL on allocation failure."
+### (param_1) - "Source wide string to duplicate"
+### Return: wchar_t* - "Allocated copy of input string, or NULL on OOM"
+### Special Notes: Calls _invoke_watson (fatal) if wcscpy_s fails. Only returns NULL on _malloc_base failure. Allocates (strlen+2)*2 bytes.

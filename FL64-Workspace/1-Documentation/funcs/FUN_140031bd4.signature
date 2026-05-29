@@ -1,0 +1,16 @@
+### FUN_140031bd4 | 0x140031bd4 - Size: 259
+### TAGS: [CRT, EXCEPTION, FH3, SEH, Documented-1]
+### Overview: "__FrameHandler3::CxxCallCatchBlock helper. Constructs an EXCEPTION_RECORD with EH code 0x19930520 and calls RtlUnwindEx to transfer control to a catch block during C++ exception handling."
+### (param_1) - "undefined8* Context/unwind target address (frame pointer)"
+### (param_2) - "ULONG_PTR ExceptionInformation[6] - unwind parameter"
+### (param_3) - "ULONG_PTR ExceptionInformation[4] - target state"
+### (param_4) - "ULONG_PTR ExceptionInformation[1] - throw info"
+### (param_5) - "ULONG_PTR ExceptionInformation[2] - catch handler info"
+### (param_6) - "ULONG_PTR ExceptionInformation[5] - additional context"
+### (param_7) - "int Catch handler type, ExceptionInformation[3]"
+### (param_8) - "undefined8 Not used directly"
+### (param_9) - "undefined8 Not used directly"
+### (param_10) - "undefined8* Extended context (target frame, unwind history table)"
+### (param_11) - "byte Cleanup flag, ExceptionInformation[7]"
+### Return: void - "noreturn via RtlUnwindEx"
+### Special Notes: Part of FH3 exception handling. References global data at DAT_14005c9a0..DAT_14005ca30 for exception record template. GS cookie protected.

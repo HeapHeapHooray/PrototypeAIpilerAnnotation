@@ -1,0 +1,6 @@
+### FUN_140030798 | 0x140030798 - Size: 19
+### TAGS: [CRT, INIT, ISA, WRAPPER, Documented-1]
+### Overview: "Thin wrapper that calls FUN_1400307ac(8). Part of the CPU feature/ISA availability initialization chain. Parameter 8 may select a specific ISA feature group (e.g. SSE/AVX family) to detect."
+### () - No parameters (void)
+### Return: void - "Result propagated from FUN_1400307ac is discarded"
+### Special Notes: Calls FUN_1400307ac (which is __isa_available_init or related ISA detection), arg 8 likely maps to a specific CPU feature group. Part of VS 2019 __isa_available_init chain.

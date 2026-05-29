@@ -1,0 +1,8 @@
+### FUN_140021624 | 0x140021624 - Size: 121
+### TAGS: [UTILITY, STRING, WIDE, APPEND, DOCUMENTED_1]
+### Overview: "Wide string append with capacity check (std::wstring::append variant). Checks if remaining capacity (param_1[3] - param_1[2]) >= param_3. If yes, copies param_3 wide chars from param_2 via FUN_1400326b0 (memcpy), null-terminates, updates size. If no, delegates to FUN_1400103d0 for reallocation and append."
+### (param_1: undefined8*) - "Destination wide string SSO buffer"
+### (param_2: undefined8*) - "Source wide character array to append"
+### (param_3: ulonglong) - "Number of wide characters to append"
+### Return: undefined8* - "Pointer to destination buffer (may change if reallocated)"
+### Special Notes: Twin of FUN_140001e90 but uses different reallocation function (FUN_1400103d0 vs FUN_1400020c0).

@@ -1,0 +1,7 @@
+# __vcrt_uninitialize | 0x140032ff0
+### Size: 25 bytes
+### TAGS: [CRT, SHUTDOWN, UNINITIALIZE, Documented-1]
+### Overview: "CRT uninitialize dispatcher. If param_1 == 0, calls __vcrt_uninitialize_ptd() to free per-thread data and __vcrt_uninitialize_locks() to destroy CRT critical sections. Returns CONCAT71 with 1 in the lower byte."
+### (param_1: char) - "Flag: 0 = perform full uninitialize (PTD + locks), non-0 = skip"
+### Return: undefined8 - "CONCAT71((int7)((ulonglong)in_RAX >> 8), 1) — lower byte always 1 (success)"
+### Special Notes: Library function — Single Match, Visual Studio 2019 Release

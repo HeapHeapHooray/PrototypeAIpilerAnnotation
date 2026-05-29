@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### __vcrt_getptd_noexit | 0x14003327c - Size: 191
+### TAGS: [CRT, THREAD, PER_THREAD_DATA, TLS, Documented-1]
+### Overview: "Gets or creates per-thread data (PTD) for the VCRT. Uses FlsGetValue (Fiber Local Storage) with a global key (DAT_140072050). If no PTD exists for the current thread, allocates a 0x80-byte structure via _calloc_base, initializes it (sets field at +0x78 to 0xfffffffe), and stores it via FlsSetValue. Handles the special sentinel value 0xffffffffffffffff (FlsGetValue failure). Saves and restores GetLastError to preserve error state."
+### (void) - "No parameters"
+### Return: LPVOID - "Pointer to per-thread data structure (0x80 bytes), or NULL on allocation failure"
+### Special Notes: Library function - Visual Studio 2019 Release. Wraps __vcrt_FlsGetValue/__vcrt_FlsSetValue. Calls _calloc_base and FUN_140039c30 (free) on allocation failure. Preserves error state via GetLastError/SetLastError.
+### -- Signature Body Specification End --

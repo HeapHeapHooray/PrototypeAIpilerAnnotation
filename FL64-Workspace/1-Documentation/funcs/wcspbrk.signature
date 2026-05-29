@@ -1,0 +1,7 @@
+wcspbrk | 0x140047754 - Size: 52
+TAGS: [CRT, STRING, WIDE, SEARCH, Documented-1]
+Overview: "Standard C wide string search for any character from a set (wcspbrk). Scans _Str for the first occurrence of any wide character contained in _Control. Returns pointer to the match or NULL."
+(_Str: wchar_t*) - "Wide string to search in"
+(_Control: wchar_t*) - "Wide string containing characters to search for"
+Return: wchar_t* - Pointer to first matching character in _Str, or NULL if no match found
+Special Notes: Library-matched VS 2017/2019 Release. O(n²) algorithm — for each character in _Str, scans through _Control. Returns NULL when _Str reaches null terminator. Short-circuit: if *_Control == L'\0', returns NULL immediately.

@@ -1,0 +1,8 @@
+### FUN_14003d83c | 0x14003d83c - Size: 118
+### TAGS: [CRT, CTYPE, LOCALE, CHARACTER_CLASS, Documented-1]
+### Overview: "Character type classification wrapper (locale-aware _isctype_l). For NULL locale: uses __pctype_func() global ctype table. For non-NULL locale and ASCII range (param_1 + 1 < 0x101): reads from locale's ctype table at locinfo->locinfo + param_1*2. For non-ASCII with code page >= 2: delegates to _isctype_l. Returns bitwise AND of ctype flags with requested mask."
+### (param_1: int) - "Character code point to classify"
+### (param_2: uint) - "Requested type flags bitmask (e.g. _UPPER=1, _LOWER=2, _DIGIT=4, _SPACE=8, _PUNCT=0x10, _CONTROL=0x20)"
+### (param_3: _locale_t) - "Locale context (NULL = use global C locale tables via __pctype_func)"
+### Return: uint - "Non-zero if character matches requested type flags (bitwise AND result)"
+### Special Notes: Wrapper for _isctype_l. Fast path for ASCII via direct ctype table lookup. Equivalent to iswctype/isctype with locale parameter. Handles both single-byte (code page < 2) and multi-byte code pages.

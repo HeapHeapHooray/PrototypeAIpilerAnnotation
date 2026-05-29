@@ -1,0 +1,6 @@
+### __dcrt_get_or_create_wide_environment_nolock | 0x140044898 - Size: 59
+### TAGS: [CRT, ENVIRONMENT, WIDE, INIT, NOLOCK, Documented-1]
+### Overview: "Returns the wide-character environment block pointer (DAT_140074b10). If not yet initialized, checks the initialization flag (DAT_140074b08). If set, calls FUN_1400444c4() to allocate the environment block and FUN_1400447a4() to populate it. No locking — caller must hold environment lock."
+### Parameters: None
+### Return: longlong - "Pointer to wide environment block (may be 0 if failed)"
+### Special Notes: Library-matched VS 2017/2019 Release. Used by _wgetenv, _wputenv, and CRT environment access functions. Paired with __dcrt_get_or_create_narrow_environment_nolock.

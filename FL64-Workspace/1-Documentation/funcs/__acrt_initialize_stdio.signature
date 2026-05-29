@@ -1,0 +1,6 @@
+__acrt_initialize_stdio | 0x1400497e0 - Size: 287
+TAGS: [CRT, INIT, STDIO]
+Overview: "CRT stdio subsystem initialization (VS 2017/2019). Allocates and initializes the file handle table for stdin/stdout/stderr. Sets DAT_140075128 (max stdio handle count) to at least 3. Allocates handle array via _calloc_base. For each of the 3 standard handles (0=stdin, 1=stdout, 2=stderr): initializes a critical section and marks the handle's per-handle state. Returns 0 on success, -1 on allocation failure."
+() - No parameters
+Return: undefined8 - 0 on success, 0xFFFFFFFF on allocation failure
+Special Notes: Library function matched to VS 2017/2019 Release CRT. Uses DAT_1400722c0 (stdin struct), DAT_140072318 (stdout struct), DAT_140072370 (stderr struct). Each 0x58-byte handle struct has an embedded CRITICAL_SECTION at +0x30. The per-handle state at DAT_140074d20 is checked and initialized for each handle.

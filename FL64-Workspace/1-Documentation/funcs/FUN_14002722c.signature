@@ -1,0 +1,11 @@
+# FUN_14002722c | 0x14002722c - Size: 492
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE, DUPLICATE]
+### Overview: "Wide char num_put::do_put integer formatter (variant 1, FUN_140012bc8 target). Formats a numeric value from SSO string buffer into ostreambuf_iterator output. Checks flags & 0x3000 for hex mode; computes required buffer size from formatting state precision; uses Ffmt for format-string generation and FUN_140001110 for SSO assignment. Calls FUN_140012bc8 for final integer output dispatch."
+### (param_1) - "undefined8 - Format specifier/stream state context"
+### (param_2) - "undefined8* - Output ostreambuf_iterator for wide char output"
+### (param_3) - "ulonglong* - Input numeric value (packed as ulonglong)"
+### (param_4) - "longlong - Formatting state structure (locale at +0x40, flags at +0x18, precision at +0x20)"
+### (param_5) - "short - Padding/fill character"
+### (param_6) - "double - Input numeric value (IEEE 754 double representation)"
+### Return: undefined8* - Updated output iterator pointer
+### Special Notes: /GS protected (__security_check_cookie). Uses SSO narrow string buffer (0x10 bytes inline, capacity 0xf). Ffmt called with '\0' (default) format character. Calls FUN_140012bc8 (wide int formatter). Part of an 8-function num_put::do_put integer formatting family in this binary (4 wide + 4 narrow).

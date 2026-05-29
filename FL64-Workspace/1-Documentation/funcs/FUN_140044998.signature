@@ -1,0 +1,6 @@
+### FUN_140044998 | 0x140044998 - Size: 432
+### TAGS: [CRT, VECTOR, INSERT, OBFUSCATED]
+### Overview: "XOR-obfuscated array/vector insertion. Manages a dynamic array of obfuscated pointers: reallocates via _recalloc_base, inserts an element at the end (or at computed position), updates start/end/capacity pointers. All pointers are XOR-encoded with DAT_140072020 security cookie."
+### (param_1) - "Array descriptor structure pointer: [0]=array start, [8]=end, [16]=capacity end. param_1[1] holds the obfuscated data to insert."
+### Return: undefined8 - "0 on success, 0xFFFFFFFF on allocation failure"
+### Special Notes: XOR encryption pattern: stored_ptr = (actual_ptr >> bVar3 | actual_ptr << (0x40-bVar3)) ^ DAT_140072020. Uses _recalloc_base for reallocation with zero-fill. Growth logic: new_cap = max(needed, 0x20) or needed+4 on overflow. Likely part of CRT's internal process-wide function pointer cache or locale initialization tables.

@@ -1,0 +1,9 @@
+### FUN_140028ebc | 0x140028ebc - Size: 179
+### TAGS: [UTILITY, CONTAINER, INSERT, SSO, Documented-1]
+### Overview: "Container element insertion — inserts param_3 copies of param_4 at position param_2 in an SSO string/array container. Checks capacity (param_1[2] = current size, param_1[3] = capacity). If insufficient space, grows via FUN_1400106e0. Otherwise shifts existing elements right via FUN_1400326b0 (memmove) and fills the gap."
+### (param_1) - "longlong* - SSO container struct: [0]=data ptr/inline, [1]=uncertain, [2]=size (element count), [3]=capacity"
+### (param_2) - "ulonglong - Insertion position (in elements)"
+### (param_3) - "ulonglong - Number of elements to insert"
+### (param_4) - "undefined2 - Fill value (2-byte element)"
+### Return: longlong* - Pointer to the container struct
+### Special Notes: Throws FUN_140001f10 (xout_of_range) if size < param_2. Element size is 2 bytes (wchar_t). Used for std::wstring::insert or similar SSO container insert.

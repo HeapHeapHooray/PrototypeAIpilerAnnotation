@@ -1,0 +1,6 @@
+### thunk_FUN_140002e90 | 0x140031308 - Size: 5 bytes (thunk)
+### TAGS: [THUNK, CRT, STUB, NOOP, Documented-1]
+### Overview: "Thunk to FUN_140002e90 — no-op stub. Returns 0 unconditionally."
+### Parameters: None
+### Return: ulonglong - 0 (always)
+### Special Notes: Thunk at 0x140031308 (5 bytes) jumps to FUN_140002e90. Called from FUN_140030cb4 (25 lines, CRT init step) during __scrt_common_main_seh initialization chain. The target function is used as a no-op sentinel or placeholder in some code path.

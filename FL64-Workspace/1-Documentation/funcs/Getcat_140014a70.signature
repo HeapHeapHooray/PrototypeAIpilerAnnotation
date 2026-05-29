@@ -1,0 +1,7 @@
+### Getcat (time_put<char> variant 2) | 0x140014a70 - Size: 240 bytes
+### TAGS: [CRT, LOCALE, FACET, TIME_PUT, GETCAT, Documented-1]
+### Overview: "std::time_put<char>::_Getcat — Second template instantiation of time_put facet category initializer. Structurally identical to 0x140014980 but with different vtable pointer (PTR_FUN_14005bbc8 vs PTR_FUN_14005c2f0). Returns category constant 5."
+### (param_1) - "longlong* Output: Pointer to allocated facet (filled on success)"
+### (param_2) - "longlong Input: Locale descriptor structure"
+### Return: undefined8 - Category constant 5
+### Special Notes: Twin of Getcat at 0x140014980. Template duplication from separate MSVC locale translation units. Different vtable indicates different time_put template instantiation (narrow vs wide, or different TU).

@@ -1,0 +1,12 @@
+### FUN_140024360 | 0x140024360 - Size: 2650
+### TAGS: [LOCALE, NUM_GET, PARSE_WIDE]
+### Overview: "num_get::do_get (wide char, variant 1) - Parses numeric input from a wide-character (ushort) input stream. Processes sign prefix, digit groups with ctype classification (isdigit/ispace), and decimal/thousands separators. State machine tracks integer/mantissa/exponent stages."
+### (param_1) - "longlong*: Input stream state (istreambuf_iterator-like)"
+### (param_2) - "longlong*: Output buffer for extracted value"
+### (param_3) - "longlong*: Input iterator (current position)"
+### (param_4) - "longlong*: End iterator"
+### (param_5) - "longlong: Formatting state with locale at +0x40"
+### (param_6) - "uint*: Status flags output (bit 0=EOF, bit 1=invalid)"
+### (param_7) - "longlong: Facet/category parameters"
+### Return: void (output in param_2)
+### Special Notes: Uses ctype<unsigned_short> facet for char classification. Multiple repeated stages for sign/digit/group/space. Stage state tracked via iVar7 (0/1/2/3/4). Calls FUN_14001a6a0 for overflow recovery.

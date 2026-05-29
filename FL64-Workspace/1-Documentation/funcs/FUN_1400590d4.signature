@@ -1,0 +1,7 @@
+### FUN_1400590d4 | 0x1400590d4 - Size: 22
+### TAGS: [CRT, CLEANUP, UNLOCK, ATEXIT, HANDLER]
+### Overview: "Atexit cleanup handler that unlocks a resource identified at param_2+0x60 via FUN_140048d2c."
+### (param_1: undefined8) - "Context or unused parameter (first argument to atexit callback)"
+### (param_2: longlong) - "Structure pointer; offset 0x60 contains a uint lock/resource ID to release"
+### Return: void
+### Special Notes: This is a standardized atexit callback using offset 0x60. FUN_140048d2c is a lock/unlock release function. Forms a cleanup triplet with FUN_140058eee (free at 0x40) and FUN_140058fd1 (free at 0x48), each accessing a different resource type at different offsets.

@@ -1,0 +1,6 @@
+## _Facet_Register | 0x14000e9ec - Size: 56
+### TAGS: [CRT, LOCALE, FACET, REGISTRY, LIST, Documented-1]
+### Overview: "std::_Facet_Register — Registers a locale facet in the global facet registry linked list. Allocates a 0x10 byte node, stores the previous list head and the facet pointer, then prepends the node to the single-linked list at DAT_140073d80."
+### (param_1: _Facet_base*) - "Pointer to the facet object to register in the global list"
+### Return: void
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. DAT_140073d80 is the global facet registry head pointer. The linked list is used during locale destruction to find and release all registered facets. Part of MSVC's `std::locale` implementation.

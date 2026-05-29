@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/_get_narrow_winmain_command_line.signature
+### -- Signature Body Specification Start --
+### <_get_narrow_winmain_command_line | 0x140044f3c> - Size: 112
+### TAGS: [CRT, STARTUP, COMMAND_LINE, PARSE, Documented-1]
+### Overview: "MSVC CRT _get_narrow_winmain_command_line — parses the narrow (ANSI) command line to find the start of the first argument. Skips leading whitespace (bytes < 0x21). Handles double-quoted strings ('\"' toggles bVar2 quoting state). Recognizes multibyte lead bytes via _ismbblead and advances an extra byte to skip trail bytes. Returns pointer to first non-whitespace, non-quoting character."
+### Return: byte* - "Pointer into the command line buffer (either DAT_140074b68 default buffer or DAT_1400752b0 custom command line). Points to first argument character."
+### Special Notes: Library-matched to Visual Studio 2019 Release. Called from __scrt_common_main_seh during CRT startup (step 7 in execution flow). The narrow command line buffer is prepared by __acrt_initialize_multibyte(). Called before the application entry point (FUN_140007560) to establish __argv[0].
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

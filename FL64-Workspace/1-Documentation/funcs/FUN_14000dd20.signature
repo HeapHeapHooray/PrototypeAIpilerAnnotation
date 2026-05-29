@@ -1,0 +1,11 @@
+# FUN_14000dd20 | 0x14000dd20 - Size: 490
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, NARROW]
+### Overview: "Narrow char num_put::do_put integer formatter (variant 1, FUN_140008c3c target). Formats a numeric value from SSO string buffer into ostreambuf_iterator<char>. Uses Ffmt with '\0' default format character. Identical structure to wide variants: flags check, precision extraction, SSO buffer allocation, FUN_140001110 for SSO assignment, FUN_140008c3c for final integer output dispatch."
+### (param_1) - "num_put<char,ostreambuf_iterator<char>>* - num_put facet object (Ghidra-recovered type)"
+### (param_2) - "undefined8 - Output ostreambuf_iterator for narrow char output"
+### (param_3) - "ulonglong* - Input numeric value (packed as ulonglong)"
+### (param_4) - "longlong - Formatting state structure (flags at +0x18, precision at +0x20)"
+### (param_5) - "undefined1 - Padding/fill character (byte)"
+### (param_6) - "double - Input numeric value (IEEE 754 double representation)"
+### Return: undefined8 - Updated output iterator pointer
+### Special Notes: Narrow counterpart to FUN_14002722c (FUN_14002722c uses wide FUN_140012bc8; this uses narrow FUN_140008c3c). /GS protected. SSO narrow string (capacity 0xf=15 bytes, matching narrow SSO threshold).

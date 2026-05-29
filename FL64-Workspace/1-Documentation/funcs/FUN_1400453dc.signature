@@ -1,0 +1,6 @@
+### FUN_1400453dc | 0x1400453dc - Size: 12
+### TAGS: [CRT, FLAG, LOCKING, ATOMIC, Documented-1]
+### Overview: "Atomic test-and-set (exchange) operation on global flag DAT_140074b6c. Saves the current value, sets it to 1 under a LOCK prefix, and returns the previous value. This is a spin-lock or one-time-initialization guard — once set to 1, subsequent callers see 1 and know initialization is complete or the resource is held."
+### (none) - "No parameters. Operates on global DAT_140074b6c."
+### Return: undefined4 - "Previous value of DAT_140074b6c before the atomic set to 1. 0 = first caller (initialization needed), 1 = already initialized/locked."
+### Special Notes: Uses LOCK/UNLOCK primitives (decoded from Ghidra as LOCK()/UNLOCK()). The function is a micro-wrapper for a compare-and-set or exchange operation. The global DAT_140074b6c likely guards a CRT subsystem initialization gate.

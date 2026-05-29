@@ -1,0 +1,7 @@
+### <FUN_14000cca4 | 0x14000cca4> - Size: 49
+### TAGS: [CRT, STRING, NARROW, GETTER, SSO, Documented-1]
+### Overview: "Retrieves a narrow string pointer from a struct field at offset +0x20 and copies it into an output SSO buffer via FUN_140001ba0 (narrow string assign from null-terminated). Zero-initializes output (capacity=15 for narrow SSO)."
+### (param_1: longlong) - "Pointer to source struct containing the narrow string pointer at +0x20"
+### (param_2: longlong*) - "Output SSO narrow string buffer to receive the copy"
+### Return: longlong* - Pointer to the filled output buffer
+### Special Notes: Narrow SSO threshold = 15 chars. One of 4 narrow string getter twins in this batch (with FUN_14000da68, FUN_14000e6bc, FUN_14002eb88), each reading from a different struct field offset.

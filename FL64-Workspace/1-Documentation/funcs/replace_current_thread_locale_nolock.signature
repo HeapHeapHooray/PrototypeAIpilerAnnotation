@@ -1,0 +1,7 @@
+## replace_current_thread_locale_nolock | 0x140047af4 - Size: 103 lines
+### TAGS: [CRT, LOCALE, THREAD, MANAGEMENT, Documented-1]
+### Overview: "Replaces the per-thread locale data pointer in the __acrt_ptd structure. Releases the old locale reference via __acrt_release_locale_ref. If the old locale data is not the global locale (DAT_140074d18) and not the default locale (&PTR_DAT_140072150) and its refcount has dropped to 0, frees it via __acrt_free_locale. Assigns the new locale pointer to ptd+0x90. If new locale is non-NULL, adds a reference via __acrt_add_locale_ref."
+### (param_1: __acrt_ptd*) - "Per-thread data structure, locale pointer at offset +0x90"
+### (param_2: __crt_locale_data*) - "New locale data pointer to install (may be NULL)"
+### Return: void
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Called without lock (caller must synchronize). Complementary to replace_current_thread_locale (which acquires lock). Part of the per-thread locale management system.

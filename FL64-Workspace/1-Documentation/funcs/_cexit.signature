@@ -1,0 +1,6 @@
+### _cexit | 0x140044040 - Size: 13
+### TAGS: [CRT, EXIT, CLEANUP, ONEXIT, Documented-1]
+### Overview: "Calls the CRT cleanup dispatcher with do_atexit=1, do_dll=0, do_cleanup=0 to run registered atexit/onexit handlers."
+### Parameters: None
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2019 Release. Delegates to FUN_140043e8c which orchestrates CRT termination: calling atexit/onexit registered functions, flushing buffers, and closing file handles. Called from exit() and from __scrt_common_main_seh during normal process termination. The zero parameters for do_dll and do_cleanup indicate DLL detach and global cleanup are NOT performed here.

@@ -1,0 +1,12 @@
+# FUNCTION_SIGNATURES.md Entry
+## __acrt_MultiByteToWideChar | 0x140047788 - Size: 90
+### TAGS: [CRT, LOCALE, CONVERSION, MULTIBYTE, WIDE, SANITIZE]
+### Overview: "Library-matched VS 2017/2019 Release. Wraps MultiByteToWideChar with flag sanitization for code pages that reject certain flags. Clears all flags for ISO-2022-JP (0xc42c-0xc434), ISO-2022-KR/CN (0xdeaa-0xdeb3), and code page 0x2a. Masks flags to param_2 & 8 for UTF-7 (0xd698) and GB18030 (0xfde9). Otherwise passes flags through. Required to avoid ERROR_INVALID_FLAGS from WideCharToMultiByte/MultiByteToWideChar for these specific code pages."
+### (param_1: UINT) - "Code page identifier"
+### (param_2: DWORD) - "Flags (sanitized based on code page)"
+### (param_3: LPCSTR) - "Source multi-byte string"
+### (param_4: int) - "Source string length (-1 = null-terminated)"
+### (param_5: LPWSTR) - "Destination wide character buffer"
+### (param_6: int) - "Destination buffer size in wide chars"
+### Return: void - "Delegates to MultiByteToWideChar after flag sanitization"
+### Special Notes: Twin/companion to __acrt_WideCharToMultiByte. Code page ranges: 0xc42c-0xc434 (ISO-2022-JP), 0xdeaa-0xdeb3 (ISO-2022-KR/CN), 0xd698 (UTF-7), 0xfde9 (GB18030), 65000/65001 (UTF-7/UTF-8).

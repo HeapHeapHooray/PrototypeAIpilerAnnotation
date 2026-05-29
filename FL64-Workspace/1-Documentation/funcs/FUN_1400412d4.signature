@@ -1,0 +1,6 @@
+### FUN_1400412d4 | 0x1400412d4 - Size: 7 bytes
+### TAGS: [CRT, LOCALE, STRING, WRAPPER, Documented-1]
+### Overview: "Thin wrapper around FUN_1400412dc that passes NULL as the locale pointer (use default locale). FUN_1400412dc builds a colon-separated list of 12 locale facet name:value pairs as a malloced string."
+### Parameters: None
+### Return: char* - Malloced colon-separated locale facet name:value string (12 entries, 24 strings), or NULL on allocation failure
+### Special Notes: Corresponds to the 12 extended locale facets handled by _Makexloc. The null locale uses the default thread locale. Calls _invoke_watson on strcpy_s overflow.

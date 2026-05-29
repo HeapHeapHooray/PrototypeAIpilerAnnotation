@@ -1,0 +1,6 @@
+### ~_Fac_tidy_reg_t | 0x140059288 - Size: 91
+### TAGS: [CRT, LOCALE, FACET, DESTRUCTOR, CLEANUP, Documented-1]
+### Overview: "std::_Fac_tidy_reg_t destructor. Iterates a singly-linked list of locale facet registration nodes (head at DAT_140073d80). For each node, calls the guard-dispatch cleanup function; if the refcount reaches zero, frees the facet object; then frees the node itself."
+### Parameters: None (this pointer)
+### Return: void
+### Special Notes: Library-matched VS 2019 Release. Uses CFG dispatch (PTR__guard_dispatch_icall). The linked list tracks dynamically allocated locale facets that need cleanup during CRT teardown. Called as an atexit handler or during global destructor phase.

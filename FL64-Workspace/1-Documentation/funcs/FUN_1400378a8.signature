@@ -1,0 +1,11 @@
+### FUN_1400378a8 | 0x1400378a8 - Size: 431
+### TAGS: [CRT, FORMAT, PRINTF, STATE_MACHINE]
+### Overview: "Printf/scanf format string type handler wrapper. Validates parameters, sets up local context structure, calls FUN_1400387c8 (the printf format parser state machine), manages null-termination and error handling. Handles error codes 0x16 (EINVAL), 0x2a (ENOMEM)."
+### (param_1) - "Format flags bitmask: bit 0=output mode, bit 2=wide character mode"
+### (param_2) - "Output buffer (string/buffer pointer)"
+### (param_3) - "Output buffer size"
+### (param_4) - "Input format string or stream position"
+### (param_5) - "Per-thread locale/state structure (longlong*)"
+### (param_6) - "Additional output/format parameter"
+### Return: ulonglong - "0xFFFFFFFF on error, otherwise the number of characters written/consumed"
+### Special Notes: Calls FUN_1400387c8 (7-state printf format parser). Falls to FUN_1400473d4 for cleanup. __security_check_cookie (/GS) protected. Part of __stdio_common_vfprintf/vfscanf subsystem.

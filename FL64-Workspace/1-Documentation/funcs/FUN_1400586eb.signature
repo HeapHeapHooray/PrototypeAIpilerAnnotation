@@ -1,0 +1,7 @@
+### FUN_1400586eb | 0x1400586eb - Size: 41
+### TAGS: [CRT, LOCALE, DESTRUCTOR, FACET, STRING, CLEANUP, Documented-1]
+### Overview: "Locale facet destructor helper for bit-managed wide string member at +0xd8. Checks bit 4 at struct offset +0x3c. If set, clears bit 4 and calls thunk_FUN_1400215c0 (wide string destructor) on the wide string object at offset +0xd8. Variant with different flag bit for the same member as FUN_140058699 (bit 2)."
+### (param_1: undefined8) - "Unused (vtable or wrapper parameter)"
+### (param_2: longlong) - "Pointer to locale facet struct (flags at +0x3c, wide string at +0xd8)"
+### Return: void
+### Special Notes: Bits 2 and 4 both control the +0xd8 wide string member, with both calling the same destructor (thunk_FUN_1400215c0). This dual-bit pattern likely reflects different cleanup states ('initialized_with_heap' vs 'explicitly_needs_destruction') rather than actual duplication.

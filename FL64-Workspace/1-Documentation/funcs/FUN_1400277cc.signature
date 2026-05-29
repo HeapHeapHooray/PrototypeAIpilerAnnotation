@@ -1,0 +1,11 @@
+FUN_1400277cc | 0x1400277cc - Size: 282
+TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, OSTREAM]
+Overview: "num_put::do_put integer formatting wrapper (unsigned variant 1). Builds printf format string from formatting flags ('%[+][#]I64u'), calls FUN_140001110 to format the unsigned integer, then delegates to FUN_14001dda4 (wide num_put backend 1) for final output. Handles hexadecimal ('x'/'X'), octal ('o'), and unsigned decimal ('u') format specifiers based on flag bits 9-11 in param_4+0x18."
+(param_1) - "undefined8 stream/formatting context"
+(param_2) - "undefined8* output SSO wide string buffer"
+(param_3) - "undefined8* input iterator/stream state"
+(param_4) - "longlong formatting state (flags at +0x18: bit 3=#, bit 5=+, bits 9-11=base: 0x400=octal, 0x800=hex)"
+(param_5) - "short padding/fill character"
+(param_6) - "undefined8 reserved or formatting parameter"
+Return: undefined8* - pointer to output buffer (via param_2)
+Special Notes: /GS cookie protected. Twin of FUN_1400276b0 with '%u'/'%o'/'%x'/'%X' format instead of '%d'. Base selection: flags 0xe00==0x400 -> 'o' (octal), ==0x800 -> 'x'/'X' (hex, case from bit 5 inverted), else -> 'u' (unsigned). Calls FUN_14001dda4 backend.

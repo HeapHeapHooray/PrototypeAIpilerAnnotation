@@ -1,0 +1,11 @@
+# FUN_140019600 | 0x140019600 - Size: 2123
+### TAGS: [LOCALE, NUM_GET, PARSE_INT]
+### Overview: "num_get::do_get for integer input (narrow char, variant 3). Parses signed/unsigned integer from input stream with base detection. Handles + and - signs. Detects hex prefix (0x/0X -> base 16), octal prefix (leading 0 -> base 8). Digit extraction via ctype character classification. Uses grouping table for thousands separators. Output buffer filled with parsed integer digits."
+### (param_1) - "undefined8 unused"
+### (param_2) - "char* output buffer for parsed digits"
+### (param_3) - "longlong* input iterator (istreambuf_iterator)"
+### (param_4) - "longlong* end iterator"
+### (param_5) - "uint formatting flags (bits 9-11: base mask 0xe00)"
+### (param_6) - "longlong facet parameters"
+### Return: uint - detected base (8, 10, or 16)
+### Special Notes: Uses ctype "0123456789ABCDEFabcdef-+Xx". Base determined by flags & 0xe00: 0x400=octal, 0x800=hex. Similar to FUN_14002dd84 but integer-specific with grouping.

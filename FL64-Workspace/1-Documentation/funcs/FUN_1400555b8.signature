@@ -1,0 +1,6 @@
+### FUN_1400555b8 | 0x1400555b8 - Size: 85
+### TAGS: [CRT, FPU, MXCSR, STATUS, Documented-1]
+### Overview: "Reads the MXCSR (SSE status/control) register and re-packs exception/rounding bits into a byte-wide status value. Extracts bits for denormal, invalid, divide-by-zero, overflow, underflow, precision, and rounding mode."
+### Parameters: None (reads MXCSR directly)
+### Return: uint - Packed MXCSR status byte replicated to all 4 byte lanes (|uVar1 << 0x18 | uVar1)
+### Special Notes: Bit extraction: bit 0=precision, bit 1=underflow, bit 2=overflow, bit 2|3=div by zero, bit 3=invalid, bit 4=denormal, bits 5-6=rounding mode. Called by CRT floating-point status query functions.

@@ -1,0 +1,8 @@
+## FUN_140033454 | 0x140033454 - Size: 101 lines
+### TAGS: [CRT, EXCEPTION, FH, TRY_BLOCK, STATE_LOOKUP]
+### Overview: "FH exception try block state lookup. Binary-searches the compressed try block map entries at param_1+0x18 for a state range containing param_3 (code offset). Returns the handler index associated with the matching try block entry, or -1 on no match. Falls through to FUN_1400437f4 (noreturn) on null params."
+### (param_1: longlong) - "_s_FuncInfo/FuncInfo4* with try block count at +0x14 and entries base at +0x18"
+### (param_2: longlong) - "Dispatch context with image base at +8 for relocation"
+### (param_3: ulonglong) - "Code offset (IP) to look up in try block ranges"
+### Return: undefined4 - "Handler index, or 0xFFFFFFFF (-1) if not found"
+### Special Notes: Uses compressed try block entry format. Called from FH3/FH4 internal frame handlers for state computation.

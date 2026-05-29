@@ -1,0 +1,6 @@
+### FUN_140044e18 | 0x140044e18 - Size: 64
+### TAGS: [CRT, INIT, CLEANUP, REFCOUNT, LOCALE, Documented-1]
+### Overview: "Reference-counted global data manager — decrements a global refcounter at DAT_140075280 with LOCK/UNLOCK synchronization. When count reaches 1, frees the managed memory block (if it's not the default sentinel DAT_1400726a0) and resets the pointer to the default."
+### Parameters: None
+### Return: undefined8 - "Returns 1 in lower byte"
+### Special Notes: Part of CRT locale or environment infrastructure. The default sentinel pointer DAT_1400726a0 represents the uninitialized/empty state. Functions as an RAII-style release for a lazily-allocated global data block.

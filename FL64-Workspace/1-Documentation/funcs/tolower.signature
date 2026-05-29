@@ -1,0 +1,6 @@
+### tolower | 0x140037354 - Size: 42
+### TAGS: [CRT, STRING, LOCALE, CASE, Documented-1]
+### Overview: "tolower() — Converts an uppercase ASCII character to lowercase. Fast path for C locale, locale-aware otherwise."
+### (_C) - "Integer representing the character to convert"
+### Return: int - "Lowercase equivalent of the input character (or original if not uppercase)"
+### Special Notes: Library-matched to Visual Studio 2019 Release. When DAT_140074b6c == 0 (C locale active): fast ASCII path checks if _C is in range 'A'-'Z' (0x41-0x5A) and adds 0x20 to convert to lowercase. When locale is non-C: delegates to FUN_140037220 for locale-aware case mapping.

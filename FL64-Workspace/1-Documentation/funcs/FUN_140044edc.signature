@@ -1,0 +1,6 @@
+## FUN_140044edc | 0x140044edc - Size: 56
+### TAGS: [CRT, INIT, CFG, SECURITY, GATE, Documented-1]
+### Overview: "CRT CFG dispatch gate or initialization guard. Compares the security cookie (DAT_140072020) against a reference value (_DAT_140074b60) using rotated XOR comparison. If match, returns 0 (fast path — security not yet initialized). Otherwise dispatches param_1 through PTR__guard_dispatch_icall."
+### (param_1: undefined8) - "First argument forwarded to CFG dispatch target"
+### Return: undefined8 - "0 if security cookie matches reference; otherwise the result of CFG dispatch"
+### Special Notes: The rotated XOR comparison uses DAT_140072020 & 0x3f as the rotation amount. The global _DAT_140074b60 appears to be the security cookie's complement or a reference value. This function gates access to some initialization path based on whether the security cookie has been set.

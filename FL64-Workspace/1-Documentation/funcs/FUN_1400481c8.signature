@@ -1,0 +1,11 @@
+### FUN_1400481c8 | 0x1400481c8 - Size: 236
+### TAGS: [CRT, LOCALE, STRING, COMPARE, API, Documented-1]
+### Overview: "Locale-aware string comparison wrapper with dynamic API resolution. Tries to load CompareStringEx at runtime via FUN_140047f6c. If available (modern Windows), dispatches through CFG guard (_guard_dispatch_icall). If unavailable (downlevel), falls back to CompareStringW with LCID resolved via FUN_140048828. Part of the CRT's eager locale API loading mechanism."
+### (param_1) - "ushort* Locale name (for CompareStringEx) or NULL (for LCID fallback)"
+### (param_2) - "DWORD Comparison flags (e.g., NORM_IGNORECASE, NORM_IGNOREWIDTH)"
+### (param_3) - "PCNZWCH First source string"
+### (param_4) - "int Length of first string (-1 = null-terminated)"
+### (param_5) - "PCNZWCH Second source string"
+### (param_6) - "int Length of second string (-1 = null-terminated)"
+### Return: void (result via return value chain in caller)
+### Special Notes: Dynamically resolves CompareStringEx at runtime. Falls back to CompareStringW. Part of __acrt_eagerly_load_locale_apis infrastructure (documented at 0x1400488b8).

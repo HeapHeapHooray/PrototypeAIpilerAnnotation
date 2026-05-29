@@ -1,0 +1,9 @@
+### FUN_1400289a4 | 0x1400289a4 - Size: 262
+### TAGS: [CRT, LOCALE, COLLATE, TRANSFORM, WIDE, Documented-1]
+### Overview: "collate::do_transform (wide char, variant 1). Transforms wide string range [param_3, param_4) via std::_LStrxfrm<unsigned_short>, stores into wide SSO string buffer. Grows buffer using FUN_1400216a0 (wide string growth) until transformed result fits. SSO threshold: 7 wide chars."
+### (param_1) - "Collate facet object with _Collvec at param_1+0x10"
+### (param_2) - "ushort* output wide SSO string buffer (32 bytes, 16 ushorts)"
+### (param_3) - "ushort* start of input wide string range"
+### (param_4) - "ushort* end of input wide string range"
+### Return: ushort* - pointer to filled output buffer
+### Special Notes: Wide twin of FUN_14002f20c. Uses std::_LStrxfrm<unsigned_short> instead of _Strxfrm. Uses different growth function (FUN_1400216a0 vs FUN_140004050).

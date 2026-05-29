@@ -1,0 +1,6 @@
+### FUN_140001f10 | 0x140001f10 - Size: 17 bytes
+### TAGS: [CRT, EXCEPTION, THROW, XOUT_OF_RANGE, Documented-1]
+### Overview: "Throws an xout_of_range exception. Calls FUN_14000796c with the throw info at 0x1400696f0 to set up exception state, then triggers int 3 (swi) to dispatch the C++ exception."
+### () - No parameters (noreturn)
+### Return: void (does not return)
+### Special Notes: Decompiled code shows `swi(3)` (software interrupt 3). Used by FUN_140001330 (wide string rfind) on overflow. The throw info at DAT_1400696f0 identifies the exception type as std::out_of_range.

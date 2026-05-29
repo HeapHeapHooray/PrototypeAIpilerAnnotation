@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md Entry
+## FUN_140025818 | 0x140025818 - Size: 89
+### TAGS: [LOCALE, TIME_GET, FIELD_EXTRACT, WIDE, COLLATE]
+### Overview: "time_get::do_get wide-char field extractor (likely year). Calls FUN_14000f5bc (wide collate comparison v1) to match an input stream segment against a pattern obtained from param_1 + 0x18. If comparison result < 0, sets error flag (bit 1) in param_6 status. Otherwise stores result>>1 at param_7+0x10. Advances stream state. Twin of FUN_140025874 (different collate compare vtable)."
+### (param_1: longlong) - "time_get facet pointer (pattern at +0x18)"
+### (param_2: longlong*) - "Output iterator (filled with updated stream position)"
+### (param_3: longlong*) - "Input stream iterator (advanced during parsing)"
+### (param_4: longlong*) - "End-of-stream sentinel"
+### (param_5: undefined8) - "Formatting state / locale reference"
+### (param_6: uint*) - "Status flags: bit 1 set on match failure"
+### (param_7: longlong) - "Output time struct field at offset +0x10 (year)"
+### Return: longlong* - "Pointer to updated output iterator (param_2)"
+### Special Notes: Uses FUN_14000f5bc (collate<unsigned_short>::compare) for pattern matching. Results is divided by 2 (shift right 1). Offset +0x18 matches year field in time struct.

@@ -1,0 +1,9 @@
+### FUN_140057514 | 0x140057514 - Size: 162
+### TAGS: [CRT, UTF16, SURROGATE, UNICODE, Documented-1]
+### Overview: "UTF-16 surrogate pair decoder and UTF-8 encoder. Takes a single UTF-16 code unit (ushort) and either encodes it directly as UTF-8 (for BMP code points outside surrogate range) or accumulates a high surrogate (0xD800-0xDBFF) and combines with a subsequent low surrogate (0xDC00-0xDFFF) into a supplementary code point, then encodes as UTF-8 via FUN_14005516c."
+### (param_1) - "byte* output buffer for resulting UTF-8 bytes"
+### (param_2) - "ushort input UTF-16 code unit"
+### (param_3) - "int* surrogate state accumulator (NULL = no accumulation)"
+### (param_4) - "longlong encoding context"
+### Return: undefined8 - result of FUN_14005516c or FUN_14005516c on the combined/single code point
+### Special Notes: Surrogate range: high=0xD800-0xDBFF, low=0xDC00-0xDFFF. Decoding: code_point = 0x10000 + (high - 0xD800) * 0x400 + (low - 0xDC00). Calls FUN_140057324 on invalid state.

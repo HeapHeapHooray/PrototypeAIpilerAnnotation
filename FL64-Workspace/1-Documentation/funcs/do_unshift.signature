@@ -1,0 +1,10 @@
+### do_unshift | 0x140028bb4 - Size: 162
+### TAGS: [LOCALE, CODECVT, FACET, SHIFT, Documented-1]
+### Overview: "std::codecvt<unsigned short/wchar_t, char, _Mbstatet>::do_unshift — Returns the codecvt conversion state to its initial shift state. Calls _Wcrtomb(L'\\0') to obtain the shift-back sequence length, checks output buffer capacity, copies the shift sequence via memcpy. Returns ok (0), partial (1=need more space), or error (2)."
+### (param_1) - "longlong codecvt facet (conversion tables at +0x10)"
+### (param_2) - "mbstate_t* conversion state (saved/restored on overflow)"
+### (param_3) - "longlong output buffer start (to_next)"
+### (param_4) - "longlong output buffer end (from_next)"
+### (param_5) - "longlong* output pointer (to_next_ref, updated on success)"
+### Return: undefined8 - 0=ok, 1=partial (need more space), 2=error
+### Special Notes: Library-matched VS 2015/2017/2019 Release. GS cookie protected. Uses 32-byte stack buffer. Shift sequence length is _Wcrtomb result minus 1 (excluding null terminator).

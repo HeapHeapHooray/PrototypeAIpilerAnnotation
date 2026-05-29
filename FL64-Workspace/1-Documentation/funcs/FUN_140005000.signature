@@ -1,0 +1,6 @@
+### FUN_140005000 | 0x140005000 - Size: 1134
+### TAGS: [APPLICATION, REGISTRY, DLL_LOADER, PATH_RESOLUTION]
+### Overview: "FL Studio engine DLL path resolver. Opens HKLM/HKCU Software\\Image-Line\\Shared\\Paths, reads 'FL Studio engine' REG_SZ value, constructs full path via FUN_140007200 (path construction), and sets current directory via SetCurrentDirectoryW. Application-specific — not CRT code."
+### (param_1: LPVOID*) - "Output SSO wide string buffer for resolved engine DLL path"
+### Return: LPVOID* - Pointer to filled output buffer with the resolved path
+### Special Notes: First application-specific function in this tier. Uses RegOpenKeyExW/RegQueryValueExW/RegCloseKey/SetCurrentDirectoryW. Allocates 0x10000-byte registry query buffer via _malloc_base. Iterates two registry views (0x20019/0x20219 samDesired). Calls FUN_140001900 (wstring assign), FUN_140001330 (reverse-find), FUN_140007200 (path construction).

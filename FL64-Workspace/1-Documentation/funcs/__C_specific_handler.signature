@@ -1,0 +1,9 @@
+# __C_specific_handler | 0x14003300c - Size: 523
+### TAGS: [CRT, EXCEPTION, SEH, __EXCEPT, __FINALLY]
+### Overview: "Native SEH (Structured Exception Handling) handler for __try/__except/__finally blocks. Registered in the PE exception table for functions with OS-level SEH. Two paths: (1) Normal dispatch (no unwind flags): iterates try level entries from DispatcherContext+0x38, checks each entry's scope range [start,end) against the current instruction offset, evaluates __except filter expressions, dispatches to handler code via RtlUnwindEx. (2) Unwind path (flags & 0x66): validates nested scopes, skips duplicate handlers during collided unwinds, and returns ExceptionContinueSearch."
+### (param_1) - "_EXCEPTION_RECORD* - The OS exception record (ExceptionCode, ExceptionFlags)"
+### (param_2) - "void* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_DISPATCHER_CONTEXT* - System dispatch context (ImageBase, FunctionEntry, ContextRecord, HistoryTable)"
+### Return: EXCEPTION_DISPOSITION - ExceptionContinueSearch (0) if no handler matched, ExceptionContinueExecution (negative) if filter requested retry
+### Special Notes: Library function from Visual Studio 2017/2019 Release. Uses __except_validate_context_record for context validation. The try level table is an array of uint entries at DispatcherContext+0x38: [entry_count, start_0, end_0, filter_0, handler_0, start_1, end_1, ...] with 4 uint per entry. Filter return values: <0=ExceptionContinueExecution, 0=continue search, >0=execute handler. On handler dispatch for C++ exceptions (0xE06D7363): calls __DestructExceptionObject before RtlUnwindEx. Calls _NLG_Notify for non-local goto notification. Unwind path handles the collided unwind (flag 0x20) by checking nested scope containment.

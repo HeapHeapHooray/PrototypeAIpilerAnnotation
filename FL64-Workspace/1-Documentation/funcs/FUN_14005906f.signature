@@ -1,0 +1,8 @@
+# FUN_14005906f | 0x14005906f
+### Size: 25 bytes
+### TAGS: [CRT, CLEANUP, ATEXIT, LOCK, Documented-1]
+### Overview: "atexit cleanup handler. Releases a CRT lock stored at offset 0x68 in the cleanup state structure by calling __acrt_unlock(**(int**)(param_2 + 0x68)). Twin of FUN_140058f06 (offset 0x48) and FUN_140058f63 (offset 0x58) with a third offset."
+### (param_1: undefined8) - "Unused context parameter"
+### (param_2: longlong) - "Cleanup state structure containing the lock ID to release at offset 0x68"
+### Return: void
+### Special Notes: Third member of the atexit lock-release triplet (offsets 0x48, 0x58, 0x68). Each corresponds to a different CRT lock released during shutdown.

@@ -1,0 +1,10 @@
+### FUN_140002790 | 0x140002790 - Size: 160
+### TAGS: [CRT, CODECVT, WCHAR_TO_MBYTE, CONVERSION, Documented-1]
+### Overview: "Converts a single wide character (L'\0') to multi-byte representation via _Wcrtomb and writes it into an output range. Returns status: 0=success, 1=buffer full, 2=conversion error."
+### (param_1) - "codecvt: pointer to this codecvt+0x10 (passed to _Wcrtomb as _Cvtvec*)"
+### (param_2) - "mbstate_t*: conversion state (used and restored across calls)"
+### (param_3) - "longlong: start of output byte buffer"
+### (param_4) - "longlong: end of output byte buffer (exclusive bound)"
+### (param_5) - "longlong*: output pointer tracking where the next write should go"
+### Return: undefined8 - 0=success, 1=insufficient space, 2=conversion failure
+### Special Notes: Part of std::codecvt<wchar_t,char,_Mbstatet>::do_out or similar facet. Calls _Wcrtomb to get the required byte count first, then checks if space is available before writing via memcpy (FUN_1400326b0). Uses __security_check_cookie (/GS).

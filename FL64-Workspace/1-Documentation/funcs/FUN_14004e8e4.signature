@@ -1,0 +1,8 @@
+### FUN_14004e8e4 | 0x14004e8e4 - Size: 845
+### TAGS: [CRT, FILESYSTEM, DIRECTORY, SEARCH, FINDFILE]
+### Overview: "Directory recursive search implementation (part of _findfirst/_findnext family). Strips trailing separators, handles root paths, enumerates directory entries via FindFirstFileExW/FindNextFileW. Filters '.' and '..', recursively searches subdirectories via FUN_14004e75c. Collects matching paths into output array. Sorts results via FUN_140055f10 (qsort)."
+### (param_1) - "uchar*: Base directory path to search from"
+### (param_2) - "uchar*: Pattern/path iterator (advanced past separator during processing)"
+### (param_3) - "longlong*: Output array descriptor (array start at *param_3, array end at param_3[1])"
+### Return: ulonglong - 0=no more files, non-zero=status (file found indicator)
+### Special Notes: Uses _LocaleUpdate for locale-aware character classification. Calls FindFirstFileExW/FindNextFileW for directory enumeration. FUN_140055f10 (qsort) for result sorting. __security_check_cookie (/GS). Uses FUN_140056788 for path character trimming.

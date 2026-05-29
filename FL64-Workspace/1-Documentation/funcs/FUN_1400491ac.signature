@@ -1,0 +1,5 @@
+### FUN_1400491ac | 0x1400491ac - Size: 264
+### TAGS: [CRT, CONSOLE, INIT, STD_HANDLE, Documented-1]
+### Overview: "Initializes CRT standard handles (stdin=0, stdout=1, stderr=2). Iterates 3 handle slots, calls GetStdHandle for each, classifies via GetFileType (console=bit 6, pipe=bit 3), stores handle and state flags into per-handle state array DAT_140074d20."
+### Return: void
+### Special Notes: Part of CRT console/stdio initialization. Sets error state (0x81) when handle acquisition fails. Stores -2 sentinel (0xfffffffffffffffe) for invalid handles. Called during __acrt_initialize_stdio or similar.

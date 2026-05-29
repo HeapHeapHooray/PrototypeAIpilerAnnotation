@@ -1,0 +1,6 @@
+### FUN_140043f54 | 0x140043f54 - Size: 49
+### TAGS: [CRT, PROCESS, EXIT, Documented-1]
+### Overview: "Process exit handler. Checks process end policy via FUN_140043f88; if policy allows fast exit, calls TerminateProcess. Otherwise calls FUN_140043fb8 (cleanup) then ExitProcess."
+### (param_1: UINT) - "Exit code to pass to TerminateProcess or ExitProcess"
+### Return: void (noreturn via ExitProcess)
+### Special Notes: CRT-level exit path dispatcher. Two paths: fast (TerminateProcess) and clean (FUN_140043fb8 + ExitProcess). Policy determined by __acrt_get_process_end_policy.

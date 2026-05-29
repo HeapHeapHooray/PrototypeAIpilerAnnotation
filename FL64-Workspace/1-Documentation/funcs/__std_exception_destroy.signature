@@ -1,0 +1,6 @@
+### __std_exception_destroy | 0x140032278 - Size: 37
+### TAGS: [CRT, EXCEPTION, DESTRUCTOR, LIBRARY_MATCHED]
+### Overview: "MSVC CRT function that destroys a std::exception's allocated message buffer. If the _DoFree flag (at param_1+1 as byte) is non-zero, calls FUN_140039c30 (free) on the message pointer (*param_1). Zeros both the pointer and the DoFree flag afterward."
+### (param_1: undefined8*) - "Pointer to exception's [message_ptr, _DoFree_flag] pair. The first 8 bytes are a char* message, the byte at offset 1 is a boolean indicating whether to free the buffer."
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2017 Release and Visual Studio 2019 Release. Called from std::exception destructors (FUN_1400011d0) and copy constructors (FUN_140001170). Part of the standard exception handling CRT layer.

@@ -1,0 +1,7 @@
+### <FUN_140050a90 | 0x140050a90> - Size: 50
+### TAGS: [CRT, MEMORY, CLEANUP, ARRAY, Documented-1]
+### Overview: "Frees an array of pointers via FUN_1400473d4. Iterates from param_1 to param_1+param_2, freeing each non-NULL entry using FUN_1400473d4 (CRT memory deallocation). Simple pointer array cleanup function."
+### (param_1: undefined8*) - "Pointer to the start of the pointer array to free"
+### (param_2: longlong) - "Element count (number of pointers to iterate over)"
+### Return: void
+### Special Notes: Uses FUN_1400473d4 for deallocation (same function used by CRT cleanup routines). Does NOT free the array itself, only the pointed-to allocations.

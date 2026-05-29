@@ -1,0 +1,12 @@
+### FUN_14001abf0 | 0x14001abf0 - Size: 5532
+### TAGS: [LOCALE, MONEY_PUT, FORMATTING]
+### Overview: "money_put::do_put (non-international) - Locale-aware monetary value formatting output. Reads formatting pattern from moneypunct facet (char array pattern with $, +, v, x, space chars), applies grouping/ sign placement/ decimal point/ thousands separators."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "Output string buffer (SSO string struct)"
+### (param_3) - "Input iterator (istreambuf_iterator or similar)"
+### (param_4) - "End iterator for equality comparison"
+### (param_5) - "bool: international flag (false for this variant)"
+### (param_6) - "Formatting state flags (longlong) - contains locale pointer at +0x40"
+### (param_7) - "short* - decimal/digit pattern characters from moneypunct"
+### Return: longlong* - "Pointer to filled output string buffer"
+### Special Notes: Uses use_facet<> to get moneypunct and ctype facets. Handles $ (currency), + (sign), v (value), x (space) pattern chars. PTR__guard_dispatch_icall for CFG dispatch. Part of MSVC <money> put implementation.

@@ -1,0 +1,12 @@
+### FUN_14001e1d4 | 0x14001e1d4 - Size: 1069
+### TAGS: [LOCALE, NUM_PUT, INTEGER_FORMAT, WIDE]
+### Overview: "num_put::do_put for wide (unsigned short) character integer formatting (variant 2). Structurally identical to FUN_14001dda4. Same sign/hex prefix/digit grouping/padding logic. Separate template instantiation from a different MSVC <locale> translation unit."
+### (param_1: undefined8) - "Stream/formatting context (unused)"
+### (param_2: undefined8*) - "Output SSO wide string buffer"
+### (param_3: undefined8*) - "Output stream position/state tracking (mutated)"
+### (param_4: longlong) - "Formatting state (flags at +0x18, field width at +0x28, locale at +0x40)"
+### (param_5: short) - "Padding/fill character"
+### (param_6: char*) - "Input digit string to format"
+### (param_7: ulonglong) - "Input digit string length"
+### Return: undefined8* - Pointer to the output buffer
+### Special Notes: Twin of FUN_14001dda4. Same CFG dispatch, same facet usage, same _Put/_Rep pattern. Evidences MSVC template duplication across translation unit boundaries.

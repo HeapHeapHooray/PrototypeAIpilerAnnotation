@@ -1,0 +1,9 @@
+### FUN_140049c04 | 0x140049c04 - Size: 154
+### TAGS: [CRT, PRINTF, INTEGER, FORMAT]
+### Overview: "Printf integer output wrapper with lock/unlock. Calls FUN_14004995c to acquire a lock, checks formatting state flags for hex mode (bit 0xd at offset +0x14) and overflow handling, conditionally calls FUN_140049e6c for overflow detection (returns -1 on failure). Increments character count in the output state on success. Calls FUN_140049968 to release the lock."
+### (param_1) - "undefined8 Format/output state context"
+### (param_2) - "longlong* Lock identifier pointer"
+### (param_3) - "undefined8* Output state structure (format flags at *param_3+0x14)"
+### (param_4) - "longlong* Second lock/unlock identifier"
+### Return: void
+### Special Notes: Part of the printf integer formatting subsystem. The hex mode check at (uVar1 >> 0xd & 1) tests fmtflags hex flag. The mode check (uVar1 & 3) == 2 checks for base prefix output (0x/0X). Calls FUN_14004995c lock at entry and FUN_140049968 unlock at exit.

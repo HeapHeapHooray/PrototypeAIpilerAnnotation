@@ -1,0 +1,6 @@
+## ceil | 0x140056cac - Size: 194 lines
+### TAGS: [CRT, MATH, FLOATING_POINT, CEIL, Documented-1]
+### Overview: "Library-matched ceil (VS 2015/2017/2019). Double-precision ceiling function — returns the smallest integer value greater than or equal to the input. Checks exponent to handle three regimes: if exponent < 0x3FF (|x| < 1.0): returns 0.0 for zero/subnormals, +0.0 for positive, -0.0 for negative. If 0x3FF <= exponent < 0x434: masks off fractional bits using ((1 << (0x33 - exponent)) - 1) mask and rounds up if truncated value differs from input (adds 1.0). If exponent >= 0x434: no fractional bits (integer already). NaN handling: returns input with quiet NaN propagation via _handle_nan."
+### (_X) - "double Input value to compute ceiling of"
+### Return: double - Smallest integer >= _X
+### Special Notes: Library-matched across VS 2015, 2017, and 2019 releases. Uses bit manipulation on the IEEE 754 double representation. DAT_14005dc40 is the constant 1.0. ABS computes absolute value via mask. The NaN path uses _handle_nan for proper NaN propagation.

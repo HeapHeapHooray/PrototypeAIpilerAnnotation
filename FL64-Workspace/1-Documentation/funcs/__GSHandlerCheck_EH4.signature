@@ -1,0 +1,9 @@
+### __GSHandlerCheck_EH4 | 0x140030ed4 - Size: 127
+### TAGS: [CRT, EXCEPTION, EH4, GS, SECURITY]
+### Overview: "CRT __GSHandlerCheck_EH4 (VS 2019 Release). GS cookie check handler for exception handling version 4 (FH4). Calls __GSHandlerCheckCommon for /GS validation, then conditionally calls __CxxFrameHandler4 based on exception flags."
+### (param_1) - "EHExceptionRecord* Exception record"
+### (param_2) - "uint64 Target frame address"
+### (param_3) - "_CONTEXT* Exception context"
+### (param_4) - "_xDISPATCHER_CONTEXT* Dispatcher context (image base, etc.)"
+### Return: void
+### Special Notes: Library-matched to VS 2019 Release. Registered in PE exception table for functions with both /GS and exception handling (try/catch/__except). The conditional check (param_1+4 & 0x66) determines whether EH handling is needed.

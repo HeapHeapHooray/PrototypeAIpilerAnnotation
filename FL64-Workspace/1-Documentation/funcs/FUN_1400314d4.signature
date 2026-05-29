@@ -1,0 +1,8 @@
+### -- Signature Body Specification Start --
+### <FUN_1400314d4 | 0x1400314d4> - Size: 8
+### TAGS: [CRT, INIT, CFG, DISPATCH, EMPTY, Documented-1]
+### Overview: "Empty _initterm-like CFG dispatch wrapper. Iterates over the table range DAT_14006c5a8 to DAT_14006c5a8 (identical begin/end pointers, resulting in an empty loop with 0 iterations). For each non-null entry, would dispatch via PTR__guard_dispatch_icall, but the empty table means the function is effectively a no-op."
+### Parameters: None
+### Return: void
+### Special Notes: The begin and end pointers are identical (&DAT_14006c5a8 < &DAT_14006c5a8 is false), so the loop body never executes. Likely a dynamic initializer wrapper whose initializer table was stripped by the linker or left empty due to compiler optimizations. Located near other CFG check functions (FUN_1400314c4, FUN_1400314cc).
+### -- Signature Body Specification End --

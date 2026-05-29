@@ -1,0 +1,6 @@
+### _Init_locks | 0x140007b50 - Size: 67
+### TAGS: [CRT, LOCKS, INIT, LOCALE, IOSTREAM, Documented-1]
+### Overview: "std::_Init_locks constructor. Increments a global lock reference counter (DAT_140072000) under LOCK()/UNLOCK() protection. When the counter wraps to 0 (first initialization), initializes 12 lock objects at DAT_140073bb0 (with 5 qword stride between each) via FUN_14000ee4c. Returns the this pointer."
+### (this: _Init_locks*) - "The _Init_locks object being constructed"
+### Return: _Init_locks* - Pointer to the constructed object (this)
+### Special Notes: Library function matched to VS 2019 Release. Part of MSVC's iostream/locale initialization locking infrastructure. The two _Init_locks instances in this binary (FUN_140001090 at DAT_140073ba0, FUN_1400010c8 at DAT_140073fe0) correspond to separate lock sets for std::locale and std::ios_base. The 12 locks cover per-category locale facet access (collate, ctype, monetary, numeric, time, messages × narrow/wide).

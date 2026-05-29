@@ -1,0 +1,6 @@
+### FUN_140037108 | 0x140037108 - Size: 272
+### TAGS: [CRT, PATH, VALIDATION, FILESYSTEM]
+### Overview: "Path root directory / UNC name validation function. Checks if a given path string refers to a root directory or valid UNC name. Uses wcspbrk to find path separators (./\\), validates via FUN_1400476a0 (path normalization/copy), checks for 3-letter drive root or UNC root via is_root_unc_name and GetDriveTypeW. Returns 1 for valid root/UNC paths, 0 otherwise. Saves and restores doserrno state."
+### (param_1) - "wchar_t* - Input path string to validate"
+### Return: undefined1(*)[16] - 1 (valid root/UNC path) or 0/NULL (invalid)
+### Special Notes: Uses __doserrno() for error state preservation. Allocates path buffer via FUN_1400476a0. Handles doserrno 0x22 (ERROR_BAD_LENGTH) path. Calls GetDriveTypeW for drive type validation. Frees buffers via FUN_140039c30.

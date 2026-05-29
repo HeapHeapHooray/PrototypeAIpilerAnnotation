@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <_sptype | 0x14004bdfc> - Size: 116
+### TAGS: [CRT, MATH, FLOAT, CLASSIFY, Documented-1]
+### Overview: "MSVC CRT _sptype — classifies IEEE 754 double-precision value: 1=+inf, 2=-inf, 3=SNaN, 4=QNaN, 0=normal/denormal/zero. Checks exponent bits (0x7ff00000) and mantissa bits to determine type."
+### (param_1: ulonglong) - "Raw IEEE 754 double bits (union as uint64). High 32 bits checked for exponent=0x7ff, low 32 for mantissa zero. Upper 16 bits checked for NaN encoding."
+### Return: undefined8 - "Classification result: 0=normal/denormal/zero, 1=+infinity, 2=-infinity, 3=SNaN (signaling NaN), 4=QNaN (quiet NaN)."
+### Special Notes: Library-matched to Visual Studio CRT. Single match — no template duplication. Called by FUN_140039e24 (306 lines, float special value handler) for NaN/Inf detection before normalization.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

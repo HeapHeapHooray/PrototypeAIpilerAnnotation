@@ -1,0 +1,6 @@
+### FUN_14004e09c | 0x14004e09c - Size: 29
+### TAGS: [CRT, GLOBAL, INIT, Documented-1]
+### Overview: "Global pointer/value initializer. Sets four consecutive global variables (DAT_140075250, DAT_140075258, DAT_140075260, DAT_140075268) to the same value (param_1). Each global is 8 bytes apart, suggesting a 4-element array of 8-byte (pointer or ulonglong) values."
+### (param_1: undefined8) - "Value to store in all four global slots"
+### Return: void
+### Special Notes: Initializes a 4-element global array at 0x140075250 with stride 8. The four globals likely represent a global pointer cache or state vector used by CRT locale or per-thread data initialization.

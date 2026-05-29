@@ -1,0 +1,9 @@
+### SetUnwindTryBlock | 0x140033408 - Size: 59
+### TAGS: [CRT, EXCEPTION, FH3, UNWIND, TRY_BLOCK, Documented-1]
+### Overview: "__FrameHandler3::SetUnwindTryBlock. Called during exception handling to record the current try block index in the FuncInfo's unwind state. Uses GetEstablisherFrame to retrieve the establisher frame, then updates the try block counter at offset +4 of the unwind block to track unwinding progress."
+### (param_1: __uint64*) - "Establisher frame pointer (register save area)"
+### (param_2: _xDISPATCHER_CONTEXT*) - "Dispatcher context from RtlVirtualUnwind"
+### (param_3: _s_FuncInfo*) - "Function info descriptor with unwind/catch data"
+### (param_4: int) - "Current try block index to record"
+### Return: void
+### Special Notes: Library-matched VS 2017/2019 Release. Part of __FrameHandler3 EH infrastructure. Only updates if param_4 is greater than the current recorded value (max tracking).

@@ -1,0 +1,7 @@
+### _CxxThrowException | 0x140032558 - Size: 160
+### TAGS: [CRT, EXCEPTION, THROW, VS2019, Documented-1]
+### Overview: "MSVC C++ exception throw mechanism. Sets up exception information record with magic number 0x19930520 (normal) or 0x1994000 (cross-module) and calls RaiseException(0xE06D7363) to trigger SEH-based C++ exception dispatch."
+### (pExceptionObject) - "void*: pointer to the thrown C++ exception object"
+### (pThrowInfo) - "ThrowInfo*: type information for the thrown exception"
+### Return: void (noreturn via RaiseException)
+### Special Notes: If pThrowInfo has attributes bit 4 (0x10) set, resolves the ThrowInfo through the vtable's base adjustment. Checks attribute bit 3 (forward compatibility, 0x8) and cross-module flag (local_38 == NULL) to select magic number 0x1994000. Library-matched: VS 2019 Release.

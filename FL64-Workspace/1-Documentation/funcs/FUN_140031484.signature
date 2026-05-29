@@ -1,0 +1,6 @@
+### FUN_140031484 | 0x140031484 - Size: 14
+### TAGS: [CRT, SYNCHRONIZATION, SLIST, INIT, Documented-1]
+### Overview: "Initializes a singly linked list (SLIST_HEADER) head structure at DAT_140074610."
+### Parameters: None
+### Return: void
+### Special Notes: Calls InitializeSListHead to initialize the global SLIST_HEADER at DAT_140074610. Singly linked lists (SLIST) are lock-free, using InterlockedCompareExchange for atomic push/pop operations. This is used by the CRT for managing memory blocks or thread-pool work items.

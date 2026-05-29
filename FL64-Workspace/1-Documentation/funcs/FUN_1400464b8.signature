@@ -1,0 +1,7 @@
+# FUN_1400464b8 | 0x1400464b8 - Size: 501
+### TAGS: [CRT, LOCALE, VERSION_PARSE, STRING_SPLIT]
+### Overview: "Locale version string parser. Splits a locale name string (e.g., 'en-US') into its components using dot (.), hyphen (-), and underscore (_) as separators. Uses wcscspn to find each separator position. Supports up to 4 components (3 separators). Validates the component count and calls FUN_1400466f8 for overall validation. Returns success/failure status via bit 0. Writes parsed component positions to the output array."
+### (param_1) - "undefined1(*)[16] - Output array: stores parsed component start pointers, lengths, and separator types"
+### (param_2) - "wchar_t* - Input locale version string to parse (e.g. 'en-US', 'zh-CN', 'de-DE')"
+### Return: ulonglong - Status byte: bit 0=1 on success, bit 0=0 on failure. Upper bits from FUN_1400466f8 validation
+### Special Notes: Protected by __security_check_cookie. Three separator characters handled: hyphen (0x2d), underscore (0x5f), dot (0x2e). Parsing loop: iterates components, for each component: if prev separator was '.' sets mode=2 (sub-version), otherwise mode=0. After parsing, dispatches based on component count: 0=error via FUN_1400466f8 direct, 1=validate + call FUN_140046878 locale check, 2=validate + chain through FUN_140046878 -> FUN_140046784 -> FUN_1400466b0, 3=same chain but with 3-tier validation. Calls FUN_140032d60 for buffer initialization (memset 0, size 0x1ca). Called from FUN_140045750 (_wcslwr_s) during locale-aware code page detection.

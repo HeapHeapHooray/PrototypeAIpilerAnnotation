@@ -1,0 +1,7 @@
+## _Getcat | 0x14002a214 - Size: 229
+### TAGS: [CRT, LOCALE, TIME_GET, FACET, GETCAT]
+### Overview: "std::time_get<char, istreambuf_iterator<char>>::_Getcat. Allocates a 0x58-byte time_get facet, initializes locale data via FUN_1400291f4, gets date order via _Getdateorder. Sets vtable to PTR_FUN_14005c770. Returns constant 5 (time facet category flag)."
+### (param_1: facet**) - "Output facet pointer (filled if NULL)"
+### (param_2: locale*) - "Locale object (at +8 holds _Locinfo pointer)"
+### Return: __uint64 - "Always 5 (time_get facet category)"
+### Special Notes: Library function matched to VS 2019 (single match). Allocates via FUN_14003092c (malloc wrapper). Zeroes fields at +0x10, +0x18, +0x20. Uses _Locinfo::_Locinfo and FUN_1400024b0 (_Locinfo dtor).

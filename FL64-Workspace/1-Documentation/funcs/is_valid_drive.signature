@@ -1,0 +1,6 @@
+### is_valid_drive | 0x140052adc - Size: 128
+### TAGS: [CRT, DRIVE, FILE_IO, VALIDATION]
+### Overview: "CRT is_valid_drive function (VS 2015/2017/2019). Checks if a drive letter (0-25 = A-Z) corresponds to a valid drive with a recognized type (DRIVE_NO_ROOT_DIR < type). Builds 'X:\\' path and calls GetDriveTypeW."
+### (param_1) - "uint Drive letter index (0=A, 1=B, ..., 25=Z)"
+### Return: int - "1 if drive is valid (GetDriveTypeW > 1), 0 otherwise"
+### Special Notes: Library-matched to VS 2015/2017/2019 Release. On invalid param (>= 26), sets errno to EBADF(0xf) and EACCES(0xd), calls invoke_watson, returns 0. /GS cookie protected.

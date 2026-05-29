@@ -1,0 +1,14 @@
+# FUN_140020b08 | 0x140020b08 - Size: 2383
+### TAGS: [LOCALE, MONEY_PUT, FORMATTING_WIDE]
+### Overview: "money_put::do_put (wide char, variant 2). Formats monetary value to wide-char (unsigned short) SSO string. Iterates moneypunct pos_format() pattern chars ($, +, v, x, space). Handles sign placement, currency symbol, digit grouping, padding width, and field alignment via _Rep/_Put helpers. Uses CFG dispatch (PTR__guard_dispatch_icall) for all facet calls."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "undefined8* output SSO string buffer"
+### (param_3) - "ulonglong* output state/iterator"
+### (param_4) - "char flags: 0=narrow locale, non-0=wide locale"
+### (param_5) - "longlong formatting state (locale at +0x40)"
+### (param_6) - "short padding character"
+### (param_7) - "char additional flags"
+### (param_8) - "longlong***** digit groups with count metadata"
+### (param_9) - "short fill character"
+### Return: undefined8* - pointer to filled output buffer
+### Special Notes: Twin of FUN_1400201b0. Pattern from moneypunct pos_format(). Padding width from formatting state +0x28.

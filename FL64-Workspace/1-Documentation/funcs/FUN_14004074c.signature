@@ -1,0 +1,6 @@
+# FUN_14004074c | 0x14004074c - Size: 1633
+### TAGS: [LOCALE, CTYPE, CODEPAGE]
+### Overview: "_Getctype code page initialization. Builds ctype<char> character classification tables for a given code page. Allocates and fills four 256-element tables: type flags (0x180 shorts), upper-case mapping (0x180 bytes), lower-case mapping (0x180 bytes), lead byte flags (0x101 bytes for DBCS). Handles DBCS code pages via GetCPInfo LeadByte ranges. Uses __acrt_LCMapStringA for locale-aware case mapping. Special handling for codepage 0xfde9 (GB18030). Copies upper 128 entries to lower 128 for ASCII compatibility."
+### (param_1) - "undefined8* ctype facet object (code page at +0xc, output tables at +0x100/+0x21/+0x22/+0x23)"
+### Return: LPCSTR - NULL on success, non-NULL error indicator
+### Special Notes: Uses LOCK()/UNLOCK() for refcount protection. frees old tables via FUN_1400473d4. Calls FUN_14004cf34, FUN_14004d0fc for initialization. Multi-byte character support via MaxCharSize in CPINFO.

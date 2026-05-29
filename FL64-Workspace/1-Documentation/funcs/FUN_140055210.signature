@@ -1,0 +1,10 @@
+### FUN_140055210 | 0x140055210 - Size: 67
+### TAGS: [CRT, MBTOWC, ENCODING, CONVERSION, Documented-1]
+### Overview: "Character decoding helper — converts multi-byte input to a single wide character via FUN_140057338. Caps output at 0xFFFD (REPLACEMENT CHARACTER) on overflow."
+### (param_1: undefined2*) - "Output wide character buffer"
+### (param_2: byte*) - "Input multi-byte character sequence"
+### (param_3: ulonglong) - "Maximum bytes available in input"
+### (param_4: uint*) - "Per-handle state buffer for incremental decoding"
+### (param_5: longlong) - "Additional encoding context or code page parameter"
+### Return: void - "Output written to param_1 if non-null; no-op if param_2 decode fails (result >= 5)"
+### Special Notes: Called by FUN_14004afc4 (MB→WC conversion helper) for its GB18030 code path. The 0xFFFD cap handles overflow from FUN_140057338 producing values > 0xFFFF.

@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md entry for DecompHandler
+## Derived from decompilation analysis
+
+### DecompHandler | 0x1400358dc - Size: 392 lines
+### TAGS: [CRT, EXCEPTION, FH4, HANDLER_MAP, DECOMPRESS]
+### Overview: "FH4::HandlerMap4::DecompHandler. Decompresses packed FH4 exception handler map entries from a compressed bitfield format into a structured representation. Uses lookup tables (DAT_14005c8e0, DAT_14005c8f0) to decode variable-length encoded fields: catchable type info, handler address, and additional catch block data. Handles 6 flag combinations (bits 0-5) for field presence."
+### (this) - "HandlerMap4* handler map entry to decompress. Fields: +0x00..+0x10 input data, +0x18+ decompressed output (+0x18=bitfield, +0x1c=catchable type, +0x20=image base offset, +0x24=handler type, +0x28=handler offset, +0x30=catch block addr, +0x38=additional catch addr)"
+### Return: void (result stored in this)
+### Special Notes: Library function matched by Ghidra to Visual Studio 2019 Release FH4::HandlerMap4::DecompHandler. Bitfield decoding uses compressed format with lookup tables. Handles absolute vs relative addressing via +0x48 base offset.

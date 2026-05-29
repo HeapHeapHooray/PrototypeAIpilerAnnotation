@@ -1,0 +1,9 @@
+# FUN_1400469dc | 0x1400469dc - Size: 1927
+### TAGS: [CRT, WCHAR, STRTOL, UNICODE]
+### Overview: "wcstoul/wcstol implementation. Parses wide character string to unsigned long integer. Supports Unicode digit ranges for 17+ scripts: Arabic (0x660-0x669), Farsi (0x6f0-0x6f9), Devanagari (0x966-0x96f), Bengali (0x9e6-0x9ef), Gurmukhi (0xa66-0xa6f), Gujarati (0xae6-0xaef), Oriya (0xb66-0xb6f), Tamil (0xc66-0xc6f), Telugu (0xc66-0xc6f with 0xce6-0xcef), Kannada (0xce6-0xcef), Malayalam (0xd66-0xd6f), Thai (0xe50-0xe59), Lao (0xed0-0xed9), Tibetan (0xf20-0xf29), Myanmar (0x1040-0x1049), Khmer (0x17e0-0x17e9), Mongolian (0x1810-0x1819), Fullwidth (0xff10-0xff19). Handles base detection (0x=16, 0=8), sign (+/-), overflow detection with errno=0x22."
+### (param_1) - "longlong* stream state / errno context"
+### (param_2) - "longlong* pointer to input string pointer (updated on return)"
+### (param_3) - "uint requested base (0=auto-detect, 2-36)"
+### (param_4) - "uint flags (bit 0=allow sign, bit 1=unsigned mode)"
+### Return: uint - parsed integer value (or 0x7fffffff/0x80000000 on overflow)
+### Special Notes: Uses iswctype for whitespace skipping. Calls __doserrno on error. Uses extended digit tables across 18 Unicode blocks. Calls FUN_140039580 and FUN_140039ac8 for stream state management.

@@ -1,0 +1,7 @@
+### FUN_14002185c | 0x14002185c - Size: 50
+### TAGS: [LOCALE, STRING, CONSTRUCTOR, WIDE, SSO, Documented-1]
+### Overview: "Constructs a wide string from a character pointer at offset +0x20 in a locale facet structure. Initializes an empty SSO wstring (capacity=7), then assigns via FUN_1400018e0 (wide string assign from null-terminated literal)."
+### (param_1: longlong) - "Pointer to locale facet structure (wide char string pointer at +0x20)"
+### (param_2: longlong*) - "Output uninitialized wide string SSO buffer (32-byte struct)"
+### Return: longlong* - "Pointer to the constructed wide string"
+### Special Notes: Uses FUN_1400018e0 instead of basic_string::assign (different to FUN_140021828). SSO threshold 7. Twin of FUN_1400263f8 (which reads from +0x30).

@@ -1,0 +1,6 @@
+## FUN_140002280 | 0x140002280 - Size: 56
+### TAGS: [CRT, MEMORY, ALLOCATION, ALIGNED, Documented-1]
+### Overview: "Aligned memory allocation for large blocks. Checks for overflow of param_1+0x27, allocates via FUN_14003092c (malloc wrapper), aligns result to 0x20 boundary, stores original pointer at offset -8 from aligned pointer for free(). Throws bad_array_new_length on overflow, invoke_watson on OOM."
+### (param_1: ulonglong) - "Requested allocation size in bytes before 0x27 byte overhead"
+### Return: void - "Returns via stored pointer at (aligned_ptr - 8); no direct return value"
+### Special Notes: This is the large-block allocation path used by SSO string growth functions (FUN_1400020c0, FUN_140001bc0, FUN_140001800, etc.). The 0x20 alignment with 0x27 overhead allows free() to locate the original malloc pointer at offset -8 from the aligned user pointer. Twin pattern with FUN_1400103d0.

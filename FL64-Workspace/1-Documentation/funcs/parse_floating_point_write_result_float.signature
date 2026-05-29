@@ -1,0 +1,8 @@
+# parse_floating_point_write_result<float> | 0x14003abdc - Size: 367
+### TAGS: [CRT, STRTOD, FLOAT, RESULT_WRITER]
+### Overview: "_strtod float result writer. Takes a floating_point_parse_result enum value and writes the corresponding float to the output. Handles: decimal (0) via FUN_14003b49c bigint, hex (1) via convert_hexadecimal_string_to_floating_type_common, infinity (3), QNaN (4), SNaN (5), zero (6-7), underflow (8), overflow (9). Composes sign, exponent, mantissa bits into IEEE 754 float format."
+### (param_1) - "floating_point_parse_result enum: 0=decimal, 1=hex, 2=zero, 3=+/-inf, 4=QNaN, 5=SNaN, 6=zero(NaN?), 7=+0.0, 8=underflow, 9=overflow"
+### (param_2) - "floating_point_string* parsed string state (0x308 offset checked for sign bit)"
+### (param_3) - "float* output buffer for the result float value"
+### Return: SLD_STATUS - 0=success, 1=error, 2=underflow, 3=overflow
+### Special Notes: MSVC CRT Library function (VS 2017/2019). The float result is composed by bit manipulation: sign bit from param_2[0x308], exponent from 0x7f800000 mask, mantissa bits from *param_3. NaN has mantissa bit 0 set for SNaN vs QNaN distinction.

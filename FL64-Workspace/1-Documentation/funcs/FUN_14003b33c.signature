@@ -1,0 +1,10 @@
+### FUN_14003b33c | 0x14003b33c - Size: 351
+### TAGS: [BIGINT, FLOAT, STRTOD, IEEE754]
+### Overview: "Big integer mantissa extraction and rounding dispatcher. Extracts an IEEE 754 mantissa value from a multi-limb uint32 big integer representation with bit-shift operations, then delegates to FUN_14003afa4 for final rounding and IEEE 754 packing. Handles both small (< 0x41 bits) and large (>= 0x41 bits) mantissa extraction paths."
+### (param_1) - "uint* array of big integer limbs (LSB first)"
+### (param_2) - "Total bit width of the big integer value"
+### (param_3) - "ulonglong bit flags/rounding mode selector (passed through to FUN_14003afa4)"
+### (param_4) - "byte zero-extension indicator: 0=expect non-zero lower bits, 1=may have trailing zeros"
+### (param_5) - "undefined8* output buffer for the packed IEEE 754 result"
+### Return: void (result written to param_5 via FUN_14003afa4)
+### Special Notes: Part of the _strtod big integer pipeline, between bigint arithmetic (FUN_14003b49c) and IEEE rounding (FUN_14003afa4). Handles limb extraction with partial-word shifts and zero-limb detection for correct rounding in the denormal/subnormal range.

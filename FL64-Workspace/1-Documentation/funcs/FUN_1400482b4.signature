@@ -1,0 +1,9 @@
+### FUN_1400482b4 | 0x1400482b4 - Size: 159
+### TAGS: [CRT, LOCALE, ENUM_SYSTEM_LOCALES, API_BRIDGE, Documented-1]
+### Overview: "Bridges to EnumSystemLocalesEx Windows API. If the API is available (resolved via FUN_140047f6c), calls it directly via CFG dispatch. Otherwise falls back to an operator() overload for downlevel Windows (pre-Vista)."
+### (param_1) - "undefined8: locale enumeration callback or context"
+### (param_2) - "undefined4: flags for enumeration"
+### (param_3) - "undefined8: additional enumeration parameter"
+### (param_4) - "undefined8: additional enumeration parameter"
+### Return: void
+### Special Notes: Part of __acrt_eagerly_load_locale_apis initialization. FUN_140047f6c resolves the API via GetProcAddress from kernel32. The operator() fallback handles Windows XP/2003 systems. CFG dispatch via PTR__guard_dispatch_icall_14005a3d0.

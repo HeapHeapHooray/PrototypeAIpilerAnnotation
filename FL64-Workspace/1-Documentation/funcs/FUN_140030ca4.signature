@@ -1,0 +1,6 @@
+### FUN_140030ca4 | 0x140030ca4 - Size: 16 bytes
+### TAGS: [CRT, INIT, STARTUP, Documented-1]
+### Overview: "CRT initialization step. Calls FUN_14003149c (CRT state flag setter) and returns 0. Used as one of the early initialization steps called from __scrt_common_main_seh during the __scrt_initialize_crt pipeline."
+### () - No parameters
+### Return: undefined8 - Always returns 0 (success indicator)
+### Special Notes: Part of the CRT startup chain (section 20b in ARCHITECTURE.md). FUN_14003149c sets specific bit patterns (0x24) on global state flags at DAT_1400752e0 to mark CRT subsystem initialization. Called directly from __scrt_common_main_seh.

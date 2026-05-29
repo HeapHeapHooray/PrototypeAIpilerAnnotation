@@ -1,0 +1,6 @@
+## GetLocaleNameFromLangCountry | 0x1400515a0 - Size: 207 lines
+### TAGS: [CRT, LOCALE, NAME, RESOLUTION, Documented-1]
+### Overview: "VS 2017/2019 library function that resolves a locale name from language and country strings. Counts the lengths of both language and country wide strings, stores boolean flags indicating whether each is a 3-letter code (length==3). Counts consecutive alphabetic characters in the language string. Calls FUN_140051708 (locale name resolver/cacher) to perform the actual resolution, then validates the result flags. Clears resolution flags on failure."
+### (param_1) - "undefined8* Output structure: [0]=language string ptr, [1]=country string ptr, [2]=flags, [3]=lang_is_3letter (uint), [4]=sort_name_len (offset 0x1c), [5]=alpha_char_count (offset 0x14)"
+### Return: void
+### Special Notes: Library-matched VS 2017/2019 Release. Calls FUN_140051708 (locale name resolver, 745 lines) with param_1's language/country strings. Caseless alpha detection via ASCII range checks (0x41-0x5A uppercase, 0x61-0x7A lowercase). Used by locale initialization chain to resolve "language-country" pairs to Windows locale names.

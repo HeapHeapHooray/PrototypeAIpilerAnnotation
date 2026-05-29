@@ -1,0 +1,7 @@
+### std::_Yarn<wchar_t>::operator= | 0x1400125b4 - Size: 138 lines
+### TAGS: [CRT, STRING, YARN, ASSIGN, WCHAR]
+### Overview: "std::_Yarn<wchar_t>::operator=(const wchar_t*) — MSVC internal string assignment operator for the _Yarn<wchar_t> class (a simple single-owner wide string container). If the source pointer is different from the current pointer, frees the old heap-allocated buffer via FUN_140039c30 (free wrapper). Calculates the wide string length by scanning for the null terminator (L'\\0'). Allocates a new buffer via _malloc_base with size = (length + 1) * 2 bytes. Copies the string via FUN_1400326b0 (memcpy) and stores the new pointer. If allocation fails, leaves the buffer at NULL. Returns this pointer."
+### (this) - "std::_Yarn<wchar_t>* - The target _Yarn container (first QWORD is the string pointer)"
+### (param_1) - "const wchar_t* - Source null-terminated wide string to assign (may be NULL)"
+### Return: std::_Yarn<wchar_t>* - Pointer to the updated _Yarn container
+### Special Notes: Library function matched to Visual Studio 2017/2019 Release CRT. Used by MSVC's std::locale and facet classes for locale name storage. Unlike std::wstring, _Yarn is a simpler non-SSO container that always allocates on the heap. Does NOT check for NULL return from _malloc_base — if allocation fails, the container becomes NULL.

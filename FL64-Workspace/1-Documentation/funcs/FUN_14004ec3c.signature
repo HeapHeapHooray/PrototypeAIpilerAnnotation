@@ -1,0 +1,8 @@
+### FUN_14004ec3c | 0x14004ec3c - Size: 289
+### TAGS: [CRT, MODULE, PATH, CONVERSION, GB18030, DOCUMENTED_1]
+### Overview: "Module file path to text converter. Gets module file path via GetModuleFileNameW (buffer 0x105 wide chars). Calls _LocaleUpdate for locale context. Detects code page: checks if locale code page == 0xfde9 (GB18030); if so uses code page 0xfde9. If not GB18030: calls FUN_140048184 to test if system supports UTF-8 (returns 0=unsupported or non-zero=supported). If UTF-8 supported: uses code page 1 (UTF-8). Otherwise: uses code page 0 (ANSI). Calls FUN_14004106c to convert the wide module path to the detected encoding, storing result in local_260/local_258 buffer. Returns status."
+### (param_1) - "HMODULE module handle (NULL for current process's executable)"
+### (param_2) - "undefined8 output buffer structure for converted path (encoding metadata)"
+### (param_3) - "ulonglong output buffer size/capacity (truncated to uint)"
+### Return: "ulonglong - status code (0 on success, non-zero on failure)"
+### Special Notes: /GS protected. Uses GetModuleFileNameW with 0x105 (261) wchar_t buffer. Locale code page detection: checks for GB18030 (0xfde9), UTF-8 support via FUN_140048184, or system ANSI code page. _LocaleUpdate RAII wrapper for locale context.

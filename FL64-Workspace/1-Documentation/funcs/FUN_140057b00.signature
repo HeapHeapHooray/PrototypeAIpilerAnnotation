@@ -1,0 +1,10 @@
+### FUN_140057b00 | 0x140057b00 - Size: 150 lines
+### TAGS: [CRT, MEMORY, ENCODING, DISPATCH, Documented-1]
+### Overview: "Encoding or memory conversion dispatcher. Selects parameters based on mode (param_3): mode 1 uses element size 4, max count 0x22, stride 2; mode 2 uses element size 8, max count 0x21, stride 1. Delegates to FUN_140055a38 for the actual conversion. Returns param_2 unchanged for unknown modes."
+### (param_1) - "undefined8 - Conversion context/format parameter forwarded to FUN_140055a38"
+### (param_2) - "undefined8 - Input value or buffer, returned unchanged if mode is unknown"
+### (param_3) - "int - Mode selector: 1=4-byte elements, 2=8-byte elements"
+### (param_4) - "uint - Element count or size parameter"
+### (param_5) - "undefined8 - Additional parameter for FUN_140055a38"
+### Return: undefined8 - param_2 (input value) after conversion
+### Special Notes: Thin dispatch wrapper around FUN_140055a38. Possibly part of printf/scanf integer output or encoding conversion.

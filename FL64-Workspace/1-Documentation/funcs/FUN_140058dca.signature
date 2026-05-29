@@ -1,0 +1,7 @@
+### FUN_140058dca | 0x140058dca - Size: 46
+### TAGS: [CRT, EXCEPTION, FH4, RETHROW, FILTER]
+### Overview: "FH4 exception filter/rethrow helper. Stores the exception pointers (param_1) at offset +0x80 in the function's frame (param_2), then calls ExFilterRethrowFH4 with the stored exception record and handler state extracted from param_2+0xf8/0xe8/0x20. Part of the FH4 exception handling chain for rethrowing filtered exceptions."
+### (param_1: _EXCEPTION_POINTERS*) - "Exception information from the SEH filter"
+### (param_2: longlong) - "Function frame/context pointer (exception state at defined offsets)"
+### Return: void
+### Special Notes: Called from FH4 exception filters to rethrow SEH exceptions as C++ exceptions or to propagate filtered exceptions through the FH4 handler chain. Complements ExFilterRethrowFH4 at 0x140058bf8.

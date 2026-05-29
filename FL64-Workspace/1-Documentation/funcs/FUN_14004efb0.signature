@@ -1,0 +1,6 @@
+### FUN_14004efb0 | 0x14004efb0 - Size: 152 lines
+### TAGS: [LOCALE, INIT, CRT, MEMSET, Documented-1]
+### Overview: "Locale structure initializer. Zeros a 0x101-byte buffer at offset +0x18, clears 6 short words at offset +0x0c, then copies two default pattern tables from global data (DAT_1400726b8 and DAT_1400727b9) into the buffer."
+### (param_1) - "Pointer to locale-related structure being initialized with default values"
+### Return: void
+### Special Notes: Copies 0x101 bytes from DAT_1400726b8 to param_1+0x18 and 0x100 bytes from DAT_1400727b9 to param_1+0x119. Likely initializes a locale name or code page translation table.

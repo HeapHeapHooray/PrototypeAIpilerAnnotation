@@ -1,0 +1,6 @@
+### capture_current_context | 0x140030848 - Size: 109
+### TAGS: [CRT, SEH, EXCEPTION, UNWIND, Documented-1]
+### Overview: "Captures the current execution context for structured exception handling (SEH). Calls RtlCaptureContext to save the current register state into param_1 (PCONTEXT), then unwinds one frame: retrieves the function entry via RtlLookupFunctionEntry using the captured RIP, and performs a virtual unwind via RtlVirtualUnwind if a function entry exists. This provides the unwind context needed for exception handling dispatch."
+### (param_1) - "PCONTEXT Output context structure to capture"
+### Return: void
+### Special Notes: Library function matched to VS 2015/2017/2019 Release. Called from CRT exception dispatching code. Usually paired with __scrt_initialize_crt or used in __InternalCxxFrameHandler helpers. Unwind history table is NULL (0x0), meaning no caching.

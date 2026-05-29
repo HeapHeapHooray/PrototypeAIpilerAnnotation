@@ -1,0 +1,8 @@
+# FUNCTION_SIGNATURES.md
+### <FUN_140058fd1 | 0x140058fd1> - Size: 26
+### TAGS: [CRT, CLEANUP, RESOURCE, FREE]
+### Overview: "CRT cleanup function that frees/releases a resource via FUN_140049968. Extracts a pointer from param_2+0x48 and passes it to FUN_140049968 for deallocation. Registered as an atexit/uninit handler for CRT resource cleanup."
+### (param_1: undefined8) - "Unused context/this pointer"
+### (param_2: longlong) - "Structure containing resource pointer to free at offset 0x48"
+### Return: void
+### Special Notes: FUN_140049968 is likely a CRT memory or resource deallocation function. Twin pattern with FUN_140058fec (which unlocks instead of freeing). Part of the CRT atexit cleanup chain for dynamically allocated CRT state.

@@ -1,0 +1,12 @@
+### do_get_year | 0x14002601c - Size: 274
+### TAGS: [LOCALE, TIME_GET, YEAR_PARSE, WIDE]
+### Overview: "time_get::do_get_year for wide char (unsigned short) - variant 2. Structurally identical to do_get_year at 0x140025f08. Parses year 0-9999, handles 2-digit year adjustment, writes tm_year via same logic (FUN_14001a6a0 for extraction). Separate template instantiation from different MSVC <locale> translation unit."
+### (param_1) - "undefined8 - Stream state context"
+### (param_2) - "longlong* - Output iterator"
+### (param_3) - "longlong* - Input iterator"
+### (param_4) - "longlong* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (locale at +0x40)"
+### (param_6) - "uint* - Status flags"
+### (param_7) - "longlong - tm struct pointer (year at +0x14)"
+### Return: longlong* - Updated output iterator
+### Special Notes: Twin of do_get_year at 0x140025f08. Template duplication from separate object files.

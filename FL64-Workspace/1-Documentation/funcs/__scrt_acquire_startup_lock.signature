@@ -1,0 +1,9 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### <__scrt_acquire_startup_lock | 14003099c> - Size: 57
+### TAGS: [CRT, STARTUP, LOCK, SYNCHRONIZATION, Documented-1]
+### Overview: "Acquires the CRT startup lock (DAT_1400745b8) to serialize static initializer execution. Only acquires when UCRT DLL is in use."
+### Return: ulonglong - "Non-zero if lock was acquired, 0 if UCRT not in use"
+### Special Notes: Library-matched VS 2019 Release. Uses LOCK/UNLOCK primitives. Checks __scrt_is_ucrt_dll_in_use first. Stores thread ID in DAT_1400745b8 for ownership tracking.
+### -- Signature Body Specification End --

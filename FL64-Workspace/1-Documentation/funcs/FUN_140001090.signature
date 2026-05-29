@@ -1,0 +1,6 @@
+### FUN_140001090 | 0x140001090 - Size: 32
+### TAGS: [STATIC_INIT, LOCKS, LOCALE, Documented-1]
+### Overview: "C++ static initializer that initializes std::_Init_locks at DAT_140073ba0 and registers atexit cleanup."
+### () - No parameters
+### Return: void
+### Special Notes: Responsible for initializing locale/iostream lock infrastructure. Uses std::_Init_locks::_Init_locks constructor and atexit(FUN_14005927c) for cleanup.

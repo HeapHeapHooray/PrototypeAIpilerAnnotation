@@ -1,0 +1,5 @@
+## FUN_140047cd4 | 0x140047cd4 - Size: 200 lines
+### TAGS: [CRT, THREAD, PERTHREAD, FLS, ALLOC, Documented-1]
+### Overview: "Gets or creates the per-thread data (__acrt_ptd) structure via Fiber Local Storage (FLS). Checks if the FLS index (DAT_140072140) is initialized; if not (== -1), sets it up. On first call per thread, allocates a 0x3c8-byte __acrt_ptd structure via _calloc_base, initializes it via construct_ptd_array and FUN_1400473d4 (cleanup registration), and stores it via FlsSetValue. On allocation failure, stores NULL via FlsSetValue and returns NULL. Preserves GetLastError across the call using save/restore pattern."
+### Return: __acrt_ptd* - Pointer to per-thread data structure (0x3c8 bytes), or NULL on failure
+### Special Notes: Twin of FUN_140047b5c (210 lines, more robust with abort-on-failure). This variant returns NULL on allocation failure instead of aborting. Used in paths where per-thread data is optional. The DAT_140072140 holds the FLS index allocated once globally. construct_ptd_array initializes the array of facet pointers within the ptd.

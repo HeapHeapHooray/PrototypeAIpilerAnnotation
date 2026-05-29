@@ -1,0 +1,6 @@
+## FUN_140048654 | 0x140048654 - Size: 99 lines
+### TAGS: [CRT, LOCALE, VALIDATION, NAME, API_BRIDGE]
+### Overview: "Locale name validation bridge. Attempts to load the IsValidLocaleName function pointer dynamically via FUN_140047f6c(0xf, 'IsValidLocaleName', ...) from the locale API table. If available (non-NULL), calls it directly with the locale name. If unavailable (downlevel Windows), falls back to FUN_140048828 to convert to LCID and calls IsValidLocale(Locale, 1)."
+### (param_1: ushort*) - "Wide string locale name to validate (e.g., L'en-US')"
+### Return: void
+### Special Notes: Part of __acrt_eagerly_load_locale_apis infrastructure. Bridges between modern (IsValidLocaleName) and legacy (IsValidLocale) Windows locale validation APIs. Ghidra shows unrecovered jumptables for both API call targets.

@@ -1,0 +1,7 @@
+### FUN_140049de0 | 0x140049de0 - Size: 138 lines
+### TAGS: [CRT, FILE_IO, WRITE, LOWIO, FLUSH]
+### Overview: "CRT lowio write completion helper. Checks if the per-handle state at param_1[5] indicates write mode (bits 0-1 == 2) and that intermediate buffer is non-empty (bits 6-7 set). Calculates the number of bytes to write: *param_1 - param_1[2] (buffer pointers). Writes data via FUN_140049990 (positioning) and FUN_140053970 (actual WriteFile). If the number of bytes actually written does not match the request, sets the error flag (bit 4, 0x10) and returns -1. On success, clears the pending-write flag (bit 1, 0x2)."
+### (param_1) - "int* Per-handle I/O state structure (flags at index 5, buffer pointers at indexes 0 and 2)"
+### (param_2) - "longlong* Buffer descriptor for the write operation"
+### Return: undefined8 - 0 on success, 0xffffffff on write error
+### Special Notes: Part of CRT lowio file write pipeline. The state flags at param_1[5] use: bit 0-1 = mode (2 = write), bit 2 = write pending, bit 4 = error flag, bit 6-7 = intermediate buffer state. Sets error flag atomically via LOCK()/UNLOCK().

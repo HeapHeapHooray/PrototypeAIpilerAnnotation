@@ -1,0 +1,7 @@
+# FUNCTION_SIGNATURES.md - Individual Signature
+### _CallSettingFrame_NotifyContinuationAddr | 0x140036850 - Size: 38
+### TAGS: [CRT, EXCEPTION, NLG, SETJMP, LONGJMP, Documented-1]
+### Overview: "Non-Local Goto notification for C++ exception handling. Calls _NLG_Notify() to inform the debugger of a setjmp/longjmp continuation address during exception frame unwinding. This is part of MSVC's NLG (Non-Local Goto) debugging support infrastructure."
+### (void) - "No parameters"
+### Return: void
+### Special Notes: Library-matched to VS 2019 Release. Part of the _CallSettingFrame family of functions used during C++ exception handling's catch block dispatch and stack unwinding. The _NLG_Notify function updates debugger state for non-local gotos.

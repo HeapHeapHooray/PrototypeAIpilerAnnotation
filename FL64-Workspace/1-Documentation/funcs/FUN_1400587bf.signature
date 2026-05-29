@@ -1,0 +1,8 @@
+# FUNCTION_SIGNATURE: FUN_1400587bf | 0x1400587bf
+## Size: 41 bytes
+## TAGS: [LOCALE, FACET, DESTRUCTOR, CLEANUP, WSTRING, Documented-1]
+## Overview: "Locale facet destructor helper — frees a heap-allocated wide string sub-object at offset +0xb8 when ownership flag bit 3 (0x8) at +0x3c is set."
+### (param_1: undefined8) - "Unused context parameter (facet vtable or this pointer)"
+### (param_2: longlong) - "Pointer to locale facet struct with ownership flags at +0x3c and wide string SSO buffer at +0xb8"
+### Return: void
+### Special Notes: Twin of FUN_140058796 but checks flag 0x8 and frees at +0xb8. Part of a 4-wide-string cleanup group within a locale facet struct.

@@ -1,0 +1,6 @@
+### <__vcrt_initialize_locks | 0x1400363f4> - Size: 50
+### TAGS: [CRT, INIT, LOCKS, SYNCHRONIZATION, Documented-1]
+### Overview: "Initializes the CRT critical section for internal lock management. Calls __vcrt_InitializeCriticalSectionEx on DAT_1400746b8 with spin count 4000 and no flags. On success increments DAT_1400746e0 (lock count). On failure calls __vcrt_uninitialize_locks for cleanup. Library function matched to VS 2019 Release."
+### Parameters: None
+### Return: bool - true on success, false on failure
+### Special Notes: Part of the __vcrt_initialize family. The critical section at DAT_1400746b8 is used by __vcrt_lock for CRT synchronization. Spin count 4000 is the standard MSVC CRT spin count for brief critical section waits.

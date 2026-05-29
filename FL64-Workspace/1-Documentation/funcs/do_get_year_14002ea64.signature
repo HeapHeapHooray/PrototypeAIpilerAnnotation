@@ -1,0 +1,12 @@
+### do_get_year | 0x14002ea64 - Size: 274
+### TAGS: [LOCALE, TIME_GET, YEAR_PARSE, NARROW]
+### Overview: "time_get::do_get_year for narrow char (char). Parses a year (0-9999) from input stream via FUN_14002a6e0 (narrow numeric extractor). Same 2-digit year adjustment logic as wide variants: values < 69 → +100, values > 99 → -1900. Uses istreambuf_iterator<char> explicitly. This is the narrow-char counterpart to the two wide do_get_year variants."
+### (param_1) - "undefined8 - Stream state context"
+### (param_2) - "undefined8* - Output iterator"
+### (param_3) - "istreambuf_iterator<char>* - Input stream position"
+### (param_4) - "istreambuf_iterator<char>* - End-of-stream sentinel"
+### (param_5) - "longlong - Formatting state (locale at +0x40)"
+### (param_6) - "uint* - Status flags"
+### (param_7) - "longlong - tm struct pointer (year at +0x14)"
+### Return: undefined8* - Updated output iterator
+### Special Notes: Narrow char variant. Calls FUN_14002a6e0 (different from wide variants' FUN_14001a6a0). Uses std::use_facet<std::ctype<char>>. CFG dispatch via PTR__guard_dispatch_icall_14005a3c8.

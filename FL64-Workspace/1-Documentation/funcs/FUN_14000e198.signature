@@ -1,0 +1,11 @@
+### <FUN_14000e198 | 0x14000e198> - Size: 280
+### TAGS: [LOCALE, NUM_PUT, INTEGER, FORMAT, OCTAL]
+### Overview: "num_put<char>::do_put integer formatter for octal (%o) output. Builds a format string specifier with sign/hex-flags/width from formatting state +0x18, calls FUN_140001110 (internal sprintf) to render the integer, then delegates to FUN_14000bf18 for ostreambuf_iterator output. Specifier char = 0x6f ('o')."
+### (param_1) - "num_put<char,ostreambuf_iterator<char>>* this pointer"
+### (param_2) - "undefined8 output target/buffer pointer"
+### (param_3) - "undefined8* input iterator state (stream position)"
+### (param_4) - "longlong formatting state (locale, flags at +0x18, facet pointers)"
+### (param_5) - "undefined1 unused param (padding/alignment)"
+### (param_6) - "undefined8 value parameter (the integer to format)"
+### Return: undefined8 - param_2 (output buffer pointer)
+### Special Notes: Twin of FUN_14000e2b0 (unsigned decimal). Uses FUN_140001110 for format string rendering.

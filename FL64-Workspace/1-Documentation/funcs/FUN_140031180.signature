@@ -1,0 +1,6 @@
+### FUN_140031180 | 0x140031180 - Size: 331
+### TAGS: [CRT, ERROR, WATSON, REPORT_GSFAILURE]
+### Overview: "CRT __report_gsfailure variant that captures exception context (CONTEXT record via RtlCaptureContext), performs virtual unwind via RtlLookupFunctionEntry/RtlVirtualUnwind, constructs an EXCEPTION_POINTERS record, clears the unhandled exception filter, and calls UnhandledExceptionFilter to trigger Windows Error Reporting (WER) / crash dialog. Checks IsProcessorFeaturePresent(0x17) for __fastfail (int 0x29) support on newer Windows builds."
+### (param_1) - "undefined4 error code or subcode passed to __fastfail if available, or propagated to UnhandledExceptionFilter as exception code"
+### Return: void - "Does not return when WER dialog completes; calls FUN_140031178 to re-raise on user 'continue' or debugger present"
+### Special Notes: This is the GS buffer overrun (/GS) failure reporter, statically linked from VS 2019 CRT. Similar to __acrt_call_reportfault (FUN_1400398c8) but with __fastfail (int 0x29) fast path on supported systems (processor feature 0x17 = PF_FASTFAIL_MSVC). Calls FUN_140032d60 (memset) to zero the CONTEXT and EXCEPTION_POINTERS structures. Calls IsDebuggerPresent to skip re-raise when debugger attached.

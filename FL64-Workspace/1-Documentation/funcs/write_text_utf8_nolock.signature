@@ -1,0 +1,8 @@
+# write_text_utf8_nolock | 0x140053800 - Size: 368
+### TAGS: [CRT, CONSOLE, UTF8, OUTPUT, WRITEFILE]
+### Overview: "CRT console/file UTF-8 text output (no-lock variant). Converts wide-char text to UTF-8 (code page 0xfde9) via __acrt_WideCharToMultiByte, inserts \r before \n line breaks, and writes via WriteFile with partial-write retry loop. Tracks bytes written in output DWORD array."
+### (param_1) - "int file handle index (used to index into DAT_140074d20 per-handle state array)"
+### (param_2) - "char* pointer to wide character input buffer (actual type is WCHAR*)"
+### (param_3) - "uint byte offset into the input buffer (acts as starting position)"
+### Return: DWORD* - pointer to 3-DWORD result array: [0]=GetLastError code, [1]=bytes consumed from input, [2]=unused
+### Special Notes: MSVC CRT internal function (Library: VS 2019 Release). Handles \r\n insertion before UTF-8 conversion. Uses 0xd55-byte (3424) CHAR stack buffer for UTF-8 output and 0x6a8-byte (856 WCHAR) stack buffer for wide-char preprocessing. Calls WriteFile in a loop for partial writes. /GS protected, uses __chkstk for large stack frame.

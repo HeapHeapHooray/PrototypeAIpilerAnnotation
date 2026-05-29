@@ -1,0 +1,13 @@
+### FUN_140033cd4 | 0x140033cd4 - Size: 1217
+### TAGS: [CRT, EXCEPTION, FH3, FRAME_HANDLER]
+### Overview: "__FrameHandler3 exception dispatcher (legacy MSVC EH model). Searches try block maps via GetHandlerSearchState, matches exception types via TypeMatchHelper<class___FrameHandler3>, dispatches to catch handlers or foreign exception handler. Handles bad_exception rethrow, nested unwinding, and execution in catch (EiC) detection."
+### (param_1) - "EHExceptionRecord* - The exception record being dispatched"
+### (param_2) - "__uint64* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_xDISPATCHER_CONTEXT* - Dynamic handler context"
+### (param_5) - "_s_FuncInfo* - Function info structure for FH3 (try block map, unwind)"
+### (param_6) - "byte - Flags: nested unwind indicator"
+### (param_7) - "int - Handler index or cookie"
+### (param_8) - "__uint64* - Handler frame pointer"
+### Return: void - No return; either dispatches to handler or calls FUN_1400437f4 (noreturn unwind)
+### Special Notes: FH3 is the legacy x86/x64 exception handling model. VS 2019 still includes FH3 for backward compatibility with code compiled without /d2FH4-. Uses DAT_140072020 (/GS cookie) for stack protection. TryBlockMapEntry iteration via FUN_14003192c.

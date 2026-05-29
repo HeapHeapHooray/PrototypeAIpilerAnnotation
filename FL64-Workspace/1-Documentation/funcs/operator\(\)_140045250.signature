@@ -1,0 +1,6 @@
+### operator() | 0x140045250 - Size: 142
+### TAGS: [CRT, LAMBDA, INIT, SEH, VS2019, Documented-1]
+### Overview: "Library-matched CRT lambda (VS 2017/2019 Release). Allocates a 0x158-byte structure via _calloc_base, calls FUN_1400473d4(NULL) for initialization, then uses __crt_seh_guarded_call for SEH-protected initialization of per-thread or per-module data."
+### (this) - "lambda*: Lambda closure pointer (first field is output pointer for allocated structure)"
+### Return: void
+### Special Notes: Library-matched to Visual Studio 2017 Release and Visual Studio 2019 Release. Uses __crt_seh_guarded_call with three lambda sub-callbacks for exception-safe initialization. Part of CRT dynamic initialization infrastructure.

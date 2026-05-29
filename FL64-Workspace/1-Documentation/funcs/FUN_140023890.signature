@@ -1,0 +1,12 @@
+# FUN_140023890 | 0x140023890 - Size: 1384
+### TAGS: [LOCALE, TIME_PUT, STRFTIME, WIDE]
+### Overview: "time_put::do_put for wide (unsigned short) characters. Formats date/time components from time struct into wide-char buffer. Switch on format specifier: a/A (weekday), b/B (month), d (day), H (hour), I (12-hour), j (yearday), m (month), M (minute), p (AM/PM), S (second), U/W (week number), w (weekday), X (time), Y (year), y (2-digit year), C (century), D (date), R (time), T (time), r (12-hour time), c (locale datetime). Uses FUN_14001a6a0 for numeric field extraction. Calls FUN_140018fc8 for recursive composite format handling."
+### (param_2) - "longlong* output wide-char SSO string buffer"
+### (param_3) - "longlong* input stream position (istreambuf_iterator-like)"
+### (param_4) - "longlong* end-of-stream sentinel"
+### (param_5) - "longlong formatting state (locale at +0x40)"
+### (param_6) - "uint* status flags (bit 0=eof, bit 1=error)"
+### (param_7) - "uint* time struct fields [sec, min, hour, day, month, year-1900, weekday, yearday, isdst]"
+### (param_8) - "char format specifier"
+### Return: longlong* - pointer to formatted output buffer
+### Special Notes: Uses use_facet<> for locale facet retrieval. CFG dispatch via PTR__guard_dispatch_icall. Wide counterpart to FUN_14004171c (narrow time_put::do_put).

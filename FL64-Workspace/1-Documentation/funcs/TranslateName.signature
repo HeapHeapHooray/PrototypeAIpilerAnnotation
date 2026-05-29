@@ -1,0 +1,8 @@
+### TranslateName | 0x140051c10 - Size: 153
+### TAGS: [CRT, LOCALE, NAME, BINARY_SEARCH]
+### Overview: "CRT locale name translation function. Performs binary search on a sorted array of 0x10-byte locale name entries (wide string pointer + translated name pointer pair). Uses _wcsicmp for case-insensitive wide string comparison. On match, updates param_3 to point to the translated name (at param_1 + 8 + index * 0x10). Returns true on match, false on not found. Standard binary search: splits range, adjusts bounds, terminates when high < low."
+### (param_1) - "longlong Base address of sorted name table (entries are 0x10 bytes: 8-byte name ptr + 8-byte result ptr)"
+### (param_2) - "int Table size (number of entries, must be >= 0)"
+### (param_3) - "longlong* Input/output: pointer to wide string to look up; updated to point to translated name on match"
+### Return: bool - true if locale name found and param_3 updated, false if not found
+### Special Notes: Library function matched to VS 2019 Release. Called from locale name resolution infrastructure (locale name normalization). Uses binary search O(log n) with _wcsicmp for case-insensitive comparison.

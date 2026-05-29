@@ -1,0 +1,13 @@
+### FUN_14004a4ac | 0x14004a4ac - Size: 480
+### TAGS: [CRT, PRINTF, FLOAT_FORMAT, SCIENTIFIC, DOCUMENTED_1]
+### Overview: "Scientific notation exponent writer ('e+000'/'E+000') for printf float formatting (%e/%E/%g/%G specifiers). Writes the exponent part of a formatted floating-point number, handling sign, zero-padding, 3-digit exponents, and case (lowercase 'e' vs uppercase 'E'). Validates buffer capacity and handles overflow."
+### (param_1) - "undefined1* Output buffer for the formatted exponent string"
+### (param_2) - "ulonglong Total output buffer capacity"
+### (param_3) - "int Precision/digit count"
+### (param_4) - "char Case flag: 0=lowercase 'e', non-zero=uppercase 'E'"
+### (param_5) - "int Format variant selector (2=compact, removes leading zero in exponent)"
+### (param_6) - "int* Pointer to exponent sign/value structure: [0]=sign char, [1]=exponent value"
+### (param_7) - "byte Additional format flags"
+### (param_8) - "longlong* Formatting state structure"
+### Return: undefined8 - 0 on success, 0x22 (ENOMSG/overflow) on buffer too small
+### Special Notes: Uses strcpy_s for "e+000" template. Calls _invoke_watson on strcpy_s failure.

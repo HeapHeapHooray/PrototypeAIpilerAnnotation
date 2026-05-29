@@ -1,0 +1,8 @@
+### __ascii_wcsnicmp | 0x140052e50 - Size: 75
+### TAGS: [CRT, STRING, WIDE, COMPARE, ASCII, Documented-1]
+### Overview: "Case-insensitive wide string comparison (ASCII-only). Compares two null-terminated wide character strings case-insensitively for up to param_3 characters. Converts uppercase A-Z (0x41-0x5A) to lowercase by adding 0x20 before comparing. Returns 0 on match, or the difference (uVar3 - uVar4) of the first non-matching characters. Returns 0 immediately if param_3 == 0."
+### (param_1: ushort*) - "First wide string to compare"
+### (param_2: ushort*) - "Second wide string to compare"
+### (param_3: longlong) - "Maximum number of wide characters to compare"
+### Return: int - "0 if strings match within limit; negative if param_1 < param_2; positive if param_1 > param_2"
+### Special Notes: Library-matched VS 2019 Release CRT. Only handles ASCII letters (A-Z); non-ASCII characters are compared directly without case folding. Called by _wcsnicoll as the fast path for the 'C' locale.

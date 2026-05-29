@@ -1,0 +1,9 @@
+# _Makexloc | 0x14002c2a4 - Size: 2046
+### TAGS: [LOCALE, LOCIMP, FACET_BUILDER]
+### Overview: "_Locimp::_Makexloc. Creates or clones extended locale facets for narrow (char) locale: collate, messages, moneypunct<char,0>, moneypunct<char,1>, time_get<char>, time_put<char>. Uses atomic facet ID counters with _Lockit synchronization. Allocates facet objects via FUN_14003092c (malloc wrapper). When param_4 is NULL creates new facets from system locale; when non-NULL clones from existing locale via use_facet."
+### (param_1) - "_Locinfo* locale info object for facet initialization"
+### (param_2) - "int bitmask of facet categories to add"
+### (param_3) - "_Locimp* locale implementation object to populate"
+### (param_4) - "locale* NULL=create new, non-NULL=clone from existing locale"
+### Return: void
+### Special Notes: Called from FUN_14001e604 (narrow _Locimp constructor). Uses FUN_14003092c for facet allocation. Calls _Getcoll, _Getdateorder for locale data. Uses DAT_140073d38 as narrow facet ID counter base.

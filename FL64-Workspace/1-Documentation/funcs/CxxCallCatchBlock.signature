@@ -1,0 +1,6 @@
+### CxxCallCatchBlock | 0x1400354a0 - Size: 466
+### TAGS: [CRT, EXCEPTION, FH3, CATCH, DOCUMENTED_1]
+### Overview: "MSVC __FrameHandler3::CxxCallCatchBlock. Transfers control to a C++ catch block during exception handling. Validates the exception context record via __except_validate_context_record, creates a frame info via _CreateFrameInfo, calls _CallSettingFrame to dispatch to the handler, destroys frame info, and handles exception object destruction for known EH exception codes (0xe06d7363). Restores previous exception state."
+### (param_1) - "_EXCEPTION_RECORD* Exception record with handler information at ExceptionInformation[1..7]"
+### Return: void* - Result of _CallSettingFrame (handler context)
+### Special Notes: Matched to Visual Studio 2017/2019 Release CRT. Part of __FrameHandler3 (FH3) x64 exception handling model. Checks for 0xe06d7363 (CPP_EH_EXCEPTION) and four known subcodes.

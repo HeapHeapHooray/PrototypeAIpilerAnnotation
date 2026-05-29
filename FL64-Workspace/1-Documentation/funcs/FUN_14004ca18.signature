@@ -1,0 +1,11 @@
+### FUN_14004ca18 | 0x14004ca18 - Size: 182
+### TAGS: [LOCALE, FILE_IO, WRAPPER, Documented-1]
+### Overview: "File/resource operation wrapper with post-processing flags. Takes a context handle, data buffer, size, path string, mode flags, and optional 4-element config array. Delegates to FUN_14004c5b8 for the core operation, then conditionally modifies flags and fields based on post-processing state variables."
+### (param_1) - "ulonglong* - Context/handle for the underlying operation"
+### (param_2) - "byte* - Data buffer (input or output)"
+### (param_3) - "ulonglong - Size/count parameter"
+### (param_4) - "LPCWSTR - Path or name string (wide)"
+### (param_5) - "ulonglong - Mode/flags for the operation"
+### (param_6) - "undefined4* - Optional 4-element config override array (or NULL for defaults from globals PTR_PTR_1400722a8/PTR_DAT_1400722b0)"
+### Return: undefined4 - Status code from FUN_14004c5b8
+### Special Notes: After FUN_14004c5b8, conditionally clears bit 1 at offset +0x3a8 (if local_20==2), sets field at +0x20 (if local_18 set), and sets field at +0x24 (if local_10 set). Uses DAT_140074b6c as a gate check for global defaults.

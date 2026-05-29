@@ -1,0 +1,6 @@
+_Getcoll | 0x14002fc08 - Size: 52
+TAGS: [CRT, LOCALE, COLLATION, GETCOLL, Documented-1]
+Overview: "Get collation locale information. Fills a _Collvec structure with the current code page and locale name for collation purposes. Retrieves the code page via ___lc_collate_cp_func and the locale name via ___lc_locale_name_func[1]."
+(__return_storage_ptr__: _Collvec*) - "Output structure receiving _Page (code page) and _LocaleName (collation locale name)"
+Return: _Collvec* - Pointer to filled collation vector (same as input)
+Special Notes: Library-matched VS 2019 Release. If the locale name is non-NULL, it is transformed via FUN_140040fe8 (likely a locale name normalization or validation function). Called by collate facet constructors during locale initialization.

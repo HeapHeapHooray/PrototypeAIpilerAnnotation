@@ -1,0 +1,7 @@
+### assign | 0x140021718 - Size: 134 lines
+### TAGS: [CRT, STRING, WSTRING, ASSIGN, SSO, Documented-1]
+### Overview: "std::wstring::assign(const wchar_t*). Assigns a null-terminated wide string to an existing SSO wstring. Calculates source length via null-terminator scan. If current capacity (at +0x18) is insufficient, grows via FUN_140010150 (wide string growth with 1.5x factor). Otherwise copies inline via FUN_1400326b0 (memcpy) and null-terminates."
+### (this) - "basic_string<ushort>* - Destination wstring SSO buffer (32-byte struct)"
+### (param_1) - "ushort* - Source null-terminated wide character string"
+### Return: basic_string<ushort>* - Pointer to the updated string (this)
+### Special Notes: Library-matched VS 2019 Release. SSO threshold 7. If heap-allocated (capacity > 7), dereferences data pointer from first field. Uses FUN_1400326b0 for memcpy of uVar3 * 2 bytes (wchar_t * 2). Writes null terminator at end.

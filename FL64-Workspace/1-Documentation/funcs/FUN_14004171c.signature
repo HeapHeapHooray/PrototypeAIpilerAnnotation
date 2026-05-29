@@ -1,0 +1,12 @@
+### FUN_14004171c | 0x14004171c - Size: 3813
+### TAGS: [LOCALE, TIME_PUT, STRFTIME]
+### Overview: "time_put::do_put (strftime) - Formats date/time components into a wide-char (ushort) buffer. Handles format specifiers: a/A (weekday), b/B (month), c (locale datetime), d (day), H/M/S (hour/minute/second), Y (year), z (timezone), Z (timezone name), p (AM/PM), % (literal), etc."
+### (param_1) - "Unused (undefined8)"
+### (param_2) - "ushort: Format specifier character"
+### (param_3) - "uint*: Time struct array [year-1900, month, day, hour, minute, second, weekday, yearday, isdst]"
+### (param_4) - "longlong*: Output buffer pointer (moves forward as written)"
+### (param_5) - "ulonglong*: Remaining buffer capacity (decremented)"
+### (param_6) - "undefined**: Locale data pointers (weekday/month names, AM/PM strings)"
+### (param_7) - "byte: Padding flag (zero-pad numbers when non-zero)"
+### Return: undefined8 - 1 on success, 0 on error (sets errno to 0x16)
+### Special Notes: Big switch statement on param_2 (0x5b+ cases). Uses __tzset() for timezone. Recursive for composite specifiers (c=abc, D=mdy, F=Ymd, r=I:M:S p, T=H:M:S). Calls compute_iso_week_internal, FUN_140042604 for zero-padded integer output.

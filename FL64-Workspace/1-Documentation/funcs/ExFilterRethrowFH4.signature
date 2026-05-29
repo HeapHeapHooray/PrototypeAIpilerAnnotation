@@ -1,0 +1,9 @@
+### ExFilterRethrowFH4 | 0x140035aec - Size: 48
+### TAGS: [CRT, EXCEPTION, FH4, SEH, Documented-1]
+### Overview: "FH4 exception filter for rethrowing. Delegates to ExFilterRethrow. If the filter returns 0 (meaning the exception should be rethrown), stores param_3 at offset 0x78 in the per-thread exception state."
+### (param_1: _EXCEPTION_POINTERS*) - "Exception information from the SEH frame"
+### (param_2: EHExceptionRecord*) - "C++ exception record"
+### (param_3: int) - "Exception parameter stored at PTD+0x78 on rethrow"
+### (param_4: int*) - "Additional exception data forwarded to ExFilterRethrow"
+### Return: int - Result from ExFilterRethrow (0 = rethrow, non-0 = handled)
+### Special Notes: Library-matched VS 2019 Release CRT. FH4-specific companion to ExFilterRethrow. The per-thread state at offset 0x78 is accessed via FUN_140033260().

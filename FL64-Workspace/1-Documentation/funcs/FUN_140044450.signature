@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be found at ./funcs/FUN_140044450.signature
+### -- Signature Body Specification Start --
+### <FUN_140044450 | 0x140044450> - Size: 115
+### TAGS: [CRT, LOCALE, MULTIBYTE, INIT, Documented-1]
+### Overview: "CRT multibyte locale initialization — singleton pattern. Checks if global DAT_140074b08 is initialized. If not: calls __acrt_initialize_multibyte(), retrieves locale string via FUN_14004f8bc(), processes it via FUN_140044534, stores results in globals DAT_140074b08 and DAT_140074b20. Frees temporary buffers via FUN_1400473d4. Returns 0 on success (or if already initialized), -1 on failure."
+### Return: undefined8 - "0=success or already initialized, 0xFFFFFFFF=failure (allocation or processing error)."
+### Special Notes: Singleton initialization pattern (DAT_140074b08 guard). Called once during CRT startup. The globals at DAT_140074b08 and DAT_140074b20 hold the resolved multibyte locale data needed by _ismbblead, _mbscmp, and other multibyte CRT functions.
+### -- Signature Body Specification End --
+# SIGNATURES_INDEX

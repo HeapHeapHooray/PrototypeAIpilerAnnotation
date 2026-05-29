@@ -1,0 +1,7 @@
+### CatchTryBlock | 0x1400315f8 - Size: 83
+### TAGS: [CRT, EXCEPTION, FH3, TRY_BLOCK, SEARCH, Documented-1]
+### Overview: "__FrameHandler3::CatchTryBlock. Searches the FH3 try block map (TryBlockMapEntry array) for a try block that contains the given code offset. Iterates backward through param_1->cTry (try block count) and returns the first TryBlockMapEntry where tryLow <= param_2 <= tryHigh."
+### (param_1: _s_FuncInfo*) - "FH3 function info structure with try block metadata (cTry at +0xc, pTryBlock at +0x10)"
+### (param_2: int) - "Code offset to search for in the try block range"
+### Return: _s_TryBlockMapEntry* - Pointer to matching try block entry, or NULL (0x0) if no match
+### Special Notes: Uses FUN_140033260 for per-thread exception state (image base at +0x60). Library function VS 2019 Release. Returns a 0x14-byte TryBlockMapEntry per iteration.

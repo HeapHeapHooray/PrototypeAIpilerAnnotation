@@ -1,0 +1,7 @@
+### _calloc_base | 0x14003a08c - Size: 117
+### TAGS: [CRT, MEMORY, ALLOC, CALLOC, HEAP, Documented-1]
+### Overview: "CRT _calloc_base implementation. Allocates zero-initialized memory via HeapAlloc with HEAP_ZERO_MEMORY (flag 8). Calculates total size as param_1 * param_2, with overflow check (param_2 <= 0xffffffffffffffe0 / param_1). Minimum allocation of 1 byte when calculated size is 0. On HeapAlloc failure, calls FUN_140046974 (new_handler check) and retries via FUN_140043b94. On persistent failure, sets errno to ENOMEM (0xc) and returns NULL."
+### (param_1: ulonglong) - "Element count (number of items to allocate)"
+### (param_2: ulonglong) - "Element size (bytes per item)"
+### Return: LPVOID - "Pointer to zero-initialized allocated memory, or NULL on failure"
+### Special Notes: Library function matched to VS 2019 Release. Uses global heap handle at DAT_1400752c0. The 0xffffffffffffffe0 sentinel is SIZE_MAX - 31 (for alignment overhead). Does NOT call memset - HeapAlloc with HEAP_ZERO_MEMORY handles zeroing.

@@ -1,0 +1,9 @@
+### _Stolx | 0x14002f314 - Size: 221 lines
+### TAGS: [CRT, STRING, PARSE, STRTOL, INTEGER, Documented-1]
+### Overview: "strtol — String to signed long conversion (MSVC VS 2019 Release). Skips leading whitespace via isspace(). Reads optional sign character (+/-). Delegates actual digit parsing to _Stoulx (unsigned long parse) with the specified base. Applies sign to the parsed result. On overflow, sets errno to 0x22 (ERANGE) and returns LONG_MAX (0x7fffffff) or LONG_MIN (0x80000000) based on sign. If param_4 is non-NULL, sets it to 1 (overflow indicator). Handles edge cases: whitespace-only input returns 0 with param_2 pointing to original input."
+### (param_1) - "byte* — null-terminated input string"
+### (param_2) - "longlong* — output pointer to character after parsed number (can be NULL)"
+### (param_3) - "uint — numeric base (0 = auto-detect, 2-36 = explicit)"
+### (param_4) - "undefined4* — optional overflow status (set to 1 on overflow)"
+### Return: uint — parsed signed long value (sign-extended from uint to long)
+### Special Notes: Library function matched to VS 2019 Release. Sign handling: '-' sign with result >= 0x80000001 overflows (returns LONG_MIN). '+' sign with result >= 0x80000000 overflows (returns LONG_MAX). Whitespace detection uses isspace() for classification. Calls _Stoulx for the core digit parsing.

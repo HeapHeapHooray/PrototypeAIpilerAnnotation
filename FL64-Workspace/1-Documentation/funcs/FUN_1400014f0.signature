@@ -1,0 +1,6 @@
+### FUN_1400014f0 | 0x1400014f0 - Size: 32
+### TAGS: [UTILITY, STRING, MODULE_PATH, Documented-1]
+### Overview: "Retrieves the current module's full file path via GetModuleFileNameW and stores it in a wide string SSO buffer."
+### (param_1) - "Output wide string buffer (SSO struct, 32 bytes)"
+### Return: longlong* - "Pointer to the completed string buffer"
+### Special Notes: Uses a 4096-wide-char stack buffer. Calls GetModuleFileNameW(NULL, buffer, 4095). Then calculates the length and stores via FUN_140001900.

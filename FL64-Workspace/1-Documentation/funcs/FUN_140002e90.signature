@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <FUN_140002e90 | 140002e90> - Size: 3
+### TAGS: [CRT, STUB, INIT, Documented-1]
+### Overview: "Stub function that returns 0 unconditionally. Called from FUN_140030cb4 during the CRT __scrt_initialize_crt pipeline."
+### Parameters: None (void)
+### Return: undefined8 - "Always 0"
+### Special Notes: 3-line trivial stub. Likely a placeholder or an initialization step that succeeded immediately. Called as part of the CRT init chain: FUN_140030cb4 → FUN_140031364 → FUN_140002e90.
+### -- Signature Body Specification Start --

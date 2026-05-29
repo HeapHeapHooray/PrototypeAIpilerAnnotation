@@ -1,0 +1,7 @@
+### FUN_14003ab54 | 0x14003ab54 - Size: 67
+### TAGS: [CRT, STRTOD, FLOAT, PARSE, PATTERN_MATCH, Documented-1]
+### Overview: "Case-insensitive 4-character pattern matcher for floating-point string parsing. Compares the character at *param_1 against two parallel lookup tables at DAT_14005e7b8 and DAT_14005e7bc (case-insensitive ASCII pairs, e.g., 'i'/'I', 'n'/'N', 'f'/'F'). On each match, advances both pointers. Returns 1 if all 4 characters match, 0 on first mismatch."
+### (param_1: char*) - "Pointer to current input character (updated in-place as matching advances)"
+### (param_2: undefined8*) - "Pointer to input stream source pointer (advanced when character consumed)"
+### Return: undefined8 - Lower byte = 1 on full 4-char match, 0 on any mismatch
+### Special Notes: Part of the floating-point parsing infrastructure (parse_floating_point_possible_infinity et al.). The two-table approach handles case-insensitive matching without branching on case. The 4-char pattern matches "inf\0" or "\0inf" style strings. Twin of FUN_14003ab98 (5-char pattern).

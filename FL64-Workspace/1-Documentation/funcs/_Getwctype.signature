@@ -1,0 +1,7 @@
+### _Getwctype | 0x14002ff58 - Size: 48
+### TAGS: [CRT, LOCALE, CTYPE, WIDE, Documented-1]
+### Overview: "Gets character type classification for a single wide character. Uses GetStringTypeW(CT_CTYPE1, ...) to retrieve type flags (upper, lower, digit, space, punct, control, etc.). Returns 0 on failure."
+### (param_1: wchar_t) - "Wide character to classify"
+### (param_2: _Ctypevec*) - "Unused in this implementation (ctype vector descriptor)"
+### Return: short - Character type flags from GetStringTypeW, or 0 on failure
+### Special Notes: Library-matched VS 2017/2019 Release CRT. The _Ctypevec parameter is declared but not used in the decompiled body — classification is done entirely via GetStringTypeW.

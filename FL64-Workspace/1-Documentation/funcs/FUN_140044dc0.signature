@@ -1,0 +1,6 @@
+### FUN_140044dc0 | 0x140044dc0 - Size: 16 bytes
+### TAGS: [CRT, INIT, ENVIRONMENT, CLEANUP, Documented-1]
+### Overview: "Environment cleanup dispatcher. Calls FUN_1400448d4 (environment cleanup orchestrator) which frees per-process and per-thread environment blocks, then returns 1 (cleanup done)."
+### () - No parameters
+### Return: undefined1 - Returns 1 (cleanup completed indicator)
+### Special Notes: Called during CRT termination. FUN_1400448d4 calls both uninitialize_environment_internal<char> and uninitialize_environment_internal<wchar_t> (twin teardowns documented in ARCHITECTURE.md section 20d) to release the environment block acquired during CRT startup.

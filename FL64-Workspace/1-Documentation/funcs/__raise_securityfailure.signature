@@ -1,0 +1,6 @@
+__raise_securityfailure | 0x140030690 - Size: 52
+TAGS: [CRT, SECURITY, GS, FATAL, Documented-1]
+Overview: "CRT security failure handler. Called when a buffer security check (/GS) fails. Clears the unhandled exception filter, calls UnhandledExceptionFilter with the exception pointers, then terminates the process with STATUS_STACK_BUFFER_OVERRUN (0xC0000409)."
+(param_1: _EXCEPTION_POINTERS*) - "Exception information including context and exception record"
+Return: void (noreturn — process terminated)
+Special Notes: Library-matched VS 2015/2017/2019 Release. The SetUnhandledExceptionFilter(NULL) call prevents any user-registered top-level exception filter from running. TerminateProcess with 0xC0000409 is the standard Windows termination code for /GS buffer overrun detection.

@@ -1,0 +1,6 @@
+### FUN_1400364a0 | 0x1400364a0 - Size: 1
+### TAGS: [CRT, SEH, FRAME, UTILITY, Documented-1]
+### Overview: "Minimal NOP/stub function called by SEH frame setting functions _CallSettingFrame and _CallSettingFrameEncoded. Performs no operation — simply returns immediately. Twin of FUN_140036490 at a different address, serving as an alternative call target in the MSVC SEH frame state management pipeline."
+### Parameters: None (void)
+### Return: void
+### Special Notes: Structurally identical to FUN_140036490 — both are 1-line return instructions. The two addresses (0x140036490 and 0x1400364a0) are only 16 bytes apart, suggesting they may represent distinct code paths or conditional branches within the SEH frame handler that were compiled to separate function bodies. Called during SEH unwinding by _CallSettingFrame and _CallSettingFrameEncoded for frame state transitions.

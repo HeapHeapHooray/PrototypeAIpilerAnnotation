@@ -1,0 +1,7 @@
+### FUN_140012830 | 0x140012830 - Size: 92
+### TAGS: [CRT, DESTRUCTOR, LOCALE, FACET, TEMPLATE, Documented-1]
+### Overview: "Locale facet destructor (template instantiation). Sets vtable to PTR_FUN_14005bb48, frees heap pointers at offsets [3] and [5] via FUN_140039c30, resets to base vtable PTR_FUN_14005b3b8, optionally frees self when param_2 bit 0 is set."
+### (param_1: undefined8*) - "Pointer to locale facet object"
+### (param_2: uint) - "Flag: bit 0 set = also free self via thunk_FUN_140039c30"
+### Return: undefined8* - "Pointer to destroyed (or freed) object"
+### Special Notes: Template twin of FUN_14001288c with different vtable (PTR_FUN_14005bb48 vs PTR_FUN_14005bac8). Frees [3] conditionally (if *(param_1+4) != 0). Part of the locale facet destructor family (FUN_140008b48, FUN_1400128e8, etc.).

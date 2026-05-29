@@ -1,0 +1,10 @@
+### _Put | 0x14000ca04 - Size: 178
+### TAGS: [CRT, NUM_PUT, OSTREAMBUF, OUTPUT, Documented-1]
+### Overview: "std::num_put<char>::_Put — MSVC 2019 locale facet internal. Outputs a byte sequence [param_4, param_4+param_5) to an ostreambuf_iterator. Handles buffer full detection by setting a failure flag on the iterator (sets byte at param_3 to 1 when count reaches 0). Uses CFG dispatch (PTR__guard_dispatch_icall) for character output when streambuf overflow is needed."
+### (param_1) - "undefined8 - this pointer (num_put facet context)"
+### (param_2) - "undefined8* - Output iterator result (copy of param_3 state on completion)"
+### (param_3) - "undefined8* - ostreambuf_iterator state: [0]=stream buffer ptr, [1]=remaining count"
+### (param_4) - "byte* - Source byte sequence to output"
+### (param_5) - "longlong - Length of source sequence"
+### Return: undefined8* - Updated output iterator (param_2 filled with final state)
+### Special Notes: Library: Visual Studio 2019 Release. Single match. When streambuf is full, uses the slow path with direct streambuf overflow. When space remains, decrements count and writes via streambuf pointer +0x40/+0x58.

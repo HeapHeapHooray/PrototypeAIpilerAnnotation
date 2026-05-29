@@ -1,0 +1,8 @@
+### FUN_140004050 | 0x140004050 - Size: 132 lines
+### TAGS: [UTILITY, STRING, NARROW, RESIZE, ZEROFILL, Documented-1]
+### Overview: "Narrow string buffer resize and zero-fill operation. If the string has sufficient remaining capacity (param_1[3] - param_1[2] >= param_2), advances the position and zero-fills the new space with param_3 character. If insufficient capacity, delegates to FUN_140004820 (string growth with reallocation). Handles both SSO (capacity <= 15) and heap-allocated (capacity > 15) modes."
+### (param_1) - "longlong* - Narrow string SSO buffer (32-byte struct: data ptr, size, cap)"
+### (param_2) - "ulonglong - Number of bytes to add and zero-fill"
+### (param_3) - "undefined8 - Fill character value (byte) to write into the new space"
+### Return: longlong* - Pointer to the (possibly reallocated) string buffer
+### Special Notes: SSO threshold 15. If heap-allocated (cap > 15), dereferences data pointer from first field. Uses FUN_140032d60 (memset) to fill the new space with param_3. Writes null terminator at the end. Part of the narrow string (std::string) utility family (alongside FUN_140001bc0, FUN_140001d20, FUN_140001f30).

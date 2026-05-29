@@ -1,0 +1,13 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification End --
+### <thunk_FUN_140055e0c | 140055f04> - Size: 5 (thunk to 140055e0c)
+### TAGS: [CRT, ENVIRONMENT, GETENV, WIDE, Documented-1]
+### Overview: "Wide-character getenv_s implementation. Retrieves an environment variable by name, copies it into a caller-provided buffer. Uses __acrt_lock(0xb) for thread safety. Calls common_getenv_nolock<wchar_t> to look up the value in the per-thread or global environment block."
+### (param_1: ulonglong*) - "Output: required buffer size in wide chars (including null terminator). Set to 0 if variable not found."
+### (param_2: wchar_t*) - "Output buffer to receive the environment variable value. Set to empty string if variable not found."
+### (param_3: ulonglong) - "Size of output buffer in wide chars"
+### (param_4: wchar_t*) - "Environment variable name to look up (null-terminated wide string)"
+### Return: undefined8 - "0 on success, 0x16 (EINVAL) on null param_1, 0x22 (ERANGE) if buffer too small"
+### Special Notes: Thunk resolves to 0x140055e0c. Wraps in __acrt_lock/__acrt_unlock(0xb). If buffer is too small, returns required size in param_1 but does not truncate (sets errno=0x22 and invokes watson).
+### -- Signature Body Specification Start --

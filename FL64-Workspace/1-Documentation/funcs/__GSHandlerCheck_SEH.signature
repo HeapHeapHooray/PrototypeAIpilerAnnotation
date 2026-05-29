@@ -1,0 +1,9 @@
+### __GSHandlerCheck_SEH | 0x140057c70 - Size: 133 lines
+### TAGS: [CRT, SECURITY, GS, SEH, GUARD, Documented-1]
+### Overview: "/GS buffer security check handler for SEH (Structured Exception Handling). Calls __GSHandlerCheckCommon for security cookie verification. Then checks if the exception flags indicate a collided unwind (bit 0x66 mask) and conditionally calls __C_specific_handler if handler type flags match the exception severity."
+### (param_1) - "_EXCEPTION_RECORD* - Exception record with ExceptionFlags field"
+### (param_2) - "void* - Establisher frame pointer"
+### (param_3) - "_CONTEXT* - CPU context at exception point"
+### (param_4) - "_DISPATCHER_CONTEXT* - Dispatch context with function entry, image base"
+### Return: void (dispatches to __C_specific_handler or returns)
+### Special Notes: Library-matched VS 2017/2019 Release. Reads handler type flags from *(param_4+0x38) (function entry data). Uses ((param_1->ExceptionFlags & 0x66) != 0) + 1 as a computed constant to determine if handler is invoked. __GSHandlerCheckCommon handles the actual /GS cookie check before dispatch.

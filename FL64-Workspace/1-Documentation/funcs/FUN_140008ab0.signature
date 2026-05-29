@@ -1,0 +1,7 @@
+### FUN_140008ab0 | 0x140008ab0 - Size: 43
+### TAGS: [CRT, DESTRUCTOR, LOCALE, FACET, Documented-1]
+### Overview: "Locale facet destructor. Sets vtable to PTR_FUN_14005b3b8, optionally frees memory."
+### (param_1) - "Pointer to locale facet object to destroy"
+### (param_2) - "Flag: if bit 0 set, free the memory via thunk_FUN_140039c30"
+### Return: undefined8* - "Pointer to the destroyed object"
+### Special Notes: Template instantiation pattern. Part of MSVC locale facet cleanup infrastructure.

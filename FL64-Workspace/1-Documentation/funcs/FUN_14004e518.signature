@@ -1,0 +1,7 @@
+### FUN_14004e518 | 0x14004e518 - Size: 576
+### TAGS: [CRT, ARGV, COMMAND_LINE, PARSING]
+### Overview: "Command line argument vector (argv) builder - Parses a command line string into argv-style array. Iterates through argument strings, splitting on spaces (via FUN_1400563c0 for tokenization). Collects argument strings via FUN_14004e75c/FUN_14004e8e4. Allocates argv buffer + string storage via __acrt_allocate_buffer_for_argv. Copies argument strings via FUN_140037750 (wcsncpy_s-like). Frees intermediate storage via FUN_1400473d4."
+### (param_1) - "undefined8*: Pointer to command line string array (null-terminated list)"
+### (param_2) - "undefined8*: Output argv pointer (pointer to array of char*)"
+### Return: ulonglong - "0=success, 0xffffffff=allocation failure, errno code on error"
+### Special Notes: Uses __acrt_allocate_buffer_for_argv for combined argv + string allocation. Calls FUN_1400563c0 (SIMD strlen) for length calculation. _invoke_watson on string copy failure. FUN_1400473d4 for intermediate buffer cleanup.

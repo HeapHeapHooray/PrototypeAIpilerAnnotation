@@ -1,0 +1,6 @@
+### FUN_140058b49 | 0x140058b49 - Size: 29
+### TAGS: [CRT, LOCALE, CLEANUP, DESTRUCTOR]
+### Overview: "Locale/PTD cleanup dispatcher. Extracts the first int field from param_1's structure and passes it along with param_1 to FUN_140043c04, which performs per-thread data array cleanup — iterating the PTD array to match the ID, then dispatching via CFG guard to the appropriate cleanup handler."
+### (param_1: undefined8*) - "Pointer to a structure whose first field (int) is a locale/PTD identifier used for cleanup routing"
+### Return: void
+### Special Notes: FUN_140043c04 is a PTD-based dispatcher that handles 8+ locale/exception IDs (0xC000000D-0xC000008E range) with specific cleanup behaviors for each. Size in binary: 44 bytes.

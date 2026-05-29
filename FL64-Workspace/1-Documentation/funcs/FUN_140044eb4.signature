@@ -1,0 +1,6 @@
+### FUN_140044eb4 | 0x140044eb4 - Size: 29
+### TAGS: [CRT, MATH, SECURITY, COOKIE, Documented-1]
+### Overview: "Security cookie corruption check using rotation-based comparison. Computes (DAT_140072020 ^ _DAT_140074b60) rotated right by (DAT_140072020 & 0x3f) bits, then checks both directions for non-zero result. Returns true if the cookie appears corrupted."
+### Parameters: None (void)
+### Return: bool - true if cookie is corrupted (rotation comparison yields non-zero), false if cookie is intact
+### Special Notes: Uses the /GS security cookie (DAT_140072020) as a rotation key and XOR operand. Performs a double-ended rotate check to detect bit-flip corruption. Called by FUN_14004b428 (math error handler) to determine if a user math error handler is set.

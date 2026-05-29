@@ -1,0 +1,6 @@
+### __acrt_locale_initialize_time | 0x140050f0c - Size: 156
+### TAGS: [CRT, LOCALE, TIME, INIT]
+### Overview: "CRT locale time data initializer. If the locale already has time data allocated (param_1+0x150 non-zero), allocates a 0x2c0-byte __crt_lc_time_data structure via _calloc_base, calls initialize_lc_time() to populate weekday/month/AM-PM locale string tables, marks it as initialized (flag at +0x15c), and installs it via __acrt_locale_release_lc_time_reference. On failure, frees partial allocation and sets error. If time data reference already exists (param_1+0x150 == 0), releases old reference and points to default."
+### (param_1) - "__crt_locale_data* Locale data structure containing the time locale reference at +0x120 and allocation state at +0x150"
+### Return: undefined8 - 0 on success, 1 on allocation/initialization failure
+### Special Notes: Library function matched to VS 2017/2019 Release. Calls initialize_lc_time (the string table builder), __acrt_locale_release_lc_time_reference, __acrt_locale_free_time. The 0x2c0-byte structure holds all locale-specific time strings.

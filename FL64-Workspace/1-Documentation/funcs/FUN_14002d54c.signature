@@ -1,0 +1,7 @@
+### FUN_14002d54c | 0x14002d54c - Size: 7
+### TAGS: [LOCALE, FACET, CONSTRUCTOR, NARROW_STRING, Documented-1]
+### Overview: "Locale facet constructor — zeroes a 4-qword struct and calls FUN_140001da0 (narrow string copy constructor) for initialization."
+### (param_1: undefined8) - "Opaque parameter forwarded to constructor"
+### (param_2: undefined8*) - "Pointer to 32-byte uninitialized struct (facet buffer)"
+### Return: undefined8* - Pointer to the initialized facet buffer
+### Special Notes: Similar to FUN_1400218a0 and FUN_1400218cc but uses FUN_140001da0 (narrow string copy ctor). Size in binary: 44 bytes.

@@ -1,0 +1,9 @@
+# _Stoulx | 0x14002f3f4 - Size: 493
+### TAGS: [CRT, STRTOL, STRTUL, INTEGER, PARSE]
+### Overview: "Internal _Stoulx function (strtol/strtoul wrapper). Parses a byte string to unsigned long (32-bit). Whitespace skipping via isspace, optional sign (+/-) handling, base detection (0=auto from prefix via 0x/0 octal, 2-36 explicit). Uses FUN_140032610 digit lookup table for base-N conversion. Overflow detection via __doserrno ERANGE. Returns unsigned long value, updating optional end pointer."
+### (param_1) - "byte* - Input null-terminated string to parse"
+### (param_2) - "undefined8* - Optional output pointer for end-of-parse position (can be NULL)"
+### (param_3) - "uint - Requested base: 0=auto-detect from prefix, 2-36=explicit"
+### (param_4) - "undefined4* - Optional error status output address (can be NULL): 0=success, 1=overflow"
+### Return: uint - Parsed unsigned long value; 0 on no digits parsed; 0xFFFFFFFF on overflow
+### Special Notes: Twin of _Stoullx (0x14002f6d4) for 32-bit result. Uses same digit lookup table and overflow detection pattern. When param_4 is non-NULL, writes 1 on overflow (param_2 is updated to end of valid digits even on overflow). Sign is tracked only for overflow boundary; final result is cast to unsigned.
