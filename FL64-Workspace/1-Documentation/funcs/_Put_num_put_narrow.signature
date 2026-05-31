@@ -1,0 +1,10 @@
+### _Put (num_put narrow) | 0x14000ca04 - Size: 178
+### TAGS: [CRT, NUM_PUT, OSTREAMBUF, OUTPUT, NARROW, Documented-1]
+### Overview: "std::num_put<char, ostreambuf_iterator<char>>::_Put — Outputs a sequence of param_5 bytes from param_4 to an ostreambuf_iterator. If the stream buffer has space (internal count > 0 and valid pointer), writes directly by decrementing count and copying byte by byte. Otherwise dispatches through the virtual overflow method via CFG dispatch (PTR__guard_dispatch_icall). On overflow failure, sets iterator fail byte. Returns updated iterator state."
+### (this) - "num_put<char>* facet context (unused in this static-like method)"
+### (param_2: undefined8*) - "Output destination for resulting iterator state"
+### (param_3: undefined8*) - "Output ostreambuf_iterator state ([0]=stream_buf_ptr, [1]=remaining_count)"
+### (param_4: byte*) - "Source byte sequence to output"
+### (param_5: longlong) - "Length of source sequence"
+### Return: undefined8* - "Updated output iterator (copy of param_3 state)"
+### Special Notes: Library function matched to VS 2019 Release (single match). Narrow-char variant. Template twin at 0x14002caa4 (second instantiation from different TU). Wide-char counterpart is Put at 0x140020040 (money_put) and Rep at 0x140021510 (wide num_put).

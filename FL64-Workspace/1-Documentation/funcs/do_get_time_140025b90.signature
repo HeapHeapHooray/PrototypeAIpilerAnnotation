@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### do_get_time | 0x140025b90 - Size: 701
+### TAGS: [LOCALE, TIME_GET, PARSING, WIDE, TEMPLATE_TWIN, Documented-1]
+### Overview: "std::time_get<unsigned short>::do_get_time — Wide-char time parsing (HH:MM:SS). Parses a time string from a wide-character input stream using ctype<unsigned_short> facet. Extracts hour (0-23), minute (0-59), second (0-59) via FUN_14001a6a0 (numeric extraction helper). Validates colon separators between fields. Sets error flags (bit 1 = ios_base::failbit) on parse failure. Template twin of do_get_time at 0x1400258d0."
+### (param_1: undefined8) - "this pointer / locale context"
+### (param_2: longlong*) - "Output iterator (istreambuf_iterator state after parsing)"
+### (param_3: longlong*) - "Input iterator reference (updated as characters consumed)"
+### (param_4: longlong*) - "End iterator sentinel"
+### (param_5: longlong) - "ios_base reference (+0x40 = locale pointer)"
+### (param_6: uint*) - "iostate flags output (bit 0 = eofbit, bit 1 = failbit)"
+### (param_7: uint*) - "tm struct field offsets: [0]=tm_sec, [1]=tm_min, [2]=tm_hour"
+### Return: longlong* - Updated output iterator position
+### Special Notes: Template twin of do_get_time@0x1400258d0. Uses CFG dispatch (PTR__guard_dispatch_icall) for facet method calls. Calls use_facet<> for ctype access. Library-matched VS 2019 Release.
+### -- Signature Body Specification End --

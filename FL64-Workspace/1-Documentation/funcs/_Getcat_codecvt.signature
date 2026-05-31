@@ -1,0 +1,7 @@
+### _Getcat (codecvt) | 0x1400090c4 - Size: 200
+### TAGS: [CRT, LOCALE, CODECVT, FACET, GETCAT, Documented-1]
+### Overview: "std::codecvt<char,char,_Mbstatet>::_Getcat — Allocates a 0x10-byte codecvt facet via FUN_14003092c, initializes it with locale data via _Locinfo::_Locinfo, sets vtable to PTR_FUN_14005b568. Returns constant 2 (codecvt facet category flag)."
+### (param_1: facet**) - "Output facet pointer (filled only if non-NULL and initially NULL)"
+### (param_2: locale*) - "Locale object; +8 holds _Locinfo pointer; +0x28 or +0x30 holds locale name string"
+### Return: __uint64 - "Always 2 (codecvt facet category index)"
+### Special Notes: Library function matched to VS 2019 Release. The facet is 0x10 bytes: vtable at +0, integer field at +8 set to 0. _Locinfo constructed on stack (112 bytes), then released via FUN_1400024b0 on function exit. Distinct from the time_get _Getcat at 0x14002a214 which returns 5.

@@ -1,0 +1,9 @@
+-- Signature Body Specification Start --
+### Getcat | 0x140013fd0 - Size: 214 bytes
+### TAGS: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR]
+### Overview: "std::num_get<char>::_Getcat — Allocates and initializes a narrow-char num_get facet instance. Returns facet category index 4 (numeric)."
+### (param_1: longlong*) - "Output pointer for the newly allocated facet object (must be NULL on entry)"
+### (param_2: longlong) - "Locale pointer; dereferenced at +8 to get locale name string for _Locinfo construction"
+### Return: undefined8 - "Facet category index (always 4 = numeric facet)"
+### Special Notes: Template twin in the num_get<char>::_Getcat family. Part of 4+ identical MSVC CRT template instantiations at different addresses.
+### -- Signature Body Specification End --

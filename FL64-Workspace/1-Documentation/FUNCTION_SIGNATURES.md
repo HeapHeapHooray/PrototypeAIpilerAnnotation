@@ -594,7 +594,15 @@
 ## FUN_140031bd4 | 0x140031bd4
 - **Size**: 259 bytes
 - **Tags**: [CRT, EXCEPTION, FH3, SEH, Documented-1]
-- **Overview**: `__FrameHandler3::CxxCallCatchBlock` helper. Constructs an EXCEPTION_RECORD with EH code 0x19930520 and calls `RtlUnwindEx` to transfer control to a catch block during C++ exception handling.
+- **Overview**: `__FrameHandler3::CxxCallCatchBlock` (FH3 variant). Constructs an EXCEPTION_RECORD with EH code 0x19930520 and calls `RtlUnwindEx` to transfer control to a catch block during C++ exception handling. Uses FH3 data structures (_s_FuncInfo, _s_TryBlockMapEntry).
+
+## CxxCallCatchBlock | 0x14003568c
+- **Size**: 466 lines
+- **Tags**: [CRT, EXCEPTION, FH4, CATCH, UNWIND, Documented-1]
+- **Overview**: `__FrameHandler4::CxxCallCatchBlock` — MSVC 2019 catch block dispatcher for FH4 exception handling model. Transfers control to a C++ catch handler during exception unwinding. Constructs unwind context from ExceptionInformation array in the EXCEPTION_RECORD, saves/restores per-thread EH handler data (FuncInfo via FUN_140033260+0x20, HandlerMap via +0x28), creates a frame info structure via _CreateFrameInfo, resolves continuation address via _CallSettingFrame_LookupContinuationIndex. Restores saved handler state on completion.
+- **(param_1: _EXCEPTION_RECORD\*)**: "Exception record containing ExceptionInformation[] with unwind context"
+- **Return**: void\* - Continuation address (catch handler entry point or 0 on failure)
+- **Special Notes**: FH4 counterpart to FUN_140031bd4 (FH3). Uses different data structures (HandlerType4/HandlerMap4 vs _s_HandlerType). FUN_140033260() is the gateway to per-thread EH handler data. Library-matched VS 2019 Release.
 - **(param_1)**: "undefined8* Context/unwind target frame pointer"
 - **(param_2)**: "ULONG_PTR ExceptionInformation[6]"
 - **(param_3)**: "ULONG_PTR ExceptionInformation[4] target state"
@@ -1038,6 +1046,96 @@
 - **(param_2: longlong)**: "Structure with freeable pointer at offset 0xa0"
 - **Return**: void
 - **Special Notes**: The 0xa0 vs 0xf8 offsets indicate two different structure sizes being cleaned up.
+
+---
+
+# BATCH 30 — 10 Functions Documented in Architecture Section 24
+
+## FrameUnwindToEmptyState | 0x1400317a4
+- **Size**: 50 lines
+- **Tags**: [CRT, EXCEPTION, FH3, UNWIND, FRAME_HANDLER, VS2019, Documented-1]
+- **Overview**: `__FrameHandler3::FrameUnwindToEmptyState`. Core unwind primitive that unwinds a function's frame to an empty/initial state. Calls GetEstablisherFrame, FUN_140033444 (iPrologState), CatchTryBlock, and FrameUnwindToState in sequence. Invoked when an exception propagates out of a function without a matching handler.
+- **(param_1: __uint64\*)**: "Establisher frame pointer"
+- **(param_2: _xDISPATCHER_CONTEXT\*)**: "Dispatch context with image base and function entry"
+- **(param_3: _s_FuncInfo\*)**: "FH3 function info structure"
+- **Return**: void
+- **Special Notes**: Library-matched VS 2019 Release. Called from __InternalCxxFrameHandler for unwind (0x19930524) and collided unwind (0x19930522) paths.
+
+## _New_Locimp | 0x14000ec28
+- **Size**: 46 lines
+- **Tags**: [CRT, LOCALE, LOCIMP, ALLOCATOR, Documented-1]
+- **Overview**: `std::locale::_Locimp::_New_Locimp`. Allocates a 0x38-byte _Locimp object via FUN_14003092c (malloc wrapper), then copy-constructs from the source parameter. Returns the new _Locimp or NULL on allocation failure.
+- **(param_1: _Locimp\*)**: "Source _Locimp object to copy from"
+- **Return**: _Locimp* - Pointer to newly allocated and copy-constructed _Locimp, or NULL on OOM
+- **Special Notes**: The _Locimp structure holds facet references and locale configuration data. Calls _Locimp copy constructor internally.
+
+## GetEstablisherFrame | 0x14003183c
+- **Size**: 33 lines (decompiled), 201 lines (full re-decompiled)
+- **Tags**: [CRT, EXCEPTION, FH3, UNWIND, ESTABLISHER, Documented-1]
+- **Overview**: `__FrameHandler3::GetEstablisherFrame`. Iterates try block entries in _s_FuncInfo to find the one containing the current instruction pointer (iPrologState). Uses RtlLookupFunctionEntry and adjusts the establisher frame pointer for the matching try block.
+- **(param_1: __uint64\*)**: "Establisher frame pointer from the dispatcher"
+- **(param_2: _xDISPATCHER_CONTEXT\*)**: "Dispatch context (image base, control PC, function entry)"
+- **(param_3: _s_FuncInfo\*)**: "FH3 function info descriptor containing the try block map"
+- **(param_4: __uint64\*)**: "Output pointer for the resolved establisher frame"
+- **Return**: __uint64* - Returns param_4 populated with the correct establisher frame
+- **Special Notes**: Iterates try blocks in reverse order (last-to-first). Uses iPrologState from FUN_140033444.
+
+## __doserrno | 0x140039d20 (Twin Variant — User Listed Entry)
+- **Size**: 32 lines
+- **Tags**: [CRT, ERROR, ERRNO, DOS, TWIN, Documented-1]
+- **Overview**: Twin of `__doserrno` at 0x140039d00. Returns pointer to per-thread doserrno value. Gets PTD via FUN_140047cd4(), returns &PTD->doserrno at +0x24 offset. Falls back to global DAT_140072064 if PTD is NULL. Library-matched VS 2015/2017/2019 Release.
+- **(void)**: "No parameters"
+- **Return**: ulong* - Pointer to per-thread (or global) doserrno value
+- **Special Notes**: Template duplication from different CRT compilation units. Structurally identical to 0x140039d00.
+
+## uninitialize_environment_internal<wchar_t> | 0x14004487c
+- **Size**: 26 lines
+- **Tags**: [CRT, ENVIRONMENT, CLEANUP, TEMPLATE, WCHAR_T, Documented-1]
+- **Overview**: CRT environment block cleanup for wide (wchar_t) environment. If the environment pointer is not the global default (DAT_140074b20), calls free_environment<> to release the memory. Library function matched to VS 2015/2017/2019 Release.
+- **(param_1: undefined8\*)**: "Pointer to wide environment string array pointer"
+- **Return**: void
+- **Special Notes**: Twin of uninitialize_environment_internal<char> at 0x140044860. Both are 26 lines, structurally identical. Part of CRT per-thread environment teardown.
+
+## FUN_140046974 | 0x140046974
+- **Size**: 7 lines
+- **Tags**: [ACCESSOR, GLOBAL_DATA, Documented-1]
+- **Overview**: Returns the global DWORD value at DAT_140074b70. Simple global data accessor micro-function (7 bytes, 3 decompiled statements).
+- **(void)**: "No parameters"
+- **Return**: undefined4 - DWORD value from DAT_140074b70
+- **Special Notes**: Micro-function. DAT_140074b70 is in the .data section. No known callers in the documented set.
+
+## FlsAlloc | 0x140048354
+- **Size**: 7 lines
+- **Tags**: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+- **Overview**: Fiber Local Storage (FLS) allocation IAT thunk. Wraps kernel32!FlsAlloc. 7 bytes: single indirect jump through import table. Decompiler shows recursive self-call artifact.
+- **(lpCallback: PFLS_CALLBACK_FUNCTION)**: "Optional callback invoked per thread when FLS slot is freed"
+- **Return**: DWORD - FLS index on success, FLS_OUT_OF_INDEXES on failure
+- **Special Notes**: Called by __acrt_initialize_ptd to allocate the per-thread data FLS slot.
+
+## FlsFree | 0x14004835c
+- **Size**: 7 lines
+- **Tags**: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+- **Overview**: FLS deallocation IAT thunk. Wraps kernel32!FlsFree. Releases a previously allocated FLS slot. 7 bytes.
+- **(dwFlsIndex: DWORD)**: "FLS index to free (must be valid allocated index)"
+- **Return**: BOOL - Non-zero on success, zero on failure
+- **Special Notes**: Used during CRT cleanup to release the per-thread FLS slot.
+
+## FlsGetValue | 0x140048364
+- **Size**: 7 lines
+- **Tags**: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+- **Overview**: FLS value retrieval IAT thunk. Wraps kernel32!FlsGetValue. Returns per-thread data pointer for an FLS slot. 7 bytes.
+- **(dwFlsIndex: DWORD)**: "FLS index to query"
+- **Return**: PVOID - Per-thread data pointer, or NULL if no data or invalid index
+- **Special Notes**: Used by __vcrt_getptd_noexit (FUN_140047cd4) to retrieve PTD across module boundaries.
+
+## FlsSetValue | 0x14004836c
+- **Size**: 7 lines
+- **Tags**: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+- **Overview**: FLS value assignment IAT thunk. Wraps kernel32!FlsSetValue. Associates a per-thread data pointer with an FLS slot. 7 bytes.
+- **(dwFlsIndex: DWORD)**: "FLS index to write to"
+- **(lpFlsData: PVOID)**: "Per-thread data pointer to store"
+- **Return**: BOOL - Non-zero on success, zero on failure
+- **Special Notes**: Each thread has its own value per FLS slot. Foundation of __acrt_ptd infrastructure.
 
 ---
 
@@ -1852,8 +1950,8 @@ The following functions were identified but not fully reviewed. See ARCHITECTURE
 
 ## do_get_time | 0x1400258d0
 - **Size**: 701 lines
-- **Tags**: [LOCALE, TIME_GET, STRFTIME, WIDE]
-- **Overview**: `time_get::do_get_time` for wide char (unsigned short/wchar_t). Parses time from input stream in HH:MM:SS format. Extracts hours (0-23), minutes (0-59), seconds (0-59) via FUN_14001a6a0 with colon separator matching.
+- **Tags**: [LOCALE, TIME_GET, STRFTIME, WIDE, Documented-1]
+- **Overview**: `std::time_get<unsigned short>::do_get_time` for wide char (unsigned short/wchar_t). Parses time from input stream in HH:MM:SS format. Extracts hours (0-23), minutes (0-59), seconds (0-59) via FUN_14001a6a0 with colon separator matching.
 - **(param_1)**: "undefined8 Stream state context"
 - **(param_2)**: "longlong* Output iterator (filled with parsed stream position)"
 - **(param_3)**: "longlong* Input iterator (advanced during parse)"
@@ -1866,15 +1964,15 @@ The following functions were identified but not fully reviewed. See ARCHITECTURE
 
 ## do_get_time | 0x140025b90
 - **Size**: 701 lines
-- **Tags**: [LOCALE, TIME_GET, STRFTIME, WIDE]
-- **Overview**: `time_get::do_get_time` for wide char (variant 2). Twin of 0x1400258d0.
-- **Special Notes**: Structurally identical to 0x1400258d0. Different template instantiation.
+- **Tags**: [LOCALE, TIME_GET, STRFTIME, WIDE, TEMPLATE_TWIN, Documented-1]
+- **Overview**: `std::time_get<unsigned short>::do_get_time` for wide char (variant 2). Template twin of 0x1400258d0. Identical structure — parses HH:MM:SS from wide stream with hour(0-23)/minute(0-59)/second(0-59) bounds.
+- **Special Notes**: Structurally identical to 0x1400258d0. Different template instantiation from separate MSVC `<locale>` translation unit. /GS protected.
 
 ## do_get_time | 0x14002e760
 - **Size**: 677 lines
-- **Tags**: [LOCALE, TIME_GET, STRFTIME, NARROW]
-- **Overview**: `time_get::do_get_time` for narrow char (char). Narrow counterpart to the wide variants.
-- **Special Notes**: Narrow (char) variant of time_get::do_get_time.
+- **Tags**: [LOCALE, TIME_GET, STRFTIME, NARROW, Documented-1]
+- **Overview**: `std::time_get<char>::do_get_time` for narrow char (char). Narrow counterpart to the wide variants. Uses FUN_14002a6e0 for numeric extraction instead of FUN_14001a6a0. 24 lines shorter than wide variants due to simpler char processing.
+- **Special Notes**: Narrow (char) variant of time_get::do_get_time. Library-matched VS 2019 Release.
 
 ## FUN_14004f5d4 | 0x14004f5d4
 - **Size**: 701 lines
@@ -2288,14 +2386,14 @@ The following functions were identified but not fully reviewed. See ARCHITECTURE
 - **Return**: LPWSTR - Category's locale name string, NULL on failure
 - **Special Notes**: Per-category locale objects at 0x20 stride. LOCK/UNLOCK for refcounts. Calls _invoke_watson on encoding error.
 
-## _control87 | 0x140057818
+## _control87 | 0x140057818 / 0x140057820
 - **Size**: 662 lines
-- **Tags**: [CRT, FPU, CONTROL_WORD, X87, FLOATING_POINT]
-- **Overview**: `_control87` implementation. Gets/sets x87 FP control word. Translates between _control87 bit layout (MCW_EM=0x308031f, MCW_RC=0x300, MCW_PC=0x8040) and hardware FPSR. Writes via FUN_140055480.
-- **(param_1)**: "uint _NewValue New control word bits (masked by _Mask)"
-- **(param_2)**: "uint _Mask Bitmask (0x308031f: exception masks + rounding + precision)"
+- **Tags**: [CRT, FPU, CONTROL_WORD, X87, FLOATING_POINT, Documented-1]
+- **Overview**: `_control87` implementation. Gets/sets x87 FP control word. Translates between _control87 API bit layout (MCW_EM=0x308031f, MCW_RC=0x300, MCW_PC=0x8040) and hardware FPSR. The large size (662 lines) results from the bit translation between two incompatible formats — each of the 6 exception mask bits, 2 rounding control bits, and 2 precision control bits requires explicit branch-and-translate logic in both read and write directions. Checks DAT_140072be8 to gate precision control changes. Present at both 0x140057818 and 0x140057820 (alternate entry points for the same function, 8 bytes apart).
+- **(_NewValue: uint)**: "uint _NewValue New control word bits (masked by _Mask)"
+- **(_Mask: uint)**: "uint _Mask Bitmask (0x308031f: exception masks + rounding + precision)"
 - **Return**: uint - Previous control word value
-- **Special Notes**: Reads via _get_fpsr. Handles exception masks (INVALID/DEN/DIV/OVF/UNF/INEX), rounding (NEAR/DOWN/UP/TRUNC), precision (24/53/64 bit).
+- **Special Notes**: Reads via _get_fpsr. Handles exception masks (INVALID/DEN/DIV/OVF/UNF/INEX), rounding (NEAR/DOWN/UP/TRUNC), precision (24/53/64 bit). Calls FUN_140055480 to write. Library-matched VS 2019 Release.
 
 ## __InternalCxxFrameHandler<class___FrameHandler4> | 0x14003505c
 - **Size**: 659 lines
@@ -11357,3 +11455,428 @@ The smallest functions in the binary (8 bytes each, single instruction). These a
 - **Overview**: Returns the VALUE of global `DAT_140075170` directly (not a pointer). Unique among the 8-byte getters in that it loads and returns the value rather than the address.
 - **Return**: undefined8 - "Direct value of global DAT_140075170"
 - **Special Notes**: 8 bytes — single MOV instruction (load from global address). DAT_140075170 is adjacent to timezone/error globals (0x140075160-0x140075168) and likely stores another CRT state value.
+
+---
+
+# NEW TIER — 6 New do_get Variants (Documented-1) — Narrow and Wide Integer Parsing Quartets
+
+## do_get | 0x140021e50 - Size: 339 lines
+- **Tags**: [LOCALE, NUM_GET, PARSING, WIDE, UNSIGNED_SHORT, Documented-1]
+- **Overview**: `std::num_get<unsigned short>::do_get` — Wide-char numeric input parser for unsigned short. Parses a numeric value from wide-character input stream, extracts sign and digits via FUN_140019600 (narrow int num_get variant 3), converts digit string via _Stoulx, writes result as unsigned short. Sets failbit on overflow (value > 0xFFFF), zero-length input, or conversion failure. Handles leading '-' sign. /GS cookie protected.
+- **(param_1: undefined8)**: "this pointer"
+- **(param_2: longlong\*)**: "Output iterator position after reading"
+- **(param_3: longlong\*)**: "Input iterator reference (updated as chars consumed)"
+- **(param_4: longlong\*)**: "End iterator sentinel"
+- **(param_5: longlong)**: "ios_base reference (+0x40 = locale, +0x18 = fmtflags)"
+- **(param_6: uint\*)**: "iostate flags (bit 1 = failbit, bit 0 = eofbit)"
+- **(param_7: short\*)**: "Output unsigned short value"
+- **Return**: longlong\* - Updated output iterator
+- **Special Notes**: Template twin of do_get@0x140022b70 (calls FUN_140019e50 instead). Library-matched VS 2019 Release.
+
+## do_get | 0x140022b70 - Size: 339 lines
+- **Tags**: [LOCALE, NUM_GET, PARSING, WIDE, UNSIGNED_SHORT, TEMPLATE_TWIN, Documented-1]
+- **Overview**: `std::num_get<unsigned short>::do_get` — Wide-char numeric input parser for unsigned short (template twin). Structurally identical to do_get@0x140021e50 but calls FUN_140019e50 (variant 4) for digit extraction instead of FUN_140019600 (variant 3).
+- **Special Notes**: Template twin differing only in the digit extraction subroutine. Duplicate from separate MSVC `<locale>` TU.
+
+## do_get | 0x14000ceac - Size: 289 lines
+- **Tags**: [LOCALE, NUM_GET, PARSING, NARROW, LONG, Documented-1]
+- **Overview**: `std::num_get<char>::do_get` — Narrow-char numeric input parser for long int. Calls FUN_14000b5c0 for digit extraction and base detection (hex/octal/decimal), then _Stolx for string-to-long conversion. Sets failbit on zero-length input or conversion failure. First of four narrow num_get::do_get variants differing only in output type.
+- **(this: num_get<char,...>\*)**: "This pointer to the num_get facet"
+- **(param_2: undefined8\*)**: "Output iterator position after parsing"
+- **(param_3: istreambuf_iterator<char,...>\*)**: "Input stream iterator"
+- **(param_4: istreambuf_iterator<char,...>\*)**: "End-of-stream sentinel"
+- **(param_5: longlong)**: "ios_base reference (+0x40 = locale, +0x18 = fmtflags)"
+- **(param_6: uint\*)**: "iostate flags (bit 0 = eofbit, bit 1 = failbit)"
+- **(param_7: uint\*)**: "Output long value (stored as uint in decompilation)"
+- **Return**: undefined8\* - Updated output iterator
+- **Special Notes**: First of narrow quartet. Library-matched VS 2019 Release. /GS protected.
+
+## do_get | 0x14000cfd0 - Size: 289 lines
+- **Tags**: [LOCALE, NUM_GET, PARSING, NARROW, UNSIGNED_LONG, Documented-1]
+- **Overview**: `std::num_get<char>::do_get` — Narrow-char numeric input parser for unsigned long. Calls FUN_14000b5c0 then _Stoulx. Second of four narrow num_get::do_get variants.
+- **Special Notes**: Structurally identical to do_get@0x14000ceac but unsigned. Part of narrow quartet.
+
+## do_get | 0x14000d4b4 - Size: 289 lines
+- **Tags**: [LOCALE, NUM_GET, PARSING, NARROW, INT64, Documented-1]
+- **Overview**: `std::num_get<char>::do_get` — Narrow-char numeric input parser for signed __int64. Calls FUN_14000b5c0 then _Stollx. Third of four narrow num_get::do_get variants.
+- **(param_7: ulonglong\*)**: "Output __int64 value"
+- **Special Notes**: Third of the narrow quartet. Uses _Stollx for signed 64-bit conversion.
+
+## do_get | 0x14000d5d8 - Size: 289 lines
+- **Tags**: [LOCALE, NUM_GET, PARSING, NARROW, UINT64, Documented-1]
+- **Overview**: `std::num_get<char>::do_get` — Narrow-char numeric input parser for unsigned __int64. Calls FUN_14000b5c0 then _Stoullx. Final member of the narrow num_get::do_get quartet.
+- **Special Notes**: Completes narrow quartet: long (_Stolx), unsigned long (_Stoulx), __int64 (_Stollx), unsigned __int64 (_Stoullx). All /GS protected.
+
+---
+
+## Getcat | 0x14002a2fc (NEW)
+- **Size**: 240 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_get<unsigned_short>::_Getcat` — Allocates and initializes a wide-char num_get facet instance. Allocates 0x10-byte facet via FUN_14003092c (malloc), constructs _Locinfo from locale parameter, sets vtable to PTR_FUN_14005b448, stores facet in *param_1. Returns facet category index 4 (numeric facet).
+- **(param_1: longlong*)**: "Output pointer for the newly allocated facet object (must be NULL on entry)"
+- **(param_2: longlong)**: "Locale pointer; dereferenced at +8 to get locale name string for _Locinfo construction"
+- **Return**: undefined8 - "Facet category index (always 4 = numeric facet)"
+- **Special Notes**: Returns 0 if param_1 is NULL or already non-null (lazy singleton pattern). Largest Getcat variant (240 bytes). Library-matched VS 2019 Release.
+
+## Getcat | 0x1400147b0 (NEW)
+- **Size**: 229 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_get<char>::_Getcat` — Narrow-char num_get facet allocator. Template twin of 0x140014898. Allocates 0x10-byte facet via malloc, sets vtable to PTR_FUN_14005b448, returns 4.
+- **Special Notes**: One of 5 num_get<char>::_Getcat template instantiations at different addresses. Identical decompilation to 0x140014898, 0x140013fd0, 0x1400140a8.
+
+## Getcat | 0x140014898 (NEW)
+- **Size**: 229 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_get<char>::_Getcat` — Template twin of 0x1400147b0 from a different MSVC `<locale>` translation unit. Identical structure: allocate 0x10-byte facet, set vtable, return 4.
+- **Special Notes**: Template duplication pattern — identical decompilation to 0x1400147b0, 0x140013fd0, 0x1400140a8.
+
+## Getcat | 0x140013fd0 (NEW)
+- **Size**: 214 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_get<char>::_Getcat` — Narrow-char num_get facet allocator. Fourth num_get<char>::_Getcat template instantiation. Identical logic: NULL guard, malloc(0x10), _Locinfo init, vtable set, return 4.
+- **Special Notes**: One of 4+ identical MSVC CRT template instantiations for num_get<char>::_Getcat.
+
+## Getcat | 0x1400140a8 (NEW)
+- **Size**: 214 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_get<char>::_Getcat` — Template twin of 0x140013fd0 from a different MSVC translation unit. Identical logic.
+- **Special Notes**: Fifth num_get<char>::_Getcat template instantiation. Completes the num_get<char> set.
+
+## Getcat | 0x140014180 (NEW)
+- **Size**: 214 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_PUT, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_put<char>::_Getcat` — Allocates and initializes a narrow-char num_put facet instance. Functionally identical to num_get::_Getcat but instantiated for num_put<char>.
+- **Special Notes**: Template twin of Getcat at 0x140014258, 0x14002a064, 0x14002a13c.
+
+## Getcat | 0x140014258 (NEW)
+- **Size**: 214 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_PUT, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_put<char>::_Getcat` — Template twin of 0x140014180 from a different translation unit. Identical structure.
+- **Special Notes**: Second num_put<char>::_Getcat template instantiation.
+
+## Getcat | 0x14002a064 (NEW)
+- **Size**: 214 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_PUT, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_put<char>::_Getcat` — Third num_put<char>::_Getcat template instantiation. Same NULL guard, malloc(0x10), _Locinfo init, vtable set, return 4 pattern.
+- **Special Notes**: Third member of the num_put<char>::_Getcat triplet.
+
+## Getcat | 0x14002a13c (NEW)
+- **Size**: 214 bytes
+- **Tags**: [CRT, LOCALE, FACET, NUM_PUT, ALLOCATOR, Documented-1]
+- **Overview**: `std::num_put<char>::_Getcat` — Fourth num_put<char>::_Getcat template instantiation. Ninth and final Getcat instance in the binary: 5 num_get + 4 num_put.
+- **Special Notes**: Completes the Getcat family. See ARCHITECTURE.md §26 and QUESTIONS.md Q86 for template duplication analysis.
+
+# SIGNATURES_INDEX (UPDATED — Getcat Family)
+- Getcat | 0x14002a2fc (240 bytes) — `num_get<unsigned_short>::_Getcat` (wide)
+- Getcat | 0x1400147b0 (229 bytes) — `num_get<char>::_Getcat` (narrow, #1)
+- Getcat | 0x140014898 (229 bytes) — `num_get<char>::_Getcat` (narrow, #2)
+- Getcat | 0x140013fd0 (214 bytes) — `num_get<char>::_Getcat` (narrow, #3)
+- Getcat | 0x1400140a8 (214 bytes) — `num_get<char>::_Getcat` (narrow, #4)
+- Getcat | 0x140014180 (214 bytes) — `num_put<char>::_Getcat` (narrow, #1)
+- Getcat | 0x140014258 (214 bytes) — `num_put<char>::_Getcat` (narrow, #2)
+- Getcat | 0x14002a064 (214 bytes) — `num_put<char>::_Getcat` (narrow, #3)
+- Getcat | 0x14002a13c (214 bytes) — `num_put<char>::_Getcat` (narrow, #4)
+- _Init | 0x14000be38 — `std::numpunct<char>::_Init` (already documented)
+- _Init | 0x14000be38 (vs user-specified 0x14000ea2c) — note: decompilation found _Init at 0x14000be38, not 0x14000ea2c as initially listed
+
+---
+
+# NEWLY DOCUMENTED — Tier 10 Functions (127–200 lines) — Stream Output, Locale Management, Code Page Resolution
+
+## _Getcat (codecvt) | 0x1400090c4
+- **Size**: 200 lines
+- **Tags**: [CRT, LOCALE, CODECVT, FACET, GETCAT, Documented-1]
+- **Overview**: `std::codecvt<char,char,_Mbstatet>::_Getcat` — Allocates a 0x10-byte codecvt facet via FUN_14003092c, initializes locale data via `_Locinfo::_Locinfo`, sets vtable to PTR_FUN_14005b568. Returns constant 2 (codecvt facet category flag). Distinct from the time_get _Getcat at 0x14002a214 (returns 5) and num_get/num_put _Getcat variants (return 4).
+- **(param_1: facet**)**: "Output facet pointer (filled only if non-NULL and initially NULL)"
+- **(param_2: locale*)**: "Locale object; +8 holds _Locinfo pointer; +0x28 or +0x30 holds locale name string"
+- **Return**: __uint64 - "Always 2 (codecvt facet category index)"
+- **Special Notes**: Library function matched to VS 2019 Release. Facet structure: vtable at +0, integer field at +8 set to 0. _Locinfo constructed on stack (112 bytes), then released via FUN_1400024b0.
+
+## Put | 0x140020040
+- **Size**: 184 lines
+- **Tags**: [CRT, LOCALE, MONEY_PUT, OUTPUT, STREAM, Documented-1]
+- **Overview**: `std::money_put<unsigned_short, ostreambuf_iterator<unsigned_short>>::_Put` — Writes a sequence of param_4 wide characters from param_3 to an ostreambuf_iterator. Handles buffer overflow by setting fail byte (1) on the iterator. Uses CFG dispatch via PTR__guard_dispatch_icall when the stream buffer's put area is exhausted.
+- **(param_1: undefined8*)**: "Output destination for resulting iterator state"
+- **(param_2: undefined8*)**: "Stream buffer iterator state ([0]=stream_ptr, [1]=sbuf_ptr with remaining count)"
+- **(param_3: short*)**: "Input wide character string to output"
+- **(param_4: longlong)**: "Number of wide characters to output"
+- **Return**: undefined8* - "Copy of the output iterator after writing all characters"
+- **Special Notes**: Library function matched to VS 2019 Release. Narrow counterpart at 0x14000ca04 (num_put::_Put for char). wchar_t variant of the generic _Put pattern.
+
+## _Put | 0x14000ca04
+- **Size**: 178 lines
+- **Tags**: [CRT, NUM_PUT, OSTREAMBUF, OUTPUT, NARROW, Documented-1]
+- **Overview**: `std::num_put<char, ostreambuf_iterator<char>>::_Put` — Writes param_5 bytes from param_4 to an ostreambuf_iterator. If stream buffer has space, writes directly by decrementing the count and copying byte by byte. Otherwise dispatches through virtual overflow via CFG dispatch. Template twin at 0x14002caa4 from a different MSVC translation unit.
+- **(this)**: "num_put<char>* facet context"
+- **(param_2: undefined8*)**: "Output destination for resulting iterator state"
+- **(param_3: undefined8*)**: "Output ostreambuf_iterator ([0]=stream_buf_ptr, [1]=remaining_count)"
+- **(param_4: byte*)**: "Source byte sequence to output"
+- **(param_5: longlong)**: "Length of source sequence"
+- **Return**: undefined8* - "Updated output iterator"
+- **Special Notes**: Library function matched to VS 2019 Release. Wide counterpart is Put at 0x140020040 (money_put) and _Rep at 0x140021510 (wide num_put).
+
+## ProcessCodePage | 0x140051ae0
+- **Size**: 174 lines
+- **Tags**: [CRT, LOCALE, CODEPAGE, Documented-1]
+- **Overview**: Resolves a code page name string to a numeric code page identifier. Handles 'ACP' (LOCALE_IDEFAULTANSICODEPAGE via FUN_140048434), 'UTF-8'/'utf8' (returns 0xfde9 = 65001 = CP_UTF8), 'OCP' (OEM code page). For arbitrary names, delegates to FUN_140047164 for numeric parsing.
+- **(param_1: wchar_t*)**: "Code page name string (e.g., L\"ACP\", L\"UTF-8\", L\"1252\")"
+- **(param_2: longlong)**: "Pointer to locale structure (base + 600 = locale info buffer for GetLocaleInfoW)"
+- **(param_3: undefined8)**: "Additional parameter forwarded to FUN_140047164"
+- **(param_4: undefined4)**: "Additional parameter forwarded to FUN_140047164"
+- **Return**: uint - "Numeric code page ID (0 on failure, 0xfde9 for UTF-8, or resolved CP number)"
+- **Special Notes**: Library-matched VS 2019 Release. Uses `_wcsicmp` for case-insensitive UTF-8 comparison. The 0xfde9 constant is CP_UTF8 (65001).
+
+## _Rep | 0x14000cab8
+- **Size**: 170 lines
+- **Tags**: [LOCALE, NUM_PUT, REPEAT, OUTPUT, NARROW, Documented-1]
+- **Overview**: `std::num_put<char>::_Rep` — Repeats a single narrow character (param_4) param_5 times into an ostreambuf_iterator. Used for fill/padding in num_put formatting to meet field width requirements. Uses the same CFG dispatch pattern as _Put: writes directly if buffer has space, else delegates to virtual overflow.
+- **(this)**: "num_put<char>* facet context"
+- **(param_2: undefined8*)**: "Output destination for iterator result"
+- **(param_3: undefined8*)**: "Output ostreambuf_iterator ([0]=stream, [1]=sbuf with count)"
+- **(param_4: byte)**: "Fill character to repeat"
+- **(param_5: longlong)**: "Repeat count"
+- **Return**: undefined8* - "Updated copy of the output iterator"
+- **Special Notes**: Single library match (VS 2019). Narrow-char twin of _Rep at 0x140021510 (wide num_put). Structurally identical to _Put at 0x14000ca04 but writes same character N times.
+
+## do_put | 0x14000e0f8
+- **Size**: 160 lines
+- **Tags**: [CRT, LOCALE, NUM_PUT, VIRTUAL, OUTPUT, Documented-1]
+- **Overview**: `std::num_put<char, ostreambuf_iterator<char>>::do_put` — Virtual entry point for narrow numeric formatting. Calls FUN_140001110 (printf-style formatter) to convert param_6 into a 64-byte stack buffer using format string at 0x14005b5b8, then calls FUN_14000bf18 to write the formatted buffer to the ostreambuf_iterator. GS cookie protected.
+- **(this)**: "num_put<char>* facet object"
+- **(param_2: undefined8)**: "Output iterator result destination"
+- **(param_3: undefined8*)**: "Input ostreambuf_iterator state"
+- **(param_4: longlong)**: "ios_base& formatting flags/state"
+- **(param_5: char)**: "Fill character"
+- **(param_6: undefined8)**: "The numeric value to format (void const* pointing to the number)"
+- **Return**: undefined8 - "Output iterator after writing the formatted value"
+- **Special Notes**: Library function matched to VS 2019 Release. Uses FUN_140001110 as printf-style formatter. Stack buffer is 64 bytes (local_78). GS protected via `__security_check_cookie`. Primary entry point into the num_put facet hierarchy.
+
+## parse_floating_point<float> | 0x14003a1ec / 0x14003a28c
+- **Size**: 158 lines
+- **Tags**: [CRT, STRTOD, FLOAT, PARSE, TEMPLATE, Documented-1]
+- **Overview**: `__crt_strtox::parse_floating_point<float>` — Two instantiations: char source (0x14003a1ec) and wchar_t source (0x14003a28c). Validates parameters (null check, sets errno=EINVAL), calls FUN_14003a32c (hex float / general float parser) to produce a floating_point_string, then calls `parse_floating_point_write_result<float>` for final conversion.
+- **(param_1: _locale_t)**: "Locale context for digit classification and decimal point"
+- **(param_2: c_string_character_source<char/wchar_t>*)**: "Character source with position tracking (updated in-place)"
+- **(param_3: float*)**: "Output buffer for parsed float value"
+- **Return**: SLD_STATUS - "0=success, 1=parameter error (EINVAL)"
+- **Special Notes**: Template instantiation for float. 784-byte floating_point_string on stack. GS protected. Library-matched to VS 2017 and VS 2019 Release.
+
+## _Getvals<unsigned_short> | 0x14000fc84
+- **Size**: 140 lines
+- **Tags**: [LOCALE, MONEY_PUNCT, FACET, INIT, WIDE, Documented-1]
+- **Overview**: `std::_Mpunct<unsigned_short>::_Getvals` — Initializes wide-char monetary punctuation facet from an lconv struct. Reads currency_symbol (or int_curr_symbol based on param_1 flag), positive_sign, negative_sign, mon_decimal_point, mon_thousands_sep. Converts narrow strings to wchar_t via FUN_14001006c and _Mbrtowc.
+- **(this: _Mpunct<unsigned_short>*)**: "Moneypunct facet to populate"
+- **(param_1: ushort)**: "0=local currency symbol, non-0=international currency symbol"
+- **(param_2: lconv*)**: "localeconv data with monetary formatting fields"
+- **Return**: void
+- **Special Notes**: Library Function - Single Match, VS 2019 Release. Stores at this+0x20 (currency), +0x28 (positive_sign), +0x30 (negative_sign). Decimal point at this+0x18, thousands sep at this+0x1a. _Cvtvec at this+0x48.
+
+## _Locimp (copy ctor) | 0x14000e88c
+- **Size**: 134 lines
+- **Tags**: [CRT, LOCALE, LOCIMP, COPY_CTOR, Documented-1]
+- **Overview**: `std::locale::_Locimp` copy constructor. Deep copies a _Locimp locale implementation. Sets refcount to 1, vtable to PTR__scalar_deleting_destructor__14005b648. Copies locale name pointer and category flags from source. Copies facet array via FUN_1400036e0. Calls `_Locimp_ctor` for full facet-by-facet deep copy. Handles both embedded (param_1+0x28 NULL => inline at param_1+0x30) and heap-allocated facet arrays.
+- **(this: _Locimp*)**: "Destination locale implementation object being constructed"
+- **(param_1: _Locimp*)**: "Source locale implementation to copy from"
+- **Return**: _Locimp* - "Pointer to the constructed object (this)"
+- **Special Notes**: Library-matched VS 2019 Release. Vtable: PTR_FUN_14005b648. Fields: +8=refcount(1), +0x10=0, +0x18=locale_name_ptr, +0x20=category_flags, +0x24=name_len, +0x28=facet_array_ptr, +0x30=facet_count/inline_array. Distinct from the full _Locimp constructor at 0x14001e604.
+
+## TranslateName | 0x140051c10
+- **Size**: 127 lines
+- **Tags**: [CRT, LOCALE, NAME, BINARY_SEARCH, Documented-1]
+- **Overview**: CRT locale name translation via binary search on a sorted table of 0x10-byte entries (wchar_t* name + wchar_t* result pairs). Uses `_wcsicmp` for case-insensitive comparison. On match, updates param_3 to point to the translated name at param_1 + 8 + index*0x10. Returns true if found, false otherwise. O(log n), standard binary search.
+- **(param_1: longlong)**: "Base of sorted name table (entries = {wchar_t* name, wchar_t* result}, 0x10 bytes each)"
+- **(param_2: int)**: "Number of entries in the table (must be >= 0)"
+- **(param_3: longlong*)**: "Input: pointer to source name pointer; Output: updated to translated name pointer on match"
+- **Return**: bool - "true if found (param_3 updated), false if not found"
+- **Special Notes**: Library function matched to VS 2019 Release. Part of locale name normalization infrastructure. Uses `_wcsicmp` (case-insensitive wide string compare). Single match in Ghidra library function database.
+
+---
+
+## SIGNATURES_INDEX (UPDATED — 2025-05-29 Batch)
+- _Getcat (codecvt) | 0x1400090c4 — codecvt<char,char,_Mbstatet>::_Getcat (returns 2)
+- Put | 0x140020040 — money_put<unsigned_short>::_Put (stream output)
+- _Put | 0x14000ca04 — num_put<char>::_Put (narrow stream output)
+- ProcessCodePage | 0x140051ae0 — Code page name to numeric ID resolution
+- _Rep | 0x14000cab8 — num_put<char>::_Rep (repeat char for padding)
+- do_put | 0x14000e0f8 — num_put<char>::do_put (virtual numeric formatting entry)
+- parse_floating_point<float> | 0x14003a1ec/0x14003a28c — float parsing from char/wchar_t source
+- _Getvals<unsigned_short> | 0x14000fc84 — moneypunct<unsigned_short> initializer
+- _Locimp (copy ctor) | 0x14000e88c — _Locimp copy constructor
+- TranslateName | 0x140051c10 — Binary search locale name translation
+
+---
+
+# TIER 38 — 10 Functions (66–103 lines) — Locale/Thread Management, Ctype, Collate (Documented-1 Batch)
+
+## replace_current_thread_locale_nolock | 0x140047af4
+- **Size**: 103 lines
+- **Tags**: [CRT, LOCALE, THREAD, PTD, MANAGEMENT, Documented-1]
+- **Overview**: Replaces per-thread locale data pointer in __acrt_ptd+0x90. Releases old locale ref, frees if not global/default and refcount=0. Assigns new locale, adds ref if non-NULL.
+- **(param_1: __acrt_ptd*)**: "Per-thread data, locale ptr at +0x90"
+- **(param_2: __crt_locale_data*)**: "New locale data pointer (may be NULL)"
+- **Return**: void
+- **Special Notes**: Library-matched VS 2015/2017/2019. Caller must hold lock. References DAT_140074d18 and PTR_DAT_140072150.
+
+## FUN_140037650 | 0x140037650
+- **Size**: 102 lines
+- **Tags**: [CRT, THREAD, PTD, LAZY_INIT, Documented-1]
+- **Overview**: Per-thread data (PTD) lazy initializer. If *param_1 is NULL, saves GetLastError, calls FUN_140047d9c to create PTD, stores result, restores last error. Falls to FUN_1400437f4 on OOM.
+- **(param_1: longlong*)**: "Output PTD: [0]=ptd_ptr, [1]=error_context, [2]=init_flag (byte)"
+- **Return**: longlong - PTD pointer (non-NULL)
+- **Special Notes**: Saves/restores GetLastError(). FUN_1400437f4 is noreturn fatal error.
+
+## FUN_1400074b0 | 0x1400074b0
+- **Size**: 101 lines
+- **Tags**: [CRT, STRING, WIDE, DESTRUCTOR, SSO, CLEANUP, Documented-1]
+- **Overview**: Wide string SSO destructor. If capacity > 7 (heap-allocated), validates sentinel for >=0x1000 allocs, frees via thunk_FUN_140039c30. Resets to empty SSO.
+- **(param_1: undefined8*)**: "Wide SSO buffer: [0]=data_ptr, [2]=size, [3]=capacity"
+- **Return**: void
+- **Special Notes**: Wide counterpart to FUN_1400017a0. Sentinel uses aligned+0x27 overhead pattern.
+
+## _malloc_base | 0x140047410
+- **Size**: 94 lines
+- **Tags**: [CRT, MEMORY, HEAP, ALLOCATOR, Documented-1]
+- **Overview**: Base heap allocator via HeapAlloc(DAT_1400752c0, 0, size). On failure, checks new_handler retry. Sets errno=0xc on persistent failure. Size 0→1.
+- **(param_1: ulonglong)**: "Allocation size (0 treated as 1)"
+- **Return**: LPVOID - Allocated pointer or NULL
+- **Special Notes**: Actual Ghidra address: 0x140039c44. Uses process heap handle.
+
+## `scalar_deleting_destructor' | 0x14000e990
+- **Size**: 92 lines
+- **Tags**: [CRT, CTYPE, DESTRUCTOR, FACET, CLEANUP, Documented-1]
+- **Overview**: std::ctype<char>::`scalar deleting destructor`. Frees internal ctype buffers at this+0x18 and this+0x28 based on refcount. Optionally deallocates object.
+- **(this: ctype<char>*)**: "ctype<char>* facet to destroy"
+- **(param_1: uint)**: "Bit 0 = operator delete this"
+- **Return**: void* - pointer to destroyed object
+- **Special Notes**: Library-matched VS 2015/2017/2019. Ghidra address: 0x140008adc.
+
+## do_tolower | 0x140028904
+- **Size**: 72 lines
+- **Tags**: [CRT, CTYPE, LOCALE, TOLOWER, CASE_CONVERT, Documented-1]
+- **Overview**: std::ctype<char>::do_tolower. Iterates [param_1, param_2) converting each char to lowercase via _Tolower().
+- **(param_1: char*)**: "Start of character range"
+- **(param_2: char*)**: "End of character range (exclusive)"
+- **Return**: char* - pointer past last processed character
+- **Special Notes**: Template twin of existing entry at 0x14000e61c. Library-matched VS 2019.
+
+## do_toupper | 0x14002895c
+- **Size**: 72 lines
+- **Tags**: [CRT, CTYPE, LOCALE, TOUPPER, CASE_CONVERT, Documented-1]
+- **Overview**: std::ctype<char>::do_toupper. Iterates [param_1, param_2) converting each char to uppercase via _Toupper().
+- **(param_1: char*)**: "Start of character range"
+- **(param_2: char*)**: "End of character range (exclusive)"
+- **Return**: char* - pointer past last processed character
+- **Special Notes**: Template twin of existing entry at 0x14000e674. Library-matched VS 2019.
+
+## do_widen | 0x140028d8c
+- **Size**: 71 lines
+- **Tags**: [CRT, CTYPE, LOCALE, WIDEN, RANGE, CONVERSION, Documented-1]
+- **Overview**: std::ctype<unsigned_short>::do_widen (range overload). Converts [param_1, param_2) narrow chars to unsigned short via _Mbrtowc with _Cvtvec at this+0x30. Stores 0xFFFF on failure.
+- **(param_1: char*)**: "Start of narrow char range"
+- **(param_2: char*)**: "End of narrow char range"
+- **(param_3: ushort*)**: "Output buffer for widened values"
+- **Return**: char* - pointer past last consumed input char
+- **Special Notes**: Template twin of existing entry at 0x140028d14. Library-matched VS 2019.
+
+## do_widen | 0x140028c58
+- **Size**: 68 lines
+- **Tags**: [CRT, CTYPE, LOCALE, WIDEN, SINGLE_CHAR, CONVERSION, Documented-1]
+- **Overview**: std::ctype<unsigned_short>::do_widen(char) const — Single-char overload. Converts a narrow char to unsigned short via _Mbrtowc with _Cvtvec at this+0x30.
+- **(this: ctype<unsigned_short>*)**: "ctype facet with _Cvtvec at +0x30"
+- **(param_1: char)**: "Narrow character to widen"
+- **Return**: ushort - widened value (0xFFFF on failure)
+- **Special Notes**: Single-char overload. Range overload twin at 0x140028d8c.
+
+## do_compare | 0x1400217e4
+- **Size**: 66 lines
+- **Tags**: [CRT, LOCALE, COLLATE, COMPARE, TEMPLATE_TWIN, Documented-1]
+- **Overview**: std::collate<unsigned_short>::do_compare. Compares two wide char ranges via thunk_FUN_140010016. Returns -1/0/1.
+- **(param_2: ushort*)**: "First wide string low bound"
+- **(param_3: ushort*)**: "First wide string high bound"
+- **(param_4: ushort*)**: "Second wide string low bound"
+- **(param_5: ushort*)**: "Second wide string high bound"
+- **Return**: ulonglong - 0 equal, 1 first>second, 0xFFFFFFFF first<second
+- **Special Notes**: Twin of do_compare at 0x1400217a0. Third twin at 0x14002d508.
+
+---
+
+# BATCH 41 — 8 Micro-Functions (2–7 lines) — Flush, CFG Dispatch, IAT Thunks, Constant Returns
+
+### -- Signature Body Specification Start --
+### common_flush_all | 0x140049d80 - Size: 7
+### TAGS: [CRT, STDIO, FLUSH, SHUTDOWN]
+### Overview: "Flushes all open stdio output streams. When param_1 is true, performs a buffer flush; when false, just enumerates streams without flushing. Returns count of streams that reported errors during flush."
+### (param_1: bool) - "true = perform actual flush on each stream, false = enumerate only"
+### Return: int - "Number of streams that reported errors during flush (0 = all clean)"
+### Special Notes: Library-matched VS 2017/2019 Release. Delegates to FUN_140049ca0 for per-stream flush logic. Part of the CRT shutdown pipeline called by __acrt_uninitialize_stdio.
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### GetStringTypeW | 0x1400554c0 - Size: 4
+### TAGS: [WINDOWS_API, FORWARDER, STRING, UNICODE, CLASSIFICATION]
+### Overview: "Unicode string character type classification forwarder. Wraps kernel32!GetStringTypeW. Retrieves type flags for each character in a Unicode string (digit, letter, punctuation, etc.)."
+### (dwInfoType: DWORD) - "Type classification request: CT_CTYPE1 (1) for general category, CT_CTYPE2 (2) for bidirectional layout, CT_CTYPE3 (3) for text processing."
+### (lpSrcStr: LPCWSTR) - "Input Unicode (UTF-16LE) string to classify."
+### (cchSrc: int) - "Character count. If -1, string is null-terminated and length is computed automatically."
+### (lpCharType: LPWORD) - "Output buffer receiving one WORD per input character with classification flags."
+### Return: BOOL - Non-zero (TRUE) on success, zero (FALSE) on failure.
+### Special Notes: IAT thunk (7 bytes) to kernel32.GetStringTypeW. "Could not recover jumptable" warning is normal for IAT trampolines.
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### FUN_1400025b0 | 0x1400025b0 - Size: 2
+### TAGS: [UTILITY, CONSTANT, BOOLEAN]
+### Overview: "Returns the constant value 1. Trivial accessor that always returns a non-zero (TRUE) boolean value."
+### (void) - "No parameters"
+### Return: undefined8 - Always returns 1
+### Special Notes: Micro-function (2 decompiled lines, 6 bytes). Template instantiation or non-inlined accessor from MSVC CRT. Address 0x1400025b0 falls within the static initializer / string utility range (0x140001000-0x140003000).
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### FUN_14003147c | 0x14003147c - Size: 2
+### TAGS: [UTILITY, CONSTANT, FLAG, CTYPE]
+### Overview: "Returns the constant value 0x4000. This value corresponds to bit 14 of a bitmask, which in the MSVC CRT's ctype classification scheme represents the _HEX (hexadecimal digit) flag."
+### (void) - "No parameters"
+### Return: undefined8 - Always returns 0x4000
+### Special Notes: Micro-function (2 decompiled lines, 6 bytes). Matches MSVC ctype flag _HEX (CT_HEX = 0x4000). Used during locale/ctype table initialization.
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### _guard_dispatch_icall | 0x140057f20 - Size: 6
+### TAGS: [CFG, SECURITY, GUARD, DISPATCH]
+### Overview: "Control Flow Guard (CFG) indirect call dispatcher. Validates indirect call targets against CFG before dispatching. Decompiler note: 'This is an inlined function'."
+### (UNRECOVERED_JUMPTABLE: code *) - "CFG-validated function pointer to dispatch to"
+### Return: void - Dispatches to the function pointer (does not return to caller)
+### Special Notes: Confirms FL64.exe was compiled with /guard:cf. A second instance exists at 0x140057f00 (size 2).
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### _guard_dispatch_icall | 0x140057f00 - Size: 2
+### TAGS: [CFG, SECURITY, GUARD, DISPATCH, DUPLICATE]
+### Overview: "Control Flow Guard (CFG) indirect call dispatcher (duplicate instance). Identical in function to the primary instance at 0x140057f20."
+### (UNRECOVERED_JUMPTABLE: code *) - "CFG-validated function pointer to dispatch to"
+### Return: void - Dispatches to the function pointer
+### Special Notes: Duplicate thunk of the CFG dispatcher at a different address. Size difference (2 vs 6 lines) is a decompilation artifact.
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### FUN_1400da38d | 0x1400da38d - Size: 3
+### TAGS: [FLAG, CARRY, STATUS, APPLICATION]
+### Overview: "Stores the processor carry flag (CF) into a status byte at offset 0x57 of a structure pointed to by register R9. Captures the carry result of a preceding arithmetic or comparison operation."
+### (in_R9: longlong) - "Pointer to a structure with a status/flag field at offset +0x57"
+### (in_CF: undefined1) - "Carry flag value (1 if borrow/carry occurred, 0 otherwise)"
+### Return: void
+### Special Notes: Micro-function (3 decompiled lines, 6 bytes). Located in the application-level address range (0x1400da38d, above 0x1400a0000), suggesting FL Studio application logic rather than CRT code.
+### -- Signature Body Specification End --
+
+### -- Signature Body Specification Start --
+### thunk_FUN_140039c30 | 0x140030968 / 0x140030fc0 - Size: 2
+### TAGS: [THUNK, CRT, MEMORY, FREE, DEALLOCATION]
+### Overview: "Thunk to FUN_140039c30 — memory deallocation wrapper. Delegates to FUN_1400473d4 (_free_base), the CRT base heap deallocation routine."
+### (param_1: LPVOID) - "Pointer to memory block to free (may be NULL)"
+### Return: void
+### Special Notes: Two separate thunk instances exist at 0x140030968 and 0x140030fc0. Duplicate thunks arise from different compilation units.
+### -- Signature Body Specification End --
+
+# SIGNATURES_INDEX
+

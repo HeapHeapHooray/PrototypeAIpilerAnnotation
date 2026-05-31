@@ -1,6 +1,6 @@
 ### _malloc_base | 0x140047410 - Size: 94
 ### TAGS: [CRT, MEMORY, HEAP, ALLOCATOR, Documented-1]
-### Overview: "MSVC CRT base heap allocation function. Calls HeapAlloc(DAT_1400752c0, 0, param_1) to allocate from the process heap. On failure, calls FUN_140046974() to check for a new_handler callback. If handler exists and returns non-zero, retries the allocation. Otherwise sets errno=0xc (ENOMEM) and returns NULL. Handles size 0 by requesting 1 byte. Rejects sizes >= 0xffffffffffffffe1 (overflow guard)."
-### (param_1: ulonglong) - "Requested allocation size in bytes (0 is treated as 1)"
-### Return: LPVOID - "Pointer to allocated memory, or NULL on persistent allocation failure"
-### Special Notes: Actual address in Ghidra is 0x140039c44, not 0x140047410 as listed in the function table. Uses DAT_1400752c0 as the process heap handle from GetProcessHeap(). The new_handler retry loop (FUN_140046974 → FUN_140043b94) allows custom OOM handlers to free memory and retry.
+### Overview: "MSVC CRT base heap allocation via HeapAlloc(DAT_1400752c0, 0, param_1). On failure, calls FUN_140046974() new_handler check. If handler retries, loops. Otherwise sets errno=0xc (ENOMEM) and returns NULL. Size 0 treated as 1. Rejects sizes >= 0xffffffffffffffe1."
+### (param_1: ulonglong) - "Requested allocation size (0 treated as 1)"
+### Return: LPVOID - "Allocated memory pointer or NULL on failure"
+### Special Notes: Actual address in Ghidra project is 0x140039c44 (not 0x140047410 as in function table). Uses DAT_1400752c0 (process heap handle). The new_handler retry loop (FUN_140046974 -> FUN_140043b94) allows custom OOM handlers to free memory and retry.

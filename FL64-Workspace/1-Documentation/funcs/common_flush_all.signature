@@ -1,6 +1,6 @@
-### common_flush_all | 0x140049d80 - Size: 93
-### TAGS: [CRT, STDIO, FLUSH, SHUTDOWN, Documented-1]
-### Overview: "Flushes all open stdio output streams. When param_1 is true, performs a flush (clears buffers); when false, leaves buffers intact. Returns the number of streams that reported errors during flush."
-### (param_1: bool) - "true = flush all streams, false = leave buffers but still enumerate"
-### Return: int - "Number of streams with flush errors (0 = success)"
+### common_flush_all | 0x140049d80 - Size: 7
+### TAGS: [CRT, STDIO, FLUSH, SHUTDOWN]
+### Overview: "Flushes all open stdio output streams. When param_1 is true, performs a buffer flush; when false, just enumerates streams without flushing. Returns count of streams that reported errors during flush."
+### (param_1: bool) - "true = perform actual flush on each stream, false = enumerate only"
+### Return: int - "Number of streams that reported errors during flush (0 = all clean)"
 ### Special Notes: Library-matched VS 2017/2019 Release. Delegates to FUN_140049ca0 for per-stream flush logic. Part of the CRT shutdown pipeline called by __acrt_uninitialize_stdio.

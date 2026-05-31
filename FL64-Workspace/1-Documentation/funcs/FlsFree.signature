@@ -1,9 +1,6 @@
-# FUNCTION_SIGNATURE: FlsFree | 0x14004835c
-## -- Signature Body Specification Start --
-## <FlsFree | 0x14004835c> - Size: 4 lines
-## TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
-## Overview: "Fiber Local Storage (FLS) deallocation forwarder. Wraps kernel32!FlsFree. Releases a previously allocated FLS slot."
+### <FlsFree | 0x14004835c> - Size: 7
+### TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+### Overview: "Fiber Local Storage (FLS) deallocation forwarder. Wraps kernel32!FlsFree via IAT thunk. Releases a previously allocated FLS slot. Same decompiler artifact as FlsAlloc (recursive self-call display). 7 bytes total."
 ### (dwFlsIndex: DWORD) - "FLS index to free. Must have been allocated by FlsAlloc."
-### Return: BOOL - Non-zero (TRUE) on success, zero (FALSE) on failure. Call GetLastError for extended error info.
-### Special Notes: Forwarding function (IAT thunk) to kernel32.FlsFree. Same decompiler artifact as FlsAlloc (recursive self-call display). 7 bytes total. Used during CRT or application cleanup to release per-thread storage slots.
-## -- Signature Body Specification End --
+### Return: BOOL - Non-zero (TRUE) on success, zero (FALSE) on failure
+### Special Notes: Used during CRT or application cleanup to release per-thread storage slots. Calls through kernel32.FlsFree via IAT.

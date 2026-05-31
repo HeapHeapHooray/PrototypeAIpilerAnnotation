@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### do_get | 0x14000d4b4 - Size: 289
+### TAGS: [LOCALE, NUM_GET, PARSING, NARROW, INT64, Documented-1]
+### Overview: "std::num_get<char>::do_get — Narrow-char numeric input parser for signed __int64. Calls FUN_14000b5c0 for digit extraction, then _Stollx for string-to-int64 conversion. Sets failbit on zero-length input or conversion failure. Third of four narrow num_get::do_get variants (signed 64-bit)."
+### (this: num_get<char,...>*) - "This pointer to the num_get facet"
+### (param_2: undefined8*) - "Output iterator position after parsing"
+### (param_3: istreambuf_iterator<char,...>*) - "Input stream iterator"
+### (param_4: istreambuf_iterator<char,...>*) - "End-of-stream sentinel"
+### (param_5: longlong) - "ios_base reference (+0x40 = locale, +0x18 = fmtflags)"
+### (param_6: uint*) - "iostate flags (bit 0 = eofbit, bit 1 = failbit)"
+### (param_7: ulonglong*) - "Output __int64 value (stored as ulonglong in decompilation)"
+### Return: undefined8* - Updated output iterator
+### Special Notes: Library-matched VS 2019 Release. Third of the narrow num_get::do_get quartet. Uses _Stollx for signed 64-bit conversion. /GS cookie protected.
+### -- Signature Body Specification End --

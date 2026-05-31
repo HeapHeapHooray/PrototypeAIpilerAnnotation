@@ -1,0 +1,9 @@
+-- Signature Body Specification Start --
+### Getcat | 0x14002a2fc - Size: 240 bytes
+### TAGS: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR]
+### Overview: "std::num_get<unsigned_short>::_Getcat — Allocates and initializes a wide-char num_get facet instance. Returns facet category index 4 (numeric)."
+### (param_1: longlong*) - "Output pointer for the newly allocated facet object (must be NULL on entry)"
+### (param_2: longlong) - "Locale pointer; dereferenced at +8 to get locale name string for _Locinfo construction"
+### Return: undefined8 - "Facet category index (always 4 = numeric facet)"
+### Special Notes: Library-matched VS 2019 Release. Allocates 0x10-byte facet via malloc (FUN_14003092c). Sets vtable to PTR_FUN_14005b448 (num_get<unsigned_short> facet). Returns 0 if param_1 is NULL or already non-null (lazy singleton pattern).
+### -- Signature Body Specification End --

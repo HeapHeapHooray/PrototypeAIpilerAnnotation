@@ -1,0 +1,7 @@
+### do_widen | 0x140028c58 - Size: 68
+### TAGS: [CRT, CTYPE, LOCALE, WIDEN, CONVERSION, Documented-1]
+### Overview: "std::ctype<unsigned_short>::do_widen(char) const — Single-character widen overload. Converts a narrow char to unsigned short via _Mbrtowc with _Cvtvec at this+0x30. On conversion failure (<0), stores 0xFFFF."
+### (this: ctype<unsigned_short>*) - "ctype facet instance with _Cvtvec at offset 0x30"
+### (param_1: char) - "Narrow character to widen"
+### Return: ushort - "Widened unsigned short (0xFFFF on conversion failure)"
+### Special Notes: Library-matched VS 2019 Release. Single-char overload of do_widen. The range overload (char*, char*, ushort*) twin is at 0x140028d8c (71 lines).

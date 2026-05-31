@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### do_get_time | 0x14002e760 - Size: 677
+### TAGS: [LOCALE, TIME_GET, PARSING, NARROW, Documented-1]
+### Overview: "std::time_get<char>::do_get_time — Narrow-char time parsing (HH:MM:SS). The char-based counterpart to the wide do_get_time variants. Parses hours (0-23), colon, minutes (0-59), colon, seconds (0-59). Uses FUN_14002a6e0 for numeric field extraction (narrow equivalent of FUN_14001a6a0). Uses ctype<char> facet for character classification and colon matching via tolower."
+### (this: time_get<char,...>*) - "This pointer to the time_get facet"
+### (param_2: undefined8*) - "Output iterator position after parsing"
+### (param_3: istreambuf_iterator<char,...>*) - "Input stream iterator (updated as read)"
+### (param_4: istreambuf_iterator<char,...>*) - "End-of-stream sentinel iterator"
+### (param_5: longlong) - "ios_base reference (+0x40 = locale pointer for facet lookup)"
+### (param_6: uint*) - "iostate flags: bit 0=eof, bit 1=failbit (set on parse error or incomplete match)"
+### (param_7: uint*) - "tm struct field offsets: [0]=tm_sec, [1]=tm_min, [2]=tm_hour"
+### Return: undefined8* - Updated output iterator
+### Special Notes: Library-matched VS 2019 Release. Narrow counterpart to the wide do_get_time variants at 0x1400258d0/0x140025b90. 24 lines shorter due to char (vs ushort) processing. Range validation: hour ∈ [0,23], minute ∈ [0,59], second ∈ [0,59].
+### -- Signature Body Specification End --

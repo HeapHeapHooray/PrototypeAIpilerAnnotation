@@ -1,0 +1,9 @@
+### Put | 0x140020040 - Size: 184
+### TAGS: [CRT, LOCALE, MONEY_PUT, OUTPUT, STREAM, Documented-1]
+### Overview: "std::money_put<unsigned_short, ostreambuf_iterator<unsigned_short>>::_Put — Static method that outputs formatted monetary data character by character to a stream buffer. Iterates through param_4 short (wchar_t) characters from param_3, writing each to the ostreambuf_iterator. Handles buffer overflow by setting the iterator's fail byte (1). Uses CFG dispatch via PTR__guard_dispatch_icall when the buffer's put area is exhausted. Returns the modified output iterator state."
+### (param_1: undefined8*) - "Output destination for the resulting iterator state"
+### (param_2: undefined8*) - "Stream buffer iterator state ([0]=stream_ptr, [1]=sbuf_ptr with remaining count)"
+### (param_3: short*) - "Input wide character string to output"
+### (param_4: longlong) - "Number of wide characters to output"
+### Return: undefined8* - "Copy of the output iterator after writing all characters"
+### Special Notes: Library function matched to VS 2019 Release. Unsigned short (wchar_t) variant. Narrow twin at 0x14000ca04 (num_put::_Put for char). Uses identical CFG dispatch pattern: checks stream buffer has space (count > 0 and valid pointer), writes directly if so, otherwise calls virtual overflow method through CFG dispatch. On failure, sets iterator fail byte at param_2[0]=1.

@@ -1,0 +1,10 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### CxxCallCatchBlock | 0x14003568c - Size: 466
+### TAGS: [CRT, EXCEPTION, FH4, CATCH, UNWIND, Documented-1]
+### Overview: "__FrameHandler4::CxxCallCatchBlock — MSVC 2019 catch block dispatcher for FH4 exception handling model. Transfers control to a C++ catch handler during exception unwinding. Constructs unwind context from ExceptionInformation array in the EXCEPTION_RECORD, saves/restores per-thread EH handler data (FuncInfo via FUN_140033260+0x20, HandlerMap via +0x28), creates a frame info structure via _CreateFrameInfo, resolves continuation address via _CallSettingFrame_LookupContinuationIndex, and calls _CallSettingFrame_NotifyContinuationAddr. Restores saved handler state on completion."
+### (param_1: _EXCEPTION_RECORD*) - "Exception record containing ExceptionInformation[] with unwind context: [3]=target state, [4]=context, [5]=frame, [6]=handler info, [7]=cleanup flag, [9]=additional context"
+### Return: void* - Continuation address (catch handler entry point or 0 on failure)
+### Special Notes: Library-matched VS 2019 Release. Part of FH4 EH infrastructure alongside FUN_14003419c (FH4 dispatcher) and FUN_14003505c (InternalCxxFrameHandler<FH4>). Uses FUN_140033260() as the gateway to per-thread EH handler data. Restores handler data to pre-catch state after return.
+### -- Signature Body Specification End --

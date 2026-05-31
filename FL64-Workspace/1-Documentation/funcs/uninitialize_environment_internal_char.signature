@@ -1,7 +1,6 @@
-# FUNCTION_SIGNATURES.md
 ### <uninitialize_environment_internal<char> | 0x140044860> - Size: 26
-### TAGS: [CRT, ENVIRONMENT, CLEANUP, TEMPLATE, CHAR]
-### Overview: "CRT environment block cleanup for narrow (char) environment. If the environment pointer at *param_1 is not the global default environment block (DAT_140074b20), calls free_environment<> to release the memory. Used during CRT uninitialization to free per-thread or per-process environment blocks."
+### TAGS: [CRT, ENVIRONMENT, CLEANUP, TEMPLATE, CHAR, Documented-1]
+### Overview: "CRT environment block cleanup for narrow (char) environment. If the environment pointer at *param_1 is not the global default environment block (DAT_140074b20), calls free_environment<> to release the memory. Used during CRT uninitialization to free per-thread or per-process environment blocks. Library function matched to VS 2015/2017/2019 Release."
 ### (param_1: undefined8*) - "Pointer to environment string array pointer; freed via free_environment<> if not the global default"
 ### Return: void
-### Special Notes: Library function matched to VS 2015/2017/2019 Release. The global default DAT_140074b20 is the statically-allocated empty environment block, so it must not be freed. This is the char instantiation; a wchar_t twin exists at 0x14004487c.
+### Special Notes: The global default DAT_140074b20 is the statically-allocated empty environment block and must not be freed. A wchar_t twin exists at 0x14004487c.

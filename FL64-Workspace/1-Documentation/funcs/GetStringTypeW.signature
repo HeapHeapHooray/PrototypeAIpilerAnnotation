@@ -1,12 +1,9 @@
-# FUNCTION_SIGNATURE: GetStringTypeW | 0x1400554c0
-## -- Signature Body Specification Start --
-## <GetStringTypeW | 0x1400554c0> - Size: 4 lines
-## TAGS: [WINDOWS_API, FORWARDER, STRING, UNICODE, CLASSIFICATION, Documented-1]
-## Overview: "Unicode string character type classification forwarder. Wraps kernel32!GetStringTypeW. Retrieves type flags for each character in a Unicode string (digit, letter, punctuation, etc.). Used by the MSVC CRT's locale ctype infrastructure for wide character classification."
+### GetStringTypeW | 0x1400554c0 - Size: 4
+### TAGS: [WINDOWS_API, FORWARDER, STRING, UNICODE, CLASSIFICATION]
+### Overview: "Unicode string character type classification forwarder. Wraps kernel32!GetStringTypeW. Retrieves type flags for each character in a Unicode string (digit, letter, punctuation, etc.). Used by the MSVC CRT's locale ctype infrastructure for wide character classification."
 ### (dwInfoType: DWORD) - "Type classification request: CT_CTYPE1 (1) for general category, CT_CTYPE2 (2) for bidirectional layout, CT_CTYPE3 (3) for text processing."
 ### (lpSrcStr: LPCWSTR) - "Input Unicode (UTF-16LE) string to classify."
 ### (cchSrc: int) - "Character count. If -1, string is null-terminated and length is computed automatically."
 ### (lpCharType: LPWORD) - "Output buffer receiving one WORD per input character with classification flags."
 ### Return: BOOL - Non-zero (TRUE) on success, zero (FALSE) on failure.
-### Special Notes: Forwarding function (IAT thunk) to kernel32.GetStringTypeW. 7 bytes. This function is used by the CRT's wide character classification functions (iswalpha, iswdigit, iswspace, etc.) when they need to query the OS for locale-specific character type information. Implemented internally via NtGetStringType/NtQueryInformationString.
-## -- Signature Body Specification End --
+### Special Notes: IAT thunk (7 bytes) to kernel32.GetStringTypeW. Implemented internally via NtGetStringType/NtQueryInformationString. The "Could not recover jumptable" warning is normal for IAT trampolines — the decompiler cannot follow the jmp through the IAT slot.

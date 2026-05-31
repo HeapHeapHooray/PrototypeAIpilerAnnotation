@@ -1,0 +1,6 @@
+### _guard_dispatch_icall | 0x140057f00 - Size: 2
+### TAGS: [CFG, SECURITY, GUARD, DISPATCH, DUPLICATE]
+### Overview: "Control Flow Guard (CFG) indirect call dispatcher (duplicate instance). Identical in function to the primary instance at 0x140057f20. Validates indirect call targets against CFG before dispatching."
+### (UNRECOVERED_JUMPTABLE: code *) - "CFG-validated function pointer to dispatch to"
+### Return: void - Dispatches to the function pointer
+### Special Notes: Duplicate thunk/instance of the CFG dispatcher at a different address (0x140057f00). Both instances show "This is an inlined function" warning. The size differs between instances (2 vs 6 lines) due to minor decompilation artifacts. Both serve the same purpose.

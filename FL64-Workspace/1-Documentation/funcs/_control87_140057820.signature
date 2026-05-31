@@ -1,0 +1,11 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### _control87 | 0x140057820 - Size: 662
+### TAGS: [CRT, MATH, FP, CONTROL_WORD, Documented-1]
+### Overview: "MSVC _control87 — FP control word read/modify/write. Translates between the _control87 API bit layout (MCW_EM=0x308031f, MCW_RC=0x300, MCW_PC=0x30000) and the x87 FPSR hardware layout. The large size (662 lines) results from bit translation between two incompatible formats — 6 exception mask bits, 2 rounding control bits, and 2 precision control bits each require explicit branch-and-translate logic in both read and write directions. Checks DAT_140072be8 to gate precision control changes."
+### (_NewValue: uint) - "New value to write to selected bits in _control87 API format"
+### (_Mask: uint) - "Bitmask selecting which groups of bits to modify (MCW_EM=0x1f, MCW_RC=0x300, MCW_PC=0x30000)"
+### Return: uint - Previous value of the FP control word in _control87 API format
+### Special Notes: Library-matched VS 2019 Release. Calls _get_fpsr() to read and FUN_140055480 to write the FPSR. The bit translation is: FPSR→API (6 exc. bits at FPSR offsets 8-13 → API bits 0-4,19), API→FPSR (reverse). Precision control gate: DAT_140072be8 (non-zero disables PC changes when bit 6 is clear).
+### -- Signature Body Specification End --

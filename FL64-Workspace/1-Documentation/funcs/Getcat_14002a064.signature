@@ -1,0 +1,9 @@
+-- Signature Body Specification Start --
+### Getcat | 0x14002a064 - Size: 214 bytes
+### TAGS: [CRT, LOCALE, FACET, NUM_GET, ALLOCATOR]
+### Overview: "std::num_put<char>::_Getcat — Allocates and initializes a narrow-char num_put facet instance. Template twin in the num_put<char>::_Getcat family."
+### (param_1: longlong*) - "Output pointer for the newly allocated facet object (must be NULL on entry)"
+### (param_2: longlong) - "Locale pointer; dereferenced at +8 to get locale name string for _Locinfo construction"
+### Return: undefined8 - "Facet category index (always 4 = numeric facet)"
+### Special Notes: Template twin of Getcat at 0x140014180 and 0x140014258. Same pattern: NULL guard, malloc(0x10), _Locinfo init, vtable set, return 4.
+### -- Signature Body Specification End --

@@ -1,0 +1,10 @@
+### _Rep | 0x14000cab8 - Size: 170
+### TAGS: [LOCALE, NUM_PUT, REPEAT, OUTPUT, NARROW, Documented-1]
+### Overview: "std::num_put<char>::_Rep — Repeats a single narrow character param_4 into an ostreambuf_iterator param_3 times. Used for fill/padding in num_put formatting (e.g., space-padding to meet field width). Loops param_5 times, writing the same character. Uses CFG dispatch: writes directly if stream buffer has space, otherwise delegates to virtual overflow. Returns updated iterator."
+### (this) - "num_put<char>* facet context"
+### (param_2) - "undefined8* Output destination for iterator result"
+### (param_3) - "undefined8* Output ostreambuf_iterator state ([0]=stream, [1]=sbuf with count)"
+### (param_4) - "byte Fill character to repeat"
+### (param_5) - "longlong Repeat count"
+### Return: undefined8* - Updated copy of the output iterator
+### Special Notes: Single library match (VS 2019). Narrow-char twin of Rep at 0x140021510 (wide). All num_put/money_put _Rep/_Put helpers share identical CFG dispatch pattern.

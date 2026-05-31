@@ -1,10 +1,10 @@
 ### do_compare | 0x1400217e4 - Size: 66
 ### TAGS: [CRT, LOCALE, COLLATE, COMPARE, TEMPLATE_TWIN, Documented-1]
-### Overview: "std::collate<unsigned_short>::do_compare — Template instantiation twin of 0x1400217a0. Identical structure: compares two wide char ranges via thunk_FUN_140010016, returns -1/0/1."
+### Overview: "std::collate<unsigned_short>::do_compare — Template instantiation twin of 0x1400217a0. Compares two wide char ranges via thunk_FUN_140010016 (collation compare). Returns -1, 0, or 1."
 ### (param_1: undefined8) - "Unused (this pointer)"
-### (param_2: ushort*) - "Pointer to first wide string low bound"
-### (param_3: ushort*) - "Pointer to first wide string high bound"
-### (param_4: ushort*) - "Pointer to second wide string low bound"
-### (param_5: ushort*) - "Pointer to second wide string high bound"
+### (param_2: ushort*) - "First wide string low bound"
+### (param_3: ushort*) - "First wide string high bound"
+### (param_4: ushort*) - "Second wide string low bound"
+### (param_5: ushort*) - "Second wide string high bound"
 ### Return: ulonglong - "0 if equal, 1 if first > second, 0xFFFFFFFF if first < second"
-### Special Notes: Twin of FUN_1400217a0 from a different MSVC <locale> translation unit. Third twin at 0x14002d508.
+### Special Notes: Twin of do_compare at 0x1400217a0. Third twin at 0x14002d508. Different translation unit instantiation of MSVC <locale> collate template. Part of locale-aware string comparison subsystem.

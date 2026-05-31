@@ -1,12 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
 ### do_get | 0x140022b70 - Size: 339
-### TAGS: [CRT, LOCALE, NUM_GET, PARSING, LIBRARY]
-### Overview: "std::num_get<char>::do_get for unsigned short (unsigned short &) output — duplicate template instantiation at different address. Identical to do_get at 0x14000ccd8. Parses numeric input from istreambuf_iterator<char> via FUN_14000b5c0 and _Stoulx, handles sign/overflow/EOF. Third of three identical copies from different MSVC static library translation units."
-### (this) - "num_get<char>* - Facet object (this pointer)"
-### (param_2) - "undefined8* - Output: filled istreambuf_iterator state"
-### (param_3) - "istreambuf_iterator<char>* - Input stream position"
-### (param_4) - "istreambuf_iterator<char>* - End-of-stream sentinel"
-### (param_5) - "longlong - Formatting state (ios_base &, locale at +0x40)"
-### (param_6) - "uint* - Status flags (set 2=error, OR 1=eof)"
-### (param_7) - "short* - Output: parsed unsigned short value"
-### Return: undefined8* - pointer to filled output iterator
-### Special Notes: Duplicate template instantiation of num_get<char>::do_get. Structurally identical to 0x14000ccd8 and 0x140021e50 variants. Represents third copy from separate MSVC locale TU.
+### TAGS: [LOCALE, NUM_GET, PARSING, WIDE, UNSIGNED_SHORT, TEMPLATE_TWIN, Documented-1]
+### Overview: "std::num_get<unsigned short>::do_get — Wide-char numeric input parser for unsigned short (template twin). Structurally identical to do_get@0x140021e50 but calls FUN_140019e50 (narrow int num_get variant 4) instead of FUN_140019600 (variant 3). Parses digits from wide stream, converts via _Stoulx, handles overflow to 0xFFFF, and sets failbit on error."
+### (param_1: undefined8) - "this pointer"
+### (param_2: longlong*) - "Output iterator position after reading"
+### (param_3: longlong*) - "Input iterator reference (updated as characters consumed)"
+### (param_4: longlong*) - "End iterator sentinel"
+### (param_5: longlong) - "ios_base reference (+0x40 = locale, +0x18 = fmtflags)"
+### (param_6: uint*) - "iostate flags output (bit 1 = failbit on error, bit 0 = eofbit when stream exhausted)"
+### (param_7: short*) - "Output unsigned short value"
+### Return: longlong* - Updated output iterator position
+### Special Notes: Library-matched VS 2019 Release. Template twin of do_get@0x140021e50. The two differ only in which num_get<char> variant they call for digit extraction (FUN_140019600 vs FUN_140019e50), reflecting instantiation from different MSVC <locale> translation units. /GS cookie protected.
+### -- Signature Body Specification End --

@@ -814,7 +814,88 @@ Already documented in section 1. This is the function the OS loader invokes. It 
 
 These three wrappers are thin initialization helpers. `FUN_140030798` parameterizes ISA detection with argument 8. `FUN_140044e58` processes a function pointer table (likely a CRT _initterm variant). `FUN_140057324` initializes a math error handler structure (related to FUN_140057338, the UTF-8 decoder).
 
-### 22e. Data Flow and Relationships
+### 22e. Batch of 10 Additional CRT Functions — Time Parsing, FP Control, EH Catch, and Integer Number Parsing
+
+This batch of 10 functions extends documented coverage to three new CRT subsystems:
+
+### 22e-i. Time Parsing — `time_get::do_get_time` (3 functions)
+
+The binary contains three `do_get_time` implementations: 2 wide (`unsigned short`) at 0x1400258d0 and 0x140025b90 (701 lines each), and 1 narrow (`char`) at 0x14002e760 (677 lines). These are `std::time_get::do_get_time` facet methods that parse `HH:MM:SS` format from input streams.
+
+```
+do_get_time (wide @ 0x1400258d0 / 0x140025b90)
+  +-- use_facet<ctype<unsigned_short>>  (character classification)
+  +-- FUN_14001a6a0 (numeric field extraction, bounds 0-23/0-59)
+  +-- Colon matching via ctype::tolower
+  +-- Output: tm struct {hour, minute, second}
+
+do_get_time (narrow @ 0x14002e760)
+  +-- use_facet<ctype<char>>  (character classification)
+  +-- FUN_14002a6e0 (numeric field extraction, bounds 0-23/0-59)
+  +-- Colon matching via ctype::tolower
+```
+
+The 2-wide + 1-narrow pattern follows the standard MSVC `<locale>` template instantiation pattern observed across all locale facets in this binary (num_get, num_put, money_put, collate). See QUESTIONS.md Q57 for discussion.
+
+### 22e-ii. FP Control Word — `_control87` (1 function)
+
+`_control87` at 0x140057820/0x140057818 (662 lines) implements the MSVC _control87 API for reading and modifying the x87/SSE floating-point control word. Its large size arises from the bit translation between two incompatible formats:
+
+- **API format** (MCW_EM=0x308031f, MCW_RC=0x300, MCW_PC=0x30000): User-visible flags
+- **Hardware FPSR format**: x87 status word with differently positioned bits
+
+Each of the 6 exception mask bits (INVALID, DENORMAL, DIVZERO, OVERFLOW, UNDERFLOW, INEXACT), 2 rounding control bits (NEAR/DOWN/UP/TRUNC), and 2 precision control bits (24/53/64 bit) requires explicit branch-and-translate logic in both read and write directions (~300 lines total). The precision control gate (`DAT_140072be8`) conditionally disables precision control changes.
+
+`_control87` is the gateway function for `_controlfp_s`, `fegetround`, `feholdexcept`, `fesetenv`, and the `_ecvt_s` float formatting pipeline. See QUESTIONS.md Q59 for detailed analysis.
+
+### 22e-iii. Catch Block Dispatch — `CxxCallCatchBlock` FH4 (1 function)
+
+`__FrameHandler4::CxxCallCatchBlock` at 0x14003568c (466 lines) is the FH4-specific catch block dispatcher that transfers control to a C++ catch handler during exception unwinding. Its FH3 counterpart is at 0x140031bd4 (259 bytes, also documented). The FH4 variant uses `HandlerType4` and `HandlerMap4` data structures while FH3 uses `_s_HandlerType` and `_s_TryBlockMapEntry`.
+
+```
+CxxCallCatchBlock (FH4, 0x14003568c, 466 lines)
+  +-- FUN_140033260()  (per-thread EH handler data gateway)
+  +-- Save/restore: +0x20 (FuncInfo), +0x28 (HandlerMap)
+  +-- _CreateFrameInfo (+ unwind context setup)
+  +-- _CallSettingFrame_LookupContinuationIndex
+  +-- _CallSettingFrame_NotifyContinuationAddr
+  +-- _IsExceptionObjectToBeDestroyed (check pending destruction)
+  +-- __DestructExceptionObject (cleanup)
+```
+
+Both FH3 and FH4 variants ultimately call `RtlUnwindEx` to transfer control. They are registered by `__InternalCxxFrameHandler` (FH3/FH4) when a matching catch handler is found. See QUESTIONS.md Q52 for the FH3/FH4 comparison.
+
+### 22e-iv. Integer Number Parsing — `num_get::do_get` (5 functions)
+
+The batch adds 5 new `num_get::do_get` variants: 2 wide (`unsigned short`) and 4 narrow (signed/unsigned long and __int64). The narrow set forms a complete **integer parsing quartet**:
+
+| Address | Size | Target Type | Conversion Function |
+|---------|------|-------------|-------------------|
+| 0x140021e50 | 339 | unsigned short (wide) | FUN_140019600 → _Stoulx |
+| 0x140022b70 | 339 | unsigned short (wide, twin) | FUN_140019e50 → _Stoulx |
+| 0x14000ceac | 289 | long (narrow) | FUN_14000b5c0 → _Stolx |
+| 0x14000cfd0 | 289 | unsigned long (narrow) | FUN_14000b5c0 → _Stoulx |
+| 0x14000d4b4 | 289 | __int64 (narrow) | FUN_14000b5c0 → _Stollx |
+| 0x14000d5d8 | 289 | unsigned __int64 (narrow) | FUN_14000b5c0 → _Stoullx |
+
+```
+do_get (unsigned short, wide)
+  +-- use_facet<ctype<unsigned_short>> (for locale)
+  +-- FUN_140019600 / FUN_140019e50 (digit extraction + base detection)
+  +-- _Stoulx (string → unsigned long)
+  +-- Overflow check (> 0xFFFF → failbit)
+  +-- equal() (EOF check)
+
+do_get (long/ulong/int64/uint64, narrow)
+  +-- use_facet<ctype<char>> (for locale)
+  +-- FUN_14000b5c0 (digit extraction + base detection)
+  +-- _Stolx / _Stoulx / _Stollx / _Stoullx
+  +-- equal() (EOF check)
+```
+
+All narrow variants share FUN_14000b5c0 for digit extraction and differ only in the final `_Stolx`-family conversion. The wide variants differ only in which `FUN_140019600`/`FUN_140019e50` variant they call (template twin pattern). These bring the total documented `num_get::do_get` variants in this binary to 11 (6 previously + 5 new). All are MSVC CRT code from statically-linked `<locale>` templates.
+
+### 22f. Data Flow and Relationships
 
 ```ascii
   CRT Startup → entry → __security_init_cookie
@@ -1917,6 +1998,202 @@ This function concatenates two strings and stores the result in a vector-like gr
 7. **CRT command-line initialization**: `_configure_narrow_argv` documents the complete process of populating `__argc`/`__argv` from the command line string, including the wildcard expansion path.
 
 8. **All 10 functions now tagged**: All functions have been annotated with the tag "Documented-1" in the Ghidra project for tracking purposes.
+
+## 23.5. Per-Thread Locale Management & Ctype/Collate Tier — 10 Functions (66–103 lines)
+
+This batch of 10 functions spans two related subsystems: **per-thread locale data management** (replace_current_thread_locale_nolock, FUN_140037650) and **locale facet character operations** (ctype::do_tolower, do_toupper, do_widen twins, collate::do_compare twin). Two infrastructure functions (_malloc_base, FUN_1400074b0) and one destructor (`scalar_deleting_destructor`) complete the set.
+
+### 23.5a. Per-Thread Locale Management
+
+```ascii
+replace_current_thread_locale_nolock (0x140047af4, 103 lines)
+=============================================================
+1. If ptd+0x90 (old locale) != NULL:
+   a. __acrt_release_locale_ref(old_locale)  — decrement refcount
+   b. If old_locale != DAT_140074d18 (global)
+      AND old_locale != &PTR_DAT_140072150 (default)
+      AND old_locale->refcount == 0:
+      __acrt_free_locale(old_locale)  — free locale data
+2. ptd+0x90 = param_2 (new locale)
+3. If new locale != NULL:
+   __acrt_add_locale_ref(new_locale)  — increment refcount
+
+FUN_140037650 (0x140037650, 102 lines)
+=========================================
+1. If *param_1 == NULL (uninitialized):
+   a. Save GetLastError()
+   b. If param_1[2] == 0 (first attempt):
+      param_1[1] = 0; param_1[2] = 1 (mark retry)
+   c. Call FUN_140047d9c(error_ctx) → ptd
+   d. *param_1 = ptd
+   e. Restore GetLastError()
+   f. If ptd == NULL: FUN_1400437f4()  — noreturn fatal
+2. Return *param_1
+```
+
+These two functions form the core of CRT per-thread locale switching. `replace_current_thread_locale_nolock` is the unlocked variant (caller must synchronize) that performs the actual locale pointer swap with proper reference counting and garbage collection. `FUN_140037650` is the PTD lazy initializer — it creates the per-thread data structure on first access, which stores the locale pointer pointer that `replace_current_thread_locale_nolock` operates on.
+
+The locale lifecycle is:
+1. **PTD creation** via `FUN_140037650` (or `__acrt_initialize_ptd`)
+2. **Locale assignment** via `replace_current_thread_locale_nolock` (or locked `replace_current_thread_locale`)
+3. **Locale release** during thread exit or locale change
+
+### 23.5b. Ctype Character Operations
+
+```ascii
+do_tolower (0x140028904/0x14000e61c, 72 lines)
+===============================================
+while (param_1 != param_2):
+  *param_1 = _Tolower(*param_1, this->ctype_table_at_+0x10)
+  param_1++
+return param_1
+
+do_toupper (0x14002895c/0x14000e674, 72 lines)
+===============================================
+while (param_1 != param_2):
+  *param_1 = _Toupper(*param_1, this->ctype_table_at_+0x10)
+  param_1++
+return param_1
+
+do_widen single-char (0x140028c58, 68 lines)
+=============================================
+_Mbrtowc(&result, &input_char, 1, &state, this->_Cvtvec_at_+0x30)
+if (result < 0): return 0xFFFF
+return widened_char
+
+do_widen range (0x140028d8c/0x140028d14, 71 lines)
+===================================================
+while (param_1 != param_2):
+  _Mbrtowc(&output, param_1, 1, &state, this->_Cvtvec)
+  if (error): *output = 0xFFFF
+  param_1++; output++
+return param_1
+```
+
+The four ctype functions form a coherent case-conversion and character-widening subsystem within the `ctype<char>` and `ctype<unsigned_short>` locale facets:
+
+- **do_tolower/do_toupper** (narrow char, `ctype<char>`): Use the per-byte case mapping tables built by `FUN_14004074c` (_Getctype code page init). These tables are populated via `__acrt_LCMapStringA` with locale-aware case mappings. The functions exist as **template twin pairs** at 0x140028904/0x14000e61c (tolower) and 0x14002895c/0x14000e674 (toupper) — separate MSVC `<locale>` translation unit instantiations.
+
+- **do_widen** (unsigned short, `ctype<unsigned_short>`): Convert narrow chars to wide (unsigned short) using `_Mbrtowc` with the codecvt conversion state (`_Cvtvec`). The single-char overload (0x140028c58) converts one char; the range overload (0x140028d8c/0x140028d14) converts a range into an output buffer. Both handle conversion failure by storing `0xFFFF`.
+
+### 23.5c. Wide String SSO Destructor
+
+```ascii
+FUN_1400074b0 (0x1400074b0, 101 lines)
+========================================
+1. If param_1[3] (capacity) > 7:
+   a. data_ptr = *param_1
+   b. If capacity*2+2 >= 0x1000 (large alloc):
+      Validate sentinel: (data_ptr-8) within 0x20 alignment
+      If invalid: FUN_140039bb8 (invoke_watson, noreturn)
+   c. thunk_FUN_140039c30(data_ptr)  — free heap buffer
+2. param_1[3] = 7  (reset to SSO capacity)
+3. param_1[2] = 0  (zero size)
+4. *(ushort*)param_1 = 0  (null-terminate)
+```
+
+This is the **wide string SSO destructor** — the twin of the narrow string destructor `FUN_1400017a0` (93 lines). It handles both SSO (no-op when capacity ≤ 7) and heap-allocated destruction with sentinel validation. The sentinel check (for allocations ≥ 0x1000 bytes) confirms the buffer was allocated by MSVC's aligned allocator by verifying the overhead header pattern.
+
+### 23.5d. Base Memory Allocator
+
+```ascii
+_malloc_base (0x140047410/0x140039c44, 94 lines)
+=================================================
+1. If size >= 0xffffffffffffffe1: goto error
+2. If size == 0: size = 1
+3. Loop:
+   a. HeapAlloc(process_heap, 0, size)
+   b. If success: return ptr
+   c. Call new_handler retry check
+   d. If handler returns non-zero: retry
+   e. Else: break
+4. __doserrno() = 0xc (ENOMEM)
+5. Return NULL
+```
+
+The `_malloc_base` function is the CRT's base heap allocation primitive. It wraps `HeapAlloc` with a new_handler retry loop and overflow guard. All `malloc`, `operator new`, and string allocation calls in the binary ultimately route through this function.
+
+### 23.5e. Scalar Deleting Destructor for ctype<char>
+
+```ascii
+`scalar_deleting_destructor' (0x14000e990/0x140008adc, 92 lines)
+================================================================
+1. Set vtable to PTR__scalar_deleting_destructor__14005b3e8
+2. Free internal buffers:
+   a. this+0x18 (ctype table) — if non-NULL
+   b. this+0x28 (ctype data) — if non-NULL, based on refcount at this+0x20
+3. Set vtable to base PTR_FUN_14005b3b8
+4. If param_1 bit 0: operator delete this
+```
+
+This is the MSVC `ctype<char>` facet destructor, part of the locale cleanup chain. It frees the internal ctype lookup tables (type flags, upper/lower mappings) that were allocated during `_Getctype` initialization.
+
+### 23.5f. Collation Comparison
+
+```ascii
+do_compare (0x1400217e4/0x1400217a0/0x14002d508, 66 lines)
+============================================================
+1. result = thunk_FUN_140010016(param_2, param_3, param_4, param_5)
+2. if result == 0: return 0
+3. if result < 0: return 0xFFFFFFFF
+4. return 1
+```
+
+This is `std::collate<unsigned_short>::do_compare`, a thin wrapper around the wide character range comparison function `FUN_140010016` (57 lines). It exists as three template twin instantiations (0x1400217a0, 0x1400217e4, 0x14002d508) from different MSVC `<locale>` translation units.
+
+### 23.5g. Data Flow Among These Functions
+
+```ascii
+CRT Per-Thread Locale Data Flow:
+=================================
+__acrt_initialize_ptd (PTD system init)
+  |
+  +---> FUN_140037650  (PTD lazy init on first access)
+  |       Creates ptd if not yet allocated
+  |
+  +---> replace_current_thread_locale_nolock  (locale swap)
+          Assigns locale to ptd+0x90
+          Releases old locale with refcount management
+
+Locale Facet Character Operations:
+===================================
+_Getctype (FUN_14004074c) — Build ctype case mapping tables
+  |
+  +---> do_tolower / do_toupper (use tables for case conversion)
+  |       Uses _Tolower()/_Toupper() with ctype+0x10 table ptr
+  |
+  +---> do_widen (uses _Mbrtowc with _Cvtvec for char widening)
+  |
+  +---> `scalar_deleting_destructor' (frees ctype tables on facet destroy)
+
+String/Collation:
+=================
+FUN_140010016 (bounded wide char range compare)
+  |
+  +---> do_compare (collate<unsigned_short>::do_compare)
+          Collation compare for wide char locale strings
+
+Memory Backend:
+===============
+_malloc_base (HeapAlloc wrapper) → FUN_1400074b0 (wide SSO destroy)
+  All allocators                      Free on string destruction
+```
+
+### 23.5h. Key Observations
+
+1. **All 10 are CRT code**: Every function is a statically-linked MSVC CRT or UCRT library function. None contain FL Studio application logic.
+
+2. **Per-thread locale management is reference-counted**: `replace_current_thread_locale_nolock` reveals that CRT locale data objects are reference-counted (via `__acrt_add_locale_ref`/`__acrt_release_locale_ref`) and automatically freed when the last thread releases them.
+
+3. **Template twin pattern extends to ctype/collate**: The do_tolower, do_toupper, do_widen, and do_compare functions each exist as 2-3 template twin instantiations from separate MSVC translation units — the same pattern observed across all locale facets in this binary.
+
+4. **ctype tables are precomputed, not on-the-fly**: do_tolower/do_toupper use table lookups (_Tolower/_Toupper with ctype+0x10), confirming the ctype initialization described in Section 19f (FUN_14004074c, 1633 lines).
+
+5. **Wide SSO destructor mirrors narrow**: FUN_1400074b0 is structurally identical to FUN_1400017a0 but for wide strings (SSO threshold 7 vs 15). Both validate the MSVC aligned-allocation sentinel on large blocks.
+
+6. **All 10 functions tagged Documented-1**: Each function has been annotated in the Ghidra project for tracking purposes.
+
+---
 
 ## 24. Thirteenth Tier — 10 Functions (352-362 lines)
 
@@ -23281,3 +23558,773 @@ The two smallest functions found in a recent analysis pass (1 line each) are min
 3. **Dual _NLG_Notify bracket pattern**: Both `_CallSettingFrame` and `_CallSettingFrameEncoded` call `_NLG_Notify()` twice with the stub between, forming a state-save → transition → state-restore pattern.
 
 4. **Tagged Documented-1**: Both functions have been annotated with "Documented-1" in the Ghidra project.
+
+---
+
+## 26. The Getcat Facet Allocator Family — Template Duplication Pattern
+
+The `_Getcat` family (9 template instantiations at 8 distinct addresses) provides a textbook example of MSVC `<locale>` template duplication. These functions are `static` member functions (`std::num_get<char/unsigned_short>::_Getcat` and `std::num_put<char>::_Getcat`) that allocate and return numeric locale facet instances.
+
+### 26a. Common Logic
+
+Every Getcat instance decompiles to identical code:
+1. Guard: if `param_1 == NULL` or `*param_1 != 0`, return 0 immediately (lazy singleton)
+2. Allocate 0x10-byte facet via `FUN_14003092c` (malloc wrapper)
+3. Construct a `_Locinfo` from the locale's name string (dereferenced from `param_2 + 8`)
+4. Set facet struct: `[0] = vtable_ptr`, `[1] = 0`
+5. Store facet pointer in `*param_1`
+6. Destroy `_Locinfo` (call `FUN_1400024b0`)
+7. Return 4 (the numeric facet category index)
+
+### 26b. Template Duplication Breakdown
+
+| Address | Size | Facet Type | Char Type | Instance # |
+|---------|------|------------|-----------|------------|
+| 0x14002a2fc | 240 | `num_get::_Getcat` | `unsigned_short` (wchar_t) | 1 (wide) |
+| 0x1400147b0 | 229 | `num_get::_Getcat` | `char` | 1 |
+| 0x140014898 | 229 | `num_get::_Getcat` | `char` | 2 |
+| 0x140013fd0 | 214 | `num_get::_Getcat` | `char` | 3 |
+| 0x1400140a8 | 214 | `num_get::_Getcat` | `char` | 4 |
+| 0x140014180 | 214 | `num_put::_Getcat` | `char` | 1 |
+| 0x140014258 | 214 | `num_put::_Getcat` | `char` | 2 |
+| 0x14002a064 | 214 | `num_put::_Getcat` | `char` | 3 |
+| 0x14002a13c | 214 | `num_put::_Getcat` | `char` | 4 |
+
+The 240-byte vs 214-byte size difference stems from the wide-char path (`unsigned_short`) needing slightly different `_Locinfo` construction vs the narrow-char (`char`) path. The 229-byte vs 214-byte difference reflects minor compilation context differences between translation units.
+
+### 26c. Relationship to Other Locale Infrastructure
+
+```ascii
+  Locale Construction (FUN_14001e604 / FUN_14001f2ec)
+    |
+    +---> use_facet<> for each category
+    |       |
+    |       +---> num_get::_Getcat    (allocates facet -> returns category 4)
+    |       +---> num_put::_Getcat    (allocates facet -> returns category 4)
+    |       +---> numpunct::_Init     (already documented at 0x14000be38)
+    |       +---> collate::_Getcat    (also present, similar pattern)
+    |       +---> ...
+    |
+    +---> _Makexloc (extended facet builder)
+```
+
+The `_Getcat` functions are the factory methods that `use_facet<>` calls when a requested facet hasn't been created yet. Each returns category index 4 (numeric) because both `num_get` and `num_put` belong to the numeric facet category (alongside `numpunct`, `moneypunct`, `money_get`, `money_put`).
+
+### 26d. Key Observation
+
+The fact that there are **5 `num_get<char>::_Getcat` instantiations** and **4 `num_put<char>::_Getcat` instantiations** (plus 1 wide `num_get<unsigned_short>::_Getcat`) reflects MSVC's template instantiation model where each translation unit that calls `use_facet<num_get<char>>` or `use_facet<num_put<char>>` generates its own copy, and the linker's COMDAT folding (/OPT:ICF) does not merge them — consistent with pattern observed in Q28, Q34, and Q86.
+
+The `_Init` function (`std::numpunct<char>::_Init` at 0x14000be38) was already documented in the previous session. It initializes the numpunct<char> facet by calling `localeconv()`, `_Getcvt()`, and parsing grouping, "false"/"true" strings, and decimal/thousands separator. See FUNCTION_SIGNATURES.md for its existing entry.
+
+### 26e. Functions Tagged
+
+All 9 Getcat instances plus the _Init function have been tagged with "Documented-1" in the Ghidra project. See QUESTIONS.md Q86 for the template duplication discussion.
+
+---
+
+## 27. Tenth Tier — 10 Mid-Size Functions (127–200 lines) — Stream Output Helpers, Locale Initializers, and Code Page Resolution
+
+This tier covers 10 functions in the 127-200 line range that form the **middle layer** of the CRT locale/formatting infrastructure — smaller than the large facet formatters (1,600–5,500 lines) but larger than the micro-functions (7–50 lines). They serve as the **glue layer** between high-level facet methods and low-level Win32/CRT primitives.
+
+### 27a. Character/Stream Output Helpers (Put, _Put, _Rep — 170-184 lines)
+
+Three functions implement the **core ostreambuf_iterator character output pattern** used by the money_put and num_put facets:
+
+```ascii
+  Put (0x140020040) / _Put (0x14000ca04) / _Rep (0x14000cab8)
+  ============================================================
+  Entry: Sequence of N chars + ostreambuf_iterator state
+     |
+     +---> Loop: for each character:
+     |         |
+     |         +---> Check stream buffer space:
+     |         |     - If sbuf_ptr != NULL && remaining > 0:
+     |         |         Write char directly, decrement count
+     |         |     - Else:
+     |         |         Call virtual overflow via CFG dispatch
+     |         |         (PTR__guard_dispatch_icall)
+     |         |
+     |         +---> If overflow returns -1 (failure):
+     |                 Set iterator fail byte (1), break
+     |
+     +---> Return updated iterator state
+```
+
+- **Put (0x140020040)** — `money_put<unsigned_short>::_Put`: Wide-char (wchar_t) output. Used by the monetary formatting facet.
+- **_Put (0x14000ca04)** — `num_put<char>::_Put`: Narrow-char (byte) output. Used by the numeric formatting facet. Has a template twin at 0x14002caa4.
+- **_Rep (0x14000cab8)** — `num_put<char>::_Rep`: Same pattern but writes the **same character N times** for padding/fill-width. Narrow-char twin of `_Rep` at 0x140021510 (wide).
+
+All three share the identical CFG dispatch pattern, suggesting they were generated from a common template or macro. They are the **lowest-level output helpers** in the locale formatting hierarchy — every `num_put::do_put` and `money_put::do_put` eventually calls through one of these to write characters.
+
+### 27b. Virtual do_put Entry (0x14000e0f8 — 160 lines)
+
+```
+  do_put (0x14000e0f8)
+  =====================
+  std::num_put<char, ostreambuf_iterator<char>>::do_put
+     |
+     +---> FUN_140001110(local_78, 0x40, format_string, param_6)
+     |         Formats param_6 as printf-style string into 64-byte buffer
+     |
+     +---> FUN_14000bf18(this, param_2, &local_88, param_4, param_5, local_78, len)
+     |         Writes formatted buffer to ostreambuf_iterator
+     |
+     +---> __security_check_cookie
+```
+
+This is the **virtual method entry point** that the `std::num_put<char>` facet exposes. It bridges between the generic `do_put` interface (which receives a `void*` to the value) and the actual formatting logic. The format string at 0x14005b5b8 is a printf-style template. `FUN_14000bf18` is the function that writes the formatted result to the output stream.
+
+### 27c. Code Page Resolution (ProcessCodePage — 174 lines)
+
+```
+  ProcessCodePage (0x140051ae0)
+  ==============================
+  Input: wchar_t* code page name
+     |
+     +---> NULL or empty -> LOCALE_IDEFAULTANSICODEPAGE (0x20001004)
+     +---> "ACP" -> LOCALE_IDEFAULTANSICODEPAGE
+     +---> "utf8"/"UTF-8" -> return 0xfde9 (CP_UTF8)
+     +---> "OCP" -> LOCALE_IDEFAULTCODEPAGE (0x2000000b)
+     +---> Other -> FUN_140047164 (numeric parsing)
+     |
+     Output: uint code page ID
+```
+
+This function is the **code page name resolver** used during locale construction. It normalizes a locale's code page name string to a numeric Windows code page identifier. The special return value 0xfde9 (65001 = CP_UTF8) is the same constant used throughout the binary for UTF-8 handling.
+
+### 27d. Locale Facet Initializers (_Getcat, _Locimp, _Getvals — 134-200 lines)
+
+Three functions handle locale facet construction:
+
+1. **_Getcat (codecvt, 0x1400090c4 — 200 lines)**: The codecvt variant of the `_Getcat` factory pattern. Returns facet category 2 (codecvt), distinguishing it from the time_get variant (returns 5) and num_get/num_put variants (returns 4). It allocates a 0x10-byte facet, initializes locale data, and sets the vtable.
+
+2. **_Locimp copy ctor (0x14000e88c — 134 lines)**: The _Locimp copy constructor. Contrast with the full _Locimp constructors at 0x14001e604 (3,304 lines) and 0x14001f2ec (3,304 lines) which build facet sets from scratch. This copy constructor is a **lightweight clone** that preserves the source's facet array and copies locale name/identity data.
+
+3. **_Getvals<unsigned_short> (0x14000fc84 — 140 lines)**: The `_Mpunct<unsigned_short>::_Getvals` monetary facet initializer. It converts the `lconv` struct's narrow-string monetary fields (currency_symbol, signs, separators) to wide-char (wchar_t) format for the locale's moneypunct facet.
+
+### 27e. Float Parsing (parse_floating_point<float> — 158 lines)
+
+```
+  parse_floating_point<float> (0x14003a1ec / 0x14003a28c)
+  ========================================================
+  Input: _locale_t + character source
+     |
+     +---> NULL validation (sets EINVAL if null)
+     +---> FUN_14003a32c: hex float / normal float parser
+     |         Produces floating_point_string (784 bytes stack)
+     +---> parse_floating_point_write_result<float>: convert to float
+     +---> Restore character source position
+     |
+     Output: SLD_STATUS (0=success, 1=error)
+```
+
+Two instantiations for char and wchar_t character sources. This is the **float-specific entry point** into the `_strtod` family of parsers.
+
+### 27f. Locale Name Translation (TranslateName — 127 lines)
+
+```
+  TranslateName (0x140051c10)
+  ============================
+  Binary search on sorted table of {wchar_t* name, wchar_t* result}
+     |
+     +---> while (low <= high):
+     |         mid = (low + high) / 2
+     |         cmp = _wcsicmp(*param_3, table[mid].name)
+     |         if (cmp == 0): update param_3 -> table[mid].result, return true
+     |         else if (cmp < 0): high = mid - 1
+     |         else: low = mid + 1
+     |
+     Output: bool (found/not found)
+```
+
+This **locale name translation** function performs a binary search through a sorted table of locale name pairs. It is used during locale construction to translate between locale name representations (e.g., "en-US" to its Windows locale name).
+
+### 27g. Data Flow Integration
+
+```ascii
+  Locale Construction (_Locimp ctor)
+     |
+     +---> ProcessCodePage (resolve "UTF-8" -> 0xfde9)
+     +---> TranslateName (normalize locale names)
+     +---> _Locimp copy ctor (clone existing locale)
+     +---> _Getcat (codecvt) (create codecvt facet, returns category 2)
+     +---> _Getvals<unsigned_short> (init moneypunct facet from lconv)
+  
+  Numeric Formatting (num_put::do_put)
+     |
+     +---> do_put (0x14000e0f8) — virtual entry
+     |         +---> FUN_140001110 (printf-style format)
+     |         +---> FUN_14000bf18 (stream output)
+     |               +---> _Put (0x14000ca04) — write bytes
+     |               +---> _Rep (0x14000cab8) — fill/pad chars
+  
+  Monetary Formatting (money_put::do_put)
+     |
+     +---> Put (0x140020040) — write wide chars to stream
+     +---> (wide _Rep at 0x140021510) — fill/pad wide chars
+  
+  Float Parsing (_strtod family)
+     |
+     +---> parse_floating_point<float> (0x14003a1ec/0x14003a28c)
+     |         +---> FUN_14003a32c (hex/normal parser)
+     |         +---> parse_floating_point_write_result<float> (result writer)
+```
+
+### 27h. Key Observations
+
+1. **Output helper pattern** — Put, _Put, and _Rep implement the same core loop (check space, write directly or via virtual overflow) for different specializations: wide monetary, narrow numeric, and narrow fill-repetition. This is the irreducible primitive of locale stream output.
+
+2. **do_put as bridge** — At 160 lines, `do_put` is smaller than the large num_put formatters (4,000+ lines) because it delegates actual formatting to `FUN_140001110` (printf-style). The num_put::do_put entry in this binary is a **thin delegation layer**, not a full formatter.
+
+3. **Code page resolution specialization** — ProcessCodePage at 174 lines handles code page name resolution with special-cased strings (ACP, UTF-8, OCP). This function is part of the locale loading pipeline and demonstrates how CRT code page names map to Windows LCIDs.
+
+4. **Template duplication continues** — _Put exists as a template twin at 0x14002caa4, continuing the pattern of MSVC linker failure to merge identical template instantiations (see QUESTIONS.md Q11, Q15, Q28, Q34, Q86).
+
+5. **All 10 are statically-linked CRT** — As with every tier documented so far, all 10 functions are MSVC CRT / locale infrastructure. No FL Studio application logic. The application code remains in the external DLLs (FLEngine_x64.dll, ILTools_x64.dll, FLReWire_x64.dll).
+
+---
+
+## 33. Thirty-Third Tier — 10 Functions (101–122 lines) — CRT Memory, Locale, String Conversion, Iterators
+
+The next 10 functions span the 101–122 line range and cover four CRT subsystems: memory management (`_realloc_base`, `_calloc_base`), locale infrastructure (`_Locinfo_ctor`, `_configthreadlocale`, `FUN_140046908`, `FUN_1400126c8`, `FUN_140012730`), secure string conversion (`common_xtox_s<unsigned_long,wchar_t>`, `operator()<>`), and stream iteration (`Inc`). All are MSVC CRT/UCRT statically linked code — none contain FL Studio application logic.
+
+### 33a. Heap Memory Management — `_realloc_base` and `_calloc_base`
+
+```ascii
+  _realloc_base (0x14003a094, 122 lines)
+  =======================================
+  1. IF param_1 == NULL: delegate to _malloc_base (malloc(0) behavior)
+  2. IF param_2 == 0: delegate to FUN_1400473d4 (free behavior)
+  3. IF param_2 < 0xffffffffffffffe1 (overflow guard):
+     a. HeapReAlloc(DAT_1400752c0, 0, param_1, param_2)
+     b. If success: return new pointer
+     c. If failure: call new_handler via FUN_140046974/FUN_140043b94
+     d. If handler returns non-zero: retry HeapReAlloc
+  4. On persistent failure: set __doserrno to 0xc (ERROR_INVALID_ACCESS)
+  5. Return NULL
+
+  _calloc_base (0x14003a08c, 117 lines)
+  ======================================
+  1. Overflow guard: param_2 <= 0xffffffffffffffe0 / param_1
+  2. dwBytes = param_1 * param_2 (or 1 if zero)
+  3. HeapAlloc(DAT_1400752c0, 8, dwBytes) with HEAP_ZERO_MEMORY flag
+  4. If success: return pointer (memory is zero-initialized)
+  5. If failure: new_handler retry loop (same as _realloc_base)
+  6. On persistent failure: set __doserrno to 0xc (ENOMEM)
+  7. Return NULL
+```
+
+Both use the global process heap handle at `DAT_1400752c0` and share the same new_handler retry pattern with `FUN_140046974` (handler check) and `FUN_140043b94` (handler invocation). `_realloc_base` also doubles as `malloc` (when ptr is NULL) and `free` (when size is 0), following the standard C realloc semantics.
+
+### 33b. Locale Infrastructure — `_Locinfo_ctor`, `_configthreadlocale`, `FUN_140046908`
+
+```ascii
+  _Locinfo_ctor (0x14000eba0, 105 lines)
+  =========================================
+  1. Call setlocale(0, NULL) to get current locale name
+  2. If NULL (no locale set): use empty string ""
+  3. Store current locale at param_1+0x48 via FUN_1400036e0 (wstring assign)
+  4. If param_2 (desired locale) is non-NULL:
+     a. Call setlocale(0, param_2) to attempt locale change
+     b. If success: store new locale at param_1+0x58
+     c. If failure: store L'*' (C/wildcard locale)
+  5. If param_2 is NULL: store L'*' at param_1+0x58
+```
+
+This is the static method `std::_Locinfo::_Locinfo_ctor`, called during `_Locinfo` construction. It captures both the current locale and the requested locale category name into a `_Locinfo` struct for later use by facet constructors.
+
+```ascii
+  _configthreadlocale (0x140045624, 105 lines)
+  ==============================================
+  1. Get per-thread data via FUN_140047b5c()
+  2. uVar1 = *(uint*)(ptd + 0x3a8) — current per-thread locale flag
+  3. Switch on _Flag:
+     -1: DAT_1400724d4 = -1 (global enable of per-thread locale)
+      0: no change (query only)
+      1: ptd->field_0x3a8 |= 2 (enable per-thread locale)
+      2: ptd->field_0x3a8 &= ~2 (disable per-thread locale)
+      Other: errno=0x16 (EINVAL), invoke_watson, return -1
+  4. Return 2 - (uVar1 & 2) != 0 → 1=enabled, 2=disabled
+```
+
+This is the library-matched MSVC `_configthreadlocale` function. It controls whether locale changes affect only the calling thread or all threads. The global state at `DAT_1400724d4` forces per-thread mode when set to -1.
+
+```ascii
+  FUN_140046908 (0x140046908, 105 lines)
+  =======================================
+  1. IF param_2 == 0: return 1 (empty buffer = pass)
+  2. FOR each wchar_t in buffer:
+     a. uVar1 = *(ushort*)(param_1 + index * 2)
+     b. Get ctype table via __pctype_func()
+     c. IF uVar1 > 0xFF: continue (non-ASCII passes unconditionally)
+     d. IF (ctype_table[uVar1] & 0x103) == 0: return 0 (fail)
+  3. Return 1 (all characters pass)
+```
+
+Validates that every wide character in a buffer is alphanumeric/hex-digit (ctype bits 0x103 = `_UPPER | _LOWER | _HEX`). Non-ASCII characters (>0xFF) are accepted unconditionally. Used by locale name validation code (called from `FUN_140045bd0`).
+
+### 33c. Secure Integer-to-Wide-String — `common_xtox_s<unsigned_long,wchar_t>`
+
+```ascii
+  common_xtox_s (0x140056a8c, 105 lines)
+  ========================================
+  1. Validate: param_2 (buffer) != NULL AND param_3 (size) > 0
+  2. Validate: param_3 > param_5 + 1 (space for sign + one digit)
+  3. Validate: param_4 - 2 < 0x23 (base 2-36)
+  4. If any validation fails:
+     a. Set errno to 0x16 (EINVAL) or 0x22 (ERANGE)
+     b. Call FUN_140039b98 (invoke_watson)
+     c. Return error code
+  5. If all valid: delegate to common_xtox<unsigned_long,wchar_t>
+```
+
+This is the secure (`_s`) bounds-checked variant of the integer-to-wide-string conversion. It validates all parameters before delegating to the actual conversion at `0x1400569b8`. Library-matched VS 2017/2019 Release.
+
+### 33d. SEH-Guarded Call Wrapper — `operator()<>`
+
+```ascii
+  operator()<>(0x14003ddc0, 121 lines)
+  =====================================
+  __crt_seh_guarded_call<char*>::operator()<>()
+  1. __acrt_lock(*param_2) — acquire specified lock
+  2. FUN_14003de00(param_3) — perform the guarded operation
+  3. __acrt_unlock(*param_4) — release specified lock
+  4. Return result from guarded operation
+```
+
+This is the **MSVC SEH-guarded call wrapper** template instantiation. It wraps an operation with lock acquisition/release and SEH protection. The `param_2` and `param_4` provide independent lock IDs for acquire and release. Library-matched VS 2017/2019 Release with multiple candidate template signatures.
+
+### 33e. Locale Facet Destructor Twins — FUN_1400126c8 and FUN_140012730
+
+```ascii
+  FUN_1400126c8 (0x1400126c8, 103 lines)    FUN_140012730 (0x140012730, 103 lines)
+  ======================================     ======================================
+  1. Set vtable to PTR_FUN_14005c160         1. Set vtable to PTR_FUN_14005bde0
+  2. Free 4 heap pointers:                   2. Free 4 heap pointers:
+     param_1[2], param_1[4],                    param_1[2], param_1[4],
+     param_1[5], param_1[6]                     param_1[5], param_1[6]
+  3. Reset vtable to PTR_FUN_14005b3b8       3. Reset vtable to PTR_FUN_14005b3b8
+  4. If param_2 bit 0 set: free param_1      4. If param_2 bit 0 set: free param_1
+```
+
+These are **template instantiation twins** — locale facet destructors from different MSVC translation units. They differ only in the initial vtable pointer (`PTR_FUN_14005c160` vs `PTR_FUN_14005bde0`), reflecting the different facet types they destruct. The freed offsets (2, 4, 5, 6) suggest a complex facet structure with 4 heap-allocated sub-components.
+
+### 33f. Stream Iterator Increment — `Inc` (istreambuf_iterator::_Inc)
+
+```ascii
+  Inc (0x14001d7b8, 103 lines)
+  ==============================
+  1. lVar1 = *param_1 (streambuf pointer)
+  2. IF lVar1 != 0 (valid iterator):
+     a. IF streambuf has data:
+        - If internal buffer count >= 1:
+          Decrement count, advance read pointer, read character
+        - Else: call streambuf virtual via CFG dispatch
+     b. IF char != -1 (not EOF): return with eof_flag = 0
+  3. Set param_1 = 0 (null iterator), eof_flag = 1
+```
+
+This is `std::istreambuf_iterator<unsigned_short/wchar_t>::_Inc()`, which advances the wide-char input stream iterator. It reads the next character either from the streambuf's internal buffer (fast path) or via CFG-dispatched virtual call (slow path). When EOF is reached, it sets the iterator to NULL and the EOF flag byte. Library-matched VS 2019 Release.
+
+### 33g. Data Flow Among These Functions
+
+```ascii
+  Memory Management:
+  ===================
+  All heap users → _malloc_base (FUN_14003092c)
+       |
+       +---> _realloc_base (resize with HeapReAlloc, retry)
+       +---> _calloc_base (zero-init via HeapAlloc+HEAP_ZERO_MEMORY)
+       |
+       Both: DAT_1400752c0 (process heap)
+       Both: new_handler retry via FUN_140046974 + FUN_140043b94
+
+  Locale Construction:
+  =====================
+  _Locinfo constructor
+    +---> _Locinfo_ctor (capture current/requested locale names)
+    |         +---> setlocale(0, NULL) for current locale
+    |         +---> setlocale(0, desired) for new locale
+    |         +---> FUN_1400036e0 (narrow→wide string conversion)
+    |
+    +---> _configthreadlocale (control per-thread locale mode)
+    |         +---> FUN_140047b5c (get per-thread data)
+    |         +---> DAT_1400724d4 (global per-thread flag)
+    |
+    +---> FUN_1400126c8 / FUN_140012730 (facet destructors)
+              Free heap-allocated facet sub-components
+
+  Locale Name Validation:
+  ========================
+  FUN_140045bd0 (locale data init)
+    +---> FUN_140046908 (validate wide chars are hex/alphanumeric)
+            Uses __pctype_func() ctype table
+
+  String Conversion:
+  ===================
+  Integer formatting chain
+    +---> common_xtox_s (secure _s validation)
+            +---> common_xtox<unsigned_long,wchar_t> (actual conversion)
+
+  SEH-Guarded Operations:
+  ========================
+  CRT locale/init functions needing SEH protection:
+    +---> operator()<> (__crt_seh_guarded_call<char*>)
+            Locks, calls FUN_14003de00, unlocks
+
+  Stream Iteration:
+  ==================
+  Input stream consumers (num_get, money_get, time_get)
+    +---> Inc (istreambuf_iterator::_Inc)
+            Advances wide-char input stream iterators
+            CFG dispatch for streambuf vtable
+```
+
+### 33h. Key Observations
+
+1. **Memory twins with consistent retry pattern**: `_realloc_base` and `_calloc_base` share the same new_handler retry loop and global heap handle, forming a consistent memory management layer above the OS `Heap*` APIs.
+
+2. **Locale name capture in _Locinfo_ctor**: The constructor captures locale names as wide strings, converting from narrow `setlocale` output via `FUN_1400036e0`. The L'*' sentinel for failed locale changes is a CRT convention.
+
+3. **Per-thread locale two-tier control**: `_configthreadlocale` reveals both a global override (`DAT_1400724d4`) and a per-thread flag (`ptd+0x3a8` bit 1), giving two levels of control over per-thread locale enablement.
+
+4. **FUN_140046908 as ctype validation gate**: This 105-line function validates locale name strings at the ctype level, rejecting any ASCII hex-digit-character for malformed locale names. Non-ASCII characters pass through, supporting Unicode locale names.
+
+5. **Secure _s validation layer**: `common_xtox_s` is a thin validation wrapper (105 lines) around the actual conversion (212 lines at 0x1400569b8). The `_s` variant adds only parameter validation and watson invocation.
+
+6. **SEH guard with dual lock IDs**: The `operator()<>` template supports separate lock IDs for acquire and release, enabling asymmetric lock patterns where the acquire and release are different CRT locks.
+
+7. **Locale facet destructor pattern**: FUN_1400126c8 and FUN_140012730 confirm the consistent locale facet destructor pattern: set vtable to real type, free sub-pointers, reset to base vtable, optionally free self. This is the same pattern seen in 15+ previously documented facet destructors.
+
+8. **istreambuf_iterator internal layout**: `Inc` reveals the iterator's internal structure: `[0]=streambuf_ptr`, `[1]=eof_flag_byte`. The streambuf has vtable at 0, read pointer at +0x38, and buffer count at +0x50.
+
+9. **All 10 functions now tagged**: All functions have been annotated with the tag "Documented-1" in the Ghidra project for tracking purposes.
+
+---
+
+## 34. Twenty-Fourth Tier — 10 Functions (7–50 lines) — Mixed Exception Handling, Locale, Environment, and FLS
+
+This batch of 10 functions spans the widest size range in the documented tiers (7–50 lines) and covers four distinct CRT subsystems: SEH exception handling, locale allocation, environment teardown, and fiber-local storage (FLS) infrastructure. Their small size makes them easy to understand individually, but their architectural significance lies in how they connect the larger functions already documented.
+
+### 34a. C++ Exception Handling — FH3 Frame Unwinding (FrameUnwindToEmptyState, GetEstablisherFrame)
+
+```ascii
+FrameUnwindToEmptyState (0x1400317a4, 50 lines)
+=================================================
+1. GetEstablisherFrame(param_1, param_2, param_3, &local_res20)
+2. FUN_140033444(param_3, param_2) → iVar1 (iPrologState)
+3. CatchTryBlock(param_3, iVar1) → find enclosing try block
+4. iVar1 = p_Var3->try_block_idx OR -1 if no enclosing block
+5. FrameUnwindToState(p_Var2, param_2, param_3, iVar1)
+
+GetEstablisherFrame (0x14003183c, 33 lines)
+============================================
+1. uVar8 = FuncInfo->nTryBlocks (count from +0x0c)
+2. *param_4 = *param_1 (copy base frame pointer)
+3. For each try block (reverse order):
+   a. Decrement counter, compute entry address
+   b. Check if iPrologState falls within tryLow..tryHigh
+   c. If match: RtlLookupFunctionEntry, find enclosing func entry
+   d. Search handler indices for matching image base
+   e. *param_4 = saved frame from matched entry
+4. Return param_4 (updated frame pointer)
+```
+
+These two FH3 exception handling functions form the **unwind-to-empty-state pipeline** that fires when a C++ exception exits a function without finding a matching handler. `GetEstablisherFrame` locates the correct frame pointer by searching the try block map, then `FrameUnwindToEmptyState` computes the target unwind state and calls `FrameUnwindToState` to perform the actual unwinding. Together they connect to `__InternalCxxFrameHandler<FH3>` (previously documented as the top-level FH3 dispatcher) and `FrameUnwindToState` (documented in Section 24a).
+
+The `FUN_140033444` call computes the current unwind state from the exception context, mapping the control PC to a prologue state index. `CatchTryBlock` then finds which try block encloses that state, and the resulting index becomes the target for `FrameUnwindToState`.
+
+### 34b. Locale Allocation — `_New_Locimp` (0x14000ec28, 46 lines)
+
+```ascii
+_New_Locimp (0x14000ec28, 46 lines)
+====================================
+1. this = malloc(0x38) via FUN_14003092c
+2. If allocation succeeds:
+   _Locimp(this, param_1) — copy construct from source
+3. Return this (or NULL on OOM)
+```
+
+This is the **`std::locale::_Locimp` factory function** that allocates and copy-constructs locale implementation objects. The 0x38-byte (56-byte) structure holds all facet references and locale configuration data for a single locale instance. It is called from the locale construction pipeline (FUN_14001e604 and FUN_14001f2ec, the _Locimp constructors documented in Section 19c) when a new locale is cloned from an existing one.
+
+The function's simplicity (46 lines) reflects that the heavy lifting is in the _Locimp copy constructor and the malloc wrapper. Its role in the architecture is to abstract locale object creation from memory management.
+
+### 34c. Per-Thread Error Reporting — `__doserrno` (0x140039d20, 32 lines)
+
+```ascii
+__doserrno (0x140039d20, 32 lines — twin at 0x140039d00)
+==========================================================
+1. p_Var1 = FUN_140047cd4() — get per-thread data (PTD)
+2. If PTD is NULL: return &DAT_140072064 (global fallback)
+3. Return &p_Var1->doserrno (+0x24 offset from PTD)
+```
+
+Already documented in Section 20c/Line 783 as a twin pair (0x140039d00 and 0x140039d20). The twin at 0x140039d20 is structurally identical to 0x140039d00 and comes from a different CRT compilation unit. It returns a pointer to the thread-local OS error code, enabling CRT functions to report OS-level errors (from GetLastError, etc.) in a thread-safe manner.
+
+The PTD structure's +0x24 offset stores `doserrno` while +0x20 stores `errno`, making them adjacent fields in the per-thread data block. See also: `FUN_140039c94` (sets both errno and doserrno from OS error codes).
+
+### 34d. Environment Teardown — `uninitialize_environment_internal<wchar_t>` (0x14004487c, 26 lines)
+
+```ascii
+uninitialize_environment_internal<wchar_t> (0x14004487c, 26 lines)
+====================================================================
+1. If *param_1 != DAT_140074b20 (global empty env block):
+   free_environment<>(*param_1)
+2. Return
+```
+
+This is the **wchar_t template twin** of `uninitialize_environment_internal<char>` at 0x140044860. Both are 26 lines and structurally identical. They are called during CRT uninitialization to free per-process or per-thread environment blocks, guarding against double-free by checking against the global empty environment block sentinel (`DAT_140074b20`). The `free_environment<>` function (documented in Section Tier 30) iterates the environment string array, freeing each string entry and then the array itself.
+
+The tiny size (26 lines) reflects the function's minimal responsibility: a guard check and a delegate call. Its significance is as the smallest example of the MSVC template duplication pattern — even a 26-line cleanup function has char/wchar_t twin instantiations that the linker cannot merge.
+
+### 34e. Global Data Accessor — FUN_140046974 (0x140046974, 7 lines)
+
+```ascii
+FUN_140046974 (0x140046974, 7 lines)
+======================================
+1. Return DAT_140074b70
+```
+
+The smallest function in this batch and one of the smallest in the entire binary (7 bytes). It reads a global DWORD from `.data` section address `DAT_140074b70` and returns it. The purpose of this global is context-dependent — it may be a CRT initialization flag, a feature gate, or a configuration value. No callers have been identified in the documented function set.
+
+### 34f. Fiber Local Storage IAT Thunks — FlsAlloc, FlsFree, FlsGetValue, FlsSetValue (7 lines each)
+
+```ascii
+FlsAlloc (0x140048354, 7 lines)   FlsFree (0x14004835c, 7 lines)
+=================================  ===============================
+DVar1 = FlsAlloc(lpCallback)       BVar1 = FlsFree(dwFlsIndex)
+return DVar1                        return BVar1
+
+FlsGetValue (0x140048364, 7 lines) FlsSetValue (0x14004836c, 7 lines)
+==================================  ==================================
+pvVar1 = FlsGetValue(dwFlsIndex)   BVar1 = FlsSetValue(dwFlsIndex, lpFlsData)
+return pvVar1                        return BVar1
+```
+
+All four are **IAT thunks** — single indirect jump instructions (7 bytes each) that forward calls to `kernel32.dll`'s Fiber Local Storage API. The decompiler shows a recursive self-call artifact because it cannot resolve the import address table trampoline.
+
+Their architectural significance:
+- `FlsAlloc` is called by `__acrt_initialize_ptd` (57 lines, Section 27i) to allocate the FLS slot used for CRT per-thread data
+- `FlsFree` is called during `__acrt_uninitialize_ptd` to release that slot
+- `FlsGetValue` is used by `FUN_140047cd4` (__vcrt_getptd_noexit) to retrieve the PTD pointer
+- `FlsSetValue` stores the PTD pointer when a thread is initialized
+
+These four thunks are the **gateway to the entire per-thread data subsystem**. Every thread-local state in the CRT (errno, locale, locale data, conversion state) ultimately depends on these four kernel32 API wrappers.
+
+### 34g. Data Flow Diagram
+
+```ascii
+Exception Handling Pipeline (FH3):
+===================================
+__InternalCxxFrameHandler<FH3> (exception dispatch)
+  |
+  +---> FrameUnwindToEmptyState (50 lines)
+  |       |
+  |       +---> GetEstablisherFrame (33 lines)
+  |       |       Locates correct frame in try block map
+  |       |
+  |       +---> FUN_140033444 (iPrologState from context)
+  |       |
+  |       +---> CatchTryBlock (find enclosing try)
+  |       |
+  |       +---> FrameUnwindToState (362 lines, Section 24a)
+  |               Performs the actual stack unwinding
+  |
+  +---> FUN_140033cd4 (FH3 dispatcher, 1217 lines)
+          Type matching and handler dispatch
+
+Locale System:
+===============
+_Locimp constructors (FUN_14001e604 / FUN_14001f2ec)
+  |
+  +---> _New_Locimp (46 lines)
+          Allocate + copy-construct _Locimp objects
+
+Per-Thread Error Reporting:
+============================
+FUN_140039c94 (set errno+doserrno from OS error)
+  |
+  +---> __doserrno (32 lines)
+          Returns pointer to per-thread doserrno field
+
+Environment Cleanup:
+=====================
+__scrt_uninitialize_crt → CRT shutdown
+  |
+  +---> uninitialize_environment_internal<wchar_t> (26 lines)
+          Frees environment block if not global sentinel
+
+CRT Per-Thread Data Infrastructure:
+=====================================
+__acrt_initialize_ptd (57 lines, Section 27i)
+  |
+  +---> FlsAlloc (7 lines) — allocate FLS slot for PTD
+  |
+  v
+FUN_140047cd4 (__vcrt_getptd_noexit)
+  |
+  +---> FlsGetValue (7 lines) — retrieve PTD from FLS
+  |
+  v
+Per-thread operations (errno, locale, etc.)
+  |
+  +---> FlsSetValue (7 lines) — store PTD in FLS
+  |
+  +---> FlsFree (7 lines) — release FLS slot on thread exit
+
+Global Data Accessor:
+======================
+FUN_140046974 (7 lines) — standalone: no known callers
+  Returns DAT_140074b70 (global DWORD)
+```
+
+### 34h. Key Observations
+
+1. **Five distinct subsystems**: This batch spans SEH (2 functions), locale (1), error reporting (1), environment (1), global accessors (1), and FLS (4). This is the most diverse batch in terms of subsystem coverage.
+
+2. **FH3 unwind pipeline completed**: `FrameUnwindToEmptyState` and `GetEstablisherFrame` complete the FH3 exception handling documentation, connecting `__InternalCxxFrameHandler<FH3>` to `FrameUnwindToState`. The FH3 unwind pipeline is now fully documented from dispatch → state computation → frame resolution → unwind.
+
+3. **FLS thunks reveal per-thread data architecture**: The four 7-byte FLS IAT thunks are the foundation of the CRT's per-thread data system. Every thread-local operation (errno, locale, multibyte state) ultimately depends on these four kernel32 wrappers. Their presence confirms the CRT uses FLS (not TLS) for thread-local storage, which is the default for VS 2015+ CRT and provides fiber safety.
+
+4. **Template duplication at minimum scale**: `__doserrno` (32 lines) and `uninitialize_environment_internal<wchar_t>` (26 lines) both have twin instantiations, proving that MSVC's template duplication pattern extends to even the smallest functions.
+
+5. **No application code**: As with every tier documented, all 10 functions are pure MSVC CRT or OS infrastructure. The ratio of CRT to application code in this batch is 10:0.
+
+6. **Size range**: This batch spans the widest size range (7–50 lines) of any documented tier, from irreducible IAT thunks to moderately-sized SEH infrastructure.
+
+7. **All 10 functions tagged Documented-1**: Each function has been annotated with the tag "Documented-1" in the Ghidra project for tracking purposes.
+
+---
+
+## 35. Batch 41 — 8 Micro-Functions (2–7 lines) — CRT Flush, IAT Thunks, CFG Dispatch, Constant Returns
+
+This batch of 8 micro-functions represents some of the smallest standalone functions in the binary (2–7 decompiled lines). They fall into five groups: a CRT stdio flush utility, an IAT thunk forwarder, two constant-returning micro-functions, a pair of CFG dispatch duplicates, a carry-flag capture helper, and a memory-free thunk.
+
+### 35a. STDIO Flush Utility — `common_flush_all` (0x140049d80, 7 lines)
+
+```ascii
+  common_flush_all (0x140049d80, 7 lines)
+  ========================================
+  1. Initialize local iterator struct with param_1
+  2. Call FUN_140049ca0 to enumerate/process streams
+  3. If param_1 == true: copy error count to output
+  4. Return error count (0 = all clean)
+```
+
+Library-matched to VS 2017/2019 Release. This function flushes all open stdio output streams during CRT shutdown. When `param_1` is `true`, it performs actual buffer flushes; when `false`, it merely enumerates streams without flushing. The return value indicates how many streams reported errors during the flush operation. It is called from `__acrt_uninitialize` during CRT termination.
+
+### 35b. IAT Thunk Forwarder — `GetStringTypeW` (0x1400554c0, 4 lines)
+
+```ascii
+  GetStringTypeW (0x1400554c0, 4 lines)
+  ======================================
+  1. Jump to kernel32!GetStringTypeW via IAT slot
+```
+
+A standard Import Address Table (IAT) thunk (7 bytes) that forwards to `kernel32.GetStringTypeW`. This Windows API classifies each character in a Unicode string into type categories (CT_CTYPE1/2/3 flags). The decompiler's "Could not recover jumptable" warning is a normal artifact of IAT trampolines — Ghidra cannot follow the `jmp` through the IAT slot. This function is used by the MSVC CRT's locale ctype infrastructure for wide character classification.
+
+### 35c. Constant-Returning Micro-Functions — `FUN_1400025b0` and `FUN_14003147c`
+
+```ascii
+  FUN_1400025b0 (0x1400025b0, 2 lines)   FUN_14003147c (0x14003147c, 2 lines)
+  ====================================    =====================================
+  return 1;                               return 0x4000;
+```
+
+Both are 6-byte micro-functions that return a constant value:
+
+- **FUN_1400025b0** returns `1` (constant TRUE). This is likely a non-inlined template instantiation or accessor from the MSVC CRT, possibly a `_Check_return_` or `_Has_storage_` default. Its address (0x1400025b0) falls within the static initializer / string utility range (0x140001000–0x140003000).
+
+- **FUN_14003147c** returns `0x4000`, which matches the MSVC ctype flag `_HEX` (`CT_HEX = 0x4000` in ctype.h). This flags hexadecimal digits. The function may be a non-inlined return of the hex digit flag mask, used during locale/ctype table initialization. Its address (0x14003147c) is in the CRT security init / CFG region (0x140031000–0x140032000).
+
+### 35d. CFG Dispatch Duplicates — `_guard_dispatch_icall` (0x140057f20 and 0x140057f00)
+
+```ascii
+  _guard_dispatch_icall (0x140057f20, 6 lines)
+  _guard_dispatch_icall (0x140057f00, 2 lines)
+  =============================================
+  (*UNRECOVERED_JUMPTABLE)();     // CFG-validated indirect call
+```
+
+Both instances are Control Flow Guard (CFG) indirect call dispatchers, part of MSVC's `/guard:cf` security feature. The decompiler shows "This is an inlined function" and "Could not recover jumptable" because the CFG validation sequence (a `test`/`int 3` or equivalent check before the indirect `jmp`) is difficult for Ghidra to model.
+
+- **0x140057f20** (6 lines): Primary instance, already present in existing documentation.
+- **0x140057f00** (2 lines): Duplicate instance at a different address. The size difference (6 vs 2 lines) is a decompilation artifact — both perform the same CFG validation + dispatch pattern.
+
+Their presence confirms FL64.exe was compiled with `/guard:cf` enabled, which is the MSVC default for Release builds in VS 2019.
+
+### 35e. Carry-Flag Capture Helper — `FUN_1400da38d` (0x1400da38d, 3 lines)
+
+```ascii
+  FUN_1400da38d (0x1400da38d, 3 lines)
+  =====================================
+  *(in_R9 + 0x57) = in_CF;   // Store carry flag to struct field
+  return;
+```
+
+This 6-byte micro-function captures the processor carry flag (CF) from a preceding arithmetic or comparison instruction and stores it into a structure at offset `+0x57` pointed to by register R9. The CF flag reflects unsigned overflow/borrow from operations like `CMP`, `SUB`, or `ADD`.
+
+This function is notable because it lives at address **0x1400da38d**, which is in the application-level address range (above `0x1400a0000`). Most documented functions in this binary are MSVC CRT boilerplate in lower address ranges. This function is likely part of **FL Studio application logic** — the offset `+0x57` in a structure and the use of raw CF capture suggest hand-written or compiler-generated code in the application core.
+
+### 35f. Memory-Free Thunk — `thunk_FUN_140039c30` (0x140030968 / 0x140030fc0, 2 lines)
+
+```ascii
+  thunk_FUN_140039c30 (0x140030968 / 0x140030fc0, 2 lines)
+  ==========================================================
+  FUN_1400473d4(param_1);   // _free_base — CRT heap deallocation
+  return;
+```
+
+This thunk delegates to `FUN_1400473d4` (`_free_base`), the CRT base heap deallocation routine. Two separate thunk instances exist at different addresses (0x140030968 and 0x140030fc0), arising from different compilation units. The original `FUN_140039c30` (at 0x140039c30) is the actual 17-byte free wrapper documented elsewhere. All SSO string destructors and locale cleanup functions ultimately call through this thunk to release heap memory.
+
+### 35g. Data Flow and Call Graph
+
+```ascii
+  CRT Shutdown:
+  ==============
+  __acrt_uninitialize
+    +---> common_flush_all (0x140049d80)
+            Flush all stdio streams if param_1 is true
+
+  CRT Memory Cleanup:
+  ====================
+  SSO string destructors, locale cleanup
+    +---> thunk_FUN_140039c30 (0x140030968 / 0x140030fc0)
+            → FUN_1400473d4 (_free_base)
+            Free heap-allocated buffers
+
+  CFG Security:
+  ==============
+  Every indirect function call compiled with /guard:cf
+    +---> _guard_dispatch_icall (0x140057f20 / 0x140057f00)
+            Validate call target, then dispatch
+
+  Windows API Bridge:
+  ====================
+  Wide char classification (iswalpha, iswdigit, etc.)
+    +---> GetStringTypeW (0x1400554c0)
+            → kernel32!GetStringTypeW
+            Classify Unicode characters by type
+
+  Application Logic (FL Studio):
+  ==============================
+  Arithmetic comparison result storage
+    +---> FUN_1400da38d (0x1400da38d)
+            Capture carry flag to struct field +0x57
+```
+
+### 35h. Key Observations
+
+1. **Diverse subsystem coverage**: This batch spans CRT stdio flush (common_flush_all), Windows API (GetStringTypeW), CFG security (_guard_dispatch_icall), application logic (FUN_1400da38d), constant utilities (FUN_1400025b0, FUN_14003147c), and memory management (thunk_FUN_140039c30). This is the most diverse batch by subsystem coverage.
+
+2. **First application-specific micro-function**: `FUN_1400da38d` (0x1400da38d) is the first micro-function in the application-level address space. Its carry-flag capture pattern suggests FL Studio application code. Most micro-functions are CRT infrastructure.
+
+3. **CFG confirmed**: The two `_guard_dispatch_icall` instances confirm FL64.exe was compiled with MSVC's `/guard:cf` (Control Flow Guard) enabled. This is standard for VS 2019 Release builds.
+
+4. **IAT thunk pattern**: `GetStringTypeW` follows the standard IAT thunk pattern — a single `jmp [IAT_slot]` instruction. The decompiler's difficulty with these is a known Ghidra limitation with import address table trampolines.
+
+5. **Constant returns are likely non-inlined CRT accessors**: Both `FUN_1400025b0` (returns 1) and `FUN_14003147c` (returns 0x4000) are likely compiler-generated non-inlined versions of template accessors or constexpr functions. The value 0x4000 specifically matches the MSVC `_HEX` ctype flag.
+
+6. **All 8 functions have corresponding .signature files**: Individual signature files have been written to `./funcs/` following the standardized format, and the FUNCTION_SIGNATURES.md index has been updated with full signature entries. A corresponding `_guard_dispatch_icall_0x140057f00.signature` file was created for the duplicate CFG instance.
+
+7. **Tagging status**: All 8 functions have been annotated with the tag "Documented-1" in the Ghidra project for tracking purposes (see tagging section).

@@ -1,7 +1,7 @@
-### `scalar_deleting_destructor' | 0x140008adc - Size: 106
-### TAGS: [CRT, CTYPE, DESTRUCTOR, Documented-1]
-### Overview: "std::ctype<char>::scalar deleting destructor. Sets vtable to PTR__scalar_deleting_destructor__14005b3e8, frees internal buffers at this+0x18 (ctype table) and this+0x28 (ctype data) based on refcount at this+0x20, sets final vtable to PTR_FUN_14005b3b8, and optionally deallocates the object itself if param_1 bit 0 is set."
-### (this) - "ctype<char>* facet object to destroy"
-### (param_1) - "uint flags: bit 0 = operator delete this"
-### Return: void* - pointer to destroyed object
-### Special Notes: Library function matched to VS 2015/2017/2019 Release. Part of ctype<char> facet cleanup during locale destruction.
+### `scalar_deleting_destructor' | 0x14000e990 - Size: 92
+### TAGS: [CRT, CTYPE, DESTRUCTOR, FACET, CLEANUP, Documented-1]
+### Overview: "std::ctype<char>::'scalar deleting destructor'. Sets vtable to PTR__scalar_deleting_destructor__14005b3e8, frees internal ctype buffers at this+0x18 and this+0x28 based on refcount at this+0x20, sets final vtable to base PTR_FUN_14005b3b8, optionally deallocates the object if param_1 bit 0 is set."
+### (this: ctype<char>*) - "ctype facet object to destroy"
+### (param_1: uint) - "Flags: bit 0 = operator delete this after destruction"
+### Return: void* - "Pointer to destroyed object"
+### Special Notes: Library-matched VS 2015/2017/2019 Release. Ghidra address: 0x140008adc (decompiler listing). Part of ctype<char> facet cleanup chain during locale destruction.

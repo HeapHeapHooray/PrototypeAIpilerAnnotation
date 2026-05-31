@@ -1,7 +1,6 @@
-# FUNCTION_SIGNATURES.md
 ### <uninitialize_environment_internal<wchar_t> | 0x14004487c> - Size: 26
-### TAGS: [CRT, ENVIRONMENT, CLEANUP, TEMPLATE, WCHAR_T]
-### Overview: "CRT environment block cleanup for wide (wchar_t) environment. Structurally identical to the char variant at 0x140044860. If the environment pointer is not the global default (DAT_140074b20), calls free_environment<> to release the memory. Template instantiation twin from a different CRT translation unit."
+### TAGS: [CRT, ENVIRONMENT, CLEANUP, TEMPLATE, WCHAR_T, Documented-1]
+### Overview: "CRT environment block cleanup for wide (wchar_t) environment. Structurally identical to the char variant at 0x140044860. If the environment pointer is not the global default (DAT_140074b20), calls free_environment<> to release the memory. Template instantiation twin from a different CRT translation unit. Library function matched to VS 2015/2017/2019 Release."
 ### (param_1: undefined8*) - "Pointer to wide environment string array pointer"
 ### Return: void
-### Special Notes: Library function matched to VS 2015/2017/2019 Release. Twin of uninitialize_environment_internal<char> at 0x140044860. Part of the CRT template instantiation pattern where both char and wchar_t variants are separately compiled and linked.
+### Special Notes: Twin of uninitialize_environment_internal<char> at 0x140044860. Part of the CRT template instantiation pattern where both char and wchar_t variants are separately compiled.

@@ -1,10 +1,7 @@
-# FUNCTION_SIGNATURE: FlsSetValue | 0x14004836c
-## -- Signature Body Specification Start --
-## <FlsSetValue | 0x14004836c> - Size: 4 lines
-## TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
-## Overview: "Fiber Local Storage (FLS) value assignment forwarder. Wraps kernel32!FlsSetValue. Associates a per-thread data pointer with an FLS slot."
+### <FlsSetValue | 0x14004836c> - Size: 7
+### TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+### Overview: "Fiber Local Storage (FLS) value assignment forwarder. Wraps kernel32!FlsSetValue via IAT thunk. Associates a per-thread data pointer with an FLS slot. 7 bytes."
 ### (dwFlsIndex: DWORD) - "FLS index to write to. Must be a valid allocated index."
 ### (lpFlsData: PVOID) - "Per-thread data pointer to store. Each thread has its own value for each FLS slot."
-### Return: BOOL - Non-zero (TRUE) on success, zero (FALSE) on failure.
-### Special Notes: Forwarding function (IAT thunk) to kernel32.FlsSetValue. 7 bytes. Paired with FlsGetValue for the CRT's per-thread data (PTD) mechanism. Each thread can store a different pointer for the same FLS index, making this the foundation of MSVC's __declspec(thread) and __acrt_ptd infrastructure.
-## -- Signature Body Specification End --
+### Return: BOOL - Non-zero (TRUE) on success, zero (FALSE) on failure
+### Special Notes: Paired with FlsGetValue for the CRT's per-thread data (PTD) mechanism. Foundation of MSVC's __declspec(thread) and __acrt_ptd infrastructure.

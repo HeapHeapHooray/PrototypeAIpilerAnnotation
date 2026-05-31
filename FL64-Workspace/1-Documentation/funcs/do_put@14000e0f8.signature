@@ -1,0 +1,11 @@
+### do_put | 0x14000e0f8 - Size: 160
+### TAGS: [CRT, LOCALE, NUM_PUT, VIRTUAL, OUTPUT, Documented-1]
+### Overview: "std::num_put<char, ostreambuf_iterator<char>>::do_put — Virtual entry point for narrow numeric formatting. Calls FUN_140001110 to format the numeric value (param_6) as a printf-style string into a 64-byte stack buffer, then calls FUN_14000bf18 to write the formatted buffer to the ostreambuf_iterator. GS cookie protected."
+### (this) - "num_put<char>* facet object"
+### (param_2) - "undefined8 Output iterator result destination"
+### (param_3) - "undefined8* Input ostreambuf_iterator state"
+### (param_4) - "longlong ios_base& formatting flags/state"
+### (param_5) - "char fill character"
+### (param_6) - "undefined8 The numeric value to format (void const* pointing to the number)"
+### Return: undefined8 - "Output iterator after writing the formatted value"
+### Special Notes: Library function matched to VS 2019 Release. Uses FUN_140001110 as printf-style formatter (first param is format string from 0x14005b5b8). Stack buffer is 64 bytes (local_78). GS protected via __security_check_cookie. Entry point into the num_put facet hierarchy.

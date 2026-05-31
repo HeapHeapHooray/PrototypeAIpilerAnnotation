@@ -1,9 +1,6 @@
-# FUNCTION_SIGNATURE: FUN_1400025b0 | 0x1400025b0
-## -- Signature Body Specification Start --
-## <FUN_1400025b0 | 0x1400025b0> - Size: 2 lines
-## TAGS: [UTILITY, CONSTANT, BOOLEAN, Documented-1]
-## Overview: "Returns the constant value 1. Trivial accessor that always returns a non-zero (TRUE) boolean value. Likely a template instantiation or inline accessor that was not inlined by the compiler."
+### FUN_1400025b0 | 0x1400025b0 - Size: 2
+### TAGS: [UTILITY, CONSTANT, BOOLEAN]
+### Overview: "Returns the constant value 1. Trivial accessor that always returns a non-zero (TRUE) boolean value. Likely a template instantiation or inline accessor that was not inlined by the compiler."
 ### (void) - "No parameters"
 ### Return: undefined8 - Always returns 1
-### Special Notes: Micro-function (2 decompiled lines, 6 bytes). The closest analog in the MSVC CRT is a default `_Check_return_` or `_Has_storage_` accessor for an empty/missing resource. Could also be a dead-stripped singleton that the linker couldn't eliminate. Address 0x1400025b0 falls within the static initializer / string utility range (0x140001000-0x140003000).
-## -- Signature Body Specification End --
+### Special Notes: Micro-function (2 decompiled lines, 6 bytes). The closest MSVC CRT analog is a default _Check_return_ or _Has_storage_ accessor for an empty/missing resource. Could also be a dead-stripped singleton the linker could not eliminate. Address 0x1400025b0 falls within the static initializer / string utility range (0x140001000-0x140003000).

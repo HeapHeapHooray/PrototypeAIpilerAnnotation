@@ -1,9 +1,6 @@
-# FUNCTION_SIGNATURE: FlsAlloc | 0x140048354
-## -- Signature Body Specification Start --
-## <FlsAlloc | 0x140048354> - Size: 4 lines
-## TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
-## Overview: "Fiber Local Storage (FLS) allocation forwarder. Wraps kernel32!FlsAlloc. Ghidra's decompiler shows a recursive self-call due to failed jumptable recovery — the actual implementation is an indirect jump via the IAT."
+### <FlsAlloc | 0x140048354> - Size: 7
+### TAGS: [WINDOWS_API, FORWARDER, FIBER_LOCAL_STORAGE, FLS, Documented-1]
+### Overview: "Fiber Local Storage (FLS) allocation forwarder. Wraps kernel32!FlsAlloc via IAT thunk. Ghidra's decompiler shows a recursive self-call due to failed jumptable recovery — the actual implementation is a single indirect jump through the import table (7 bytes)."
 ### (lpCallback: PFLS_CALLBACK_FUNCTION) - "Optional callback invoked once per thread when the FLS slot is freed. NULL if no cleanup needed."
 ### Return: DWORD - FLS index on success (0x7FFFFFFF max), FLS_OUT_OF_INDEXES (0xFFFFFFFF) on failure
-### Special Notes: Forwarding function (IAT thunk) to kernel32.FlsAlloc. The decompiler warning "Could not recover jumptable" and "Treating indirect jump as call" are artifacts of Ghidra failing to resolve the IAT trampoline. The function is 7 bytes: a single indirect jump through a pointer in the import table.
-## -- Signature Body Specification End --
+### Special Notes: Forwarding function (IAT thunk) to kernel32.FlsAlloc. The decompiler warning \"Could not recover jumptable\" is an artifact of Ghidra failing to resolve the IAT trampoline.

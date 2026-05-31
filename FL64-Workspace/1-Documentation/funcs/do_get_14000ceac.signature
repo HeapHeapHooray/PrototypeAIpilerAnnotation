@@ -1,0 +1,16 @@
+# FUNCTION_SIGNATURES.md
+## This file can be thought of as the index of all functions discussed in ARCHITECTURE.md and QUESTIONS.md.
+### -- Signature Body Specification Start --
+### do_get | 0x14000ceac - Size: 289
+### TAGS: [LOCALE, NUM_GET, PARSING, NARROW, LONG, Documented-1]
+### Overview: "std::num_get<char>::do_get — Narrow-char numeric input parser for long int. Parses a signed long integer from a char input stream. Calls FUN_14000b5c0 for digit extraction and base detection (hex/octal/decimal), then _Stolx for string-to-long conversion. Sets failbit on zero-length input or conversion failure. Checks for eofbit via istreambuf_iterator::equal. One of four narrow num_get::do_get variants differing only in the target integer type."
+### (this: num_get<char,...>*) - "This pointer to the num_get facet"
+### (param_2: undefined8*) - "Output iterator position after parsing"
+### (param_3: istreambuf_iterator<char,...>*) - "Input stream iterator (updated as read)"
+### (param_4: istreambuf_iterator<char,...>*) - "End-of-stream sentinel"
+### (param_5: longlong) - "ios_base reference (+0x40 = locale, +0x18 = fmtflags)"
+### (param_6: uint*) - "iostate flags (bit 0 = eofbit, bit 1 = failbit)"
+### (param_7: uint*) - "Output long value (stored as uint in Ghidra decompilation)"
+### Return: undefined8* - Updated output iterator
+### Special Notes: Library-matched VS 2019 Release. First of four narrow num_get::do_get variants (signed long). Twin variants: 0x14000cfd0 (unsigned long, _Stoulx), 0x14000d4b4 (__int64, _Stollx), 0x14000d5d8 (unsigned __int64, _Stoullx). All call FUN_14000b5c0 for digit extraction. /GS cookie protected.
+### -- Signature Body Specification End --
